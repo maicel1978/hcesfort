@@ -1,0 +1,172 @@
+---
+title: "Conceptos, unidades y convenciones de informe en hcesfort"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Conceptos, unidades y convenciones de informe en hcesfort}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Para qué sirve esta referencia
+
+El paquete combina conceptos de encuestas, composición de alimentos,
+referencias nutricionales y fortificación. Palabras parecidas pueden nombrar
+cantidades distintas. Esta viñeta define las convenciones de la API y las
+plantillas; no sustituye las fuentes primarias ni la revisión metodológica de
+un análisis aplicado.
+
+Los datos incluidos son sintéticos. Las tablas de referencia y sus fuentes se
+describen en `data-raw/SOURCES.md`.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Tablas, claves y unidades
+
+`hces_schema()` describe el contrato estructural: columnas esperadas, tipos,
+claves, si se permiten faltantes y significado de las columnas. Consulte el
+contrato antes de transformar datos; no lo infiera de que una unión haya
+funcionado.
+
+```{r schema}
+hces_schema("acquisitions")
+hces_schema("composition")
+hces_schema("scenarios")
+```
+
+Los nombres de nutrientes se registran junto con sus unidades y nombres de
+columna. No son intercambiables solo porque dos columnas sean numéricas.
+
+```{r registry}
+registry <- nutrient_registry(ex$nutrients)
+registry
+```
+
+Para cada cantidad, registre numerador, denominador, base temporal, unidad y
+forma química. `convert_units()` genera cantidades estándar en gramos según
+los factores suministrados; densidad, peso por pieza, porción comestible y
+concentración de nutrientes son factores distintos y no se deben aplicar dos
+veces.
+
+# 2. Términos principales
+
+| Término | Significado en este paquete | No debe leerse como |
+|---|---|---|
+| Adquisición HCES | Cantidad de alimento registrada para un hogar y período de referencia | Consumo confirmado por una persona concreta |
+| Disponibilidad/ingesta aparente de nutrientes del hogar | Nutrientes vinculados a adquisiciones incluidas y asignados por EMA según los insumos declarados | Ingesta habitual individual o dieta observada |
+| Equivalente de mujer adulta (EMA) | Denominador de asignación del hogar basado en el requerimiento energético de la mujer de referencia y supuestos por miembro | Miembro real del hogar ni distribución observada de alimentos |
+| EAR | Requerimiento promedio estimado de un nutriente, forma y grupo de referencia especificados | Umbral universal para todas las personas o grupos |
+| UL | Nivel máximo tolerable para nutriente y alcance especificados | Límite universal de toxicidad ni prueba independiente de seguridad de un programa |
+| Escenario | Cálculo condicional a vehículo, nivel, forma y supuestos de cumplimiento declarados | Intervención observada o pronóstico de impacto causal |
+| Dominio | Subgrupo de encuesta estimado con el diseño muestral completo | Encuesta muestreada por separado, salvo que realmente lo sea |
+
+`inadequacy()` y la columna de salida `p_inadequate` son identificadores de
+la API. Si la entrada son adquisiciones HCES asignadas por EMA, sin un modelo
+de ingesta habitual, describa la salida como **indicador modelado del hogar
+bajo una referencia**, no como prevalencia de inadecuación individual.
+
+# 3. Ingesta, requerimientos y niveles máximos
+
+Una cuenta simplificada para un registro de alimento es:
+
+\[
+\text{cantidad de nutriente} =
+\text{gramos comestibles} \times
+\frac{\text{nutriente por 100 g}}{100}.
+\]
+
+El resultado se agrega por hogar y luego se divide por su EMA cuando está
+disponible. Esta asignación no observa el reparto intrahogar ni corrige
+cambios de existencias, desperdicio, comidas fuera del hogar, frecuencia de
+compra u otras fuentes que la encuesta no registra.
+
+Los métodos del punto de corte del EAR y probabilístico se desarrollaron para
+ingesta habitual y poblaciones específicas. Aplicarlos a disponibilidad
+aparente del hogar produce una comparación modelada. Para nutrientes con
+distribuciones de requerimientos sesgadas, un método probabilístico solo
+puede ser apropiado si se aporta y justifica la distribución pertinente y el
+grupo poblacional.
+
+La comparación con un UL debe corresponder a la forma química y el alcance de
+exposición de la referencia. Inspeccione las columnas y etiquetas que
+identifican si el modelo compara ingesta total o una forma añadida por el
+escenario. Determine si faltan suplementos, agua, alimentos fortificados
+fuera del escenario y exposiciones por edad. Las fuentes faltantes cambian la
+interpretación; no llame evaluación de seguridad a una proporción modelada.
+
+# 4. Escenarios y diferencias pareadas
+
+El paquete admite dos representaciones del cumplimiento cuando es menor que
+uno:
+
+- **Contenido medio:** cada gramo fortificable lleva la fracción de
+  cumplimiento del nivel declarado.
+- **Todo o nada:** una fracción del vehículo lleva el nivel completo y el
+  resto ninguno; los supuestos de independencia importan cuando intervienen
+  varios vehículos.
+
+Ambos modelos pueden producir la misma cantidad media añadida y distintas
+proporciones sobre un umbral no lineal. El resultado depende del vehículo,
+fracción fortificable, forma del nutriente, base del nivel, cumplimiento y
+cobertura de datos. Es una simulación condicional, no un efecto observado de
+un programa.
+
+`estimate_difference()` estima un contraste pareado dentro del hogar entre
+un escenario y una referencia nombrada. El intervalo refleja el diseño
+muestral suministrado para ese contraste; que sea pareado o tenga intervalo
+no lo convierte en efecto causal.
+
+# 5. Incertidumbre y presentación
+
+El error estándar e intervalo basados en diseño abordan la incertidumbre de
+muestreo bajo el diseño suministrado a `as_hces_design()`. No incorporan
+automáticamente errores de recolección, correspondencias de alimentos,
+composición, supuestos de EMA, requerimientos ni insumos de escenarios.
+
+Los controles de presentación son reglas para revisar o suprimir
+estimaciones. No validan el estimando. Una estimación suprimida no es cero; un
+cero observado en la muestra no prueba que la población tenga cero. Lea las
+notas del informe sobre denominador y estado.
+
+# 6. Lenguaje de informe y archivos de etiquetas
+
+Dos CSV cumplen funciones distintas:
+
+- **`labels.csv`**: etiquetas del analista para códigos y valores propios de
+  la encuesta (dominios, alimentos, escenarios, vehículos y otros códigos de
+  datos). Cada código requerido por el informe necesita una etiqueta adecuada
+  en su idioma.
+- **`terms.csv`**: vocabulario de la plantilla (encabezados, títulos de
+  exhibiciones, notas y frases). Modifíquelo solo para una personalización
+  deliberada de la plantilla; mantenga alineada la terminología en inglés y
+  español.
+
+`exhibits.csv` registra IDs de exhibiciones, funciones que las construyen,
+secciones del informe y si sus tablas van al apéndice. Use esos IDs para
+comprobar que prosa, figuras y tablas correspondan al mismo resultado. El
+veredicto de preparación significa que los controles técnicos configurados
+habilitan una sección; no es certificación científica.
+
+Prefiera frases que identifiquen objeto, población, período, modelo,
+comparador e incertidumbre. Evite «prevalencia», «efecto», «deficiencia» o
+«seguro» salvo que el diseño y la evidencia respalden exactamente esa
+afirmación.
+
+# 7. Fuentes y disciplina de reproducibilidad
+
+Para cada valor de referencia, conserve fuente, ubicación, unidades,
+población, forma química y estado de verificación. Consulte
+`data-raw/SOURCES.md` y la fuente primaria; no trate un valor de ejemplo sin
+documentación como recomendación. Registre elecciones y evidencia en
+`decisions.csv`. Conserve commit del adaptador/paquete, versiones de R/Quarto
+y logs con el análisis autorizado, pero nunca incluya microdatos ni detalles
+identificables en Git.
+
+Para el flujo de preparación, consulte la viñeta de readiness. Para
+interpretar cada exhibición, consulte la viñeta de resultados.

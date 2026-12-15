@@ -20,7 +20,7 @@ durante un periodo, no el consumo usual individual. Los resultados son
 indicadores exploratorios de hogares, basados en supuestos, para comparar
 escenarios sobre los mismos datos. **No son prevalencias de inadecuación
 individual, diagnósticos clínicos, efectos causales ni prueba de seguridad**
-de un programa de fortificación. Lea la viñeta metodológica antes de
+de un programa de fortificación. Lea las viñetas de resultados y convenciones antes de
 interpretarlos.
 
 **Estado:** experimental, antes de la primera versión estable. Las interfaces
@@ -148,22 +148,30 @@ install.packages("pak")
 pak::pak("maicel1978/hcesfort")
 ```
 
-## Aprender el flujo y los contratos de datos
+## Aprender el flujo y las convenciones de los informes
+
+El paquete ofrece tres viñetas en inglés y español. Ábralas con `vignette()`
+después de instalar el paquete:
 
 ```r
-vignette("getting-started", package = "hcesfort")
-vignette("methodological-framework-es", package = "hcesfort")
-vignette("data-contracts", package = "hcesfort")
-vignette("reports-and-interpretation-es", package = "hcesfort")
+vignette("readiness-en", package = "hcesfort")
+vignette("readiness-es", package = "hcesfort")
+vignette("results-en", package = "hcesfort")
+vignette("results-es", package = "hcesfort")
+vignette("conventions-en", package = "hcesfort")
+vignette("conventions-es", package = "hcesfort")
 ```
 
-- **Getting started:** flujo completo con datos sintéticos.
-- **Marco metodológico (español):** estimandos, supuestos, límites y análisis
-  de sensibilidad.
-- **Contratos de datos:** tablas y columnas requeridas.
-- **Informes e interpretación (español):** cómo crear y leer ambos informes
-  sin confundir los controles de preparación con certificación científica ni
-  las estimaciones con prevalencia individual.
+- **Readiness:** contratos de entrada, frontera del adaptador, diagnósticos e
+  informe técnico de preparación.
+- **Resultados:** cadena de análisis, exhibiciones, incertidumbre e
+  interpretación del informe de resultados.
+- **Conceptos y convenciones:** unidades, términos, supuestos de escenarios,
+  incertidumbre, etiquetas de informes y trazabilidad de fuentes.
+
+Las seis viñetas siguen las dos plantillas y usan datos sintéticos del
+paquete. No ofrecen un adaptador universal para transformar los archivos
+originales de cada encuesta.
 
 Consulte `help(package = "hcesfort")`, `?hces_schema` y
 `data-raw/SOURCES.md` antes de reutilizar valores de referencia.

@@ -117,10 +117,12 @@ devtools::install(build_vignettes = TRUE, lib = tmp_lib, dependencies = TRUE)
 Si termina correctamente, abre cada viñeta desde R:
 
 ```r
-vignette("getting-started", package = "hcesfort")
-vignette("data-contracts", package = "hcesfort")
-vignette("methodological-framework-es", package = "hcesfort")
-vignette("reports-and-interpretation-es", package = "hcesfort")
+vignette("readiness-en", package = "hcesfort")
+vignette("readiness-es", package = "hcesfort")
+vignette("results-en", package = "hcesfort")
+vignette("results-es", package = "hcesfort")
+vignette("conventions-en", package = "hcesfort")
+vignette("conventions-es", package = "hcesfort")
 ```
 
 Lee el HTML completo, no solo si se generó: busca errores, resultados vacíos,

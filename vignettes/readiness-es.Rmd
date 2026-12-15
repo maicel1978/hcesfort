@@ -1,0 +1,211 @@
+---
+title: "Preparar y evaluar la disponibilidad de datos con hcesfort"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Preparar y evaluar la disponibilidad de datos con hcesfort}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Propósito y alcance
+
+Esta viñeta explica la parte de **preparación de datos** de `hcesfort`: qué
+puede revisar el paquete una vez que el procesamiento específico de la
+encuesta produjo las tablas estándar, cómo leer el informe de preparación y
+qué comprobar antes de interpretar el informe de resultados.
+
+El paquete **no** importa los archivos originales de cualquier cuestionario ni
+decide cómo traducir sus códigos, períodos de recuerdo, ponderadores o
+unidades de alimentos. Ese trabajo pertenece al adaptador de cada encuesta y
+debe respetar las reglas del propietario de los datos. `hcesfort` valida y
+analiza tablas que cumplen sus contratos documentados; la validación
+estructural no demuestra validez científica.
+
+`hces_example` es sintético y solo demuestra el funcionamiento del software.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Inspeccionar insumos antes de calcular
+
+`hces_schema()` es la fuente de verdad para nombres de tablas, columnas,
+tipos, claves y requisitos estructurales. Empiece por las tres tablas
+estándar de encuesta y luego revise las tablas que aporta el analista o el
+adaptador.
+
+```{r schemas}
+hces_schema("households")
+hces_schema("members")
+hces_schema("acquisitions")
+hces_schema("unit_factors")
+hces_schema("crosswalk")
+hces_schema("composition")
+```
+
+Las tablas estándar describen la encuesta y las tablas del analista aportan
+correspondencias y supuestos específicos del estudio:
+
+- `households`: una fila por hogar, con IDs, variables del diseño muestral y
+dominios de análisis;
+- `members`: miembros del hogar y datos demográficos necesarios para el
+método de EMA elegido;
+- `acquisitions`: registros de alimentos con cantidad, unidad, período de
+referencia y decisión de inclusión;
+- `unit_factors`: unidades locales a cantidades estándar;
+- `crosswalk` y `composition`: correspondencias entre alimentos de la
+encuesta y valores de nutrientes;
+- `enrichment`: reglas para definir la línea de base sin enriquecimiento;
+- `vehicles` y `scenarios`: alimentos fortificables e insumos de escenarios
+condicionales;
+- `food_groups`: asignación de alimentos a grupos definidos por el analista.
+
+El adaptador debe documentar cómo derivó `include`, `period_days`, códigos de
+alimentos, factores de unidad, porciones comestibles y variables de diseño.
+Una unión muchos-a-muchos puede duplicar cantidades y ponderadores: revise
+unicidad de claves y conteos de filas/hogares antes y después de cada unión,
+y dé cuenta de los registros no emparejados.
+
+El informe de preparación comienza con un inventario que puede ejecutarse
+aunque falte un insumo esencial o alguna tabla no cumpla su contrato. Informa
+presencia y faltantes; no sustituye a los validadores.
+
+```{r inventory}
+tables <- ex[names(ex) != "nutrients"]
+inventory <- readiness_inventory(
+  tables,
+  domains = c("region", "expenditure_group")
+)
+inventory[inventory$role == "essential" | !inventory$present, ]
+```
+
+Valide juntas las tablas estándar de encuesta y use el validador
+correspondiente para cada tabla suministrada por el analista. No invente
+variables de diseño ni reemplace alimentos sin vincular por cero para hacer
+pasar una validación.
+
+```{r validate-survey}
+validated <- validate_survey(
+  households = ex$households,
+  members = ex$members,
+  acquisitions = ex$acquisitions
+)
+class(validated)
+```
+
+# 2. Entender la cadena de preparación
+
+Los diagnósticos siguen la cadena del análisis: conversión de cantidades,
+vinculación con composición, cálculo de ingesta del hogar y aplicación de
+controles. El siguiente fragmento muestra los principales enlaces en el
+ejemplo sintético.
+
+```{r chain}
+nutrients <- nutrient_registry(ex$nutrients)
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+content <- link_composition(grams, ex$crosswalk, baseline)
+
+afe <- adult_equivalents(
+  ex$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0
+)
+intake <- apparent_intake(content, afe, ex$households)
+ladder <- linkage_ladder(content, ex$households)
+```
+
+Las elecciones anteriores son las del ejemplo, no valores universales ni
+recomendaciones. Para una encuesta real, documente fuentes y razones de los
+factores de unidad, correspondencias, porciones comestibles, supuestos de
+EMA, faltantes y reglas de inclusión. Conserve la auditoría cuando modifique
+una tabla devuelta por el paquete.
+
+# 3. Qué revisa el informe
+
+El informe de preparación contiene las exhibiciones D1–D10 y un apéndice de
+inventario. Su propósito es diagnóstico:
+
+| Exhibición o sección | Úsela para preguntar | No demuestra |
+|---|---|---|
+| D1: veredicto de preparación | ¿Qué secciones de resultados pasan los controles configurados, a nivel nacional y por dominio? | Que los datos sean representativos, insesgados, científicamente suficientes o seguros para orientar políticas |
+| D2: variables | ¿Qué insumos esperados están presentes o faltan? | Que una variable presente tenga el significado o la fuente correctos |
+| D3/D3.1: controles y valores de composición faltantes | ¿Cómo se comportan los umbrales configurados y los faltantes por nutriente? | Que el umbral elegido esté científicamente justificado ni que la cobertura por gramos proteja cada nutriente |
+| D4–D6: escalera de vinculación y cola de trabajo | ¿Dónde dejan registros, gramos o gasto de llegar a una composición validada? | Que los alimentos no vinculados sean nutricionalmente similares a los vinculados |
+| D7/D8: regla de parada y dominios | ¿Qué excluiría una regla de vinculación y cómo varía la proporción no vinculada entre dominios? | Que no detectar una diferencia pruebe igualdad o ausencia de sesgo |
+| D9: energía aparente | ¿Cómo se compara la energía calculada del hogar con el rango configurado por el analista? | Que las adquisiciones sean consumo ni que el rango sea universal |
+| D10: decisiones | ¿Qué elecciones y evidencia registró el analista? | Que una justificación escrita sea correcta por el solo hecho de estar registrada |
+
+`readiness_checks()` y `readiness_verdict()` permiten revisar parte de esta
+lógica desde R. Pasar un control significa únicamente que se cumplió la
+condición configurada. Un control fallido puede deshabilitar una sección; no
+es un diagnóstico automático de la encuesta ni debe eludirse con cálculos
+manuales sin trazabilidad.
+
+```{r checks, eval=FALSE}
+checks <- readiness_checks(
+  intake, ladder, nutrients = c("iron", "zinc", "folate", "vitamin_a"),
+  min_records_used = 0.8, min_coverage = 0.8,
+  min_linked_share = 0.9, households = ex$households,
+  domains = c("region", "expenditure_group"),
+  min_n = 30, max_small_cells = 0.5
+)
+verdict <- readiness_verdict(inventory, checks,
+                             domains = c("region", "expenditure_group"))
+```
+
+Los umbrales son ilustrativos. Deben elegirse y justificarse para el análisis;
+no son garantías estadísticas.
+
+# 4. Crear y generar el informe de preparación
+
+`use_report_template()` copia un punto de partida a una carpeta nueva. No lee
+microdatos ni ejecuta el análisis. En `_inputs.R`, reemplace las tablas y
+opciones de ejemplo por las tablas validadas y elecciones documentadas del
+adaptador. Complete `labels.csv` en el idioma del informe y registre las
+decisiones y su evidencia en `decisions.csv`.
+
+```{r copy-template}
+report_dir <- tempfile("hcesfort-preparacion-")
+files <- use_report_template(report_dir, lang = "es")
+basename(files)
+```
+
+Desde una terminal abierta en esa carpeta, genere primero el informe de
+preparación:
+
+```{r render, eval=FALSE}
+quarto render readiness.qmd
+```
+
+Lea cada advertencia e inspeccione denominadores, faltantes, exclusiones,
+pérdidas de vinculación, etiquetas y decisiones registradas. Después consulte
+la viñeta de resultados y genere `results.qmd` solo tras revisar los
+diagnósticos de preparación.
+
+# 5. Lista de reproducibilidad
+
+Antes de usar un informe con datos reales, conserve en un lugar autorizado:
+
+- encuesta, ronda, población objetivo, períodos de recuerdo y documentación
+  de origen;
+- commit del adaptador y del paquete, versiones de R/Quarto/dependencias y
+  registro de ejecución;
+- contratos de las tablas, comprobaciones de claves y pérdidas por etapa;
+- variables del diseño muestral y tratamiento de PSU solitarias;
+- fuentes y razones de umbrales, exclusiones, referencias y dominios;
+- revisión de divulgación antes de compartir informes o agregados.
+
+Nunca incluya microdatos o detalles identificables en el repositorio del
+paquete ni los envíe a un servicio no autorizado. Un veredicto de preparación
+no es certificación, validación independiente ni aprobación de CRAN,
+rOpenSci, WFP o expertos externos.
+
+Para definiciones de términos y unidades, consulte la viñeta de convenciones.
+Para interpretar resultados, consulte la viñeta del informe de resultados.

@@ -29,7 +29,7 @@ decisions taken with the data and the readiness verdict.
 quantity among acquiring households, model-based indicators of apparent
 intake relative to nutrient references, fortification scenarios and
 the contribution of food groups to the unfortified baseline. Each
-section, nationally and by domain, is rendered only when the readiness
+section is rendered nationally and by domain only when the readiness
 verdict enables it; otherwise one sentence says why.
 }
 

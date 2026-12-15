@@ -19,7 +19,7 @@ scenarios, and estimates summaries using the complex survey design.
 > model-based household screening indicators for comparing scenarios on the
 > same data. They are **not prevalence estimates of individual inadequacy,
 > clinical diagnoses, causal effects, or proof that a fortification program
-> is safe**. See the methodological vignette before interpreting results.
+> is safe**. See the results and conventions vignettes before interpreting results.
 
 **Status:** experimental; pre-release. Interfaces and methods may change.
 The workflow has tests and a synthetic example, but the package has not
@@ -142,24 +142,30 @@ install.packages("pak")
 pak::pak("maicel1978/hcesfort")
 ```
 
-## Learn the workflow and data contracts
+## Learn the workflow and report conventions
 
-Run the vignettes after installing the package:
+The package provides three paired English/Spanish vignettes. Open them from
+R with `vignette()` after installing the package:
 
 ```r
-vignette("getting-started", package = "hcesfort")
-vignette("methodological-framework-es", package = "hcesfort")
-vignette("data-contracts", package = "hcesfort")
-vignette("reports-and-interpretation-es", package = "hcesfort")
+vignette("readiness-en", package = "hcesfort")
+vignette("readiness-es", package = "hcesfort")
+vignette("results-en", package = "hcesfort")
+vignette("results-es", package = "hcesfort")
+vignette("conventions-en", package = "hcesfort")
+vignette("conventions-es", package = "hcesfort")
 ```
 
-- **Getting started:** the synthetic end-to-end workflow.
-- **Methodological framework (Spanish):** estimands, assumptions, limits of
-  interpretation and sensitivity checks.
-- **Data contracts:** the tables and columns expected by the package.
-- **Reports and interpretation (Spanish):** how to create and read the two
-  Quarto reports without treating their readiness checks as scientific
-  certification or their estimates as individual prevalence.
+- **Readiness:** input contracts, the adapter boundary, diagnostics and the
+  technical readiness report.
+- **Results:** the analysis chain, exhibits, uncertainty and interpretation of
+  the results report.
+- **Concepts and conventions:** units, terms, scenario assumptions,
+  uncertainty, report labels and source discipline.
+
+The six vignettes follow the two report templates while keeping their code
+examples tied to the synthetic package data. They do not provide a universal
+adapter for transforming every survey's original files.
 
 The function reference is available with `help(package = "hcesfort")` or,
 for a particular contract, `?hces_schema`. Read the source references and

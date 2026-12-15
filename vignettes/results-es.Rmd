@@ -1,0 +1,203 @@
+---
+title: "Analizar e interpretar el informe de resultados de hcesfort"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Analizar e interpretar el informe de resultados de hcesfort}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Propósito y alcance
+
+Esta viñeta explica la plantilla del informe de **resultados**: qué muestran
+sus secciones, cómo seguir sus exhibiciones y cómo describirlas sin afirmar
+más de lo que respaldan los datos y supuestos. Usa el ejemplo sintético del
+paquete; no es un análisis aplicado de un país.
+
+Las encuestas de gastos y consumo registran adquisiciones del hogar durante
+un período de referencia. `hcesfort` asigna disponibilidad aparente de
+nutrientes por equivalente de mujer adulta (EMA); no observa qué persona
+consumió cada alimento ni estima ingesta habitual individual. Por sí solos,
+los resultados no son prevalencia individual de inadecuación, efectos
+causales de un programa, diagnósticos clínicos ni evidencia de seguridad.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Construir el análisis con el ejemplo sintético
+
+La siguiente cadena refleja los principales pasos analíticos. Las elecciones
+de persona de referencia, equivalentes de energía, umbrales de cobertura y
+biodisponibilidad del hierro son ilustrativas del ejemplo; no son valores
+recomendados para un estudio aplicado.
+
+```{r chain}
+nutrients <- nutrient_registry(ex$nutrients)
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+content <- link_composition(grams, ex$crosswalk, baseline)
+
+afe <- adult_equivalents(
+  ex$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0
+)
+intake <- apparent_intake(content, afe, ex$households)
+use <- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = "use")
+scenario_intake <- apply_scenario(
+  intake, use, ex$scenarios, compliance_model = "average_content"
+)
+```
+
+Estime indicadores de hogar y resúmenes basados en el diseño muestral. El
+método probabilístico para hierro requiere una distribución y un grupo de
+población apropiados; no traslade al análisis real las elecciones del ejemplo
+sin comprobar sus fuentes y pertinencia.
+
+```{r estimates}
+iron <- ref_iron_requirements
+iron <- iron[iron$group == "females_menstruating_adult", ]
+risk <- inadequacy(
+  scenario_intake, ref_requirements, distribution = list(iron = iron),
+  bioavailability = list(iron = 0.10),
+  min_coverage = 0.8, min_records_used = 0.8
+)
+design <- as_hces_design(ex$households, lonely_psu = "adjust")
+folate <- risk[risk$nutrient == "folate", ]
+folate_estimates <- estimate_households(
+  design, folate, "p_inadequate", by = "expenditure_group",
+  ci_method = "korn_graubard"
+)
+folate_estimates
+```
+
+Para las diferencias pareadas, compare los valores modelados del mismo hogar
+contra el escenario de referencia indicado. Es un contraste del modelo, no
+el efecto causal de una intervención real.
+
+```{r paired-difference}
+difference <- estimate_difference(
+  design, risk, "p_inadequate", reference = "baseline",
+  by = "expenditure_group"
+)
+difference
+```
+
+Una comprobación independiente sencilla puede recalcular una **estimación
+puntual** con base R y las mismas filas y ponderadores. No valida la elección
+del estimando, las filas, los ponderadores, el estimador de varianza ni el
+intervalo; esos elementos requieren comprobaciones separadas. El paquete
+incluye además una prueba de valores de referencia sintéticos con el cálculo
+implementado aparte (`data-raw/golden_example.R`).
+
+```{r point-check}
+domain_name <- "expenditure_group"
+domain_value <- unique(as.character(ex$households[[domain_name]]))
+domain_value <- domain_value[!is.na(domain_value)][1]
+h <- ex$households
+domain_by_household <- as.character(
+  h[[domain_name]][match(folate$household_id, h$household_id)]
+)
+r <- folate[folate$scenario == "baseline" &
+              !is.na(folate$p_inadequate) &
+              domain_by_household == domain_value, ]
+w <- h$weight[match(r$household_id, h$household_id)]
+manual_mean <- sum(w * r$p_inadequate) / sum(w)
+package_mean <- folate_estimates$estimate[
+  folate_estimates$scenario == "baseline" &
+    as.character(folate_estimates[[domain_name]]) == domain_value
+]
+c(manual = manual_mean, package = package_mean,
+  difference = manual_mean - package_mean)
+```
+
+# 2. Qué pregunta cada sección de resultados
+
+Los IDs visibles del informe están registrados en `inst/report/exhibits.csv`.
+Úselos para revisar la salida o conversar sobre un resultado específico.
+
+| Sección | Exhibiciones | Pregunta descriptiva | Límite de interpretación |
+|---|---|---|---|
+| Hallazgos principales | R0 | ¿Qué indicadores modelados del hogar destacan entre la línea de base y los escenarios? | Resumen escrito por el analista; cada afirmación debe corresponder a una exhibición e indicar supuestos e incertidumbre |
+| Adquisición de vehículos | R1.1–R1.4 | ¿Qué hogares registran adquisición y qué cantidades se observan entre quienes adquieren? | Adquirir no confirma consumo ni exposición a un producto fortificado |
+| Ingesta aparente bajo referencia | R2.1–R2.2 | ¿Qué proporción de indicadores del hogar queda bajo la referencia nutricional elegida según el modelo? | No es prevalencia de personas con ingesta habitual inadecuada |
+| Escenarios de fortificación | R3.1–R3.4 | ¿Cómo varían los niveles modelados y las diferencias pareadas por escenario y dominio? | No es impacto causal; importan comparador, cumplimiento, forma del nutriente y exposición incluida |
+| Comparación con nivel máximo | R3.3 | ¿Qué muestra la evaluación configurada del nivel máximo para los componentes modelados? | No demuestra seguridad del programa; confirme alcance/formas del UL, edades y exposiciones no observadas |
+| Grupos de alimentos | R4.1 | ¿Cómo se reparte entre grupos definidos por el analista la ingesta de la línea de base sin fortificar? | No es aporte de la fortificación ni dieta individual |
+| Nota técnica | RT1–RT3 | ¿Qué requerimientos, norma de presentación y sensibilidad de hierro se usaron? | Las fuentes y elecciones aún requieren revisión científica |
+| Apéndice | Tablas vinculadas por ID | ¿Cuáles son los valores de las tablas subyacentes? | Léalo junto con las notas de supresión/revisión y los denominadores |
+
+Si una exhibición está deshabilitada, el informe debe indicar el motivo de
+preparación. Si un valor está suprimido, es exacto en la muestra o se marca
+para revisión, lea su nota; no convierta un valor no mostrado en cero ni en
+una afirmación de ausencia de riesgo.
+
+# 3. Crear y generar los informes
+
+Los informes de preparación y resultados comparten `_inputs.R`. Este archivo
+contiene las tablas y elecciones del analista; los valores suministrados en
+la plantilla usan el ejemplo sintético. El analista debe reemplazarlos o
+justificarlos, completar `labels.csv` y `decisions.csv`, y verificar fuente y
+unidades de cada referencia.
+
+```{r copy-template}
+report_dir <- tempfile("hcesfort-resultados-")
+files <- use_report_template(report_dir, lang = "es")
+basename(files)
+```
+
+Desde una terminal en esa carpeta, genere primero preparación, revíselo y
+solo después genere resultados:
+
+```{r render, eval=FALSE}
+quarto render readiness.qmd
+quarto render results.qmd
+```
+
+Revise el HTML y toda la salida de consola. Que el render termine significa
+que el código se ejecutó; no que las estimaciones sean científicamente
+válidas. Mantenga visibles las advertencias e investigue su causa, en vez de
+suprimirlas para limpiar el informe.
+
+# 4. Leer con cuidado incertidumbre y exclusiones
+
+- `n` se refiere a hogares de la estimación pertinente, no a personas.
+- Ponderadores, estratos, PSU, dominios y tratamiento de PSU solitarias deben
+  corresponder a la documentación del diseño. Los subgrupos se estiman como
+  dominios del diseño completo.
+- Un intervalo de muestreo no incorpora automáticamente incertidumbre de
+  medición, vinculación, composición, modelo o asignación intrahogar.
+- Las reglas de presentación identifican estimaciones para revisar o suprimir;
+  no establecen que el estimando sea científicamente apropiado.
+- El rango de plausibilidad de energía y `energy_action` pueden cambiar la
+  población resumida. Lea la elección registrada y la frase sobre población.
+- Para los UL, verifique forma química y fuentes incluidas. Los UL de adultos
+  no evalúan exposición infantil; pueden faltar suplementos, agua y alimentos
+  fuera de la encuesta.
+- Un escenario de cumplimiento 1 es una sensibilidad bajo un modelo
+  especificado, no un límite de seguridad para toda exposición real.
+
+# 5. Lista de revisión para comunicar resultados
+
+Antes de compartir un informe aplicado, confirme identidad de encuesta,
+población, período, unidades, etiquetas, fuentes, comparadores, denominadores,
+exclusiones, incertidumbre, confidencialidad y versiones del software/adaptador.
+Cuando el informe se use para política o publicación, pida revisión
+independiente de nutrición y estadística de encuestas.
+
+Prefiera una frase precisa como “la proporción ponderada de indicadores del
+hogar bajo la referencia elegida, según el modelo de asignación descrito”.
+Evite “la población tiene deficiencia”, “el programa redujo la deficiencia” o
+“el programa es seguro” salvo que evidencia adicional respalde esas
+afirmaciones.
+
+Para diagnósticos de preparación, consulte la viñeta de readiness; para
+unidades y términos, consulte la viñeta de convenciones.

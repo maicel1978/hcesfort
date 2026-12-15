@@ -17,9 +17,10 @@ Results are model-based household indicators under explicit allocation,
 composition, requirement and scenario assumptions. They are not, without
 additional validation, prevalence estimates of individual inadequacy,
 clinical diagnoses, causal effects or evidence of program safety. See the
-\code{getting-started}, \code{methodological-framework-es},
-\code{data-contracts} and \code{reports-and-interpretation-es} vignettes for the
-workflow, interpretation, input contracts and use of the report templates.
+paired \code{readiness-en}/\code{readiness-es},
+\code{results-en}/\code{results-es} and \code{conventions-en}/\code{conventions-es}
+vignettes for input preparation, interpretation of both report templates,
+and terminology.
 
 The package is experimental and pre-release; consult \code{NEWS.md} for
 changes and \code{data-raw/SOURCES.md} for the provenance of shipped

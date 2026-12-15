@@ -1,0 +1,162 @@
+---
+title: "Concepts, units, and reporting conventions in hcesfort"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Concepts, units, and reporting conventions in hcesfort}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Why this reference exists
+
+The package combines survey, food-composition, nutrient-reference, and
+fortification concepts. Similar words can refer to different quantities.
+This vignette defines the conventions used in the API and report templates;
+it does not replace the source documents or methodological review for an
+applied analysis.
+
+The bundled data are synthetic. The reference tables and their documented
+sources are described in `data-raw/SOURCES.md`.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Tables, keys, and units
+
+`hces_schema()` describes the structural contract: expected columns, types,
+keys, whether missing values are allowed, and column meanings. Inspect the
+contract before transforming data; do not infer it from a successful join.
+
+```{r schema}
+hces_schema("acquisitions")
+hces_schema("composition")
+hces_schema("scenarios")
+```
+
+Nutrient names are registered with units and column names. They are not
+interchangeable just because two columns are numeric.
+
+```{r registry}
+registry <- nutrient_registry(ex$nutrients)
+registry
+```
+
+For each quantity, record numerator, denominator, time base, unit, and
+chemical form. `convert_units()` produces standard gram quantities according
+to supplied factors; density, piece weight, edible portion, and nutrient
+concentration are distinct factors and must not be applied twice.
+
+# 2. Core terms
+
+| Term | Meaning in this package | Do not read it as |
+|---|---|---|
+| HCES acquisition | Food quantity recorded for a household and a survey reference period | Confirmed consumption by a particular person |
+| Apparent household nutrient availability/intake | Nutrients linked to included household acquisitions and allocated per AFE under the stated inputs | Usual individual intake or an observed diet |
+| Adult female equivalent (AFE) | Household allocation denominator based on the chosen reference woman's energy requirement and member-level assumptions | A real household member or observed distribution of food |
+| EAR | Estimated Average Requirement for a specified nutrient, form, and reference group | A universal threshold for every person or group |
+| UL | Tolerable Upper Intake Level for a specified nutrient form and scope | A universal toxicity boundary or stand-alone program safety test |
+| Scenario | A conditional calculation from declared vehicle, level, form, and compliance assumptions | An observed intervention or forecast of causal impact |
+| Domain | A survey subgroup estimated using the full survey design | A separately sampled survey unless it actually is one |
+
+The function name `inadequacy()` and output column `p_inadequate` are API
+identifiers. When the input is HCES acquisitions allocated per AFE without a
+usual-intake model, describe the result as a **modelled household indicator
+below a reference**, not prevalence of individual inadequacy.
+
+# 3. Intake, requirements, and upper levels
+
+A simplified calculation for a food record is:
+
+\[
+\text{nutrient amount} =
+\text{edible grams} \times \frac{\text{nutrient per 100 g}}{100}.
+\]
+
+The result is aggregated for the household, then divided by its AFE when
+available. This allocation does not observe intrahousehold sharing and does
+not correct for stock changes, waste, meals away from home, purchase
+frequency, or other sources not represented in the survey.
+
+EAR cut-point and probability methods are developed for usual intake and
+specific populations. Applying them to apparent household availability
+produces a model-based comparison. For nutrients with skewed requirement
+distributions, a probability approach may be appropriate only when the
+relevant distribution and population group are supplied and justified.
+
+A UL comparison must match the nutrient form and exposure scope of the
+reference. Inspect the result columns and labels that identify whether the
+model compares total intake or a scenario-added form, and determine whether
+supplements, water, fortified foods outside the scenario, and age-specific
+exposures are absent. Missing sources can change interpretation; do not call
+a modeled share a safety assessment.
+
+# 4. Scenarios and paired differences
+
+The package supports two compliance representations when compliance is
+below one:
+
+- **Average content:** every fortifiable gram carries the compliance fraction
+  of the declared level.
+- **All or nothing:** a fraction of vehicle carries the full level and the
+  rest none; the specified independence assumptions matter when multiple
+  vehicles are involved.
+
+These can yield the same mean added amount but different proportions above a
+nonlinear threshold. A scenario result depends on the declared vehicle,
+fortifiable share, nutrient form, level basis, compliance, and data coverage.
+It is a conditional simulation, not an observed program effect.
+
+`estimate_difference()` estimates a within-household paired contrast between
+a scenario and a named reference. The interval reflects the supplied survey
+design for that contrast; the difference is not causal merely because it is
+paired or has an interval.
+
+# 5. Uncertainty and presentation
+
+The design-based standard error and interval address sampling uncertainty
+under the survey design supplied to `as_hces_design()`. They do not
+automatically account for errors in data collection, food matching,
+composition values, AFE assumptions, requirements, or scenario inputs.
+
+The package's presentation checks are rules for reviewing or suppressing
+estimates. They do not validate the estimand. A suppressed estimate is not
+zero; a zero observed in the sample is not proof of zero in the population.
+Read the report's denominator and status notes.
+
+# 6. Report language and label files
+
+Two CSV files have different responsibilities:
+
+- **`labels.csv`**: the analyst's labels for survey-specific codes and values
+  (domains, food codes, scenarios, vehicles, and other data labels). Every
+  code expected by a report must have an appropriate label in its language.
+- **`terms.csv`**: the template's package vocabulary (table headers, exhibit
+  titles, notes, and sentences). Change it only when maintaining a deliberate
+  template customization; keep English and Spanish terminology aligned.
+
+`exhibits.csv` registers exhibit IDs, builders, report sections, and whether
+tables go to the appendix. Use those IDs to check that prose, figures, and
+tables refer to the same result. The readiness verdict means that configured
+technical gates enable a section; it is not scientific certification.
+
+Prefer wording that names the object, population, period, model, comparator,
+and uncertainty. Avoid “prevalence,” “effect,” “deficiency,” or “safe” unless
+the design and evidence support that exact claim.
+
+# 7. Source and reproducibility discipline
+
+For every reference value, retain the source, location, units, population,
+chemical form, and verification status. Consult `data-raw/SOURCES.md` and the
+primary source; do not treat an undocumented example value as a recommendation.
+Record analysis choices in `decisions.csv` with evidence. Keep the adapter,
+package commit, R/Quarto versions, and logs with the authorized analysis
+record, but never commit microdata or identifying details.
+
+For the preparation workflow, see the readiness vignette. For exhibit-by-
+exhibit interpretation, see the results vignette.

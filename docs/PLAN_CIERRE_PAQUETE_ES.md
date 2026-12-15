@@ -39,9 +39,14 @@ se pierda al retomar desde esta rama.
   `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`. Los cambios están sin confirmar;
   no deben confundirse con `main` ni con una versión publicada.
 - En esta sesión se modificaron documentación bilingüe, viñetas, etiquetas de
-  informes, snapshots y una guía local. Hubo revisión estática y
-  `git diff --check`; no se ejecutaron R, tests, `R CMD check` ni Quarto porque
-  no estaban disponibles en el entorno.
+  informes, snapshots y guías locales. Después se reorganizaron las viñetas en
+  tres pares inglés/español: `readiness-en/es`, `results-en/es` y
+  `conventions-en/es`; las viñetas anteriores se retiraron y se actualizaron
+  referencias en README y ayuda. Esta reorganización solo tiene revisión
+  estática; requiere render de las seis viñetas y chequeo de API/ejemplos.
+  `git diff --check` se ha ejecutado en los puntos registrados; no se
+  ejecutaron R, tests, `R CMD check` ni Quarto porque no estaban disponibles
+  en el entorno.
 - `data-raw/golden_example.R` y
   `tests/testthat/test-golden-example.R` proveen controles independientes
   para el ejemplo sintético. Son una referencia útil de diseño, no validación

@@ -1,0 +1,199 @@
+---
+title: "Analyse and interpret the hcesfort results report"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Analyse and interpret the hcesfort results report}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Purpose and scope
+
+This vignette explains the **results** report template: what the analysis
+sections show, how to follow its exhibits, and how to describe them without
+claiming more than the data and assumptions support. It follows the package's
+synthetic example; it is not a worked country analysis.
+
+Household consumption and expenditure surveys record household acquisitions
+for a reference period. `hcesfort` allocates apparent household nutrient
+availability per adult female equivalent (AFE); it does not observe which
+person consumed each food or estimate usual individual intake. The outputs
+are not, by themselves, individual inadequacy prevalence, causal program
+effects, clinical diagnoses, or evidence of safety.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Build the analysis on the synthetic example
+
+The following chain mirrors the main analytical steps. Values for the
+reference person, energy-equivalent assumptions, coverage thresholds, and
+iron bioavailability are illustrative choices from the example, not
+recommended defaults for an applied study.
+
+```{r chain}
+nutrients <- nutrient_registry(ex$nutrients)
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+content <- link_composition(grams, ex$crosswalk, baseline)
+
+afe <- adult_equivalents(
+  ex$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0
+)
+intake <- apparent_intake(content, afe, ex$households)
+use <- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = "use")
+scenario_intake <- apply_scenario(
+  intake, use, ex$scenarios, compliance_model = "average_content"
+)
+```
+
+Estimate household indicators and design-based summaries. The probability
+approach for iron requires a suitable distribution and population group; the
+example choices must not be carried into real data without checking their
+sources and applicability.
+
+```{r estimates}
+iron <- ref_iron_requirements
+iron <- iron[iron$group == "females_menstruating_adult", ]
+risk <- inadequacy(
+  scenario_intake, ref_requirements, distribution = list(iron = iron),
+  bioavailability = list(iron = 0.10),
+  min_coverage = 0.8, min_records_used = 0.8
+)
+design <- as_hces_design(ex$households, lonely_psu = "adjust")
+folate <- risk[risk$nutrient == "folate", ]
+folate_estimates <- estimate_households(
+  design, folate, "p_inadequate", by = "expenditure_group",
+  ci_method = "korn_graubard"
+)
+folate_estimates
+```
+
+For paired scenario differences, compare the same household's modeled values
+against the named reference scenario. This is a model contrast, not a causal
+effect of a real intervention.
+
+```{r paired-difference}
+difference <- estimate_difference(
+  design, risk, "p_inadequate", reference = "baseline",
+  by = "expenditure_group"
+)
+difference
+```
+
+A simple independent check can verify a **point estimate** using base R and
+the same rows and weights. This does not validate the choice of estimand,
+rows, weights, the variance estimator, or the interval; those need separate
+checks. The package also has a synthetic golden-value test whose reference
+calculation is implemented separately (`data-raw/golden_example.R`).
+
+```{r point-check}
+domain_name <- "expenditure_group"
+domain_value <- unique(as.character(ex$households[[domain_name]]))
+domain_value <- domain_value[!is.na(domain_value)][1]
+h <- ex$households
+domain_by_household <- as.character(
+  h[[domain_name]][match(folate$household_id, h$household_id)]
+)
+r <- folate[folate$scenario == "baseline" &
+              !is.na(folate$p_inadequate) &
+              domain_by_household == domain_value, ]
+w <- h$weight[match(r$household_id, h$household_id)]
+manual_mean <- sum(w * r$p_inadequate) / sum(w)
+package_mean <- folate_estimates$estimate[
+  folate_estimates$scenario == "baseline" &
+    as.character(folate_estimates[[domain_name]]) == domain_value
+]
+c(manual = manual_mean, package = package_mean,
+  difference = manual_mean - package_mean)
+```
+
+# 2. What each results section answers
+
+The report's visible IDs are registered in `inst/report/exhibits.csv`. Use
+them when checking output or discussing a specific result.
+
+| Report section | Exhibits | Descriptive question | Interpretation boundary |
+|---|---|---|---|
+| Main findings | R0 | Which modelled household indicators are prominent across the baseline and scenarios? | Analyst-written summary; every claim must match an exhibit and state assumptions and uncertainty |
+| Vehicle acquisition | R1.1–R1.4 | Which households report acquiring vehicles, and what quantities are recorded among acquirers? | Acquisition is not confirmed consumption or exposure to a fortified product |
+| Apparent intake below reference | R2.1–R2.2 | What share of household indicators falls below the selected nutrient reference under the model? | Not a prevalence of people with inadequate usual intake |
+| Fortification scenarios | R3.1–R3.4 | How do modeled indicator levels and paired differences vary by scenario and domain? | Not causal impact; comparator, compliance model, nutrient form, and included exposure matter |
+| Upper-level comparison | R3.3 | What does the configured upper-level assessment show for modeled components? | Not program safety; confirm UL scope/forms, age applicability, and unobserved exposure |
+| Food groups | R4.1 | How are nutrients in the unfortified baseline apportioned across analyst-defined food groups? | Not fortification contribution or an individual's diet |
+| Technical note | RT1–RT3 | Which requirements, presentation standard, and iron sensitivity were used? | Source citations and choices still require scientific review |
+| Appendix | Tables linked to exhibit IDs | What are the underlying table values? | Read alongside suppression/review notes and denominator definitions |
+
+If an exhibit is disabled, the report should state the readiness reason. If a
+value is suppressed, exact in the sample, or flagged for review, read its note;
+never turn a missing display value into zero or a claim of no risk.
+
+# 3. Create and render the reports
+
+The readiness and results reports share `_inputs.R`. It contains survey tables
+and analyst choices; the template's supplied values use the synthetic
+example. The analyst must replace or justify them, complete `labels.csv` and
+`decisions.csv`, and verify the source and units of every reference.
+
+```{r copy-template}
+report_dir <- tempfile("hcesfort-results-")
+files <- use_report_template(report_dir, lang = "en")
+basename(files)
+```
+
+From a terminal in the copied folder, render readiness first, inspect it, and
+only then render results:
+
+```{r render, eval=FALSE}
+quarto render readiness.qmd
+quarto render results.qmd
+```
+
+Review the HTML and the full console output. A successful render means the
+code ran; it does not mean the estimates are scientifically valid. Keep
+warnings visible and investigate them rather than suppressing them to make the
+report look clean.
+
+# 4. Read uncertainty and exclusions carefully
+
+- `n` is households in the relevant estimate, not people.
+- Survey weights, strata, PSUs, domains and the lonely-PSU rule must match the
+  survey design documentation. Subgroups should be estimated as domains of
+  the full design.
+- A sampling interval does not automatically include measurement, linkage,
+  composition, model, or intrahousehold-allocation uncertainty.
+- Presentation rules identify estimates for review or suppression; they do
+  not establish that a result is scientifically appropriate.
+- The energy-plausibility range and `energy_action` can change the population
+  summarized. Read the recorded choice and the report's population sentence.
+- For ULs, verify which chemical form and exposure sources are included.
+  Adult ULs do not assess children's exposure; supplements, water, and foods
+  outside the survey may be missing.
+- A compliance-one scenario is a sensitivity under a specified model, not a
+  safety bound for every real-world exposure.
+
+# 5. A reporting checklist
+
+Before sharing an applied report, verify survey identity, population, period,
+units, labels, source references, comparators, denominators, exclusions,
+uncertainty, disclosure rules and software/adapter versions. Ask an
+independent nutrition reviewer and a complex-survey statistician to review
+method and interpretation when the report will inform policy or publication.
+
+Use precise wording such as “the weighted share of household indicators below
+the selected reference under the stated allocation model.” Avoid “the
+population is deficient,” “the programme reduced deficiency,” or “the
+programme is safe” unless separate evidence supports those claims.
+
+For readiness diagnostics see the readiness vignette; for units and terms see
+the conventions vignette.

@@ -1,0 +1,201 @@
+---
+title: "Prepare and assess data readiness with hcesfort"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Prepare and assess data readiness with hcesfort}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Purpose and scope
+
+This vignette explains the **data-readiness** part of `hcesfort`: what the
+package can inspect after survey-specific processing has produced its standard
+tables, how to read the readiness report, and what to check before interpreting
+the results report.
+
+The package does **not** import every country's original questionnaire files
+or decide how their codes, recall periods, weights, or food units should be
+translated. That work belongs in a survey adapter, under the data owner's
+rules. `hcesfort` validates and analyses tables that meet its documented
+contracts; structural validation does not establish scientific validity.
+
+The included `hces_example` data are synthetic and demonstrate software only.
+
+```{r load}
+library(hcesfort)
+ex <- hces_example
+```
+
+# 1. Inspect inputs before calculations
+
+`hces_schema()` is the source of truth for table names, columns, types, keys,
+and structural requirements. Start with the three standard survey tables and
+then inspect the tables supplied by the analyst or adapter.
+
+```{r schemas}
+hces_schema("households")
+hces_schema("members")
+hces_schema("acquisitions")
+hces_schema("unit_factors")
+hces_schema("crosswalk")
+hces_schema("composition")
+```
+
+The standard tables describe the survey, and the analyst-supplied tables
+provide study-specific mappings and assumptions:
+
+- `households`: one row per household, with IDs, survey design fields and
+  analysis domains;
+- `members`: household members and the demographic inputs needed for the
+  chosen AFE method;
+- `acquisitions`: food records with quantity, unit, reference period and
+  inclusion decision;
+- `unit_factors`: local units to standard quantities;
+- `crosswalk` and `composition`: links from survey foods to nutrient values;
+- `enrichment`: rules for defining the unfortified baseline;
+- `vehicles` and `scenarios`: fortifiable foods and conditional scenario
+  inputs;
+- `food_groups`: analyst-defined food-group assignments.
+
+The adapter must document how it derived `include`, `period_days`, food codes,
+unit factors, edible portions, and design variables. A many-to-many join can
+duplicate quantities and weights: check key uniqueness and row/household
+counts before and after every join, then account for unmatched records.
+
+The data-readiness report starts with an inventory that can run even when a
+required input is absent or a table fails validation. It reports presence and
+missingness; it is not a substitute for the validators.
+
+```{r inventory}
+tables <- ex[names(ex) != "nutrients"]
+inventory <- readiness_inventory(
+  tables,
+  domains = c("region", "expenditure_group")
+)
+inventory[inventory$role == "essential" | !inventory$present, ]
+```
+
+Validate the standard survey tables together, and the analyst-supplied tables
+with their corresponding validators. Do not manufacture design fields or
+replace unmatched foods with zero merely to pass a validator.
+
+```{r validate-survey}
+validated <- validate_survey(
+  households = ex$households,
+  members = ex$members,
+  acquisitions = ex$acquisitions
+)
+class(validated)
+```
+
+# 2. Understand the readiness chain
+
+The report's diagnostics follow the analysis chain: quantities are converted,
+foods linked to composition, household intake calculated, and checks applied.
+The following excerpt shows the same key hand-offs on the synthetic example.
+
+```{r chain}
+nutrients <- nutrient_registry(ex$nutrients)
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+content <- link_composition(grams, ex$crosswalk, baseline)
+
+afe <- adult_equivalents(
+  ex$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0
+)
+intake <- apparent_intake(content, afe, ex$households)
+ladder <- linkage_ladder(content, ex$households)
+```
+
+The choices above are those of the example, not universal defaults or
+recommendations. For a real survey, document the source and rationale for
+unit factors, crosswalk matches, edible portions, adult-female-equivalent
+assumptions, missing-value rules, and inclusion decisions. Keep the audit log
+when manipulating a table returned by the package.
+
+# 3. What the report checks
+
+The readiness report contains exhibits D1–D10 and an inventory appendix.
+Their purpose is diagnostic:
+
+| Exhibit or section | Use it to ask | It does not establish |
+|---|---|---|
+| D1: readiness verdict | Which results sections pass the configured gates, nationally and by domain? | That the data are representative, unbiased, scientifically sufficient, or safe to use for policy |
+| D2: variables | Which expected inputs are present or missing? | That a present variable has the correct meaning or source |
+| D3/D3.1: checks and missing composition values | How do configured thresholds and nutrient-specific missing values look? | That a chosen threshold is scientifically justified or that gram coverage protects every nutrient |
+| D4–D6: linkage ladder and work queue | Where do records/grams/expenditure fail to reach validated composition? | That unmatched foods are nutritionally similar to matched foods |
+| D7/D8: stopping rule and domains | What would a linkage rule exclude, and how does unlinked share vary by domain? | That a non-difference proves equality or absence of bias |
+| D9: apparent energy | How does calculated household energy compare with the analyst's configured range? | That acquisitions equal consumption or the range is universal |
+| D10: decisions | What choices and evidence did the analyst record? | That a written rationale is correct merely because it is recorded |
+
+`readiness_checks()` and `readiness_verdict()` expose key logic for review in
+R. A passing gate means only that the configured condition was met. A failing
+gate may disable a report section; it is not an automatic diagnosis of the
+survey and should not be bypassed by hand-calculating an untracked result.
+
+```{r checks, eval=FALSE}
+checks <- readiness_checks(
+  intake, ladder, nutrients = c("iron", "zinc", "folate", "vitamin_a"),
+  min_records_used = 0.8, min_coverage = 0.8,
+  min_linked_share = 0.9, households = ex$households,
+  domains = c("region", "expenditure_group"),
+  min_n = 30, max_small_cells = 0.5
+)
+verdict <- readiness_verdict(inventory, checks,
+                             domains = c("region", "expenditure_group"))
+```
+
+The checks above are illustrative. The threshold values must be chosen for the
+analysis and justified; they are not statistical guarantees.
+
+# 4. Create and render the readiness report
+
+`use_report_template()` copies a starting point to a new folder. It does not
+read microdata or run the analysis. In the copied `_inputs.R`, replace the
+example tables and choices with the validated tables and documented choices
+of the survey adapter. Complete the language-specific `labels.csv` and record
+choices and evidence in `decisions.csv`.
+
+```{r copy-template}
+report_dir <- tempfile("hcesfort-readiness-")
+files <- use_report_template(report_dir, lang = "en")
+basename(files)
+```
+
+From a terminal opened in that report folder, render readiness first:
+
+```{r render, eval=FALSE}
+quarto render readiness.qmd
+```
+
+Read every warning and inspect denominators, missingness, exclusions, linkage
+losses, labels, and recorded decisions. Then use the results vignette and
+render `results.qmd` only after the readiness diagnostics have been reviewed.
+
+# 5. Reproducibility checklist
+
+Before using a real-data report, retain (in an authorized location):
+
+- survey, round, target population, recall periods, and source documentation;
+- adapter and package commit, R/Quarto/dependency versions, and execution log;
+- input-table contracts, join/cardinality checks, and losses at each stage;
+- survey design variables and treatment of lonely PSUs;
+- sources and reasons for thresholds, exclusions, reference values, and
+  domain choices;
+- a disclosure review before sharing any report or aggregate.
+
+Never place microdata or identifying details in the package repository or
+send them to an unapproved service. A passed readiness verdict is not
+certification, independent validation, or approval by CRAN, rOpenSci, WFP, or
+an expert reviewer.
+
+For the definitions of terms and units, see the conventions vignette. For
+results interpretation, see the results-report vignette.

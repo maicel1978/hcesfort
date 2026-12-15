@@ -10,9 +10,9 @@
 #' composition, requirement and scenario assumptions. They are not, without
 #' additional validation, prevalence estimates of individual inadequacy,
 #' clinical diagnoses, causal effects or evidence of program safety. See the
-#' `getting-started`, `methodological-framework-es`, `data-contracts` and
-#' `reports-and-interpretation-es` vignettes for the workflow, interpretation,
-#' input contracts and use of the report templates.
+#' paired `readiness-en`/`readiness-es`, `results-en`/`results-es` and
+#' `conventions-en`/`conventions-es` vignettes for input preparation,
+#' interpretation of both report templates, and terminology.
 #'
 #' The package is experimental and pre-release; consult `NEWS.md` for changes
 #' and `data-raw/SOURCES.md` for the provenance of shipped reference data.

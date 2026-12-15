@@ -2,9 +2,10 @@
 
 * Documentation: bilingual READMEs now describe the questions the workflow
   supports, the actual package API, installation, examples, limitations,
-  citations and support channels. Added data-contracts, methodological and
-  report-interpretation vignettes; expanded package-level help and guidance
-  for maintaining roxygen documentation. Report labels now describe technical
+  citations and support channels. Reorganized the user vignettes as three
+  paired English/Spanish guides: data readiness, results interpretation, and
+  concepts/report conventions. Expanded package-level help and guidance for
+  maintaining roxygen documentation. Report labels now describe technical
   readiness and paired scenario differences without implying scientific
   certification or causal effects. Report headings and notes now identify
   modelled household indicators; Quarto warnings are no longer suppressed by
