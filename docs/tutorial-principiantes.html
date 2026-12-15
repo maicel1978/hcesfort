@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial para principiantes: hcesfort</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --accent: #0b6e4f;
+    --accent-soft: #e6f2ec;
+    --warn-bg: #fff6e5;
+    --warn-border: #e0a800;
+    --code-bg: #f5f7f9;
+    --border: #d9e2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.65;
+    background: #fdfdfc;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: .5rem;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-top: 2.6rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .3rem;
+    color: var(--accent);
+  }
+  h3 { font-size: 1.15rem; margin-top: 2rem; }
+  blockquote {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-border);
+    border-radius: 6px;
+  }
+  blockquote p { margin: .4rem 0; }
+  code {
+    font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: var(--code-bg);
+    padding: .12em .35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: .85rem; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.25rem 0;
+    font-size: .93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: .55rem .75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); }
+  tr:nth-child(even) td { background: #f8fafb; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  strong { color: #10243e; }
+  a { color: var(--accent); }
+  .footer-note {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .88rem;
+    color: #52606d;
+  }
+  @media (max-width: 600px) {
+    main { padding: 1.25rem .85rem 3rem; }
+    h1 { font-size: 1.55rem; }
+    table { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1 id="tutorial-para-principiantes-el-paquete-hcesfort">Tutorial para principiantes: el paquete <code>hcesfort</code></h1>
+<p><em>Un recorrido paso a paso, sin conocimientos previos de nutrición ni de encuestas.</em></p>
+<blockquote>
+<p><strong>Aviso importante — léelo primero.</strong> <code>hcesfort</code> es un paquete <strong>experimental e
+incompleto</strong> (versión <code>0.0.0.9000</code>, antes de su primera versión pública). Sirve para
+aprender y para trabajar con datos de práctica, pero <strong>todavía puede cambiar</strong>: nombres
+de funciones, argumentos y salidas pueden ser distintos en versiones futuras. Todas las
+cifras que produce son <strong>cifras de tamizaje</strong> (para comparar escenarios entre sí), no
+prevalencias oficiales de desnutrición. El paquete nunca debe ser la única fuente de una
+cifra oficial.</p>
+</blockquote>
+<hr />
+<h2 id="1-de-que-trata-este-paquete">1. ¿De qué trata este paquete?</h2>
+<p>Imagina que un país hace una encuesta y les pregunta a miles de familias: <em>"¿qué alimentos
+compraron, produjeron o recibieron esta semana?"</em>. Eso es una <strong>encuesta de consumo y
+gasto de los hogares</strong> (en inglés, <em>HCES</em>).</p>
+<p>Con esa información uno puede hacerse tres preguntas:</p>
+<ol>
+<li><strong>¿Cuánto hierro, zinc, folato y vitamina A "llega" a cada hogar?</strong> — no cuánto come
+   cada persona exactamente, sino cuánto aportan los alimentos que el hogar adquirió,
+   dividido entre las "bocas" de la casa.</li>
+<li><strong>¿Qué pasaría si se agregaran vitaminas y minerales a la harina, el arroz, el azúcar
+   o el aceite?</strong> — es decir, simular un programa de <strong>fortificación de alimentos</strong>.</li>
+<li><strong>¿Cuántos hogares quedarían por debajo de lo que necesitan (o por encima de lo
+   seguro) en cada escenario?</strong> — respetando el diseño de la encuesta (pesos, estratos,
+   conglomerados) para que las cifras representen al país.</li>
+</ol>
+<p><code>hcesfort</code> hace exactamente eso, paso a paso, y <strong>anota en un "diario" (log de auditoría)
+cada exclusión, cada supuesto y cada dato que faltaba</strong>, para que nada se pierda en
+silencio.</p>
+<h3 id="lo-que-el-paquete-no-es">Lo que el paquete NO es</h3>
+<ul>
+<li>No es una tabla de composición de alimentos: usted trae la suya.</li>
+<li>No es un programa estadístico general: hace una cadena concreta de análisis.</li>
+<li>No reemplaza al juicio de un experto: automatiza cálculos y deja rastro de cada
+  decisión.</li>
+</ul>
+<h3 id="los-tres-principios-del-diseno">Los tres principios del diseño</h3>
+<ul>
+<li><strong>No conoce ninguna encuesta en particular.</strong> Cada encuesta se "adapta" a unas tablas
+  estándar (ver sección 4). El núcleo del paquete siempre es el mismo.</li>
+<li><strong>No trae datos reales.</strong> Solo trae tablas de referencia pequeñas (con su fuente
+  documental) y un <strong>ejemplo inventado</strong> para practicar.</li>
+<li><strong>Se conecta, no compite.</strong> Entra y salen tablas normales de R (<code>tibbles</code>), y la
+  estimación usa los paquetes <code>survey</code> y <code>srvyr</code>, los estándares en encuestas complejas.</li>
+</ul>
+<hr />
+<h2 id="2-palabras-que-hay-que-conocer-glosario">2. Palabras que hay que conocer (glosario)</h2>
+<p>No hace falta memorizarlo: vuelve aquí cuando lo necesites.</p>
+<table>
+<thead>
+<tr>
+<th>Palabra</th>
+<th>Qué significa, en una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R</strong></td>
+<td>Un lenguaje de programación para estadística, gratis.</td>
+</tr>
+<tr>
+<td><strong>Paquete</strong></td>
+<td>Un conjunto de funciones de R que se instala y se carga con <code>library()</code>.</td>
+</tr>
+<tr>
+<td><strong>Función</strong></td>
+<td>Una "máquina" a la que le das datos (los <em>argumentos</em>) y devuelve un resultado. Ejemplo: <code>convert_units(...)</code> convierte kilos y libras a gramos.</td>
+</tr>
+<tr>
+<td><strong>Argumento</strong></td>
+<td>Cada dato que le pasas a una función, con su nombre. Ejemplo: <code>priority = "food"</code>.</td>
+</tr>
+<tr>
+<td><strong>Tabla (data frame / tibble)</strong></td>
+<td>Una hoja de cálculo dentro de R: filas = registros, columnas = variables.</td>
+</tr>
+<tr>
+<td><strong>HCES</strong></td>
+<td><em>Household Consumption and Expenditure Survey</em>: encuesta que registra lo que los hogares adquirieron (compras, cosechas, regalos). En México se parecería a la ENIGH.</td>
+</tr>
+<tr>
+<td><strong>Micronutriente</strong></td>
+<td>Un nutriente que el cuerpo necesita en cantidades pequeñas: hierro, zinc, folato, vitamina A…</td>
+</tr>
+<tr>
+<td><strong>EAR</strong></td>
+<td><em>Estimated Average Requirement</em>: la cantidad diaria que cubre las necesidades de la mitad de las personas. Es el umbral para calcular "cuántos se quedan cortos".</td>
+</tr>
+<tr>
+<td><strong>UL</strong></td>
+<td><em>Tolerable Upper Intake Level</em>: el tope seguro. Más de esto, de forma habitual, puede ser dañino.</td>
+</tr>
+<tr>
+<td><strong>DFE</strong></td>
+<td><em>Dietary Folate Equivalents</em>: equivalentes de folato. El ácido fólico de los alimentos fortificados "vale más" que el folato natural (1 µg de ácido fólico = 1.7 µg DFE).</td>
+</tr>
+<tr>
+<td><strong>RAE</strong></td>
+<td><em>Retinol Activity Equivalents</em>: equivalentes de vitamina A. El betacaroteno de las verduras "vale menos" que el retinol.</td>
+</tr>
+<tr>
+<td><strong>Ingesta aparente</strong></td>
+<td>Lo que los alimentos del hogar aportan, dividido entre sus miembros según necesidades. <strong>No</strong> es lo que come cada persona: es un promedio del hogar.</td>
+</tr>
+<tr>
+<td><strong>AFE (equivalente adulto)</strong></td>
+<td>Una "persona tipo" (una mujer adulta de referencia). Una familia con dos adultos y un niño puede valer, digamos, 2.3 AFE. La comida del hogar se divide entre esos 2.3.</td>
+</tr>
+<tr>
+<td><strong>Vehículo de fortificación</strong></td>
+<td>El alimento al que se le agregan nutrientes: harina de trigo, arroz, azúcar, aceite…</td>
+</tr>
+<tr>
+<td><strong>Escenario</strong></td>
+<td>Un "¿qué pasaría si…?" con niveles concretos de fortificación (por ejemplo: hierro 30 mg por kg de harina).</td>
+</tr>
+<tr>
+<td><strong>Cumplimiento (compliance)</strong></td>
+<td>Qué porcentaje del vehículo realmente está fortificado. Si se promete 100 % pero solo se cumple el 80 %, eso se modela.</td>
+</tr>
+<tr>
+<td><strong>Diseño muestral complejo</strong></td>
+<td>Las encuestas nacionales no preguntan a todo el mundo: usan <strong>pesos</strong> (cuántos hogares representa cada uno), <strong>estratos</strong> (agrupaciones geográficas) y <strong>PSU</strong> (conglomerados o "manzanas" muestreadas). Ignorar esto da cifras equivocadas.</td>
+</tr>
+<tr>
+<td><strong>Dominio</strong></td>
+<td>Un subgrupo del que se quiere una cifra aparte: región norte, área urbana, quintil de gasto…</td>
+</tr>
+<tr>
+<td><strong>Log de auditoría</strong></td>
+<td>El "diario" del análisis: qué recibió cada paso, qué excluyó, qué marcó y qué supuso. Se consulta con <code>audit_log()</code>.</td>
+</tr>
+<tr>
+<td><strong>Tablas estándar</strong></td>
+<td>Las 3 tablas de la encuesta + 6 tablas auxiliares con nombres y columnas fijas que el paquete exige (<code>households</code>, <code>members</code>, <code>acquisitions</code>, etc.).</td>
+</tr>
+<tr>
+<td><strong>Adaptador</strong></td>
+<td>El código (de usted) que traduce los archivos crudos de una encuesta real a las tablas estándar. El paquete no incluye ninguno todavía.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-instalacion-y-primer-contacto">3. Instalación y primer contacto</h2>
+<p>Necesita <strong>R</strong> (gratis, de <a href="https://cran.r-project.org">https://cran.r-project.org</a>) y, recomendado, <strong>RStudio</strong>.</p>
+<pre><code class="language-r"># 1. Una sola vez en la vida: instalar el instalador de paquetes &quot;pak&quot;
+# install.packages(&quot;pak&quot;)
+
+# 2. Instalar hcesfort desde GitHub
+pak::pak(&quot;maicel1978/hcesfort&quot;)
+
+# 3. Cargar el paquete en cada sesión de trabajo
+library(hcesfort)
+</code></pre>
+<p>Compruebe que funciona:</p>
+<pre><code class="language-r">data(hces_example)   # carga el ejemplo inventado
+names(hces_example)  # lista las 11 tablas del ejemplo
+</code></pre>
+<p>Si algo falla aquí, el problema es de instalación, no del tutorial. Revise que tiene la
+versión de R que pide el paquete (<code>R &gt;= 4.1.0</code>).</p>
+<hr />
+<h2 id="4-los-datos-de-practica-hces_example">4. Los datos de práctica: <code>hces_example</code></h2>
+<p><code>hces_example</code> es una encuesta <strong>completamente inventada</strong> (2 000 hogares ficticios) que
+viaja dentro del paquete para practicar. <strong>Ningún dato es real.</strong> Tiene 11 tablas:</p>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Qué contiene</th>
+<th>Ejemplo de fila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>households</code></td>
+<td>Los hogares: identificador, <strong>peso muestral</strong>, <strong>estrato</strong>, <strong>PSU</strong>, región, área urbana/rural, quintil de gasto.</td>
+<td>hogar 101, peso 750, estrato 3, región norte</td>
+</tr>
+<tr>
+<td><code>members</code></td>
+<td>Las personas de cada hogar: edad, sexo, si está embarazada o dando pecho.</td>
+<td>hogar 101, persona 2, 34 años, mujer</td>
+</tr>
+<tr>
+<td><code>acquisitions</code></td>
+<td><strong>El corazón de la encuesta</strong>: cada alimento que el hogar adquirió, cuánto, en qué unidad (libras, piezas, latas…), durante cuántos días, y de dónde vino (compra, cosecha, regalo).</td>
+<td>hogar 101, arroz, 2, "lb", 7 días</td>
+</tr>
+<tr>
+<td><code>unit_factors</code></td>
+<td>La tabla de conversiones: 1 libra = 453.6 g, 1 lata = X gramos, 1 pieza = Y gramos.</td>
+<td>"lb" → 453.6 g</td>
+</tr>
+<tr>
+<td><code>crosswalk</code></td>
+<td>El puente entre los nombres de la encuesta y las tablas de composición: "arroz" → alimento C01, con la parte comestible (cáscara, hueso…).</td>
+<td>"rice" → C01, comestible 100 %</td>
+</tr>
+<tr>
+<td><code>nutrients</code></td>
+<td>El registro de nutrientes: qué nutrientes se analizan y en qué unidad (hierro en mg, folato en µg DFE…).</td>
+<td>folate = "ug_dfe"</td>
+</tr>
+<tr>
+<td><code>composition</code></td>
+<td>Cuánto de cada nutriente aporta cada alimento por 100 g comestibles.</td>
+<td>C01: hierro 0.8 mg/100 g</td>
+</tr>
+<tr>
+<td><code>enrichment</code></td>
+<td>Lo que la industria ya le agrega hoy a algunos alimentos (enriquecimiento), para poder quitarlo y partir de "cero fortificación".</td>
+<td>la pasta enriquecida C04</td>
+</tr>
+<tr>
+<td><code>vehicles</code></td>
+<td>Qué alimentos son "vehículos" de fortificación y qué fracción del alimento es el vehículo (el pan es 70 % harina de trigo).</td>
+<td>bread → wheat_flour, 0.70</td>
+</tr>
+<tr>
+<td><code>scenarios</code></td>
+<td>Los escenarios "¿qué pasaría si…?" y sus niveles de fortificación (mg por kg de vehículo).</td>
+<td>wheat_flour: hierro 30 mg/kg</td>
+</tr>
+<tr>
+<td><code>food_groups</code></td>
+<td>Clasificación de cada alimento en grupos (cereales, tubérculos, carnes…) para análisis por grupo.</td>
+<td>rice → cereals</td>
+</tr>
+</tbody>
+</table>
+<p>El ejemplo tiene <strong>5 nutrientes</strong> (energía, hierro, zinc, folato, vitamina A) y
+<strong>5 escenarios</strong> (<code>wheat_flour</code>, <code>plus_maize</code>, <code>plus_rice</code>, <code>plus_sugar</code>, <code>plus_oil</code>), más
+el escenario <code>baseline</code> (sin fortificar) que el paquete agrega solo.</p>
+<p>Para ver cualquier tabla:</p>
+<pre><code class="language-r">head(hces_example$acquisitions)  # primeras filas de las compras
+str(hces_example$households)     # estructura de los hogares
+</code></pre>
+<hr />
+<h2 id="5-el-plan-completo-en-un-vistazo">5. El plan completo en un vistazo</h2>
+<p>Toda la análisis es una <strong>cadena</strong>: cada paso recibe la salida del anterior. Este es el
+mapa; en la sección 6 se recorre despacio.</p>
+<pre><code> 0. nutrient_registry()        → qué nutrientes y unidades analizamos
+ 1. unfortified_baseline()     → composición &quot;cero fortificación&quot;
+ 2. convert_units()            → compras convertidas a GRAMOS
+ 3. link_composition()         → cada gramo sabe qué nutrientes aporta
+ 4. adult_equivalents()        → cuántas &quot;personas tipo&quot; (AFE) hay en cada hogar
+    (reference_energy() define a la persona tipo)
+ 5. apparent_intake()          → nutrientes por AFE por día en cada hogar
+ 6. vehicle_coverage()         → qué vehículos consume cada hogar
+ 7. apply_scenario()           → qué pasaría con la fortificación
+ 8. inadequacy() / above_ul()  → probabilidad de quedar corto / pasar del tope
+ 9. as_hces_design() + estimate_households()  → cifras nacionales y por dominio
+10. audit_log()                → el diario completo del análisis
+</code></pre>
+<p>La regla de oro: <strong>cada tabla que sale lleva dentro su log de auditoría</strong>. Si un paso
+excluye registros, queda anotado; nada desaparece en silencio.</p>
+<hr />
+<h2 id="6-el-recorrido-paso-a-paso">6. El recorrido paso a paso</h2>
+<p>Los códigos de este tutorial están copiados del <code>README</code> y de la viñeta oficial del
+paquete (<code>vignettes/getting-started.Rmd</code>), así que son el análisis "de verdad", no una
+versión simplificada. Cópielos en R y ejecútelos en orden.</p>
+<h3 id="paso-0-cargar-el-paquete-y-el-ejemplo">Paso 0 — Cargar el paquete y el ejemplo</h3>
+<pre><code class="language-r">library(hcesfort)
+ex &lt;- hces_example
+names(ex)
+</code></pre>
+<h3 id="paso-1-el-registro-de-nutrientes">Paso 1 — El registro de nutrientes</h3>
+<p>Antes que nada se declara <strong>qué</strong> se va a medir y en qué unidades. Los nombres de las
+columnas de nutrientes llevan la unidad dentro (<code>iron_mg</code>, <code>folate_ug_dfe</code>), para que
+nunca haya confusiones.</p>
+<pre><code class="language-r">nutrients &lt;- nutrient_registry(ex$nutrients)
+nutrients
+</code></pre>
+<p>En el ejemplo esto dice: energía en kcal, hierro y zinc en mg, folato en µg DFE y vitamina
+A en µg RAE.</p>
+<h3 id="paso-2-la-linea-de-base-sin-fortificar">Paso 2 — La línea de base sin fortificar</h3>
+<p>Hoy, algunos alimentos ya vienen <strong>enriquecidos</strong> (por ejemplo, la pasta). Para simular
+<em>"¿y si empezamos a fortificar desde cero?"</em> hay que quitar primero lo que la industria
+agrega. Eso hace <code>unfortified_baseline()</code>:</p>
+<pre><code class="language-r">baseline &lt;- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+</code></pre>
+<p>Las filas corregidas quedan marcadas en la columna <code>baseline_status</code>
+(<code>enrichment_removed</code>). Si su encuesta no tiene enriquecimiento previo, pase una tabla de
+<code>enrichment</code> sin filas y no se quita nada.</p>
+<h3 id="paso-3-convertir-todo-a-gramos">Paso 3 — Convertir todo a gramos</h3>
+<p>Las encuestas dicen "2 libras de arroz", "3 latas", "1 manojo". El paquete necesita
+gramos:</p>
+<pre><code class="language-r">grams &lt;- convert_units(ex$acquisitions, ex$unit_factors, priority = &quot;food&quot;)
+table(grams$grams_status)
+audit_log(grams)
+</code></pre>
+<ul>
+<li><code>priority = "food"</code> significa: si existe una conversión <strong>específica para ese alimento</strong>,
+  gana sobre la genérica. El argumento es obligatorio porque es una decisión suya.</li>
+<li>La columna <code>grams_status</code> dice <code>"converted"</code> cuando todo salió bien, o el motivo si no
+  se pudo convertir (por ejemplo, que faltaba la conversión de esa unidad).</li>
+</ul>
+<h3 id="paso-4-cruzar-con-la-tabla-de-composicion">Paso 4 — Cruzar con la tabla de composición</h3>
+<p>Cada alimento en gramos se "cruza" con <code>crosswalk</code> (¿a qué fila de composición
+corresponde?) y con <code>composition</code> (¿cuántos nutrientes aporta?):</p>
+<pre><code class="language-r">content &lt;- link_composition(grams, ex$crosswalk, baseline, nutrients)
+table(content$composition_status)
+</code></pre>
+<p><code>composition_status == "linked"</code> significa: cruce completo. Los demás casos dicen el
+motivo (alimento sin equivalente en la tabla de composición, sin parte comestible
+declarada…). <strong>Un alimento sin cruzar no aporta nutrientes</strong>, y eso se contará como
+cobertura insuficiente más adelante si son muchos.</p>
+<h3 id="paso-5-los-equivalentes-de-adulto-afe">Paso 5 — Los equivalentes de adulto (AFE)</h3>
+<p>La comida del hogar se divide entre sus miembros <strong>según sus necesidades de energía</strong>: un
+hombre adulto activo "pesa" más que un bebé. La persona de referencia es una mujer adulta
+de 25 años, 55 kg y actividad física moderada, cuya necesidad se calcula con las ecuaciones
+oficiales FAO/WHO/UNU 2004:</p>
+<pre><code class="language-r"># La persona tipo: ~2.291 kcal al día
+reference &lt;- reference_energy(&quot;female&quot;, 25, weight_kg = 55, pal = 1.76)
+
+afe &lt;- adult_equivalents(
+  ex$members,
+  reference_kcal = reference,
+  weight_kg = c(female = 55, male = 65),  # peso promedio de los adultos
+  pal = 1.76,                             # nivel de actividad física
+  infant_food_share = 1,                  # los bebés comen de la comida del hogar
+  pregnancy_kcal = 0,                     # en el ejemplo se simplifica a 0
+  lactation_kcal = 0
+)
+</code></pre>
+<p>Sale una tabla con <strong>una fila por hogar</strong> y la suma de AFE de sus miembros. Notas:</p>
+<ul>
+<li><code>pal</code> es el <em>Physical Activity Level</em>: 1.76 corresponde a actividad moderada (el valor
+  del ejemplo y del análisis original).</li>
+<li><code>infant_food_share</code>, <code>pregnancy_kcal</code> y <code>lactation_kcal</code> son <strong>decisiones explícitas</strong>:
+  el paquete no las esconde con valores por defecto. Si su encuesta tiene bebés o mujeres
+  embarazadas, debe pensar estos números (hay guía en <code>?adult_equivalents</code> y valores en la
+  tabla <code>ref_energy_additions</code>).</li>
+</ul>
+<h3 id="paso-6-la-ingesta-aparente">Paso 6 — La ingesta aparente</h3>
+<p>El gran momento: nutrientes del hogar divididos entre sus AFE y los días del periodo:</p>
+<pre><code class="language-r">intake &lt;- apparent_intake(content, afe, ex$households)
+table(intake$intake_status)
+head(intake[intake$intake_status == &quot;estimated&quot;, 1:6], 3)
+</code></pre>
+<ul>
+<li>Una fila <strong>por hogar</strong> (la unidad de análisis es el hogar, no la persona).</li>
+<li><code>intake_status == "estimated"</code>: cálculo completo. Los demás valores explican por qué no
+  (hogar sin compras registradas, sin AFE calculable…), y esos hogares quedan con <code>NA</code>.</li>
+<li>Columnas típicas: <code>energy_kcal</code>, <code>iron_mg</code>, <code>zinc_mg</code>, <code>folate_ug_dfe</code>,
+  <code>vitamin_a_ug_rae</code> — todo <strong>por AFE por día</strong>.</li>
+</ul>
+<h3 id="paso-7-que-vehiculos-consume-cada-hogar">Paso 7 — ¿Qué vehículos consume cada hogar?</h3>
+<p>Para simular fortificación hay que saber qué hogares adquieren la harina, el arroz, etc.,
+y en qué cantidad:</p>
+<pre><code class="language-r">use &lt;- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = &quot;use&quot;)
+table(use$vehicle, use$acquired, useNA = &quot;ifany&quot;)
+</code></pre>
+<ul>
+<li><code>fortifiable = "use"</code>: respeta la columna <code>fortifiable</code> de las compras (un alimento
+  artesanal o de autoconsumo quizás no pudo estar fortificado industrialmente).</li>
+<li>La tabla distingue entre el vehículo <strong>en cualquier forma</strong> (todo el pan) y el vehículo
+  <strong>fortificable</strong> (solo la harina industrial dentro del pan).</li>
+<li><code>combine = list(any = c("wheat_flour", "sugar"))</code> (opcional) permite crear grupos de
+  vehículos combinados — útil para preguntar "¿qué hogares toman al menos un vehículo?".</li>
+</ul>
+<h3 id="paso-8-los-escenarios-de-fortificacion">Paso 8 — Los escenarios de fortificación</h3>
+<p>Con la ingesta base y el uso de vehículos, cada escenario agrega el fortificante <strong>solo a
+los gramos fortificables</strong>:</p>
+<pre><code class="language-r">scenarios &lt;- apply_scenario(intake, use, ex$scenarios,
+                            compliance_model = &quot;average_content&quot;)
+unique(scenarios$scenario)
+</code></pre>
+<ul>
+<li>La tabla de salida tiene la ingesta de cada hogar bajo <strong>cada</strong> escenario (<code>baseline</code>
+  incluido: el mundo sin fortificar).</li>
+<li><code>compliance_model = "average_content"</code> modela cumplimiento parcial: cada gramo lleva
+  <em>cumplimiento × nivel</em>. La alternativa <code>"all_or_nothing"</code> modela que un porcentaje de
+  lotes lleva el nivel completo. <strong>El modelo importa</strong> y se anota en el log.</li>
+<li>Con <code>tapply(scenarios$iron_mg, scenarios$scenario, mean, na.rm = TRUE)</code> puede ver cómo
+  sube el hierro medio escenario por escenario.</li>
+</ul>
+<h3 id="paso-9-cuantos-hogares-quedan-cortos-y-cuantos-pasan-del-tope">Paso 9 — ¿Cuántos hogares quedan cortos? (y ¿cuántos pasan del tope?)</h3>
+<p>Ahora vienen las dos preguntas de política pública.</p>
+<p><strong>a) Riesgo de inadecuación</strong> (<code>inadequacy()</code>): para cada hogar, la probabilidad de estar
+por debajo del EAR. Para la mayoría de nutrientes se usa el método del "punto de corte"
+(<em>EAR cut-point</em>); <strong>el hierro es especial</strong> (sus necesidades no son simétricas) y usa el
+<em>método de probabilidad</em> con una distribución de requerimientos y un valor de
+biodisponibilidad:</p>
+<pre><code class="language-r">iron &lt;- ref_iron_requirements
+iron &lt;- iron[iron$group == &quot;females_menstruating_adult&quot;, ]
+risk &lt;- inadequacy(
+  scenarios, ref_requirements, distribution = list(iron = iron),
+  bioavailability = list(iron = 0.10), min_coverage = 0.8,
+  min_records_used = 0.8
+)
+</code></pre>
+<ul>
+<li><code>ref_requirements</code> es la tabla oficial de EAR y UL que trae el paquete (fuente IOM,
+  documentada fila por fila). Puede sustituirla por la de su país.</li>
+<li><code>min_coverage = 0.8</code> y <code>min_records_used = 0.8</code> son <strong>puertas de calidad</strong>: si menos del
+  0.8 de los gramos tiene valor nutricional conocido (o menos del 0.8 de los registros se
+  usó), el paquete se niega a dar un número para ese nutriente. Usted elige los umbrales.</li>
+<li>La columna clave es <code>p_inadequate</code> (entre 0 y 1).</li>
+</ul>
+<p><strong>b) ¿Se pasa del nivel seguro?</strong> (<code>above_ul()</code>):</p>
+<pre><code class="language-r">ul &lt;- above_ul(scenarios, ref_requirements, min_coverage = 0.8,
+               min_records_used = 0.8)
+</code></pre>
+<p>Cuidado honesto: los UL son de <strong>adultos</strong>; los niños (los más expuestos al exceso de
+cereales fortificados) no quedan evaluados, y el log lo advierte.</p>
+<h3 id="paso-10-estimar-para-el-pais-el-diseno-muestral">Paso 10 — Estimar para el país (el diseño muestral)</h3>
+<p>Las cifras anteriores son por hogar. Para decir <em>"el 34 % de los hogares del país…"</em> hay
+que usar los pesos y el diseño complejo:</p>
+<pre><code class="language-r">design &lt;- as_hces_design(ex$households, lonely_psu = &quot;adjust&quot;)
+</code></pre>
+<p>(<code>lonely_psu = "adjust"</code> decide qué hacer si algún estrato tiene una sola PSU — pasa en
+encuestas reales.)</p>
+<p>Ahora, estimemos la proporción de hogares por debajo del EAR de folato, por grupo de
+gasto:</p>
+<pre><code class="language-r">folate &lt;- risk[risk$nutrient == &quot;folate&quot;, ]
+by_group &lt;- estimate_households(
+  design, folate, &quot;p_inadequate&quot;, by = &quot;expenditure_group&quot;,
+  ci_method = &quot;korn_graubard&quot;
+)
+by_group &lt;- flag_presentation(by_group)
+head(by_group[c(&quot;scenario&quot;, &quot;expenditure_group&quot;, &quot;estimate&quot;, &quot;ci_low&quot;,
+                &quot;ci_high&quot;, &quot;n&quot;, &quot;presentation&quot;)], 5)
+</code></pre>
+<ul>
+<li><code>value = "p_inadequate"</code> es la columna que se estima; <code>statistic = "proportion"</code> es el
+  default correcto aquí (una probabilidad promedio sobre hogares).</li>
+<li><code>by = "expenditure_group"</code> pide la cifra por dominio (quintiles de gasto). Puede ser
+  <code>"region"</code>, <code>"area"</code>, o varias a la vez.</li>
+<li><code>ci_method = "korn_graubard"</code>: el método de intervalos que los estándares de
+  presentación (NCHS) recomiendan para proporciones.</li>
+<li><code>flag_presentation()</code> marca las celdas que los estándares dicen que no deben publicarse
+  (muy pocos hogares, intervalos enormes…). Revise <code>presentation</code> antes de copiar cifras
+  en un informe.</li>
+</ul>
+<p>¿Diferencia entre escenarios? Todo con la misma muestra, así que la comparación es
+<strong>apareada</strong> y hay una función para eso:</p>
+<pre><code class="language-r">estimate_difference(design, folate, &quot;p_inadequate&quot;, reference = &quot;baseline&quot;)
+</code></pre>
+<p>También puede pedir medias (<code>statistic = "mean"</code>, por ejemplo la ingesta media de hierro)
+o medianas, y graficar con <code>ggplot2</code> — la viñeta oficial incluye un ejemplo de gráfico.</p>
+<h3 id="paso-11-el-diario-de-auditoria">Paso 11 — El diario de auditoría</h3>
+<p>Este es el sello del paquete: <strong>cada exclusión queda contada</strong>.</p>
+<pre><code class="language-r">audit_summary(intake)   # resumen: qué excluyó, marcó o rellenó cada paso
+log &lt;- audit_log(risk)  # el diario completo, fila por evento
+</code></pre>
+<p>Dos cosas que debe mirar siempre:</p>
+<pre><code class="language-r"># 1. La advertencia de fondo: esto NO es ingesta habitual individual
+log[log$cause == &quot;apparent_intake_not_usual_intake&quot;, c(&quot;cause&quot;, &quot;detail&quot;)]
+
+# 2. Cuánto se perdió en cada paso (conversiones, cruces, cobertura…)
+subset(log, kind == &quot;excluded&quot;)
+</code></pre>
+<p>Si trabaja con una encuesta real, el adaptador también puede anotar sus propios pasos con
+<code>audit_record()</code>, y <code>restore_audit()</code> recupera el log si un <code>dplyr</code> lo pierde.</p>
+<hr />
+<h2 id="7-la-receta-completa-copiable">7. La receta completa copiable</h2>
+<p>Todo lo anterior en un solo bloque, para pegar en R de una vez (es el ejemplo del README):</p>
+<pre><code class="language-r">library(hcesfort)
+ex &lt;- hces_example
+nutrients &lt;- nutrient_registry(ex$nutrients)
+baseline &lt;- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+grams &lt;- convert_units(ex$acquisitions, ex$unit_factors, priority = &quot;food&quot;)
+content &lt;- link_composition(grams, ex$crosswalk, baseline)
+afe &lt;- adult_equivalents(ex$members,
+  reference_kcal = reference_energy(&quot;female&quot;, 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+intake &lt;- apparent_intake(content, afe, ex$households)
+use &lt;- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = &quot;use&quot;)
+scenarios &lt;- apply_scenario(intake, use, ex$scenarios,
+                            compliance_model = &quot;average_content&quot;)
+folate &lt;- ref_requirements[ref_requirements$nutrient == &quot;folate&quot;, ]
+risk &lt;- inadequacy(scenarios, folate, min_coverage = 0.8,
+                   min_records_used = 0.8)
+design &lt;- as_hces_design(ex$households, lonely_psu = &quot;adjust&quot;)
+estimate_households(design, risk, &quot;p_inadequate&quot;,
+                    ci_method = &quot;korn_graubard&quot;)
+audit_log(risk)  # cada exclusión, marca y supuesto de la cadena
+</code></pre>
+<blockquote>
+<p>Nota: observe que este bloque pasa <code>baseline</code> a <code>link_composition()</code>, no la composición
+original. Es intencional: <code>apply_scenario()</code> exige que la ingesta esté construida sobre
+la línea de base sin fortificar.</p>
+</blockquote>
+<hr />
+<h2 id="8-como-leer-los-resultados-con-honestidad">8. Cómo leer los resultados con honestidad</h2>
+<p>Los métodos (punto de corte EAR y método de probabilidad para el hierro) están definidos
+para la <strong>ingesta habitual de personas</strong>. Una encuesta de hogares registra lo que el
+hogar <em>adquirió</em>, no lo que cada persona come todos los días. <code>hcesfort</code> aplica los
+métodos a la ingesta aparente sin ajuste, y por eso:</p>
+<ul>
+<li>las cifras describen <strong>hogares, no personas</strong> (la comida se reparte en proporción a las
+  necesidades energéticas — un supuesto, no un hecho);</li>
+<li>la frecuencia de compra y las existencias en almacén agregan "ruido": la proporción por
+  debajo del EAR tiende a moverse hacia el 50 % y la proporción sobre el UL tiende a
+  subir;</li>
+<li>los UL son de adultos: los niños no quedan evaluados;</li>
+<li>con cumplimiento parcial, la proporción sobre el UL queda subestimada (el mismo
+  escenario con cumplimiento 1 da su cota superior).</li>
+</ul>
+<p>Por eso las cifras sirven para <strong>comparar escenarios sobre los mismos datos</strong>, no como
+prevalencias oficiales. Cada una de estas limitaciones está escrita en el log del
+resultado — búsquela antes de citar cualquier número.</p>
+<hr />
+<h2 id="9-si-algo-falla">9. Si algo falla</h2>
+<ul>
+<li><strong>Errores con clase.</strong> Todos los errores del paquete son de clase <code>hcesfort_error</code> con
+  un tipo específico (<code>?hcesfort_errors</code>). El mensaje dice qué columna o fila está mal.</li>
+<li><strong>"¿Qué columnas exige esta tabla?"</strong> — <code>hces_schema("acquisitions")</code> (o
+  <code>"households"</code>, <code>"members"</code>, <code>"unit_factors"</code>, <code>"crosswalk"</code>, <code>"composition"</code>,
+  <code>"enrichment"</code>, <code>"vehicles"</code>, <code>"scenarios"</code>, <code>"food_groups"</code>…) devuelve la lista de
+  columnas, su tipo y si son obligatorias.</li>
+<li><strong>"¿Mis tres tablas principales están bien?"</strong> —
+  <code>validate_survey(households, members, acquisitions)</code> las revisa juntas. Hay validadores
+  para cada tabla auxiliar (<code>validate_vehicles()</code>, <code>validate_scenarios()</code>, etc.).</li>
+<li><strong>"¿Cuánto se perdió?"</strong> — <code>audit_log()</code> y <code>audit_summary()</code> en cualquier tabla de la
+  cadena.</li>
+<li><strong>Valores faltantes.</strong> Un nutriente sin dato <strong>no es cero</strong>: se cuenta como faltante por
+  nutriente y afecta las puertas de cobertura. Eso está hecho a propósito.</li>
+<li><strong>"¿Está mi encuesta lista para el informe?"</strong> — funciones de preparación
+  (<code>linkage_ladder()</code>, <code>unmatched_foods()</code>, <code>missing_values()</code>, <code>readiness_inventory()</code>,
+  <code>readiness_checks()</code>, <code>readiness_verdict()</code>) revisan qué tanto de sus datos se pudo
+  cruzar y qué secciones de un informe se pueden publicar. Son los siguientes pasos
+  naturales después de dominar la cadena básica.</li>
+</ul>
+<hr />
+<h2 id="10-como-seguir-aprendiendo-y-que-falta-en-el-paquete">10. Cómo seguir aprendiendo (y qué falta en el paquete)</h2>
+<p><strong>Para seguir:</strong></p>
+<ul>
+<li><code>vignettes/getting-started.Rmd</code> — la viñeta oficial (en inglés): la misma cadena, más
+  el gráfico con <code>ggplot2</code> y el ejemplo de niveles superiores con cumplimiento.</li>
+<li><code>?apparent_intake</code>, <code>?adult_equivalents</code>, <code>?inadequacy</code>… — la ayuda de cada función
+  tiene los detalles y la fuente de cada decisión.</li>
+<li><code>docs/specification.md</code> — la especificación completa (en inglés): por qué cada función
+  es como es.</li>
+<li><code>data-raw/SOURCES.md</code> — de qué documento y página salió cada valor de las tablas de
+  referencia.</li>
+</ul>
+<p><strong>Qué falta (por eso el paquete es incompleto):</strong></p>
+<ul>
+<li><strong>No hay adaptadores para encuestas reales todavía.</strong> Cada país necesita escribir el
+  suyo (traducir sus archivos a las tablas estándar). El primero en prepararse es el de
+  la encuesta ENGIH 2018 de República Dominicana.</li>
+<li>Faltan viñetas nuevas (incluida la versión en español de esta guía), el sitio web del
+  paquete, y muchas mejoras planificadas (ver <code>docs/roadmap.md</code>).</li>
+<li>Faltan ajustes por cocción (<em>factores de retención</em>) y otras mejoras de método
+  deliberadamente pospuestas.</li>
+<li>La versión <code>0.0.0.9000</code> no tiene garantía de estabilidad: antes de la primera versión
+  pública, cualquier función puede cambiar.</li>
+</ul>
+<hr />
+<p><em>Glosario rápido de las funciones de la cadena:</em>
+<code>nutrient_registry</code> (registro) → <code>unfortified_baseline</code> (línea base) → <code>convert_units</code>
+(gramos) → <code>link_composition</code> (cruce) → <code>adult_equivalents</code> (AFE) → <code>apparent_intake</code>
+(ingesta) → <code>vehicle_coverage</code> (vehículos) → <code>apply_scenario</code> (escenarios) →
+<code>inadequacy</code>/<code>above_ul</code> (riesgo) → <code>as_hces_design</code> + <code>estimate_households</code> (cifras
+finales) → <code>audit_log</code> (el diario).</p>
+<p class="footer-note">Tutorial de aprendizaje para el paquete experimental <code>hcesfort</code>
+(versión 0.0.0.9000). Fuente de los códigos: <code>README.md</code> y
+<code>vignettes/getting-started.Rmd</code> del repositorio. Este documento no forma parte
+aún de las viñetas oficiales del paquete.</p>
+</main>
+</body>
+</html>
