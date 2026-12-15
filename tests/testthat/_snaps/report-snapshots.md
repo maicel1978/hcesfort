@@ -3,17 +3,17 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [D1] Table D1. Verdict: sections and domains the data support
+      [D1] Table D1. Technical readiness: sections enabled under configured checks
       
       section | national | region | area | expenditure_group
       Coverage of the vehicles | enabled | enabled | enabled | enabled
       Quantity among acquirers | enabled | enabled | enabled | enabled
-      Risk of inadequate apparent intake | enabled | enabled | enabled | enabled
+      Modelled indicator for apparent intake below reference | enabled | enabled | enabled | enabled
       Fortification scenarios | enabled | enabled | enabled | enabled
       Contribution of each food group | enabled | enabled | enabled | enabled
-      The data support these sections of the results report: Coverage of the vehicles, Quantity among acquirers, Risk of inadequate apparent intake, Fortification scenarios and Contribution of each food group.
+      Under the configured checks, these results sections are enabled: Coverage of the vehicles, Quantity among acquirers, Modelled indicator for apparent intake below reference, Fortification scenarios and Contribution of each food group.
       Each of them can also be reported by region, area and expenditure quintile.
-      Every section is supported nationally and by every domain.
+      All sections are enabled under the configured checks nationally and for every domain.
       Left to do: link 44 foods, which hold 3.4% of the included grams and 2.4% of the included expenditure.
 
 ---
@@ -339,17 +339,17 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [D1] Cuadro D1. Veredicto: secciones y dominios que los datos permiten
+      [D1] Cuadro D1. Preparación técnica: secciones habilitadas según los controles configurados
       
       section | national | region | area | expenditure_group
       Cobertura de los vehículos | habilitada | habilitada | habilitada | habilitada
       Cantidad entre quienes adquieren | habilitada | habilitada | habilitada | habilitada
-      Riesgo de ingesta aparente inadecuada | habilitada | habilitada | habilitada | habilitada
+      Indicador modelado de ingesta aparente bajo la referencia | habilitada | habilitada | habilitada | habilitada
       Escenarios de fortificación | habilitada | habilitada | habilitada | habilitada
       Aporte de cada grupo de alimentos | habilitada | habilitada | habilitada | habilitada
-      Los datos permiten estas secciones del informe de resultados: Cobertura de los vehículos, Cantidad entre quienes adquieren, Riesgo de ingesta aparente inadecuada, Escenarios de fortificación y Aporte de cada grupo de alimentos.
+      Según los controles configurados, estas secciones de resultados están habilitadas: Cobertura de los vehículos, Cantidad entre quienes adquieren, Indicador modelado de ingesta aparente bajo la referencia, Escenarios de fortificación y Aporte de cada grupo de alimentos.
       Cada una puede informarse también por región, área y quintil de gasto.
-      Todas las secciones se permiten a nivel nacional y en todos los dominios.
+      Todas las secciones están habilitadas según los controles configurados, a nivel nacional y en todos los dominios.
       Falta por hacer: vincular 44 alimentos, que representan el 3.4% de los gramos incluidos y el 2.4% del gasto incluido.
 
 ---
@@ -675,7 +675,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R0] Figure R0. Households with inadequate apparent intake, without fortification and with each scenario, % (95% CI)
+      [R0] Figure R0. Households with the modelled apparent-intake indicator below reference, by scenario, % (95% CI)
       
       nutrient | scenario | n | inadequate | ci_low | ci_high | mark
       Iron | Without fortification | 1895 | 79.4 | 77.6 | 81.2 | NA
@@ -701,7 +701,7 @@
       Vitamin A | Wheat and maize flour, rice, sugar, and oil with vitamin A | 1895 | 15.9 | 13.9 | 18.2 | NA
       n = 1,895 households
       Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR cut-point; Folate: EAR cut-point; Vitamin A: EAR cut-point.
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
@@ -791,7 +791,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.1] Figure R2.1. Households with inadequate apparent intake without fortification, by nutrient, % (95% CI)
+      [R2.1] Figure R2.1. Household modelled apparent-intake indicator below reference, by nutrient, % (95% CI)
       
       nutrient | n | inadequate | ci_low | ci_high | mark
       Iron | 1895 | 79.4 | 77.6 | 81.2 | NA
@@ -800,14 +800,14 @@
       Vitamin A | 1895 | 75.5 | 72.8 | 78.0 | NA
       n = 1,895 households
       Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR cut-point; Folate: EAR cut-point; Vitamin A: EAR cut-point.
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_region] Figure R2.2. Households with inadequate apparent intake without fortification, by region, % (95% CI)
+      [R2.2_region] Figure R2.2. Household modelled apparent-intake indicator below reference, by region, % (95% CI)
       
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       North | Iron | 667 | 78.0 | 74.7 | 81.1 | NA
@@ -824,14 +824,14 @@
       South | Vitamin A | 569 | 79.8 | 75.4 | 83.7 | NA
       Dashed line: the national estimate.
       Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR cut-point; Folate: EAR cut-point; Vitamin A: EAR cut-point.
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_area] Figure R2.2. Households with inadequate apparent intake without fortification, by area, % (95% CI)
+      [R2.2_area] Figure R2.2. Household modelled apparent-intake indicator below reference, by area, % (95% CI)
       
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       Urban | Iron | 1064 | 74.1 | 71.4 | 76.7 | NA
@@ -844,14 +844,14 @@
       Rural | Vitamin A |  831 | 82.6 | 78.9 | 86.0 | NA
       Dashed line: the national estimate.
       Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR cut-point; Folate: EAR cut-point; Vitamin A: EAR cut-point.
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_expenditure_group] Figure R2.2. Households with inadequate apparent intake without fortification, by expenditure quintile, % (95% CI)
+      [R2.2_expenditure_group] Figure R2.2. Household modelled apparent-intake indicator below reference, by expenditure quintile, % (95% CI)
       In the sample, the same value in every household: Q5 (highest expenditure), Zinc = 0% (n = 421; interval limit 0.9%).
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       Q1 (lowest expenditure) | Iron | 318 | 96.7 | 94.1 | 98.4 | NA
@@ -880,7 +880,7 @@
       — No data: no household with an estimate.
       Dashed line: the national estimate.
       Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR cut-point; Folate: EAR cut-point; Vitamin A: EAR cut-point.
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
@@ -964,7 +964,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_iron] Figure R3.2. Effect of each scenario on inadequate apparent intake of iron, % and percentage points (95% CI)
+      [R3.2_iron] Figure R3.2. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of iron, % and percentage points (95% CI)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Iron | Wheat flour with iron, zinc and folic acid | Without fortification | 1895 | 79.4 | 67.2 | -12.2 | -12.8 | -11.7 | NA
@@ -975,14 +975,14 @@
       n = 1,895 households
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_zinc] Figure R3.2. Effect of each scenario on inadequate apparent intake of zinc, % and percentage points (95% CI)
+      [R3.2_zinc] Figure R3.2. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of zinc, % and percentage points (95% CI)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Zinc | Wheat flour with iron, zinc and folic acid | Without fortification | 1895 | 36.9 | 25.5 | -11.4 | -12.9 |  -9.8 | NA
@@ -993,14 +993,14 @@
       n = 1,895 households
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_folate] Figure R3.2. Effect of each scenario on inadequate apparent intake of folate, % and percentage points (95% CI)
+      [R3.2_folate] Figure R3.2. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of folate, % and percentage points (95% CI)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Folate | Wheat flour with iron, zinc and folic acid | Without fortification | 1895 | 34.5 | 13.1 | -21.4 | -23.3 | -19.5 | NA
@@ -1011,14 +1011,14 @@
       n = 1,895 households
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_vitamin_a] Figure R3.2. Effect of each scenario on inadequate apparent intake of vitamin A, % and percentage points (95% CI)
+      [R3.2_vitamin_a] Figure R3.2. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of vitamin A, % and percentage points (95% CI)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Vitamin A | Wheat and maize flour, rice, and sugar with vitamin A | Without fortification | 1895 | 75.5 | 39.1 | -36.4 | -38.8 | -34 | NA
@@ -1026,7 +1026,7 @@
       n = 1,895 households
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
@@ -1065,7 +1065,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_iron_expenditure_group] Figure R3.4. Effect of each scenario on inadequate apparent intake of iron, by expenditure quintile, % and percentage points (95% CI)
+      [R3.4_iron_expenditure_group] Figure R3.4. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of iron, by expenditure quintile, % and percentage points (95% CI)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (lowest expenditure) | Iron | Wheat flour with iron, zinc and folic acid | Without fortification | 318 | 96.7 | 92.0 |  -4.7 |  -5.6 |  -3.8 | NA
@@ -1101,14 +1101,14 @@
       — No data: no household with an estimate.
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_zinc_expenditure_group] Figure R3.4. Effect of each scenario on inadequate apparent intake of zinc, by expenditure quintile, % and percentage points (95% CI)
+      [R3.4_zinc_expenditure_group] Figure R3.4. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of zinc, by expenditure quintile, % and percentage points (95% CI)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (lowest expenditure) | Zinc | Wheat flour with iron, zinc and folic acid | Without fortification | 318 | 90.9 | 80.4 | -10.5 | -13.8 |  -7.2 | NA
@@ -1144,14 +1144,14 @@
       — No data: no household with an estimate.
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_folate_expenditure_group] Figure R3.4. Effect of each scenario on inadequate apparent intake of folate, by expenditure quintile, % and percentage points (95% CI)
+      [R3.4_folate_expenditure_group] Figure R3.4. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of folate, by expenditure quintile, % and percentage points (95% CI)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (lowest expenditure) | Folate | Wheat flour with iron, zinc and folic acid | Without fortification | 318 | 65.1 | 36.8 | -28.3 | -34.0 | -22.6 | NA
@@ -1187,14 +1187,14 @@
       — No data: no household with an estimate.
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_vitamin_a_expenditure_group] Figure R3.4. Effect of each scenario on inadequate apparent intake of vitamin A, by expenditure quintile, % and percentage points (95% CI)
+      [R3.4_vitamin_a_expenditure_group] Figure R3.4. Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of vitamin A, by expenditure quintile, % and percentage points (95% CI)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (lowest expenditure) | Vitamin A | Wheat and maize flour, rice, and sugar with vitamin A | Without fortification | 318 | 97.2 | 78.0 | -19.2 | -23.4 | -15.1 | NA
@@ -1212,7 +1212,7 @@
       — No data: no household with an estimate.
       Left panel: hollow point, the scenario compared with (Without fortification); filled point, the scenario. Right panel: paired difference in percentage points, with its 95% CI.
       Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1).
-      Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy.
+      Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy.
 
 ---
 
@@ -1306,7 +1306,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [RT3] Table RT3. Households with inadequate apparent intake of iron, by iron bioavailability, % (95% CI)
+      [RT3] Table RT3. Household modelled apparent-intake indicator below reference for iron, by iron bioavailability, % (95% CI)
       
       bioavailability_pct | n | inadequate | ci_low | ci_high | mark
       5% | 1895 | 99.0 | 98.5 | 99.4 | NA
@@ -1320,7 +1320,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R0] Figura R0. Hogares con ingesta aparente inadecuada, sin fortificación y con cada escenario, % (IC 95%)
+      [R0] Figura R0. Hogares con el indicador modelado de ingesta aparente bajo la referencia, por escenario, % (IC 95%)
       
       nutrient | scenario | n | inadequate | ci_low | ci_high | mark
       Hierro | Sin fortificación | 1895 | 79.4 | 77.6 | 81.2 | NA
@@ -1346,7 +1346,7 @@
       Vitamina A | Harinas de trigo y de maíz, arroz, azúcar, y aceite con vitamina A | 1895 | 15.9 | 13.9 | 18.2 | NA
       n = 1,895 hogares
       Método: Hierro: método probabilístico, biodisponibilidad del hierro 10%; Zinc: punto de corte del EAR; Folato: punto de corte del EAR; Vitamina A: punto de corte del EAR.
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
@@ -1436,7 +1436,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.1] Figura R2.1. Hogares con ingesta aparente inadecuada sin fortificación, por nutriente, % (IC 95%)
+      [R2.1] Figura R2.1. Indicador modelado de ingesta aparente bajo la referencia, por nutriente, % (IC 95%)
       
       nutrient | n | inadequate | ci_low | ci_high | mark
       Hierro | 1895 | 79.4 | 77.6 | 81.2 | NA
@@ -1445,14 +1445,14 @@
       Vitamina A | 1895 | 75.5 | 72.8 | 78.0 | NA
       n = 1,895 hogares
       Método: Hierro: método probabilístico, biodisponibilidad del hierro 10%; Zinc: punto de corte del EAR; Folato: punto de corte del EAR; Vitamina A: punto de corte del EAR.
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_region] Figura R2.2. Hogares con ingesta aparente inadecuada sin fortificación, por región, % (IC 95%)
+      [R2.2_region] Figura R2.2. Indicador modelado de ingesta aparente bajo la referencia, por región, % (IC 95%)
       
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       Norte | Hierro | 667 | 78.0 | 74.7 | 81.1 | NA
@@ -1469,14 +1469,14 @@
       Sur | Vitamina A | 569 | 79.8 | 75.4 | 83.7 | NA
       Línea discontinua: la estimación nacional.
       Método: Hierro: método probabilístico, biodisponibilidad del hierro 10%; Zinc: punto de corte del EAR; Folato: punto de corte del EAR; Vitamina A: punto de corte del EAR.
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_area] Figura R2.2. Hogares con ingesta aparente inadecuada sin fortificación, por área, % (IC 95%)
+      [R2.2_area] Figura R2.2. Indicador modelado de ingesta aparente bajo la referencia, por área, % (IC 95%)
       
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       Urbana | Hierro | 1064 | 74.1 | 71.4 | 76.7 | NA
@@ -1489,14 +1489,14 @@
       Rural | Vitamina A |  831 | 82.6 | 78.9 | 86.0 | NA
       Línea discontinua: la estimación nacional.
       Método: Hierro: método probabilístico, biodisponibilidad del hierro 10%; Zinc: punto de corte del EAR; Folato: punto de corte del EAR; Vitamina A: punto de corte del EAR.
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R2.2_expenditure_group] Figura R2.2. Hogares con ingesta aparente inadecuada sin fortificación, por quintil de gasto, % (IC 95%)
+      [R2.2_expenditure_group] Figura R2.2. Indicador modelado de ingesta aparente bajo la referencia, por quintil de gasto, % (IC 95%)
       En la muestra, el mismo valor en todos los hogares: Q5 (mayor gasto), Zinc = 0% (n = 421; límite del intervalo 0.9%).
       domain_value | nutrient | n | inadequate | ci_low | ci_high | mark
       Q1 (menor gasto) | Hierro | 318 | 96.7 | 94.1 | 98.4 | NA
@@ -1525,7 +1525,7 @@
       — Sin dato: ningún hogar con estimación.
       Línea discontinua: la estimación nacional.
       Método: Hierro: método probabilístico, biodisponibilidad del hierro 10%; Zinc: punto de corte del EAR; Folato: punto de corte del EAR; Vitamina A: punto de corte del EAR.
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
@@ -1609,7 +1609,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_iron] Figura R3.2. Efecto de cada escenario en la ingesta aparente inadecuada de hierro, % y puntos porcentuales (IC 95%)
+      [R3.2_iron] Figura R3.2. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de hierro, % y puntos porcentuales (IC 95%)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Hierro | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 1895 | 79.4 | 67.2 | -12.2 | -12.8 | -11.7 | NA
@@ -1620,14 +1620,14 @@
       n = 1,895 hogares
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_zinc] Figura R3.2. Efecto de cada escenario en la ingesta aparente inadecuada de zinc, % y puntos porcentuales (IC 95%)
+      [R3.2_zinc] Figura R3.2. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de zinc, % y puntos porcentuales (IC 95%)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Zinc | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 1895 | 36.9 | 25.5 | -11.4 | -12.9 |  -9.8 | NA
@@ -1638,14 +1638,14 @@
       n = 1,895 hogares
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_folate] Figura R3.2. Efecto de cada escenario en la ingesta aparente inadecuada de folato, % y puntos porcentuales (IC 95%)
+      [R3.2_folate] Figura R3.2. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de folato, % y puntos porcentuales (IC 95%)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Folato | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 1895 | 34.5 | 13.1 | -21.4 | -23.3 | -19.5 | NA
@@ -1656,14 +1656,14 @@
       n = 1,895 hogares
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.2_vitamin_a] Figura R3.2. Efecto de cada escenario en la ingesta aparente inadecuada de vitamina A, % y puntos porcentuales (IC 95%)
+      [R3.2_vitamin_a] Figura R3.2. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de vitamina A, % y puntos porcentuales (IC 95%)
       
       nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Vitamina A | Harinas de trigo y de maíz, arroz, y azúcar con vitamina A | Sin fortificación | 1895 | 75.5 | 39.1 | -36.4 | -38.8 | -34 | NA
@@ -1671,7 +1671,7 @@
       n = 1,895 hogares
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
@@ -1710,7 +1710,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_iron_expenditure_group] Figura R3.4. Efecto de cada escenario en la ingesta aparente inadecuada de hierro, por quintil de gasto, % y puntos porcentuales (IC 95%)
+      [R3.4_iron_expenditure_group] Figura R3.4. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de hierro, por quintil de gasto, % y puntos porcentuales (IC 95%)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (menor gasto) | Hierro | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 318 | 96.7 | 92.0 |  -4.7 |  -5.6 |  -3.8 | NA
@@ -1746,14 +1746,14 @@
       — Sin dato: ningún hogar con estimación.
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_zinc_expenditure_group] Figura R3.4. Efecto de cada escenario en la ingesta aparente inadecuada de zinc, por quintil de gasto, % y puntos porcentuales (IC 95%)
+      [R3.4_zinc_expenditure_group] Figura R3.4. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de zinc, por quintil de gasto, % y puntos porcentuales (IC 95%)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (menor gasto) | Zinc | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 318 | 90.9 | 80.4 | -10.5 | -13.8 |  -7.2 | NA
@@ -1789,14 +1789,14 @@
       — Sin dato: ningún hogar con estimación.
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_folate_expenditure_group] Figura R3.4. Efecto de cada escenario en la ingesta aparente inadecuada de folato, por quintil de gasto, % y puntos porcentuales (IC 95%)
+      [R3.4_folate_expenditure_group] Figura R3.4. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de folato, por quintil de gasto, % y puntos porcentuales (IC 95%)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (menor gasto) | Folato | Harina de trigo con hierro, zinc y ácido fólico | Sin fortificación | 318 | 65.1 | 36.8 | -28.3 | -34.0 | -22.6 | NA
@@ -1832,14 +1832,14 @@
       — Sin dato: ningún hogar con estimación.
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R3.4_vitamin_a_expenditure_group] Figura R3.4. Efecto de cada escenario en la ingesta aparente inadecuada de vitamina A, por quintil de gasto, % y puntos porcentuales (IC 95%)
+      [R3.4_vitamin_a_expenditure_group] Figura R3.4. Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de vitamina A, por quintil de gasto, % y puntos porcentuales (IC 95%)
       
       domain_value | nutrient | scenario | comparator | n | from | to | difference | difference_ci_low | difference_ci_high | mark
       Q1 (menor gasto) | Vitamina A | Harinas de trigo y de maíz, arroz, y azúcar con vitamina A | Sin fortificación | 318 | 97.2 | 78.0 | -19.2 | -23.4 | -15.1 | NA
@@ -1857,7 +1857,7 @@
       — Sin dato: ningún hogar con estimación.
       Panel izquierdo: punto hueco, el escenario de comparación (Sin fortificación); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC 95%.
       No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1).
-      Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación.
+      Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual.
 
 ---
 
@@ -1951,7 +1951,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [RT3] Cuadro RT3. Hogares con ingesta aparente inadecuada de hierro, por biodisponibilidad del hierro, % (IC 95%)
+      [RT3] Cuadro RT3. Indicador modelado de ingesta aparente bajo la referencia para hierro, por biodisponibilidad, % (IC 95%)
       
       bioavailability_pct | n | inadequate | ci_low | ci_high | mark
       5% | 1895 | 99.0 | 98.5 | 99.4 | NA

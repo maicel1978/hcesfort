@@ -269,8 +269,10 @@ test_that("energy_action is checked and stated under D9 (P148, V-D26)", {
 test_that("the report opens with the verdict and its summary (K17, DR9)", {
   skip_if_no_knit()
   summary <- list(
-    en = c("The data support these sections", "Left to do: link 44 foods"),
-    es = c("Los datos permiten estas secciones", "Falta por hacer: vincular 44")
+    en = c("Under the configured checks, these results sections are enabled",
+           "Left to do: link 44 foods"),
+    es = c("Según los controles configurados, estas secciones de resultados están habilitadas",
+           "Falta por hacer: vincular 44")
   )
   for (lang in report_langs) {
     r <- knit_report(lang, "readiness")

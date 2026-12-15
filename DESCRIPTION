@@ -1,17 +1,20 @@
 Package: hcesfort
-Title: Apparent Micronutrient Intake and Food Fortification Scenarios from
+Title: Apparent Micronutrient Availability and Fortification Scenarios from
     Household Consumption and Expenditure Surveys
 Version: 0.0.0.9000
 Authors@R:
     person("Maicel E.", "Monzón-Pérez", role = c("aut", "cre", "cph"),
            email = "21109332+maicel1978@users.noreply.github.com")
-Description: Estimates apparent micronutrient intake per adult equivalent
-    from Household Consumption and Expenditure Surveys (HCES), models food
-    fortification scenarios, and estimates the risk of inadequate intake
-    under the complex design of the survey. The core is survey-agnostic:
-    surveys, food composition tables and national standards are supplied
-    by the user as tables that satisfy documented data contracts, and
-    every exclusion is counted in an audit log returned with the result.
+Description: Provides a survey-agnostic workflow to convert household food
+    acquisitions to apparent nutrient availability per adult female
+    equivalent, link user-supplied food composition tables, model food
+    fortification scenarios, and compute design-based household indicators
+    relative to nutrient requirements and upper levels. HCES acquisitions are
+    not usual individual intake; outputs are exploratory comparisons, not
+    prevalence estimates of individual inadequacy without additional
+    validation. Surveys, composition tables and national standards are
+    supplied by the analyst as tables that satisfy documented contracts;
+    exclusions and assumptions are recorded in an audit log.
 License: MIT + file LICENSE
 URL: https://github.com/maicel1978/hcesfort
 BugReports: https://github.com/maicel1978/hcesfort/issues

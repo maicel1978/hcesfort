@@ -7,7 +7,6 @@ format:
     css: report.css
 execute:
   echo: false
-  warning: false
 params:
   lang: "en"
 ---
@@ -68,7 +67,7 @@ show_exhibit("R1.3")
 if (enabled("coverage")) show_domains("R1.4")
 ```
 
-## 2. Inadequate apparent intake
+## 2. Modelled apparent-intake indicator below reference
 
 ```{r risk}
 if (show_exhibit("R2.1")) show_domains("R2.2")

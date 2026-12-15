@@ -4,15 +4,26 @@
 \name{hcesfort-package}
 \alias{hcesfort}
 \alias{hcesfort-package}
-\title{hcesfort: apparent micronutrient intake and fortification scenarios}
+\title{hcesfort: apparent micronutrient availability and fortification scenarios}
 \description{
-Tools to estimate apparent micronutrient intake per adult equivalent from
-Household Consumption and Expenditure Surveys (HCES), to model food
-fortification scenarios, and to estimate the risk of inadequate intake
-under the complex design of the survey.
+Tools to convert household food acquisitions to apparent nutrient
+availability per adult female equivalent, model food-fortification
+scenarios, and estimate design-based summaries from Household Consumption
+and Expenditure Surveys (HCES).
 }
 \details{
-The package is under construction: see \code{NEWS.md} for what is available.
+HCES records household acquisitions, not usual individual consumption.
+Results are model-based household indicators under explicit allocation,
+composition, requirement and scenario assumptions. They are not, without
+additional validation, prevalence estimates of individual inadequacy,
+clinical diagnoses, causal effects or evidence of program safety. See the
+\code{getting-started}, \code{methodological-framework-es},
+\code{data-contracts} and \code{reports-and-interpretation-es} vignettes for the
+workflow, interpretation, input contracts and use of the report templates.
+
+The package is experimental and pre-release; consult \code{NEWS.md} for
+changes and \code{data-raw/SOURCES.md} for the provenance of shipped
+reference data.
 }
 \seealso{
 Useful links:

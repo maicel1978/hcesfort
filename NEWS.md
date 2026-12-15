@@ -1,5 +1,17 @@
 # hcesfort 0.0.0.9000
 
+* Documentation: bilingual READMEs now describe the questions the workflow
+  supports, the actual package API, installation, examples, limitations,
+  citations and support channels. Added data-contracts, methodological and
+  report-interpretation vignettes; expanded package-level help and guidance
+  for maintaining roxygen documentation. Report labels now describe technical
+  readiness and paired scenario differences without implying scientific
+  certification or causal effects. Report headings and notes now identify
+  modelled household indicators; Quarto warnings are no longer suppressed by
+  the templates. Added a Spanish local-testing guide with explicit report
+  review steps and release gates. The example logo is an original vector
+  asset. These documentation examples still require a local R/Quarto
+  build before release.
 * Package skeleton: licence, tests (testthat 3), roxygen2 with markdown,
   continuous integration on Linux, macOS and Windows, lint, and a test that
   enforces the size limits of `CLAUDE.md` (functions of at most 40 lines of

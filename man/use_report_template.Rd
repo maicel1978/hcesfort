@@ -25,12 +25,12 @@ support the analysis, and what is left to do before it can? Variable
 inventory, quality thresholds, linkage ladder, work queue of foods not
 linked, unlinked share by domain, plausibility of the apparent energy,
 decisions taken with the data and the readiness verdict.
-\item \code{results.qmd}, the \strong{results report}: coverage of the vehicles,
-quantity among the households that acquire them, risk of inadequate
-intake without fortification, fortification scenarios and the
-contribution of each food group. Each section, nationally and by
-domain, is rendered only when the readiness verdict enables it;
-otherwise one sentence says why.
+\item \code{results.qmd}, the \strong{results report}: acquisition of the vehicles,
+quantity among acquiring households, model-based indicators of apparent
+intake relative to nutrient references, fortification scenarios and
+the contribution of food groups to the unfortified baseline. Each
+section, nationally and by domain, is rendered only when the readiness
+verdict enables it; otherwise one sentence says why.
 }
 
 Both reports read the same inputs: \verb{_inputs.R} holds the standard

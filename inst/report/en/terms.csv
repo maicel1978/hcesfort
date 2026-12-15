@@ -50,7 +50,7 @@ header,,acquired,Households acquiring (%)
 header,,acquired_fortifiable,Acquiring a fortifiable form (%)
 header,,median_g,Median g per AFE per day
 header,,none,Households acquiring no vehicle (%)
-header,,inadequate,Inadequate apparent intake (%)
+header,,inadequate,Modelled apparent-intake indicator below reference (%)
 header,,scenario,Scenario
 header,,comparator,Compared with
 header,,from,Compared with (%)
@@ -87,7 +87,7 @@ needed_by,,baseline,unfortified baseline
 needed_by,,fortifiable_vehicle,coverage of the fortifiable vehicle
 section,,coverage,Coverage of the vehicles
 section,,quantity,Quantity among acquirers
-section,,risk,Risk of inadequate apparent intake
+section,,risk,Modelled indicator for apparent intake below reference
 section,,scenarios,Fortification scenarios
 section,,food_groups,Contribution of each food group
 verdict,,enabled,enabled
@@ -134,17 +134,17 @@ method,,ear_cutpoint,EAR cut-point
 method,,probability,probability approach
 sentence,,exact,"In the sample, the same value in every household"
 sentence,,limit,interval limit
-sentence,,supported,The data support these sections of the results report: {sections}.
-sentence,,supported_none,The data support no section of the results report.
+sentence,,supported,"Under the configured checks, these results sections are enabled: {sections}."
+sentence,,supported_none,No results section is enabled under the configured checks.
 sentence,,supported_domains,Each of them can also be reported by {domains}.
-sentence,,unsupported,Not supported: {items}.
-sentence,,unsupported_none,Every section is supported nationally and by every domain.
+sentence,,unsupported,Not enabled under the configured checks: {items}.
+sentence,,unsupported_none,All sections are enabled under the configured checks nationally and for every domain.
 sentence,,left,Left to do: {items}.
 sentence,,left_inputs,Left to do: supply the essential inputs {inputs}.
 sentence,,left_foods,"link {n} foods, which hold {grams}% of the included grams"
 sentence,,left_expenditure,and {expenditure}% of the included expenditure
 sentence,,left_checks,meet the thresholds of {checks}
-sentence,,left_none,Nothing is left to do: every included record is linked and every threshold is met.
+sentence,,left_none,No actions remain under the configured checks; this does not validate the data or scientific assumptions.
 sentence,,not_ready,An essential input is absent ({inputs}): nothing else can be computed until it is supplied.
 sentence,,not_included,Records left out by the inclusion rule of the adapter: {n}.
 sentence,,no_expenditure_records,"Included records without expenditure, left out of the expenditure shares: {n}."
@@ -172,11 +172,11 @@ axis,,queue_y,Share linked (%)
 axis,,energy_x,"Apparent energy intake, kcal per adult female equivalent per day"
 axis,,energy_y,% of households
 axis,,effect_x,"% of households (left), percentage points (right)"
-axis,,effect_level,Inadequate apparent intake (%)
+axis,,effect_level,Modelled apparent-intake indicator below reference (%)
 axis,,effect_difference,Difference (points)
 kind,,figure,Figure
 kind,,table,Table
-title,,D1,Verdict: sections and domains the data support
+title,,D1,Technical readiness: sections enabled under configured checks
 title,,D2,"Variables: essential, and optional ones absent or partly missing"
 title,,D3,Minimum quantity and quality of the data
 title,,D3.1,"Work queue: foods without a composition value, by nutrient assessed"
@@ -188,32 +188,32 @@ title,,D8,"Unlinked share by {instance}, % ({level}% CI)"
 title,,D9,"Apparent energy intake per adult female equivalent, kcal per day"
 title,,D10,Decisions taken with the data
 title,,DA1,Inventory of variables
-title,,R0,"Households with inadequate apparent intake, without fortification and with each scenario, % ({level}% CI)"
+title,,R0,"Households with the modelled apparent-intake indicator below reference, by scenario, % ({level}% CI)"
 title,,R1.1,"Households that acquire each fortification vehicle, % ({level}% CI)"
 title,,R1.2,"Households that acquire each vehicle group or any vehicle, % ({level}% CI)"
 title,,R1.3,"Quantity of each vehicle among the households that acquire it, median g per adult female equivalent per day ({level}% CI)"
 title,,R1.4,"Households that acquire no vehicle, by {instance}, % ({level}% CI)"
-title,,R2.1,"Households with inadequate apparent intake without fortification, by nutrient, % ({level}% CI)"
-title,,R2.2,"Households with inadequate apparent intake without fortification, by {instance}, % ({level}% CI)"
+title,,R2.1,"Household modelled apparent-intake indicator below reference, by nutrient, % ({level}% CI)"
+title,,R2.2,"Household modelled apparent-intake indicator below reference, by {instance}, % ({level}% CI)"
 title,,R3.1,Fortification scenarios
-title,,R3.2,"Effect of each scenario on inadequate apparent intake of {instance}, % and percentage points ({level}% CI)"
+title,,R3.2,"Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of {instance}, % and percentage points ({level}% CI)"
 title,,R3.3,"Households above the upper level, by scenario, % ({level}% CI)"
-title,,R3.4,"Effect of each scenario on inadequate apparent intake of {nutrient}, by {domain}, % and percentage points ({level}% CI)"
+title,,R3.4,"Paired modelled difference between each scenario and its comparator for the apparent-intake indicator of {nutrient}, by {domain}, % and percentage points ({level}% CI)"
 title,,R4.1,"Share of each food group in apparent intake, by nutrient, % ({level}% CI)"
 title,,RT1,Requirements and upper levels used
 title,,RT2,Presentation standard used
-title,,RT3,"Households with inadequate apparent intake of iron, by iron bioavailability, % ({level}% CI)"
+title,,RT3,"Household modelled apparent-intake indicator below reference for iron, by iron bioavailability, % ({level}% CI)"
 note,,n,n = {n} households
 note,,suppressed,— Suppressed under the presentation standard
 note,,cumulative,"A scenario lists every vehicle it fortifies, so cumulative scenarios repeat the vehicles of the one before."
 note,,fortifiable_coverage,"Hollow point: households acquiring the vehicle in a form that could be fortified (not own production or home processing), the coverage of the fortifiable vehicle; the filled point counts the vehicle in any form."
-note,,fortifiable_share,"Only the fortifiable grams get the fortificant in the scenarios; own production and home processing get nothing. Fortifiable share of the grams of each vehicle (weighted): {shares}."
+note,,fortifiable_share,Only the fortifiable grams get the fortificant in the scenarios; own production and home processing get nothing. Fortifiable share of the grams of each vehicle (weighted): {shares}.
 note,,empty,— No data: no household with an estimate.
 note,,review,† Flagged for statistical review
 note,,complement,‡ The complement of the estimate may be unreliable.
 note,,inventory,Optional variables present and complete are listed only in Table DA1.
 note,,queue,Dashed line: the share of the stopping rule.
-note,,missing_values,"A linked record without a value adds zero to the intake of the nutrient. Shares of the weighted edible grams of the included linked records. The coverage threshold of the results counts grams and cannot see a nutrient concentrated in few foods: fill these values with `fill_composition()` before reading any figure."
+note,,missing_values,A linked record without a value adds zero to the intake of the nutrient. Shares of the weighted edible grams of the included linked records. The coverage threshold of the results counts grams and cannot see a nutrient concentrated in few foods: fill these values with `fill_composition()` before reading any figure.
 note,,differs,"A value differs when the {level}% CI of the difference excludes zero, without adjustment for multiple comparisons."
 note,,energy_lines,Dashed lines: the plausible range; solid line: the energy of the reference person.
 note,,energy_hidden,"{n} households above {upper} kcal, not shown."
@@ -225,11 +225,11 @@ note,,groups,Groups. {groups}.
 note,,not_proportion,"Not a proportion: judged only by the number of households and the degrees of freedom (technical note, departure S1)."
 note,,national_line,Dashed line: the national estimate.
 note,,effect,"Left panel: hollow point, the scenario compared with ({comparators}); filled point, the scenario. Right panel: paired difference in percentage points, with its {level}% CI."
-note,,usual_intake,"Apparent intake, not usual intake: the share of households whose acquisitions over the recall period, per adult female equivalent, fall below the requirement. The cut-point and the probability approach are defined on usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703); this is a figure for comparing scenarios on the same data, not a prevalence of inadequacy."
+note,,usual_intake,"Modelled household indicator based on apparent availability, not usual individual intake: the reported share is derived from household acquisitions over the survey period, allocated per adult female equivalent and compared with the stated requirement model. The EAR cut-point and probability approaches are defined for usual intake (IOM 2000b, pp. 73 and 99; IOM 2001, p. 703). This is for comparing scenarios on the same data; it is not prevalence of individual inadequacy."
 note,,ul_adult,The adult upper level is applied to intake per adult female equivalent; children have lower upper levels.
 note,,ul_compliance_1,"At compliance 1: the same levels with every compliance set to 1 (hollow point in the figure), the upper bound of the share above the upper level under either compliance model."
 note,,ul_average_content,"Under average content with a compliance below 1, every gram of the vehicle carries part of the level and no household receives the full level. The figure is not a lower bound: if part of the product carried the full level and the rest none, the share could be larger or smaller. The column at compliance 1 is its upper bound under either assumption."
-note,,ul_model_average_content,"Compliance model: average content; every gram of the vehicle carries the compliance times the level."
+note,,ul_model_average_content,Compliance model: average content; every gram of the vehicle carries the compliance times the level.
 note,,ul_model_all_or_nothing,"Compliance model: all or nothing; a share of the vehicle equal to the compliance carries the full level and the rest none, each household receives one or the other, and the vehicles are assumed independent. The shares above the upper level are expected values over these combinations."
 note,,no_content,No {nutrient} from: {groups}.
 note,,unclassified,Share of foods with no group assigned: {shares}.
@@ -239,7 +239,7 @@ ul_statement,,folic_acid.form_added_only,"The upper level applies to folate from
 ul_statement,,folic_acid.form_diet_and_added,"The upper level applies to folate from fortified food or supplements, not to food folate. The folic acid of the diet and the folic acid added by the scenario are compared; folic acid from supplements is not recorded by the survey (IOM 1998, pp. 13, 280)."
 ul_statement,,preformed_vitamin_a.form_added_only,"The upper level applies to preformed vitamin A from food, fortified food and supplements. Only the retinol added by the scenario is compared; preformed vitamin A of the diet and of supplements is not counted, so the share is a lower bound (IOM 2001, pp. 126, 142)."
 ul_statement,,preformed_vitamin_a.form_diet_and_added,"The upper level applies to preformed vitamin A from food, fortified food and supplements. Preformed vitamin A of the diet and the retinol added by the scenario are compared; supplements are not counted (IOM 2001, pp. 126, 142)."
-ul_statement,,not_assessable,"Not compared: neither the total intake nor the added form is known."
+ul_statement,,not_assessable,Not compared: neither the total intake nor the added form is known.
 review,,show,printed with the mark † and the reason
 review,,suppress,suppressed
 lonely_psu,,adjust,their contribution to the variance is centred at the overall mean
@@ -250,7 +250,7 @@ lonely_psu,,fail,not allowed
 criterion,,conf_level,Confidence level of the interval
 criterion,,min_n,Fewest households of an estimate (suppressed below)
 criterion,,min_n_effective,Smallest effective sample size (suppressed below)
-criterion,,small_absolute_width,"Interval width presented without the relative check (at most)"
+criterion,,small_absolute_width,Interval width presented without the relative check (at most)
 criterion,,large_absolute_width,Interval width suppressed (at least)
 criterion,,max_relative_width,"Largest relative width of the interval (suppressed above, when the width lies between the two widths)"
 criterion,,min_df,Fewest degrees of freedom (flagged for review below)

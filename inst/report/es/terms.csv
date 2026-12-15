@@ -50,7 +50,7 @@ header,,acquired,Hogares que adquieren (%)
 header,,acquired_fortifiable,Que adquieren una forma fortificable (%)
 header,,median_g,Mediana de g por EMA y día
 header,,none,Hogares que no adquieren ningún vehículo (%)
-header,,inadequate,Ingesta aparente inadecuada (%)
+header,,inadequate,Indicador modelado de ingesta aparente bajo la referencia (%)
 header,,scenario,Escenario
 header,,comparator,Comparado con
 header,,from,Comparación (%)
@@ -87,7 +87,7 @@ needed_by,,baseline,línea de base sin fortificar
 needed_by,,fortifiable_vehicle,cobertura del vehículo fortificable
 section,,coverage,Cobertura de los vehículos
 section,,quantity,Cantidad entre quienes adquieren
-section,,risk,Riesgo de ingesta aparente inadecuada
+section,,risk,Indicador modelado de ingesta aparente bajo la referencia
 section,,scenarios,Escenarios de fortificación
 section,,food_groups,Aporte de cada grupo de alimentos
 verdict,,enabled,habilitada
@@ -134,17 +134,17 @@ method,,ear_cutpoint,punto de corte del EAR
 method,,probability,método probabilístico
 sentence,,exact,"En la muestra, el mismo valor en todos los hogares"
 sentence,,limit,límite del intervalo
-sentence,,supported,Los datos permiten estas secciones del informe de resultados: {sections}.
-sentence,,supported_none,Los datos no permiten ninguna sección del informe de resultados.
-sentence,,supported_domains,Cada una puede informarse también por {domains}.
-sentence,,unsupported,No se permite: {items}.
-sentence,,unsupported_none,Todas las secciones se permiten a nivel nacional y en todos los dominios.
+sentence,,supported,"Según los controles configurados, estas secciones de resultados están habilitadas: {sections}."
+sentence,,supported_none,Ninguna sección de resultados está habilitada según los controles configurados.
+sentence,,supported_domains,Las secciones habilitadas también pueden presentarse por {domains}.
+sentence,,unsupported,No habilitado según los controles configurados: {items}.
+sentence,,unsupported_none,"Todas las secciones están habilitadas según los controles configurados, a nivel nacional y en todos los dominios."
 sentence,,left,Falta por hacer: {items}.
 sentence,,left_inputs,Falta por hacer: aportar los insumos esenciales {inputs}.
 sentence,,left_foods,"vincular {n} alimentos, que representan el {grams}% de los gramos incluidos"
 sentence,,left_expenditure,y el {expenditure}% del gasto incluido
 sentence,,left_checks,cumplir los umbrales de {checks}
-sentence,,left_none,No falta nada por hacer: todos los registros incluidos están vinculados y se cumplen todos los umbrales.
+sentence,,left_none,No quedan acciones pendientes según los controles configurados; esto no valida los datos ni los supuestos científicos.
 sentence,,not_ready,Falta un insumo esencial ({inputs}): no se puede calcular nada más hasta que se aporte.
 sentence,,not_included,Registros excluidos por la regla de inclusión del adaptador: {n}.
 sentence,,no_expenditure_records,"Registros incluidos sin gasto, excluidos de las proporciones de gasto: {n}."
@@ -172,11 +172,11 @@ axis,,queue_y,Proporción vinculada (%)
 axis,,energy_x,"Ingesta aparente de energía, kcal por equivalente de mujer adulta por día"
 axis,,energy_y,% de hogares
 axis,,effect_x,"% de hogares (izquierda), puntos porcentuales (derecha)"
-axis,,effect_level,Ingesta aparente inadecuada (%)
+axis,,effect_level,Indicador modelado de ingesta aparente bajo la referencia (%)
 axis,,effect_difference,Diferencia (puntos)
 kind,,figure,Figura
 kind,,table,Cuadro
-title,,D1,Veredicto: secciones y dominios que los datos permiten
+title,,D1,Preparación técnica: secciones habilitadas según los controles configurados
 title,,D2,"Variables: esenciales, y opcionales ausentes o con faltantes"
 title,,D3,Cantidad y calidad mínimas de los datos
 title,,D3.1,"Cola de trabajo: alimentos sin valor de composición, por nutriente evaluado"
@@ -188,32 +188,32 @@ title,,D8,"Proporción no vinculada por {instance}, % (IC {level}%)"
 title,,D9,"Ingesta aparente de energía por equivalente de mujer adulta, kcal por día"
 title,,D10,Decisiones tomadas con los datos
 title,,DA1,Inventario de variables
-title,,R0,"Hogares con ingesta aparente inadecuada, sin fortificación y con cada escenario, % (IC {level}%)"
+title,,R0,"Hogares con el indicador modelado de ingesta aparente bajo la referencia, por escenario, % (IC {level}%)"
 title,,R1.1,"Hogares que adquieren cada vehículo de fortificación, % (IC {level}%)"
 title,,R1.2,"Hogares que adquieren cada grupo de vehículos o algún vehículo, % (IC {level}%)"
 title,,R1.3,"Cantidad de cada vehículo en los hogares que lo adquieren, mediana en g por equivalente de mujer adulta por día (IC {level}%)"
 title,,R1.4,"Hogares que no adquieren ningún vehículo, por {instance}, % (IC {level}%)"
-title,,R2.1,"Hogares con ingesta aparente inadecuada sin fortificación, por nutriente, % (IC {level}%)"
-title,,R2.2,"Hogares con ingesta aparente inadecuada sin fortificación, por {instance}, % (IC {level}%)"
+title,,R2.1,"Indicador modelado de ingesta aparente bajo la referencia, por nutriente, % (IC {level}%)"
+title,,R2.2,"Indicador modelado de ingesta aparente bajo la referencia, por {instance}, % (IC {level}%)"
 title,,R3.1,Escenarios de fortificación
-title,,R3.2,"Efecto de cada escenario en la ingesta aparente inadecuada de {instance}, % y puntos porcentuales (IC {level}%)"
+title,,R3.2,"Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de {instance}, % y puntos porcentuales (IC {level}%)"
 title,,R3.3,"Hogares por encima del nivel máximo, por escenario, % (IC {level}%)"
-title,,R3.4,"Efecto de cada escenario en la ingesta aparente inadecuada de {nutrient}, por {domain}, % y puntos porcentuales (IC {level}%)"
+title,,R3.4,"Diferencia modelada y pareada entre cada escenario y su comparador en el indicador de disponibilidad aparente de {nutrient}, por {domain}, % y puntos porcentuales (IC {level}%)"
 title,,R4.1,"Proporción de cada grupo de alimentos en la ingesta aparente, por nutriente, % (IC {level}%)"
 title,,RT1,Requerimientos y niveles máximos utilizados
 title,,RT2,Norma de presentación utilizada
-title,,RT3,"Hogares con ingesta aparente inadecuada de hierro, por biodisponibilidad del hierro, % (IC {level}%)"
+title,,RT3,"Indicador modelado de ingesta aparente bajo la referencia para hierro, por biodisponibilidad, % (IC {level}%)"
 note,,n,n = {n} hogares
 note,,suppressed,— Suprimida según la norma de presentación
 note,,cumulative,"Un escenario enumera todos los vehículos que fortifica, por lo que los escenarios acumulativos repiten los vehículos del anterior."
 note,,fortifiable_coverage,"Punto hueco: hogares que adquieren el vehículo en una forma que podría fortificarse (no de producción propia ni de elaboración casera), la cobertura del vehículo fortificable; el punto lleno cuenta el vehículo en cualquier forma."
-note,,fortifiable_share,"En los escenarios solo los gramos fortificables reciben el fortificante; la producción propia y la elaboración casera no reciben nada. Proporción fortificable de los gramos de cada vehículo (ponderada): {shares}."
+note,,fortifiable_share,En los escenarios solo los gramos fortificables reciben el fortificante; la producción propia y la elaboración casera no reciben nada. Proporción fortificable de los gramos de cada vehículo (ponderada): {shares}.
 note,,empty,— Sin dato: ningún hogar con estimación.
 note,,review,† Señalada para revisión estadística
 note,,complement,‡ El complemento de la estimación puede no ser fiable.
 note,,inventory,Las variables opcionales presentes y completas solo aparecen en el Cuadro DA1.
 note,,queue,Línea discontinua: la proporción de la regla de parada.
-note,,missing_values,"Un registro vinculado sin valor suma cero a la ingesta del nutriente. Proporciones de los gramos comestibles ponderados de los registros incluidos y vinculados. El umbral de cobertura de los resultados cuenta gramos y no ve un nutriente concentrado en pocos alimentos: complete estos valores con `fill_composition()` antes de leer cualquier cifra."
+note,,missing_values,Un registro vinculado sin valor suma cero a la ingesta del nutriente. Proporciones de los gramos comestibles ponderados de los registros incluidos y vinculados. El umbral de cobertura de los resultados cuenta gramos y no ve un nutriente concentrado en pocos alimentos: complete estos valores con `fill_composition()` antes de leer cualquier cifra.
 note,,differs,"Un valor difiere cuando el IC {level}% de la diferencia excluye el cero, sin ajuste por comparaciones múltiples."
 note,,energy_lines,Líneas discontinuas: el rango plausible; línea continua: la energía de la persona de referencia.
 note,,energy_hidden,"{n} hogares por encima de {upper} kcal, no representados."
@@ -225,11 +225,11 @@ note,,groups,Grupos. {groups}.
 note,,not_proportion,"No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1)."
 note,,national_line,Línea discontinua: la estimación nacional.
 note,,effect,"Panel izquierdo: punto hueco, el escenario de comparación ({comparators}); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC {level}%."
-note,,usual_intake,"Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación."
+note,,usual_intake,"Indicador modelado del hogar basado en disponibilidad aparente, no en ingesta habitual individual: la proporción informada se deriva de adquisiciones del hogar durante el período de la encuesta, asignadas por equivalente de mujer adulta y comparadas con el modelo de requerimientos especificado. El punto de corte del EAR y el enfoque probabilístico se definen para ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703). Esta cifra sirve para comparar escenarios sobre los mismos datos; no es prevalencia de inadecuación individual."
 note,,ul_adult,El nivel máximo de los adultos se aplica a la ingesta por equivalente de mujer adulta; los niños tienen niveles máximos más bajos.
 note,,ul_compliance_1,"Con cumplimiento 1: los mismos niveles con todo cumplimiento igual a 1 (punto hueco en la figura), la cota superior de la proporción por encima del nivel máximo con cualquiera de los dos modelos de cumplimiento."
 note,,ul_average_content,"Con contenido medio y un cumplimiento menor que 1, cada gramo del vehículo lleva una parte del nivel y ningún hogar recibe el nivel completo. La cifra no es una cota inferior: si una parte del producto llevara el nivel completo y el resto ninguno, la proporción podría ser mayor o menor. La columna con cumplimiento 1 es su cota superior con cualquiera de los dos supuestos."
-note,,ul_model_average_content,"Modelo de cumplimiento: contenido medio; cada gramo del vehículo lleva el cumplimiento multiplicado por el nivel."
+note,,ul_model_average_content,Modelo de cumplimiento: contenido medio; cada gramo del vehículo lleva el cumplimiento multiplicado por el nivel.
 note,,ul_model_all_or_nothing,"Modelo de cumplimiento: todo o nada; una parte del vehículo igual al cumplimiento lleva el nivel completo y el resto ninguno, cada hogar recibe uno u otro, y se supone que los vehículos son independientes. Las proporciones por encima del nivel máximo son valores esperados sobre estas combinaciones."
 note,,no_content,Sin aporte de {nutrient}: {groups}.
 note,,unclassified,Aporte de los alimentos sin grupo asignado: {shares}.
@@ -239,7 +239,7 @@ ul_statement,,folic_acid.form_added_only,"El nivel máximo se aplica al folato d
 ul_statement,,folic_acid.form_diet_and_added,"El nivel máximo se aplica al folato de alimentos fortificados o suplementos, no al folato de los alimentos. Se comparan el ácido fólico de la dieta y el añadido por el escenario; la encuesta no registra el ácido fólico de suplementos (IOM 1998, pp. 13, 280)."
 ul_statement,,preformed_vitamin_a.form_added_only,"El nivel máximo se aplica a la vitamina A preformada de alimentos, alimentos fortificados y suplementos. Solo se compara el retinol añadido por el escenario; no se cuenta la vitamina A preformada de la dieta ni la de suplementos, de modo que la proporción es una cota inferior (IOM 2001, pp. 126, 142)."
 ul_statement,,preformed_vitamin_a.form_diet_and_added,"El nivel máximo se aplica a la vitamina A preformada de alimentos, alimentos fortificados y suplementos. Se comparan la vitamina A preformada de la dieta y el retinol añadido por el escenario; no se cuentan los suplementos (IOM 2001, pp. 126, 142)."
-ul_statement,,not_assessable,"No se compara: no se conoce ni la ingesta total ni la forma añadida."
+ul_statement,,not_assessable,No se compara: no se conoce ni la ingesta total ni la forma añadida.
 review,,show,muestran con la marca † y el motivo
 review,,suppress,suprimen
 lonely_psu,,adjust,su aporte a la varianza se centra en la media general

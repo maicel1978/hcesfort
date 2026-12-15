@@ -8,7 +8,6 @@ format:
     css: report.css
 execute:
   echo: false
-  warning: false
 params:
   lang: "es"
 ---
@@ -70,7 +69,7 @@ show_exhibit("R1.3")
 if (enabled("coverage")) show_domains("R1.4")
 ```
 
-## 2. Ingesta aparente inadecuada
+## 2. Indicador modelado de ingesta aparente bajo la referencia
 
 ```{r risk}
 if (show_exhibit("R2.1")) show_domains("R2.2")

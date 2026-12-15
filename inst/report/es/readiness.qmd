@@ -8,7 +8,6 @@ format:
     css: report.css
 execute:
   echo: false
-  warning: false
 params:
   lang: "es"
 ---

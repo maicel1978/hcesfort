@@ -12,10 +12,11 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
                       fig.height = 3.5)
 ```
 
-`hcesfort` estimates apparent micronutrient intake from a Household
-Consumption and Expenditure Survey (HCES) and models what fortifying a food
-would change. This vignette runs the whole chain on `hces_example`, a
-synthetic survey: every value is invented and it describes no country.
+`hcesfort` calculates apparent household micronutrient availability from a
+Household Consumption and Expenditure Survey (HCES) and models how a
+fortification scenario changes selected indicators. This vignette runs the
+chain on `hces_example`, a synthetic survey: every value is invented and it
+describes no country.
 
 ```{r library}
 library(hcesfort)
@@ -65,12 +66,15 @@ unique(scenarios$scenario)
 
 ## 3. Inadequacy and its uncertainty
 
-`inadequacy()` gives each household a value between 0 and 1: for folate
-(EAR cut-point) 1 when its apparent intake is below the EAR and 0 otherwise;
-for iron, whose requirement is skewed, a probability. The mean of that value
-over households, with the survey design, is the share of households below
-the requirement. Estimates come with an interval and are judged by the
-presentation standard before they are shown.
+`inadequacy()` gives each household a model-based indicator between 0 and
+1: for folate (EAR cut-point), 1 when apparent intake is below the EAR and 0
+otherwise; for iron, whose requirement is skewed, a probability under the
+specified requirement distribution. A design-weighted mean summarizes
+household indicators under those assumptions. Because the inputs are HCES
+acquisitions per adult female equivalent rather than usual individual
+intakes, this is not a prevalence estimate of individual inadequacy. Estimates
+come with an interval and are judged by the configured presentation standard
+before they are shown.
 
 ```{r risk}
 iron <- ref_iron_requirements
@@ -114,10 +118,11 @@ ggplot(shown, aes(expenditure_group, estimate, colour = scenario)) +
 The EAR cut-point and the iron probability approach are defined on the
 *usual* intake of persons (IOM 2000b, pp. 73 and 81; IOM 2001, Table I-7,
 p. 703). `hcesfort` applies them to what a household acquired over the
-period of the survey, per adult equivalent, with no adjustment. Purchase
-frequency and stocks add variance that usual intake does not have, so the
-share below a fixed requirement moves towards 50% and the share above an
-upper level goes up (IOM 2000b, p. 99). The figures are shares of
+period of the survey, per adult female equivalent, with no usual-intake
+adjustment. Purchase frequency and stocks add variability unlike usual
+intake; therefore the direction and magnitude of the difference from an
+individual prevalence are not a general correction that can be inferred
+from these estimates. The figures are shares of
 households by their *apparent* intake: screening figures to compare
 scenarios on the same data, not prevalences of inadequacy. Every call of
 `inadequacy()` and `above_ul()` writes this in the audit log, with the
