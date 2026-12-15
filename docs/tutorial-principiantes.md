@@ -542,3 +542,17 @@ resultado — búsquela antes de citar cualquier número.
 (ingesta) → `vehicle_coverage` (vehículos) → `apply_scenario` (escenarios) →
 `inadequacy`/`above_ul` (riesgo) → `as_hces_design` + `estimate_households` (cifras
 finales) → `audit_log` (el diario).
+
+---
+
+## Guías relacionadas: el flujo en dos pantallas
+
+Este tutorial es la introducción suave. El camino completo — desde una encuesta real
+hasta cifras para la toma de decisiones — se organiza en **dos pantallas (etapas)**, con
+una guía cada una:
+
+1. **Pantalla 1 · Preprocesamiento** — [`docs/guia-1-preprocesamiento.md`](guia-1-preprocesamiento.md):
+   cómo transformar los archivos crudos de una encuesta de gastos y consumo en las
+   tablas estándar del paquete (escribir el adaptador, validar, diagnosticar).
+2. **Pantalla 2 · Análisis** — [`docs/guia-2-analisis.md`](guia-2-analisis.md): la cadena
+   de análisis, la estimación por grupos y la redacción de resultados para quien decide.

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 2 · Análisis — hcesfort</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --accent: #0b6e4f;
+    --accent-soft: #e6f2ec;
+    --warn-bg: #fff6e5;
+    --warn-border: #e0a800;
+    --code-bg: #f5f7f9;
+    --border: #d9e2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.65;
+    background: #fdfdfc;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: .5rem;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-top: 2.6rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .3rem;
+    color: var(--accent);
+  }
+  h3 { font-size: 1.15rem; margin-top: 2rem; }
+  blockquote {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-border);
+    border-radius: 6px;
+  }
+  blockquote p { margin: .4rem 0; }
+  code {
+    font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: var(--code-bg);
+    padding: .12em .35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: .85rem; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.25rem 0;
+    font-size: .93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: .55rem .75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); }
+  tr:nth-child(even) td { background: #f8fafb; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  strong { color: #10243e; }
+  a { color: var(--accent); }
+  input[type=checkbox] { margin-right: .4em; }
+  .footer-note {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .88rem;
+    color: #52606d;
+  }
+  @media (max-width: 600px) {
+    main { padding: 1.25rem .85rem 3rem; }
+    h1 { font-size: 1.55rem; }
+    table { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1 id="guia-2-analisis-de-las-tablas-estandar-a-las-cifras-para-la-toma-de-decisiones">Guía 2 · Análisis — de las tablas estándar a las cifras para la toma de decisiones</h1>
+<p><em>Segunda pantalla del flujo de trabajo con <code>hcesfort</code>. Aquí las tablas limpias de la
+Guía 1 se convierten en cifras que un ministerio puede usar para decidir: ¿fortificamos
+la harina? ¿a qué nivel? ¿a quién beneficia? ¿hay riesgo de exceso?</em></p>
+<blockquote>
+<p><strong>Aviso.</strong> <code>hcesfort</code> es <strong>experimental e incompleto</strong> (versión <code>0.0.0.9000</code>). Las
+cifras que produce son <strong>cifras de tamizaje para comparar escenarios sobre los mismos
+datos</strong>, no prevalencias oficiales de desnutrición. Cada límite de interpretación está
+escrito en el diario de auditoría del resultado — siempre que cite un número, adjunte
+su diario.</p>
+</blockquote>
+<hr />
+<h2 id="el-mapa-donde-estamos">El mapa: dónde estamos</h2>
+<pre><code>   PANTALLA 1 · PREPROCESAMIENTO (Guía 1) — terminada ✅
+        │  tablas estándar validadas + diario
+        ▼
+┌─────────────────────────────────────────────┐
+│  PANTALLA 2 · ANÁLISIS  (esta guía)         │
+│   0. Puerta de entrada: ¿están listos       │
+│      mis datos? (readiness)                 │
+│   1. La cadena: ingesta → escenarios → riesgo│
+│   2. Estimación nacional y por grupos       │
+│   3. Redacción para quien decide            │
+│   4. Informe listo (plantillas Quarto)      │
+└─────────────────────────────────────────────┘
+        │
+        ▼
+   CIFRAS PARA LA TOMA DE DECISIONES
+</code></pre>
+<p><strong>Qué necesita tener listo</strong> (salida de la Guía 1): <code>households</code>, <code>members</code>,
+<code>acquisitions</code>, <code>unit_factors</code>, <code>crosswalk</code>, <code>composition</code>, <code>enrichment</code>, <code>vehicles</code>,
+<code>scenarios</code>, <code>food_groups</code> y el registro de nutrientes. En esta guía trabajamos con el
+ejemplo inventado <code>hces_example</code>, que tiene exactamente esas tablas.</p>
+<hr />
+<h2 id="1-las-preguntas-de-un-decisor-y-que-funcion-las-responde">1. Las preguntas de un decisor (y qué función las responde)</h2>
+<p>Antes de correr nada, tenga claras las preguntas. Todo lo demás es mecánica:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pregunta de política</th>
+<th>Función(es)</th>
+<th>Columna clave</th>
+<th>Cómo se dice en un informe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>¿Qué tan grande es el déficit de micronutrientes <strong>hoy</strong>?</td>
+<td><code>inadequacy()</code> sobre el escenario <code>baseline</code></td>
+<td><code>p_inadequate</code></td>
+<td>"El 41 % de los hogares tiene una ingesta aparente de folato por debajo del EAR"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>¿Qué escenario <strong>cierra más la brecha</strong>?</td>
+<td><code>apply_scenario()</code> + <code>estimate_difference()</code></td>
+<td><code>estimate</code> (diferencia apareada)</td>
+<td>"Fortificar el arroz reduce la proporción en 9 puntos porcentuales frente a no hacer nada"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>¿<strong>Quién</strong> se beneficia más?</td>
+<td><code>estimate_households(by = ...)</code></td>
+<td><code>estimate</code> por dominio</td>
+<td>"La mejora es mayor en el quintil de gasto Q1"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>¿Hay <strong>riesgo de exceso</strong>?</td>
+<td><code>above_ul()</code> (+ escenario a cumplimiento 1)</td>
+<td><code>above_ul_added</code>, <code>above_ul_total</code></td>
+<td>"A cumplimiento completo, hasta el 3 % de los hogares podría superar el UL de ácido fólico"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>¿Qué <strong>vehículos</strong> cubren a más hogares?</td>
+<td><code>vehicle_coverage()</code> + <code>estimate_households()</code></td>
+<td><code>acquired</code></td>
+<td>"El 88 % de los hogares adquiere harina de trigo; el 61 %, azúcar"</td>
+</tr>
+<tr>
+<td>6</td>
+<td>¿A qué <strong>nivel</strong> fortificar?</td>
+<td><code>who2009_levels()</code> + los escenarios</td>
+<td>filas de nivel</td>
+<td>"La OMS 2009 recomienda 20–30 mg/kg de hierro para esta disponibilidad de harina"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>¿Qué <strong>grupo de alimentos</strong> aporta más?</td>
+<td><code>food_group_intake()</code> + <code>food_group_shares()</code></td>
+<td><code>share</code></td>
+<td>"Los cereales aportan el 46 % del hierro aparente"</td>
+</tr>
+<tr>
+<td>8</td>
+<td>¿Son <strong>publicables</strong> estas cifras?</td>
+<td><code>flag_presentation()</code>, <code>flag_precision()</code>, <code>readiness_verdict()</code></td>
+<td><code>presentation</code>, <code>low_precision</code></td>
+<td>(control interno antes de publicar)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-puerta-de-entrada-estan-listos-mis-datos-para-el-informe">2. Puerta de entrada: ¿están listos mis datos para el informe?</h2>
+<p>Antes de analizar, el paquete ofrece un veredicto: qué secciones del informe se pueden
+publicar con la calidad actual de los datos, nacionalmente y por dominio. Necesita los
+diagnósticos de la Guía 1 (<code>linkage_ladder</code>) más una primera corrida de la ingesta base
+(pasos 1–6 de la sección 3):</p>
+<pre><code class="language-r">ladder &lt;- linkage_ladder(content, ex$households)
+
+inventory &lt;- readiness_inventory(
+  tables = list(
+    households = ex$households, members = ex$members,
+    acquisitions = ex$acquisitions, unit_factors = ex$unit_factors,
+    crosswalk = ex$crosswalk, composition = ex$composition,
+    enrichment = ex$enrichment, vehicles = ex$vehicles,
+    scenarios = ex$scenarios, food_groups = ex$food_groups
+  ),
+  domains = c(&quot;region&quot;, &quot;area&quot;, &quot;expenditure_group&quot;)
+)
+
+checks &lt;- readiness_checks(
+  intake, ladder,
+  nutrients = c(&quot;iron&quot;, &quot;zinc&quot;, &quot;folate&quot;, &quot;vitamin_a&quot;),
+  min_records_used = 0.8, min_coverage = 0.8, min_linked_share = 0.9,
+  households = ex$households,
+  domains = c(&quot;region&quot;, &quot;area&quot;, &quot;expenditure_group&quot;),
+  min_n = 30, max_small_cells = 0.2
+)
+
+verdict &lt;- readiness_verdict(inventory, checks,
+                             domains = c(&quot;region&quot;, &quot;area&quot;, &quot;expenditure_group&quot;))
+verdict
+</code></pre>
+<ul>
+<li><code>readiness_inventory()</code>: qué variables y tablas están presentes.</li>
+<li><code>readiness_checks()</code>: qué umbrales se cumplen (cobertura de cruce, cobertura por
+  nutriente, tamaño mínimo por dominio). <strong>Los umbrales los elige usted</strong> y quedan
+  documentados.</li>
+<li><code>readiness_verdict()</code>: una fila por sección del informe y por dominio — qué se publica,
+  qué se publica con advertencia y qué se omite.</li>
+</ul>
+<p>Si un dominio no pasa, <strong>no publique su cifra</strong>: mejor un vacío honesto que un número
+engañoso.</p>
+<hr />
+<h2 id="3-la-cadena-paso-a-paso">3. La cadena paso a paso</h2>
+<p>Los bloques de código de esta sección son los oficiales del <code>README</code> y la viñeta del
+paquete: cópielos y ejecútelos en orden.</p>
+<h3 id="paso-1-registro-de-nutrientes">Paso 1 — Registro de nutrientes</h3>
+<pre><code class="language-r">library(hcesfort)
+ex &lt;- hces_example
+nutrients &lt;- nutrient_registry(ex$nutrients)
+</code></pre>
+<p>Declara <strong>qué</strong> se mide y en qué unidades; los nombres de columna llevan la unidad
+dentro (<code>iron_mg</code>, <code>folate_ug_dfe</code>).</p>
+<h3 id="paso-2-linea-de-base-sin-fortificar">Paso 2 — Línea de base sin fortificar</h3>
+<p>Para medir el efecto de una fortificación nueva hay que partir del mundo <strong>sin</strong> ella.
+Los alimentos que hoy ya vienen enriquecidos se corrigen con las reglas de
+<code>enrichment</code>:</p>
+<pre><code class="language-r">baseline &lt;- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+</code></pre>
+<p><code>apply_scenario()</code> exige que la ingesta esté construida sobre esta línea de base — es la
+garantía de que "antes y después" sean comparables.</p>
+<h3 id="paso-3-todo-a-gramos">Paso 3 — Todo a gramos</h3>
+<pre><code class="language-r">grams &lt;- convert_units(ex$acquisitions, ex$unit_factors, priority = &quot;food&quot;)
+table(grams$grams_status)
+</code></pre>
+<p><code>priority = "food"</code>: la conversión específica del alimento gana sobre la genérica (es
+una decisión suya, por eso el argumento es obligatorio).</p>
+<h3 id="paso-4-cruce-con-la-composicion">Paso 4 — Cruce con la composición</h3>
+<pre><code class="language-r">content &lt;- link_composition(grams, ex$crosswalk, baseline)
+table(content$composition_status)
+</code></pre>
+<h3 id="paso-5-equivalentes-de-adulto-afe">Paso 5 — Equivalentes de adulto (AFE)</h3>
+<p>La comida del hogar se reparte según necesidades energéticas. La persona de referencia:
+mujer de 25 años, 55 kg, actividad física 1.76 (~2 291 kcal/día, ecuaciones
+FAO/WHO/UNU 2004):</p>
+<pre><code class="language-r">afe &lt;- adult_equivalents(
+  ex$members,
+  reference_kcal = reference_energy(&quot;female&quot;, 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0
+)
+</code></pre>
+<p><code>infant_food_share</code>, <code>pregnancy_kcal</code> y <code>lactation_kcal</code> son <strong>decisiones explícitas</strong>
+(el paquete no las esconde): si su encuesta tiene bebés o embarazadas, calíbrelas con
+guía experta — <code>?adult_equivalents</code> y la tabla <code>ref_energy_additions</code> ayudan.</p>
+<h3 id="paso-6-ingesta-aparente-por-hogar">Paso 6 — Ingesta aparente por hogar</h3>
+<pre><code class="language-r">intake &lt;- apparent_intake(content, afe, ex$households)
+table(intake$intake_status)
+</code></pre>
+<p>Una fila <strong>por hogar</strong>; <code>intake_status == "estimated"</code> = cálculo completo. Complementos
+útiles para el análisis:</p>
+<pre><code class="language-r">intake &lt;- flag_energy_plausibility(intake, &quot;energy_kcal&quot;, lower = 1500, upper = 5000)
+nutrient_density(intake, &quot;energy_kcal&quot;, per = 1000)  # nutrientes por 1 000 kcal
+</code></pre>
+<p>(Los límites de plausibilidad energética los fija el analista con criterio experto y
+documentado; no hay valores por defecto.)</p>
+<h3 id="paso-7-uso-de-vehiculos">Paso 7 — Uso de vehículos</h3>
+<pre><code class="language-r">use &lt;- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = &quot;use&quot;)
+table(use$vehicle, use$acquired, useNA = &quot;ifany&quot;)
+</code></pre>
+<p>Distinción clave para decidir: el vehículo <strong>en cualquier forma</strong> (todo el pan) frente al
+vehículo <strong>fortificable</strong> (solo la harina industrial dentro del pan, la que realmente se
+podría fortificar). La columna <code>fortifiable</code> de la encuesta marca los registros que no
+pudieron venir fortificados (autoconsumo, procesamiento artesanal).</p>
+<h3 id="paso-8-los-escenarios-que-pasaria-si">Paso 8 — Los escenarios "¿qué pasaría si…?"</h3>
+<pre><code class="language-r">scenarios &lt;- apply_scenario(intake, use, ex$scenarios,
+                            compliance_model = &quot;average_content&quot;)
+unique(scenarios$scenario)
+tapply(scenarios$iron_mg, scenarios$scenario, mean, na.rm = TRUE)
+</code></pre>
+<p><strong>El modelo de cumplimiento importa para la decisión:</strong></p>
+<ul>
+<li><code>"average_content"</code>: cada gramo lleva <em>cumplimiento × nivel</em> (si se cumple el 80 %,
+  todo el mundo recibe un 80 % del beneficio).</li>
+<li><code>"all_or_nothing"</code>: un porcentaje de lotes lleva el nivel completo y el resto nada
+  (modela controles de calidad irregulares). Genera una tabla de "estados"
+  (<code>2^k</code> combinaciones para <code>k</code> vehículos con cumplimiento parcial — use <code>max_states</code>
+  para limitarla).</li>
+</ul>
+<p>Regla práctica: presente el resultado principal al cumplimiento declarado, <strong>y siempre</strong>
+la cota de seguridad a cumplimiento 1 para las cifras de exceso (sección 5).</p>
+<h3 id="paso-9-riesgo-quedar-corto-y-pasarse">Paso 9 — Riesgo: quedar corto y pasarse</h3>
+<p><strong>a) Por debajo del requerimiento</strong> (<code>inadequacy()</code>):</p>
+<pre><code class="language-r">iron &lt;- ref_iron_requirements
+iron &lt;- iron[iron$group == &quot;females_menstruating_adult&quot;, ]
+risk &lt;- inadequacy(
+  scenarios, ref_requirements, distribution = list(iron = iron),
+  bioavailability = list(iron = 0.10), min_coverage = 0.8,
+  min_records_used = 0.8
+)
+</code></pre>
+<ul>
+<li>Para la mayoría de nutrientes: método del <strong>punto de corte EAR</strong>.</li>
+<li>Para el <strong>hierro</strong>: método de <strong>probabilidad</strong> (sus requerimientos no son simétricos),
+  con distribución de requerimientos (<code>ref_iron_requirements</code>, elija el grupo) y
+  <strong>biodisponibilidad</strong> declarada (0.10 = dieta a base de cereales; puede pasar varios
+  valores, por ejemplo <code>c(0.10, 0.18)</code>, y el resultado trae cada uno).</li>
+<li><strong>Puertas de calidad</strong>: <code>min_coverage</code> y <code>min_records_used</code> — si menos del 80 % de los
+  gramos tiene valor nutricional conocido (o de los registros se usó), el paquete se
+  niega a dar número para ese nutriente. Los umbrales los elige usted.</li>
+<li>La columna para estimar es <code>p_inadequate</code> (probabilidad, entre 0 y 1).</li>
+</ul>
+<p><strong>b) Por encima del nivel seguro</strong> (<code>above_ul()</code>):</p>
+<pre><code class="language-r">ul &lt;- above_ul(scenarios, ref_requirements, min_coverage = 0.8,
+               min_records_used = 0.8)
+table(ul$nutrient, ul$ul_scope)
+</code></pre>
+<ul>
+<li>Los UL se aplican a veces al total y a veces a <strong>una forma</strong> (el UL del folato es del
+  ácido fólico fortificado, no del folato natural; el de la vitamina A es del retinol
+  preformado) — la columna <code>ul_scope</code> lo dice.</li>
+<li>Los UL son de <strong>adultos</strong>: los niños quedan fuera (y son los más expuestos al exceso
+  de cereales fortificados). El diario lo advierte — repítalo en el informe.</li>
+<li>Columnas: <code>above_ul_added</code> (solo la parte agregada por la fortificación) y
+  <code>above_ul_total</code> (total), como expectativas entre 0 y 1.</li>
+</ul>
+<h3 id="paso-10-estimar-para-el-pais-diseno-muestral-complejo">Paso 10 — Estimar para el país (diseño muestral complejo)</h3>
+<pre><code class="language-r">design &lt;- as_hces_design(ex$households, lonely_psu = &quot;adjust&quot;)
+</code></pre>
+<p><strong>Regla de oro:</strong> los subgrupos se estiman como <strong>dominios del diseño completo</strong> — nunca
+filtre filas del diseño para estimar "solo el norte"; pida <code>by = "region"</code> o
+<code>domain = ...</code>. Filtrar rompe la varianza y las cifras dejan de ser válidas.</p>
+<pre><code class="language-r"># Proporción de hogares bajo el EAR de folato, por grupo de gasto y escenario
+folate &lt;- risk[risk$nutrient == &quot;folate&quot;, ]
+by_group &lt;- estimate_households(
+  design, folate, &quot;p_inadequate&quot;, by = &quot;expenditure_group&quot;,
+  ci_method = &quot;korn_graubard&quot;
+)
+by_group &lt;- flag_presentation(by_group)
+head(by_group[c(&quot;scenario&quot;, &quot;expenditure_group&quot;, &quot;estimate&quot;, &quot;ci_low&quot;,
+                &quot;ci_high&quot;, &quot;n&quot;, &quot;presentation&quot;)], 5)
+</code></pre>
+<ul>
+<li><code>statistic</code>: <code>"proportion"</code> (default, para <code>p_inadequate</code> o <code>above_ul_*</code>), <code>"mean"</code>
+  (ingesta media) o <code>"median"</code>.</li>
+<li><code>ci_method = "korn_graubard"</code>: el intervalo que evalúan los estándares de presentación
+  NCHS para proporciones.</li>
+<li><code>flag_presentation()</code> marca las celdas que <strong>no deben publicarse</strong> (muy pocos hogares,
+  intervalos enormes). Revise <code>presentation</code> antes de copiar cifras.</li>
+</ul>
+<p><strong>Comparar escenarios entre sí</strong> (misma muestra ⇒ comparación <strong>apareada</strong>):</p>
+<pre><code class="language-r">estimate_difference(design, folate, &quot;p_inadequate&quot;, reference = &quot;baseline&quot;)
+</code></pre>
+<p>Y para responder preguntas de cobertura o composición:</p>
+<pre><code class="language-r">estimate_households(design, use, &quot;acquired&quot;, by = &quot;vehicle&quot;)      # ¿qué vehículos cubren?
+group_intake &lt;- food_group_intake(content, ex$food_groups, afe, ex$households)
+food_group_shares(design, group_intake)                           # qué aporta cada grupo
+</code></pre>
+<p><strong>¿Qué nivel recomendar?</strong> La tabla OMS 2009 de niveles para harina, según la
+disponibilidad per cápita:</p>
+<pre><code class="language-r">who2009_levels(availability_g_d = 250, extraction = &quot;low&quot;)
+</code></pre>
+<hr />
+<h2 id="4-redactar-los-resultados-para-quien-decide">4. Redactar los resultados para quien decide</h2>
+<p>Una cifra bien calculada puede comunicarse mal. Reglas del paquete y del método:</p>
+<p><strong>Sí se puede decir:</strong></p>
+<blockquote>
+<p>"Fortificar la harina de trigo al nivel OMS reduciría la proporción de hogares con
+ingesta aparente de hierro por debajo del EAR de 38 % a 29 % (IC 95 %: …), con una
+mejora mayor en el quintil de gasto Q1."</p>
+</blockquote>
+<p><strong>No se puede decir:</strong></p>
+<blockquote>
+<p>~~"La fortificación eliminaría la anemia por deficiencia de hierro en el 29 % de la
+población."~~ — tres errores: esto mide hogares, no personas; ingesta aparente, no
+estatus clínico (la anemia tiene otras causas); y es un escenario, no un hecho.</p>
+</blockquote>
+<p>Los cuatro límites que <strong>siempre</strong> van en la nota metodológica (están también en el
+diario del resultado, <code>cause = "apparent_intake_not_usual_intake"</code>):</p>
+<ol>
+<li>Las cifras describen <strong>hogares, no personas</strong> (la comida se reparte en proporción a
+   las necesidades energéticas: un supuesto).</li>
+<li>La variación de compras y existencias empuja las proporciones de riesgo <strong>hacia el
+   50 %</strong> y las de exceso <strong>hacia arriba</strong>.</li>
+<li>Los UL son de <strong>adultos</strong>; los niños no quedan evaluados.</li>
+<li>Con cumplimiento parcial, el exceso queda <strong>subestimado</strong> — presente siempre la cota
+   a cumplimiento 1.</li>
+</ol>
+<p>Y el respaldo de cada cifra:</p>
+<pre><code class="language-r">audit_log(risk)      # exclusiones, marcas y supuestos, evento por evento
+audit_summary(risk)  # resumen por paso
+</code></pre>
+<hr />
+<h2 id="5-el-informe-plantillas-listas">5. El informe: plantillas listas</h2>
+<p>El paquete incluye plantillas de informe <strong>en español e inglés</strong> (Quarto), organizadas
+por preguntas de decisión:</p>
+<pre><code class="language-r">use_report_template(&quot;informe_pais&quot;, lang = &quot;es&quot;)
+</code></pre>
+<p>Copia dos informes que comparten sus insumos (<code>_inputs.R</code>):</p>
+<ul>
+<li><strong><code>readiness.qmd</code></strong> — informe de preparación de datos: qué tan listos están los datos,
+  nacional y por dominio.</li>
+<li><strong><code>results.qmd</code></strong> — informe de resultados: <strong>solo renderiza las secciones que el
+  veredicto de preparación habilita</strong> (una sección sin calidad de datos suficiente no se
+  publica — decisión automática y honesta).</li>
+</ul>
+<p>Las decisiones de <code>_inputs.R</code> que afectan a la población son:</p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Valores</th>
+<th>Qué decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>energy_action</code></td>
+<td><code>"keep"</code> / <code>"exclude"</code></td>
+<td>qué hacer con hogares de energía implausible (excluirlos de resultados, contados en el diario)</td>
+</tr>
+<tr>
+<td><code>vehicles</code></td>
+<td>vector de vehículos</td>
+<td>qué vehículos entran al informe</td>
+</tr>
+<tr>
+<td><code>fortifiable_choice</code></td>
+<td><code>"use"</code> / <code>"ignore"</code></td>
+<td>si se respeta la columna <code>fortifiable</code></td>
+</tr>
+<tr>
+<td><code>compliance_model</code></td>
+<td><code>"average_content"</code> / <code>"all_or_nothing"</code></td>
+<td>el modelo de cumplimiento</td>
+</tr>
+<tr>
+<td><code>max_states</code></td>
+<td>número o <code>NULL</code></td>
+<td>tope de estados del modelo todo-o-nada</td>
+</tr>
+</tbody>
+</table>
+<p>Cada gráfico y tabla del informe tiene un identificador en el registro de exhibits
+(<code>exhibits.csv</code>), para que los comentarios de expertos citen figuras exactas.</p>
+<hr />
+<h2 id="6-la-receta-completa-copiable">6. La receta completa copiable</h2>
+<p>Todo lo esencial en un bloque (es el ejemplo del README):</p>
+<pre><code class="language-r">library(hcesfort)
+ex &lt;- hces_example
+nutrients &lt;- nutrient_registry(ex$nutrients)
+baseline &lt;- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+grams &lt;- convert_units(ex$acquisitions, ex$unit_factors, priority = &quot;food&quot;)
+content &lt;- link_composition(grams, ex$crosswalk, baseline)
+afe &lt;- adult_equivalents(ex$members,
+  reference_kcal = reference_energy(&quot;female&quot;, 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+intake &lt;- apparent_intake(content, afe, ex$households)
+use &lt;- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = &quot;use&quot;)
+scenarios &lt;- apply_scenario(intake, use, ex$scenarios,
+                            compliance_model = &quot;average_content&quot;)
+folate &lt;- ref_requirements[ref_requirements$nutrient == &quot;folate&quot;, ]
+risk &lt;- inadequacy(scenarios, folate, min_coverage = 0.8,
+                   min_records_used = 0.8)
+design &lt;- as_hces_design(ex$households, lonely_psu = &quot;adjust&quot;)
+estimate_households(design, risk, &quot;p_inadequate&quot;,
+                    ci_method = &quot;korn_graubard&quot;)
+audit_log(risk)  # cada exclusión, marca y supuesto de la cadena
+</code></pre>
+<hr />
+<h2 id="7-errores-comunes-de-la-pantalla-2">7. Errores comunes de la Pantalla 2</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa típica</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apply_scenario()</code> rechaza la ingesta</td>
+<td>la ingesta no se construyó sobre <code>unfortified_baseline()</code></td>
+<td>use el <code>baseline</code> en <code>link_composition()</code> (receta de arriba)</td>
+</tr>
+<tr>
+<td><code>NA</code> en todas las filas de un nutriente</td>
+<td>puertas <code>min_coverage</code> / <code>min_records_used</code> no cumplidas</td>
+<td>revise <code>missing_values()</code> de la Guía 1; no baje el umbral solo para "que salga un número"</td>
+</tr>
+<tr>
+<td>Cifras distintas al filtrar la muestra</td>
+<td>subgrupos estimados por filtrado en vez de dominios</td>
+<td>use <code>by</code> / <code>domain</code> en <code>estimate_households()</code></td>
+</tr>
+<tr>
+<td>"Todos los hogares alrededor del 50 %"</td>
+<td>varianza de compras + puertas de cobertura</td>
+<td>es el comportamiento esperado del método; ver límites, sección 4</td>
+</tr>
+<tr>
+<td>El exceso da 0 en todos lados</td>
+<td>cumplimiento parcial + UL de formas</td>
+<td>revise <code>ul_scope</code>; calcule la cota a cumplimiento 1</td>
+</tr>
+<tr>
+<td>Error con <code>all_or_nothing</code></td>
+<td>demasiados estados (<code>2^k</code>)</td>
+<td>use <code>max_states</code></td>
+</tr>
+<tr>
+<td>Un <code>dplyr</code> perdió el diario</td>
+<td>verbos que rompen atributos</td>
+<td><code>restore_audit(tabla, original)</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-lista-de-verificacion-antes-de-publicar-una-cifra">8. Lista de verificación antes de publicar una cifra</h2>
+<ul>
+<li><input type="checkbox" disabled> La cifra viene de <code>estimate_households()</code> (o <code>estimate_difference()</code>) sobre el
+      diseño completo, con dominios — no de un filtrado manual.</li>
+<li><input type="checkbox" disabled> El intervalo usa <code>ci_method = "korn_graubard"</code> para proporciones.</li>
+<li><input type="checkbox" disabled> <code>flag_presentation()</code> revisado: la celda no está marcada <code>suppress</code>.</li>
+<li><input type="checkbox" disabled> <code>flag_precision()</code> revisado si aplica (<code>low_precision</code>).</li>
+<li><input type="checkbox" disabled> Los umbrales de cobertura (<code>min_coverage</code>, <code>min_records_used</code>) son los mismos en
+      todos los escenarios comparados.</li>
+<li><input type="checkbox" disabled> Las comparaciones entre escenarios usan <code>estimate_difference()</code> (apareadas).</li>
+<li><input type="checkbox" disabled> Las cifras de exceso incluyen la cota a cumplimiento 1.</li>
+<li><input type="checkbox" disabled> La nota metodológica contiene los cuatro límites (sección 4).</li>
+<li><input type="checkbox" disabled> El <code>audit_log()</code> del resultado está adjunto y revisado.</li>
+<li><input type="checkbox" disabled> La frase describe <strong>hogares</strong> y <strong>ingesta aparente</strong>, sin diagnósticos clínicos.</li>
+</ul>
+<p>✅ ¿Todo en verde? La cifra está lista para el decisor.</p>
+<hr />
+<h2 id="para-seguir">Para seguir</h2>
+<ul>
+<li><a href="guia-1-preprocesamiento.md"><code>guia-1-preprocesamiento.md</code></a> — la Pantalla 1, por si
+  necesita revisar el adaptador.</li>
+<li><a href="tutorial-principiantes.md"><code>tutorial-principiantes.md</code></a> — introducción suave al
+  paquete con glosario.</li>
+<li><code>vignettes/getting-started.Rmd</code> — la viñeta oficial (inglés), con el gráfico
+  <code>ggplot2</code> del ejemplo.</li>
+<li><code>?inadequacy</code>, <code>?above_ul</code>, <code>?estimate_households</code> — detalles y fuentes de cada
+  método.</li>
+<li><code>docs/specification.md</code> — la especificación completa del paquete.</li>
+</ul>
+<p><em>Esta es la Pantalla 2 (análisis). Con la Guía 1 (preprocesamiento) completa el camino
+desde una encuesta de gastos y consumo típica hasta cifras accionables — con cada
+decisión documentada en el diario.</em></p>
+<p class="footer-note">Documentos de aprendizaje para el paquete experimental <code>hcesfort</code> (versión 0.0.0.9000). Los códigos provienen de <code>README.md</code>, la viñeta <code>getting-started</code>, los contratos <code>hces_schema()</code> y el ejemplo <code>hces_example</code> del repositorio.</p>
+</main>
+</body>
+</html>

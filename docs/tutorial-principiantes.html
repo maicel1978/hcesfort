@@ -84,6 +84,7 @@
   hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
   strong { color: #10243e; }
   a { color: var(--accent); }
+  input[type=checkbox] { margin-right: .4em; }
   .footer-note {
     margin-top: 3.5rem;
     padding-top: 1rem;
@@ -661,10 +662,19 @@ resultado — búsquela antes de citar cualquier número.</p>
 (ingesta) → <code>vehicle_coverage</code> (vehículos) → <code>apply_scenario</code> (escenarios) →
 <code>inadequacy</code>/<code>above_ul</code> (riesgo) → <code>as_hces_design</code> + <code>estimate_households</code> (cifras
 finales) → <code>audit_log</code> (el diario).</p>
-<p class="footer-note">Tutorial de aprendizaje para el paquete experimental <code>hcesfort</code>
-(versión 0.0.0.9000). Fuente de los códigos: <code>README.md</code> y
-<code>vignettes/getting-started.Rmd</code> del repositorio. Este documento no forma parte
-aún de las viñetas oficiales del paquete.</p>
+<hr />
+<h2 id="guias-relacionadas-el-flujo-en-dos-pantallas">Guías relacionadas: el flujo en dos pantallas</h2>
+<p>Este tutorial es la introducción suave. El camino completo — desde una encuesta real
+hasta cifras para la toma de decisiones — se organiza en <strong>dos pantallas (etapas)</strong>, con
+una guía cada una:</p>
+<ol>
+<li><strong>Pantalla 1 · Preprocesamiento</strong> — <a href="guia-1-preprocesamiento.md"><code>docs/guia-1-preprocesamiento.md</code></a>:
+   cómo transformar los archivos crudos de una encuesta de gastos y consumo en las
+   tablas estándar del paquete (escribir el adaptador, validar, diagnosticar).</li>
+<li><strong>Pantalla 2 · Análisis</strong> — <a href="guia-2-analisis.md"><code>docs/guia-2-analisis.md</code></a>: la cadena
+   de análisis, la estimación por grupos y la redacción de resultados para quien decide.</li>
+</ol>
+<p class="footer-note">Documentos de aprendizaje para el paquete experimental <code>hcesfort</code> (versión 0.0.0.9000). Los códigos provienen de <code>README.md</code>, la viñeta <code>getting-started</code>, los contratos <code>hces_schema()</code> y el ejemplo <code>hces_example</code> del repositorio.</p>
 </main>
 </body>
 </html>

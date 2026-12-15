@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía 1 · Preprocesamiento — hcesfort</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --accent: #0b6e4f;
+    --accent-soft: #e6f2ec;
+    --warn-bg: #fff6e5;
+    --warn-border: #e0a800;
+    --code-bg: #f5f7f9;
+    --border: #d9e2ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.65;
+    background: #fdfdfc;
+  }
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: .5rem;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin-top: 2.6rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .3rem;
+    color: var(--accent);
+  }
+  h3 { font-size: 1.15rem; margin-top: 2rem; }
+  blockquote {
+    margin: 1.25rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--warn-bg);
+    border-left: 5px solid var(--warn-border);
+    border-radius: 6px;
+  }
+  blockquote p { margin: .4rem 0; }
+  code {
+    font-family: "SF Mono", "Fira Code", "Fira Mono", Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: var(--code-bg);
+    padding: .12em .35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    line-height: 1.5;
+  }
+  pre code { background: none; border: none; padding: 0; font-size: .85rem; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1.25rem 0;
+    font-size: .93rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: .55rem .75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--accent-soft); }
+  tr:nth-child(even) td { background: #f8fafb; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+  strong { color: #10243e; }
+  a { color: var(--accent); }
+  input[type=checkbox] { margin-right: .4em; }
+  .footer-note {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .88rem;
+    color: #52606d;
+  }
+  @media (max-width: 600px) {
+    main { padding: 1.25rem .85rem 3rem; }
+    h1 { font-size: 1.55rem; }
+    table { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+<h1 id="guia-1-preprocesamiento-de-la-encuesta-de-gastos-y-consumo-a-las-tablas-estandar">Guía 1 · Preprocesamiento — de la encuesta de gastos y consumo a las tablas estándar</h1>
+<p><em>Primera pantalla del flujo de trabajo con <code>hcesfort</code>. Aquí se transforma una encuesta
+real, desordenada y con datos faltantes, en las tablas limpias que el paquete exige.</em></p>
+<blockquote>
+<p><strong>Aviso.</strong> <code>hcesfort</code> es <strong>experimental e incompleto</strong> (versión <code>0.0.0.9000</code>). No
+incluye todavía ningún adaptador para una encuesta real: cada país debe escribir el
+suyo. Esta guía enseña <strong>cómo se escribe ese adaptador</strong> usando los contratos oficiales
+del paquete (<code>hces_schema()</code>), sus validadores y el ejemplo inventado <code>hces_example</code>,
+que está construido exactamente como si fuera un adaptador de una encuesta real.</p>
+</blockquote>
+<hr />
+<h2 id="el-mapa-dos-pantallas">El mapa: dos pantallas</h2>
+<p>El trabajo con <code>hcesfort</code> se organiza en <strong>dos pantallas</strong> (dos etapas, dos documentos):</p>
+<pre><code>   ENCUESTA REAL (archivos crudos, desordenados)
+        │
+        ▼
+┌─────────────────────────────────────────────┐
+│  PANTALLA 1 · PREPROCESAMIENTO  (esta guía) │
+│  Escribir el adaptador:                     │
+│   - tablas households/members/acquisitions  │
+│   - tablas auxiliares (unidades, cruces,    │
+│     composición, vehículos, escenarios…)    │
+│   - validar todo (validate_*)               │
+│   - diagnosticar (linkage_ladder,           │
+│     unmatched_foods, missing_values…)       │
+└─────────────────────────────────────────────┘
+        │  tablas estándar validadas + diario (audit log)
+        ▼
+┌─────────────────────────────────────────────┐
+│  PANTALLA 2 · ANÁLISIS  (Guía 2)            │
+│  La cadena: ingesta aparente, escenarios    │
+│  de fortificación, riesgo, estimación       │
+│  nacional y por grupos, informe final       │
+└─────────────────────────────────────────────┘
+        │
+        ▼
+   CIFRAS PARA LA TOMA DE DECISIONES
+</code></pre>
+<p><strong>Esta guía es la Pantalla 1.</strong> Al terminarla tendrá:</p>
+<ol>
+<li>Las <strong>3 tablas de la encuesta</strong> (<code>households</code>, <code>members</code>, <code>acquisitions</code>).</li>
+<li>Las <strong>tablas auxiliares</strong> que usted aporta (<code>unit_factors</code>, <code>crosswalk</code>,
+   <code>composition</code>, <code>enrichment</code>, <code>vehicles</code>, <code>scenarios</code>, <code>food_groups</code>).</li>
+<li>El <strong>registro de nutrientes</strong> (<code>nutrient_registry</code>).</li>
+<li>Un <strong>diagnóstico honesto</strong>: cuánto de sus datos se pudo usar y qué falta.</li>
+<li>Un <strong>diario de auditoría</strong> que registra cada decisión del adaptador.</li>
+</ol>
+<blockquote>
+<p><strong>Por qué importa tanto esta pantalla.</strong> En proyectos reales, ~80 % del trabajo está
+aquí. Un análisis brillante sobre un cruce mal hecho da cifras falsas. El paquete está
+diseñado para que cada cruce quede validado y contado.</p>
+</blockquote>
+<hr />
+<h2 id="1-que-trae-una-encuesta-tipica-y-que-necesita-el-paquete">1. ¿Qué trae una encuesta típica… y qué necesita el paquete?</h2>
+<p>Una encuesta de gastos y consumo (ENIGH, ENAHO, EPH…) llega como varios archivos:</p>
+<table>
+<thead>
+<tr>
+<th>Archivo típico</th>
+<th>Qué contiene</th>
+<th>Problemas habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hogares</strong></td>
+<td>Identificador, peso muestral, estrato, conglomerado (PSU), región, área</td>
+<td>Pesos con ceros o faltantes; estratos mal nombrados</td>
+</tr>
+<tr>
+<td><strong>Nómina de miembros</strong></td>
+<td>Quién vive en la casa: edad, sexo, parentesco, embarazo/lactancia</td>
+<td>Edades como texto ("34 años"); sexos con códigos ("1", "M")</td>
+</tr>
+<tr>
+<td><strong>Diario de alimentos</strong></td>
+<td>Compras de la semana: alimento, cantidad, unidad, precio</td>
+<td>Unidades mezcladas: libras, latas, "manojos", "bolsas", tazas</td>
+</tr>
+<tr>
+<td><strong>Recuerdo (30 días)</strong></td>
+<td>Compras menos frecuentes del último mes</td>
+<td>Duplicados con el diario; periodos distintos</td>
+</tr>
+<tr>
+<td><strong>Autoconsumo / regalos</strong></td>
+<td>Cosechas, trueques, donaciones</td>
+<td>Secciones que se solapan con el diario</td>
+</tr>
+<tr>
+<td><strong>Gasto</strong></td>
+<td>Monto pagado por cada registro</td>
+<td>Moneda local; gasto cero en trueques</td>
+</tr>
+</tbody>
+</table>
+<p><code>hcesfort</code> <strong>no lee esos archivos</strong>. Su trabajo (el <em>adaptador</em>) es traducirlos a un
+formato fijo: las <strong>tablas estándar</strong>. La regla de oro es:</p>
+<blockquote>
+<p><strong>Cada decisión del adaptador se documenta y se anota en el diario de auditoría.</strong>
+Si una regla deja registros fuera (<code>include = FALSE</code>, por ejemplo), el porqué queda
+escrito — nunca se borran filas en silencio.</p>
+</blockquote>
+<hr />
+<h2 id="2-los-contratos-hces_schema-es-su-hoja-de-especificacion">2. Los contratos: <code>hces_schema()</code> es su hoja de especificación</h2>
+<p>Cada tabla estándar tiene un <strong>contrato de datos</strong>: qué columnas lleva, cuáles son
+obligatorias, cuáles aceptan faltantes y qué valores son válidos. Véalo en R:</p>
+<pre><code class="language-r">library(hcesfort)
+hces_schema(&quot;households&quot;)
+hces_schema(&quot;acquisitions&quot;)
+hces_schema(&quot;crosswalk&quot;)
+</code></pre>
+<p>Tipos de dato que exige el paquete: <code>id</code> (texto o entero — <strong>un factor de R se
+rechaza</strong>), <code>number</code> (numérico finito), <code>flag</code> (lógico <code>TRUE</code>/<code>FALSE</code>), <code>text</code>
+(carácter). <strong>Las columnas extra que no están en el esquema se conservan tal cual</strong> —
+así puede agregar dominios (<code>region</code>, <code>area</code>, <code>expenditure_group</code>) sin pedir permiso.</p>
+<h3 id="21-las-3-tablas-de-la-encuesta">2.1 Las 3 tablas de la encuesta</h3>
+<p><strong><code>households</code></strong> — una fila por hogar. <em>Clave: <code>household_id</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>¿Obligatoria?</th>
+<th>Qué es</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>household_id</code></td>
+<td>sí</td>
+<td>identificador del hogar</td>
+<td>mismo tipo (texto o número) en las 3 tablas</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>sí</td>
+<td>peso muestral (expansión)</td>
+<td>&gt; 0</td>
+</tr>
+<tr>
+<td><code>stratum</code></td>
+<td>sí</td>
+<td>estrato de diseño</td>
+<td>sin estratos: una constante</td>
+</tr>
+<tr>
+<td><code>psu</code></td>
+<td>sí</td>
+<td>conglomerado (PSU)</td>
+<td>sin conglomerados: use <code>household_id</code></td>
+</tr>
+<tr>
+<td><code>food_module_response</code></td>
+<td>no</td>
+<td><code>FALSE</code> si el hogar no respondió el módulo de alimentos</td>
+<td></td>
+</tr>
+<tr>
+<td><em>(dominios)</em></td>
+<td>—</td>
+<td><code>region</code>, <code>area</code>, <code>expenditure_group</code>…</td>
+<td>columnas extra: se conservan y sirven para estimar por grupos</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>members</code></strong> — una fila por persona. <em>Clave: <code>household_id</code> + <code>member_id</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>¿Obligatoria?</th>
+<th>Qué es</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>household_id</code>, <code>member_id</code></td>
+<td>sí</td>
+<td>identificadores</td>
+<td><code>member_id</code> único dentro del hogar (basta un número de fila)</td>
+</tr>
+<tr>
+<td><code>age_years</code></td>
+<td>sí</td>
+<td>edad en años</td>
+<td>puede ser <code>NA</code> (se cuenta en el diario)</td>
+</tr>
+<tr>
+<td><code>sex</code></td>
+<td>sí</td>
+<td><code>"female"</code> / <code>"male"</code></td>
+<td>puede ser <code>NA</code></td>
+</tr>
+<tr>
+<td><code>age_months</code></td>
+<td>no</td>
+<td>edad en meses totales</td>
+<td>útil para bebés</td>
+</tr>
+<tr>
+<td><code>pregnant</code>, <code>lactating</code></td>
+<td>no</td>
+<td>embarazo / lactancia</td>
+<td></td>
+</tr>
+<tr>
+<td><code>meals_home_share</code></td>
+<td>no</td>
+<td>proporción de comidas hechas en casa</td>
+<td></td>
+</tr>
+<tr>
+<td><code>weight_kg</code></td>
+<td>no</td>
+<td>peso corporal en kg</td>
+<td>mejora el cálculo de energía de adultos</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>acquisitions</code></strong> — una fila por alimento adquirido. <em>Clave: <code>record_id</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>¿Obligatoria?</th>
+<th>Qué es</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record_id</code></td>
+<td>sí</td>
+<td>identificador del registro</td>
+<td>basta un número de fila</td>
+</tr>
+<tr>
+<td><code>household_id</code></td>
+<td>sí</td>
+<td>hogar que lo adquirió</td>
+<td>debe existir en <code>households</code></td>
+</tr>
+<tr>
+<td><code>food_code</code></td>
+<td>sí</td>
+<td>código de alimento de la encuesta</td>
+<td>el de SU encuesta, no uno estándar</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>sí (puede ser <code>NA</code>)</td>
+<td>cantidad en la unidad reportada</td>
+<td>los faltantes se cuentan, no se inventan</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>sí (puede ser <code>NA</code>)</td>
+<td>unidad reportada (<code>"lb"</code>, <code>"l"</code>, <code>"can"</code>…)</td>
+<td>se cruza con <code>unit_factors</code></td>
+</tr>
+<tr>
+<td><code>section</code></td>
+<td>sí</td>
+<td>módulo o sección del cuestionario</td>
+<td><code>"diary"</code>, <code>"recall_30d"</code>, <code>"own_production"</code>…</td>
+</tr>
+<tr>
+<td><code>period_days</code></td>
+<td>sí</td>
+<td>días que cubre la cantidad reportada</td>
+<td><strong>el adaptador documenta su regla</strong> (7 para diario semanal, 30 para recuerdo mensual…)</td>
+</tr>
+<tr>
+<td><code>include</code></td>
+<td>sí</td>
+<td><code>FALSE</code> si la regla de combinación de secciones lo deja fuera</td>
+<td><strong>el adaptador documenta su regla</strong></td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td>no</td>
+<td><code>"purchase"</code>, <code>"own_production"</code>, <code>"gift"</code>…</td>
+<td></td>
+</tr>
+<tr>
+<td><code>household_share</code></td>
+<td>no</td>
+<td>fracción destinada al consumo del hogar</td>
+<td>0 a 1</td>
+</tr>
+<tr>
+<td><code>fortifiable</code></td>
+<td>no</td>
+<td>¿el alimento pudo venir fortificado industrialmente?</td>
+<td><code>FALSE</code> para autoconsumo o procesamiento artesanal; solo se lee para alimentos que son vehículos</td>
+</tr>
+<tr>
+<td><code>expenditure_lcu</code></td>
+<td>no</td>
+<td>monto pagado, moneda local, por el periodo</td>
+<td>sirve para diagnósticos de cobertura por gasto</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-las-tablas-que-usted-aporta-no-son-encuesta">2.2 Las tablas que usted aporta (no son encuesta)</h3>
+<p><strong><code>unit_factors</code></strong> — la tabla de conversiones a gramos. <em>Clave: <code>unit</code> + <code>food_code</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unit</code></td>
+<td>la unidad como la escribe la encuesta</td>
+</tr>
+<tr>
+<td><code>food_code</code></td>
+<td>alimento específico, o <code>NA</code> = regla genérica para todos</td>
+</tr>
+<tr>
+<td><code>factor</code></td>
+<td>gramos (o mL, o piezas) que equivale <strong>una</strong> unidad</td>
+</tr>
+<tr>
+<td><code>factor_type</code></td>
+<td><code>"mass_g"</code>, <code>"volume_ml"</code> o <code>"count"</code></td>
+</tr>
+<tr>
+<td><code>density_g_ml</code></td>
+<td>densidad, necesaria para filas de volumen (1 L de leche ≠ 1 kg)</td>
+</tr>
+<tr>
+<td><code>piece_weight_g</code></td>
+<td>peso de una pieza, necesario para filas de conteo (1 huevo ≈ 50 g)</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>de dónde salió el factor</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>crosswalk</code></strong> — el puente: alimento de la encuesta → fila de la tabla de composición.
+<em>Clave: <code>food_code</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>food_code</code></td>
+<td>código de la encuesta</td>
+</tr>
+<tr>
+<td><code>composition_id</code></td>
+<td>fila de <code>composition</code>; <code>NA</code> = sin equivalente encontrado</td>
+</tr>
+<tr>
+<td><code>match_type</code></td>
+<td>tipo de equivalencia (<code>"exact"</code>, <code>"similar"</code>, <code>"proxy"</code>…); obligatorio si <code>validated</code> es <code>TRUE</code></td>
+</tr>
+<tr>
+<td><code>validated</code></td>
+<td><strong>solo las filas validadas entran al cálculo</strong></td>
+</tr>
+<tr>
+<td><code>edible_portion</code></td>
+<td>fracción comestible (0–1]: quita cáscara, hueso, espinas</td>
+</tr>
+<tr>
+<td><code>yield_factor</code></td>
+<td>opcional: gramos de alimento de composición por gramo comprado (mermas de cocción)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>composition</code></strong> — cuánto nutriente aporta cada alimento. <em>Clave: <code>composition_id</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>composition_id</code></td>
+<td>identificador del alimento de composición</td>
+</tr>
+<tr>
+<td><code>&lt;nutriente&gt;_&lt;unidad&gt;</code></td>
+<td>por cada nutriente del registro: contenido <strong>por 100 g comestibles</strong> (<code>iron_mg</code>, <code>folate_ug_dfe</code>…)</td>
+</tr>
+<tr>
+<td><code>basis</code></td>
+<td>siempre <code>"per_100g_edible"</code></td>
+</tr>
+<tr>
+<td><code>food_state</code></td>
+<td><code>"raw"</code>, <code>"cooked"</code>, <code>"as_consumed"</code> o <code>"unknown"</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>tabla de composición y edición (la nacional, si existe)</td>
+</tr>
+<tr>
+<td><code>fortified</code></td>
+<td><code>TRUE</code> si la fila describe un alimento ya enriquecido</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>composition_fills</code></strong> <em>(opcional)</em> — valores para llenar huecos, cada uno con su
+fuente ("prestado de alimento similar", "cero en vegetales sin procesar"). Nunca
+rellene un hueco sin anotar de dónde salió el valor.</p>
+<p><strong><code>enrichment</code></strong> — lo que la industria <strong>ya</strong> agrega hoy, para poder quitarlo.
+<em>Clave: <code>composition_id</code> + <code>nutrient</code>.</em> Dos reglas, elige una:
+- <strong>Regla de par</strong>: <code>enriched_ref_id</code> + <code>unenriched_ref_id</code> + <code>ingredient_fraction</code>
+  ("esta pasta se hace 100 % con la harina enriquecida C90").
+- <strong>Cantidad agregada</strong>: <code>added</code> ("este cereal aporta 10 mg de hierro por 100 g
+  añadidos").</p>
+<p><strong><code>vehicles</code></strong> — qué alimentos son vehículos de fortificación. <em>Clave: <code>food_code</code> +
+<code>vehicle</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>food_code</code></td>
+<td>el alimento de la encuesta (el pan, por ejemplo)</td>
+</tr>
+<tr>
+<td><code>vehicle</code></td>
+<td>el vehículo (la harina de trigo dentro del pan)</td>
+</tr>
+<tr>
+<td><code>vehicle_fraction</code></td>
+<td>fracción del alimento que es vehículo (el pan ≈ 0.6–0.7 harina)</td>
+</tr>
+<tr>
+<td><code>vehicle_group</code></td>
+<td>vehículos que comparten una sustancia (harina, pan y pasta: grupo "wheat_flour")</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>origen de la fracción (<code>"SOURCE PENDING"</code> se acepta y se cuenta)</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>scenarios</code></strong> — los "¿qué pasaría si…?". <em>Clave: <code>scenario</code> + <code>vehicle</code> + <code>nutrient</code>.</em></p>
+<table>
+<thead>
+<tr>
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scenario</code></td>
+<td>nombre del escenario (<code>"wheat_flour"</code>, <code>"plus_rice"</code>…)</td>
+</tr>
+<tr>
+<td><code>vehicle</code></td>
+<td>vehículo que se fortifica</td>
+</tr>
+<tr>
+<td><code>nutrient</code></td>
+<td>nutriente del registro</td>
+</tr>
+<tr>
+<td><code>level_mg_kg</code></td>
+<td>nivel agregado, mg por kg de vehículo</td>
+</tr>
+<tr>
+<td><code>level_basis</code></td>
+<td><code>"nutrient"</code> (el nivel es el nutriente) o <code>"compound"</code> (es el compuesto: sulfato ferroso, ácido fólico…)</td>
+</tr>
+<tr>
+<td><code>compound</code></td>
+<td>nombre del compuesto (opcional)</td>
+</tr>
+<tr>
+<td><code>form</code></td>
+<td>forma del nutriente, requerido si la unidad es un equivalente (DFE, RAE)</td>
+</tr>
+<tr>
+<td><code>nutrient_fraction</code></td>
+<td>masa de la forma por masa de compuesto (solo con <code>level_basis = "compound"</code>)</td>
+</tr>
+<tr>
+<td><code>compliance</code></td>
+<td>fracción realmente fortificada; si falta, se asume 1 <strong>y se anota en el diario</strong></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>norma o documento del nivel</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>food_groups</code></strong> — clasificación por grupos de alimentos. <em>Clave: <code>food_code</code>.</em></p>
+<hr />
+<h2 id="3-mini-ejemplo-una-encuesta-inventada-de-3-hogares">3. Mini-ejemplo: una encuesta inventada de 3 hogares</h2>
+<p>Antes de enfrentarse a 2 000 hogares, veamos el objetivo con una encuesta mínima. Estas
+tablas son las del sistema de pruebas del paquete (datos inventados, no reales) y
+<strong>pasan la validación oficial</strong>, así que usted puede copiarlas y ejecutarlas:</p>
+<pre><code class="language-r">library(hcesfort)
+
+# --- 3 tablas de la encuesta -------------------------------------------
+households &lt;- data.frame(
+  household_id = 1:3, weight = c(100, 200, 300), stratum = c(1L, 1L, 2L),
+  psu = 1:3, region = c(&quot;north&quot;, &quot;north&quot;, &quot;south&quot;)
+)
+members &lt;- data.frame(
+  household_id = c(1L, 1L, 2L, 2L), member_id = c(1L, 2L, 1L, 2L),
+  age_years = c(34, NA, 70, 5), sex = c(&quot;female&quot;, &quot;male&quot;, NA, &quot;female&quot;)
+)
+acquisitions &lt;- data.frame(
+  record_id = 1:4, household_id = c(1L, 1L, 2L, 2L),
+  food_code = c(&quot;rice&quot;, &quot;oil&quot;, &quot;rice&quot;, &quot;beans&quot;),
+  quantity = c(2, NA, 1, 0.5), unit = c(&quot;lb&quot;, &quot;l&quot;, NA, &quot;kg&quot;),
+  section = &quot;diary&quot;, period_days = 7,
+  include = c(TRUE, TRUE, TRUE, FALSE)
+)
+
+# --- validar las tres juntas -------------------------------------------
+survey &lt;- validate_survey(households, members, acquisitions)
+audit_log(survey$households)
+</code></pre>
+<p>Fíjese en los "defectos" a propósito — exactamente lo que trae una encuesta real:</p>
+<ul>
+<li>1 persona sin edad y 1 sin sexo → el paquete las <strong>cuenta</strong> como faltantes.</li>
+<li>1 compra sin cantidad y 1 sin unidad → también se cuentan.</li>
+<li>1 registro con <code>include = FALSE</code> → la regla de secciones del adaptador lo dejó fuera,
+  y el porqué queda documentado.</li>
+</ul>
+<p>Y las tablas auxiliares del mismo ejemplo:</p>
+<pre><code class="language-r">unit_factors &lt;- data.frame(
+  unit = c(&quot;lb&quot;, &quot;lb&quot;, &quot;l&quot;, &quot;piece&quot;),
+  food_code = c(NA, &quot;rice&quot;, NA, &quot;egg&quot;),
+  factor = c(453.6, 453.6, 1000, 1),
+  factor_type = c(&quot;mass_g&quot;, &quot;mass_g&quot;, &quot;volume_ml&quot;, &quot;count&quot;),
+  density_g_ml = NA_real_, piece_weight_g = c(NA, NA, NA, 50),
+  source = &quot;invented&quot;
+)
+crosswalk &lt;- data.frame(
+  food_code = c(&quot;rice&quot;, &quot;oil&quot;, &quot;beans&quot;),
+  composition_id = c(&quot;C01&quot;, &quot;C02&quot;, NA),
+  match_type = c(&quot;exact&quot;, NA, NA), validated = c(TRUE, FALSE, FALSE),
+  edible_portion = c(1, NA, 0.9)
+)
+</code></pre>
+<p>En <code>crosswalk</code>: "beans" no tiene equivalente en composición (queda pendiente), y "oil"
+tiene fila pero <strong>no está validada</strong> — las dos cosas se reflejan en los diagnósticos de
+la sección 5. Así se ven, en miniatura, los problemas de un cruce real.</p>
+<hr />
+<h2 id="4-paso-a-paso-escribir-su-adaptador">4. Paso a paso: escribir su adaptador</h2>
+<h3 id="paso-0-escriba-primero-sus-reglas-antes-de-programar">Paso 0 — Escriba primero sus REGLAS (antes de programar)</h3>
+<p>El paquete exige tres reglas del adaptador, documentadas. Redáctelas en un comentario o
+en un archivo <code>REGLAS.md</code>:</p>
+<ol>
+<li><strong>Regla de periodo</strong> (<code>period_days</code>): ¿la cantidad del diario cubre 7 días? ¿el
+   recuerdo cubre 30? ¿o los días con registro? La encuesta lo sabe; el adaptador lo
+   fija y lo documenta.</li>
+<li><strong>Regla de combinación de secciones</strong> (<code>include</code>): si un alimento aparece en el
+   diario Y en el recuerdo, ¿cuál gana? ¿se suman? ¿se deja uno fuera? Ejemplo típico:
+   "el recuerdo entra solo para alimentos no listados en el diario".</li>
+<li><strong>Regla de fortificabilidad</strong> (<code>fortifiable</code>): un alimento de autoconsumo o
+   procesado artesanalmente <strong>no pudo estar fortificado por la industria</strong> →
+   <code>fortifiable = FALSE</code>. Solo se lee para alimentos que son vehículos.</li>
+</ol>
+<h3 id="paso-1-households">Paso 1 — <code>households</code></h3>
+<pre><code class="language-r">households &lt;- datos_crudos_hogares |&gt;
+  transform(
+    household_id = as.character(id_hogar),   # el tipo debe coincidir en las 3 tablas
+    weight       = peso_final,
+    stratum      = interaction(region, area, drop = TRUE),
+    psu          = conglomerado
+  )
+households$region &lt;- datos_crudos_hogares$region   # dominios: columnas extra
+</code></pre>
+<p>Consejos: sin estratos use una constante; sin conglomerados use <code>household_id</code> como
+<code>psu</code>. No redondee los pesos.</p>
+<h3 id="paso-2-members">Paso 2 — <code>members</code></h3>
+<pre><code class="language-r">members &lt;- data.frame(
+  household_id = nomina$id_hogar,
+  member_id    = nomina$numero_persona,
+  age_years    = suppressWarnings(as.numeric(nomina$edad)),
+  sex          = c(&quot;male&quot;, &quot;female&quot;)[match(nomina$sexo, c(&quot;M&quot;, &quot;F&quot;))],
+  pregnant     = nomina$embarazada == &quot;Sí&quot;,
+  lactating    = nomina$lactancia == &quot;Sí&quot;
+)
+</code></pre>
+<p>Edades faltantes o sexos faltantes: <strong>déjelos como <code>NA</code> y siga</strong>. El paquete los cuenta
+y, si un hogar pierde a su mujer adulta, simplemente no tendrá equivalentes calculables
+— con su caso anotado en el diario. No invente datos.</p>
+<h3 id="paso-3-acquisitions">Paso 3 — <code>acquisitions</code></h3>
+<p>Aquí viven las tres reglas del Paso 0:</p>
+<pre><code class="language-r">acquisitions &lt;- data.frame(
+  record_id    = seq_len(nrow(diario)),
+  household_id = diario$id_hogar,
+  food_code    = diario$cod_alimento,
+  quantity     = diario$cantidad,
+  unit         = diario$unidad,        # tal como la reporta la encuesta
+  section      = diario$seccion,       # &quot;diary&quot;, &quot;recall_30d&quot;, &quot;own_production&quot;...
+  period_days  = ifelse(diario$seccion == &quot;diary&quot;, 7, 30),  # REGLA 1
+  include      = !duplicado_secciones(diario),               # REGLA 2
+  origin       = diario$origen,        # &quot;purchase&quot;, &quot;own_production&quot;, &quot;gift&quot;
+  fortifiable  = diario$origen == &quot;purchase&quot;,                # REGLA 3
+  expenditure_lcu = diario$monto_pago
+)
+</code></pre>
+<p>Si su encuesta tiene registros de autoconsumo o regalos, <strong>no los elimine</strong>: póngales su
+<code>section</code> y <code>origin</code> y deje que la regla de <code>include</code> decida. Así todo queda contado.</p>
+<h3 id="paso-4-unit_factors-la-conversion-a-gramos">Paso 4 — <code>unit_factors</code> (la conversión a gramos)</h3>
+<p>Construya una tabla con <strong>una fila por unidad usada en la encuesta</strong>:</p>
+<ol>
+<li>Liste las unidades: <code>table(acquisitions$unit, useNA = "ifany")</code>.</li>
+<li>Para cada unidad, decida su <code>factor</code> y <code>factor_type</code>.</li>
+<li>Unidades de volumen (<code>"l"</code>, <code>"cup"</code>): necesitan <code>density_g_ml</code> <strong>por alimento</strong>
+   (1 taza de arroz ≠ 1 taza de leche). Si no tiene la densidad de un alimento,
+   deje la conversión sin hacer — el paquete la contará como no convertida.</li>
+<li>Unidades de conteo (<code>"piece"</code>, <code>"can"</code>, <code>"bunch"</code>): necesitan <code>piece_weight_g</code>.
+   Las latas pueden llevar un factor genérico de gramos si su contenido es estándar.</li>
+<li>Unidades sin factor posible (<code>"sack"</code>, <code>"bundle"</code>): déjelas sin fila. El registro
+   quedará sin convertir y aparecerá en los diagnósticos. <strong>Es preferible a inventar.</strong></li>
+</ol>
+<p>Regla de prioridad: <code>convert_units(..., priority = "food")</code> usa primero el factor
+específico del alimento y luego el genérico; con <code>priority = "generic"</code> al revés.
+Escriba cuál usará y por qué.</p>
+<h3 id="paso-5-registro-de-nutrientes-composition">Paso 5 — Registro de nutrientes + <code>composition</code></h3>
+<pre><code class="language-r">nutrients &lt;- nutrient_registry(c(
+  energy = &quot;kcal&quot;, iron = &quot;mg&quot;, zinc = &quot;mg&quot;,
+  folate = &quot;ug_dfe&quot;, vitamin_a = &quot;ug_rae&quot;
+))
+</code></pre>
+<p>Los nombres de columna de composición llevan la unidad dentro: <code>iron_mg</code>,
+<code>folate_ug_dfe</code>. Luego, con la tabla de composición de su país (o una reconocida,
+citando edición y página en <code>source</code>):</p>
+<ul>
+<li>Una fila por alimento de composición; contenido <strong>por 100 g comestibles</strong>.</li>
+<li><code>food_state</code>: crudo, cocido o tal como se consume — sea consistente.</li>
+<li>Si va a calcular niveles superiores (UL) de vitamina A o folato, agregue las columnas
+  de formas: <code>retinol_ug</code>, <code>folic_acid_ug</code> (el UL se aplica a la forma, no al total).</li>
+<li>Huecos: use <code>fill_composition()</code> con una tabla <code>composition_fills</code> y <strong>fuente por
+  valor</strong>, o déjelos como <code>NA</code> (se cuentan por nutriente).</li>
+</ul>
+<h3 id="paso-6-crosswalk-el-trabajo-artesanal">Paso 6 — <code>crosswalk</code> (el trabajo artesanal)</h3>
+<p>Empareje cada <code>food_code</code> de la encuesta con un <code>composition_id</code>:</p>
+<ol>
+<li>Empiece por los nombres exactos (<code>match_type = "exact"</code>).</li>
+<li>Los casi-iguales quedan <code>"similar"</code>; los sustitutos razonables, <code>"proxy"</code>.</li>
+<li><strong><code>validated = TRUE</code> solo cuando un revisor humano aprobó el par.</strong> Las filas no
+   validadas existen pero no entran al cálculo.</li>
+<li><code>edible_portion</code>: cáscaras, huesos, espinas. Si lo ignora, ponga 1 y anótelo.</li>
+<li>Pase revisión con el auditor del paquete:</li>
+</ol>
+<pre><code class="language-r">crosswalk &lt;- check_crosswalk(
+  crosswalk, composition, nutrients,
+  grams = grams,                                   # opcional: agrega los gramos en juego
+  review_types = c(&quot;similar&quot;, &quot;proxy&quot;),            # marcas para revisión humana
+  ranges = data.frame(column = &quot;iron_mg&quot;, min = 0, max = 15)
+)
+</code></pre>
+<p><code>check_crosswalk()</code> devuelve el cruce con marcas de revisión: tipos dudosos, valores
+imposibles, alimentos sin par. <strong>Esta tabla es la cola de trabajo humana</strong>: resuélvala
+antes de pasar a la Pantalla 2.</p>
+<h3 id="paso-7-enrichment-vehicles-scenarios-food_groups">Paso 7 — <code>enrichment</code>, <code>vehicles</code>, <code>scenarios</code>, <code>food_groups</code></h3>
+<ul>
+<li><strong><code>enrichment</code></strong>: investigue qué marcas del mercado ya vienen enriquecidas (leyes de
+  enriquecimiento del país, etiquetas). Sin reglas, <code>unfortified_baseline()</code> no quita
+  nada — pero entonces su "línea base" ya incluye la fortificación actual.</li>
+<li><strong><code>vehicles</code></strong>: qué alimentos son candidatos a fortificarse y qué fracción son el
+  vehículo (pan → harina ≈ 0.6–0.7). Fuente de cada fracción.</li>
+<li><strong><code>scenarios</code></strong>: los niveles salen de normas (OMS 2009 para harinas —
+  <code>who2009_levels()</code> ayuda a elegirlos según disponibilidad per cápita), no de la
+  imaginación. Documente cada nivel.</li>
+<li><strong><code>food_groups</code></strong>: clasifique cada alimento (cereales, tubérculos, carnes…); el paquete
+  no impone ninguna clasificación.</li>
+</ul>
+<h3 id="paso-8-validar-todo">Paso 8 — Validar TODO</h3>
+<pre><code class="language-r">survey  &lt;- validate_survey(households, members, acquisitions)
+uf      &lt;- validate_unit_factors(unit_factors)
+cw      &lt;- validate_crosswalk(crosswalk)
+comp    &lt;- validate_composition(composition, nutrients)
+enr     &lt;- validate_enrichment(enrichment, nutrients)
+veh     &lt;- validate_vehicles(vehicles)
+sc      &lt;- validate_scenarios(scenarios, nutrients)
+fg      &lt;- validate_food_groups(food_groups)
+</code></pre>
+<p>Cada <code>validate_*</code> devuelve la tabla limpia <strong>o un error con clase</strong> que dice qué celda
+falla. Los valores imposibles (una cantidad negativa, una porción comestible de 5) son
+<strong>errores</strong>: corríjalos. Los valores faltantes (<code>NA</code>) se <strong>cuentan</strong> en el diario y se
+sigue.</p>
+<h3 id="paso-9-anotar-sus-decisiones-en-el-diario">Paso 9 — Anotar sus decisiones en el diario</h3>
+<pre><code class="language-r">acquisitions &lt;- audit_record(
+  acquisitions, step = &quot;adaptador&quot;, kind = &quot;excluded&quot;,
+  cause = &quot;section_combination_rule&quot;,
+  n_records = 234, n_households = 180L,
+  detail = &quot;recall duplica alimentos del diario&quot;
+)
+</code></pre>
+<p>Si un <code>dplyr</code> intermedio borra el diario, recupérelo: <code>restore_audit(tabla, original)</code>.</p>
+<h3 id="paso-10-diagnostico-cuanto-de-mis-datos-sirve">Paso 10 — Diagnóstico: ¿cuánto de mis datos sirve?</h3>
+<p>Con las tablas ya en la cadena mínima (gramos + cruce de composición) corra los
+diagnósticos de calidad:</p>
+<pre><code class="language-r">grams   &lt;- convert_units(acquisitions, unit_factors, priority = &quot;food&quot;)
+content &lt;- link_composition(grams, crosswalk, composition, nutrients)
+
+linkage_ladder(content, households)   # cuánto se conserva en cada paso del cruce
+unmatched_foods(content, households)  # cola de trabajo: alimentos sin equivalente
+missing_values(content, households)   # por nutriente: huecos y su cobertura
+</code></pre>
+<ul>
+<li><strong><code>linkage_ladder()</code></strong> muestra, paso a paso, qué porcentaje de registros, gramos y
+  gasto sobrevive hasta el cruce validado. Si la escalera se desploma en un paso, ahí
+  está su problema.</li>
+<li><strong><code>unmatched_foods()</code></strong> lista los alimentos pendientes ordenados por los gramos que
+  pesan — resuélvalos por orden y vea cómo sube la cobertura.</li>
+<li><strong><code>missing_values()</code></strong> dice, por nutriente, qué alimentos tienen hueco y cuánto
+  subiría la cobertura al llenarlos (un nutriente concentrado en pocos alimentos puede
+  tener cobertura engañosa).</li>
+</ul>
+<p>Con el diseño muestral puede además estimar el peso de lo no vinculado en la población:</p>
+<pre><code class="language-r">design &lt;- as_hces_design(households, lonely_psu = &quot;adjust&quot;)
+estimate_unlinked(design, content, measure = &quot;grams&quot;)        # nacional
+estimate_unlinked(design, content, by = &quot;region&quot;, measure = &quot;grams&quot;)  # por dominio
+</code></pre>
+<p><strong>El veredicto final de preparación</strong> (<code>readiness_inventory()</code> + <code>readiness_checks()</code> +
+<code>readiness_verdict()</code>) necesita además una primera corrida de la ingesta base, así que
+se calcula al inicio de la <strong>Guía 2</strong> (Pantalla 2): allí se decide qué secciones del
+informe se pueden publicar.</p>
+<hr />
+<h2 id="5-errores-comunes-y-como-evitarlos">5. Errores comunes y cómo evitarlos</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa típica</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error <code>hcesfort_error_join</code>: <code>household_id</code> de otro tipo</td>
+<td>unas tablas con texto y otras con números</td>
+<td>unifique el tipo antes de validar</td>
+</tr>
+<tr>
+<td>Filas huérfanas: "belong to no household"</td>
+<td><code>members</code> o <code>acquisitions</code> con hogares que no están en <code>households</code></td>
+<td>agregue los hogares o quite las filas <strong>y diga por qué</strong> en el diario</td>
+</tr>
+<tr>
+<td>Muchos registros sin convertir</td>
+<td>unidades sin factor (latas, manojos)</td>
+<td>complete <code>unit_factors</code> con pesos por pieza o densidades</td>
+</tr>
+<tr>
+<td>Cobertura de cruce baja</td>
+<td><code>crosswalk</code> sin validar o sin equivalente</td>
+<td>trabaje la cola de <code>unmatched_foods()</code></td>
+</tr>
+<tr>
+<td><code>validate_*</code> rechaza un factor de R</td>
+<td>R convirtió texto en factor al leer el CSV</td>
+<td><code>read.csv(..., stringsAsFactors = FALSE)</code> o <code>as.character()</code></td>
+</tr>
+<tr>
+<td>Un hogar no tiene AFE</td>
+<td>personas sin edad/sexo válidas</td>
+<td>revise el archivo de miembros; si el dato no existe, déjelo así (queda contado)</td>
+</tr>
+<tr>
+<td>"No sé qué columna pide esta función"</td>
+<td>—</td>
+<td><code>hces_schema("nombre_de_la_tabla")</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-lista-de-verificacion-de-la-pantalla-1">6. Lista de verificación de la Pantalla 1</h2>
+<p>Antes de pasar a la Guía 2, todo esto debería ser cierto:</p>
+<ul>
+<li><input type="checkbox" disabled> Las 3 reglas del adaptador (periodo, secciones, fortificabilidad) están escritas
+      en un documento y aplicadas en las columnas <code>period_days</code>, <code>include</code>, <code>fortifiable</code>.</li>
+<li><input type="checkbox" disabled> <code>validate_survey()</code> y todos los <code>validate_*</code> corren sin error.</li>
+<li><input type="checkbox" disabled> <code>table(grams$grams_status)</code> muestra un porcentaje alto de <code>"converted"</code>.</li>
+<li><input type="checkbox" disabled> <code>table(content$composition_status)</code> muestra un porcentaje alto de <code>"linked"</code>.</li>
+<li><input type="checkbox" disabled> La cola de <code>unmatched_foods()</code> está revisada por un humano (pares validados con
+      <code>validated = TRUE</code> y <code>match_type</code> documentado).</li>
+<li><input type="checkbox" disabled> Los huecos de <code>missing_values()</code> están llenados con fuente, o aceptados y contados.</li>
+<li><input type="checkbox" disabled> Cada nivel de <code>scenarios</code> tiene <code>source</code> (norma o documento real).</li>
+<li><input type="checkbox" disabled> Cada <code>unit_factors</code> y <code>vehicles</code> tiene <code>source</code> (o <code>"SOURCE PENDING"</code> explícito).</li>
+<li><input type="checkbox" disabled> El diario (<code>audit_log</code>) de cada tabla refleja las exclusiones del adaptador con
+      <code>audit_record()</code>.</li>
+<li><input type="checkbox" disabled> Los pesos, estratos y PSU de <code>households</code> están completos y son los oficiales.</li>
+</ul>
+<p>✅ ¿Todo en verde? Pase a la <strong>Guía 2 · Análisis</strong>.</p>
+<hr />
+<h2 id="7-el-ejemplo-completo-como-modelo">7. El ejemplo completo como modelo</h2>
+<p><code>hces_example</code> (el dataset inventado del paquete) <strong>es un adaptador terminado</strong>: 2 000
+hogares, 6 estratos, 200 PSUs, las 11 tablas, defectos reales sembrados a propósito
+(edades faltantes, unidades sin conversión, alimentos sin cruce, registros extremos).
+Su generador está en <code>data-raw/hces_example.R</code> y su lista de alimentos en
+<code>data-raw/example_foods.csv</code> — <strong>léalo como el modelo de cómo estructurar el suyo</strong>.</p>
+<pre><code class="language-r">data(hces_example)
+names(hces_example)   # las 11 tablas
+str(hces_example$acquisitions)
+</code></pre>
+<p>La Guía 2 usa exactamente este ejemplo para el análisis.</p>
+<hr />
+<p><em>Esta es la Pantalla 1 (preprocesamiento). La Pantalla 2 (análisis para la toma de
+decisiones) está en <a href="guia-2-analisis.md"><code>guia-2-analisis.md</code></a>. Una introducción más
+suave al paquete está en <a href="tutorial-principiantes.md"><code>tutorial-principiantes.md</code></a>.</em></p>
+<p class="footer-note">Documentos de aprendizaje para el paquete experimental <code>hcesfort</code> (versión 0.0.0.9000). Los códigos provienen de <code>README.md</code>, la viñeta <code>getting-started</code>, los contratos <code>hces_schema()</code> y el ejemplo <code>hces_example</code> del repositorio.</p>
+</main>
+</body>
+</html>
