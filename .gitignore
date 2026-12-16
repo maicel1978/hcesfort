@@ -48,3 +48,8 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+prueba_a_mano.R
+prueba_informe/
+*.Rproj
+.Rproj.user/
+.RData
