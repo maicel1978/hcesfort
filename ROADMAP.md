@@ -56,9 +56,9 @@ The latest local test output is valuable evidence of software-test status, not p
 
 ### M1 — Reconstruct the actual project before changing it
 
-**Status: ACTIVE — next milestone.**
+**Status: DONE — v0.1.0 scope approved by maintainer on 2026-12-16.**
 
-No package-code changes during this milestone.
+No package-code changes were made during this milestone.
 
 - [x] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions. Deliverable: [`docs/document-authority-map.md`](docs/document-authority-map.md), created 2026-12-16. It classifies authority and flags contradictions without rewriting historical records.
 - [x] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Deliverable: `docs/discrepancy-register.md`. Resolved stale approval headers and obsolete provider instructions; classified historical roadmap/specification/proposal-register distinctions; preserved D-007 as an explicit unresolved source-semantics issue. No confirmed duplicate requirement among operational documents. Preserve originals; do not delete or rewrite in bulk.
@@ -66,15 +66,15 @@ No package-code changes during this milestone.
 - [x] M1.4 Build a test-evidence map. Deliverable: [`docs/test-evidence-map.md`](docs/test-evidence-map.md), based on source inspection at commit `4dc9a45`. It classifies 57 test files by functional area and evidence type, including manual/golden values, independent `survey` comparisons, invariants, errors, reference data and report tests. No test suite was run; no code or test files were changed.
 - [x] M1.5 Trace both report pipelines end to end. Deliverable: [`docs/report-pipeline-map.md`](docs/report-pipeline-map.md), based on source inspection at `15d742f`. It traces the template-copy entry point, shared input/preparation chain, separate readiness/results paths, exhibit registry, presentation layer and corresponding tests. It records the distinction between study-specific copied templates and package-wide sources, and the unverified boundary with the maintainer's additional vignette materials. No report, vignette, test or package code was changed.
 - [x] M1.6 Produce a short discrepancy register linking every material claim to current evidence. Deliverable: [`docs/material-evidence-register.md`](docs/material-evidence-register.md), completed from source/test comparison at `f3d16db`. No code, tests, report templates or vignettes changed; no test suite was run.
-- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. **ACTIVE — proposal submitted 2026-12-16; maintainer decision pending.** Deliverable: [`docs/release-scope-proposal-v0.1.0.md`](docs/release-scope-proposal-v0.1.0.md). The proposal incorporates the historical 2026-11-21 handoff and adapter acceptance evidence, distinguishes real-data report rendering from synthetic rendering, preserves the mandatory local household checks, and flags the unsupported ENGIH expenditure-quintile label against D-007. No M2 work is authorized before the maintainer decides.
+- [x] M1.7 Propose the exact v0.1.0 scope and acceptance criteria. Deliverable: [`docs/release-scope-proposal-v0.1.0.md`](docs/release-scope-proposal-v0.1.0.md), approved by the maintainer on 2026-12-16. Decisions are recorded in `DECISIONS.md` D-010/D-011. The neutral ENGIH quintile display label is approved for the adapter; implementation remains a separate task.
 
 **Exit criteria:** a compact, evidence-backed baseline and an approved definition of v0.1.0. No unresolved contradiction is silently treated as settled.
 
 ### M2 — Verify the scientific and computational core
 
-**Status: PENDING.**
+**Status: ACTIVE — v0.1.0 scope approved; begin with risk/dependency prioritisation.**
 
-- [ ] M2.1 Prioritise calculations by scientific consequence and dependency order.
+- [ ] M2.1 Prioritise calculations by scientific consequence and dependency order. **ACTIVE.**
 - [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour.
 - [ ] M2.3 Verify adult-equivalent calculations and apparent-intake transformations.
 - [ ] M2.4 Verify baseline composition, fortification vehicles, scenarios and compliance models.
@@ -92,7 +92,7 @@ No package-code changes during this milestone.
 - [ ] M3.1 Understand the readiness and results reports and their shared data flow.
 - [ ] M3.2 Verify that displayed quantities and decisions are traceable to package outputs.
 - [ ] M3.3 Review the rendered Spanish and English reports for numerical correctness, terminology, caveats and usability.
-- [ ] M3.4 Render both reports using the agreed ENGIH 2018 real-data workflow on the maintainer's machine.
+- [ ] M3.4 Render both reports using the agreed ENGIH 2018 real-data workflow on the maintainer's machine. **Maintainer reports that the current readiness/results HTML were already rendered with ENGIH 2018 data; inspection of the existing artifacts and their provenance is pending. Do not rerender merely to duplicate this run.**
 - [ ] M3.5 Resolve material rendering or interpretation defects.
 - [ ] M3.6 Decide whether the historical errata comparison is required for the v0.1.0 release candidate or can be deferred.
 
@@ -133,9 +133,11 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.7 — the v0.1.0 scope proposal is documented in `docs/release-scope-proposal-v0.1.0.md` and awaits the maintainer's decision.
+**Only active task:** M2.1 — prioritise core verification by scientific consequence and dependency order, within the approved v0.1.0 scope in `docs/release-scope-proposal-v0.1.0.md`.
 
-Do not start M2 verification or implementation until the maintainer accepts or amends the proposed boundary and acceptance gates. The proposal treats the core and ENGIH adapter as separate packages; reuses historical A1–A4 evidence where calculation code is unchanged; requires the local manual checks of households 1, 13 and 40 and real-data report review for the ENGIH demonstration; flags the unsupported `QUINTIL` expenditure label; and keeps errata 12c.15 as a separate ENGIH deliverable, not a component of the core package. No new features or methodological decisions are implied.
+Start from input contracts and cross-table integrity, then units/conversion and linkage, adult equivalents and apparent intake, baseline/vehicles/scenarios, nutritional-risk screening, and complex-survey estimation/presentation. Reuse existing test and architecture maps; do not rerun the full suite or change code as part of prioritisation. Record which checks already have credible independent evidence, which need targeted verification, and which depend on maintainer-only microdata. The manual checks of ENGIH households 1, 13 and 40 remain a separate pending human acceptance item.
+
+The maintainer reports that both current reports were rendered with real ENGIH data. Their HTML files are awaiting upload/review; provenance and content should be checked in M3.3 before deciding whether a new render is necessary. M2 may proceed on core contracts independently; do not inspect or transfer microdata.
 
 ## Update rules for this roadmap
 
