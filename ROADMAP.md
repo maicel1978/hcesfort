@@ -66,7 +66,7 @@ No package-code changes during this milestone.
 - [x] M1.4 Build a test-evidence map. Deliverable: [`docs/test-evidence-map.md`](docs/test-evidence-map.md), based on source inspection at commit `4dc9a45`. It classifies 57 test files by functional area and evidence type, including manual/golden values, independent `survey` comparisons, invariants, errors, reference data and report tests. No test suite was run; no code or test files were changed.
 - [x] M1.5 Trace both report pipelines end to end. Deliverable: [`docs/report-pipeline-map.md`](docs/report-pipeline-map.md), based on source inspection at `15d742f`. It traces the template-copy entry point, shared input/preparation chain, separate readiness/results paths, exhibit registry, presentation layer and corresponding tests. It records the distinction between study-specific copied templates and package-wide sources, and the unverified boundary with the maintainer's additional vignette materials. No report, vignette, test or package code was changed.
 - [x] M1.6 Produce a short discrepancy register linking every material claim to current evidence. Deliverable: [`docs/material-evidence-register.md`](docs/material-evidence-register.md), completed from source/test comparison at `f3d16db`. No code, tests, report templates or vignettes changed; no test suite was run.
-- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. **ACTIVE — next task.**
+- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. **ACTIVE — proposal submitted 2026-12-16; maintainer decision pending.** Deliverable: [`docs/release-scope-proposal-v0.1.0.md`](docs/release-scope-proposal-v0.1.0.md). The proposal incorporates the historical 2026-11-21 handoff and adapter acceptance evidence, distinguishes real-data report rendering from synthetic rendering, preserves the mandatory local household checks, and flags the unsupported ENGIH expenditure-quintile label against D-007. No M2 work is authorized before the maintainer decides.
 
 **Exit criteria:** a compact, evidence-backed baseline and an approved definition of v0.1.0. No unresolved contradiction is silently treated as settled.
 
@@ -133,9 +133,9 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.7 — propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. Use the completed authority, architecture, test, report-pipeline and material-evidence maps; do not rebuild their inventories.
+**Only active task:** M1.7 — the v0.1.0 scope proposal is documented in `docs/release-scope-proposal-v0.1.0.md` and awaits the maintainer's decision.
 
-Keep M1.7 bounded: define the minimum release deliverable, in-scope capabilities, explicit exclusions, acceptance evidence and release blockers. Reconcile only the material issues already recorded; do not add features or assume the maintainer's unreviewed rendered reports/vignette materials are requirements. Present the proposed scope for maintainer decision before any M2 verification or implementation.
+Do not start M2 verification or implementation until the maintainer accepts or amends the proposed boundary and acceptance gates. The proposal treats the core and ENGIH adapter as separate packages; reuses historical A1–A4 evidence where calculation code is unchanged; requires the local manual checks of households 1, 13 and 40 and real-data report review for the ENGIH demonstration; flags the unsupported `QUINTIL` expenditure label; and keeps errata 12c.15 as a separate ENGIH deliverable, not a component of the core package. No new features or methodological decisions are implied.
 
 ## Update rules for this roadmap
 
