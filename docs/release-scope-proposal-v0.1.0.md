@@ -1,9 +1,9 @@
 # Propuesta de alcance y aceptación — HCESfort v0.1.0
 
-**Estado:** propuesta para decisión del mantenedor; no aprobada todavía.  
+**Estado:** ALCANCE APROBADO por el mantenedor el 2026-12-16. Las tareas de verificación y aceptación siguen pendientes.  
 **Fecha:** 2026-12-16  
 **Rama de referencia:** `desarrollo-v0.1`  
-**HEAD de referencia:** `89267864000d51c99dff3f32cf2814f7a25d7eca`  
+**HEAD de referencia:** `89267864000d51c99dff3f32cf2814f7a25d7eca` (baseline de la propuesta; la aprobación y actualización documental posterior quedan registradas en `DECISIONS.md` D-010/D-011).  
 **Propósito:** fijar un objetivo de versión inicial defendible y evitar que el cierre del paquete se convierta en una auditoría o expansión indefinida.
 
 ## 1. Decisión propuesta
@@ -96,8 +96,8 @@ Por ello, la propuesta es **conservar A1–A4 como evidencia histórica válida 
 
 ### G3 — Informes con ENGIH real
 
-- Revisar los dos HTML que conserva el mantenedor, sin asumir que su mera existencia demuestra el origen de los datos o la reproducibilidad.
-- Renderizar localmente los dos informes en español y comprobar el flujo acordado con ENGIH real; renderizar también inglés para verificar la ruta bilingüe.
+- **Estado actualizado por el mantenedor el 2026-12-16:** los dos informes actuales (readiness y results) ya fueron renderizados con datos de ENGIH 2018 en su entorno local. Los archivos existen en la carpeta local del mantenedor; su contenido todavía no se ha inspeccionado en esta revisión. Este hecho es una declaración del mantenedor, no una verificación independiente del origen/configuración de los archivos.
+- Revisar primero esos HTML existentes. No repetir el render solo para duplicar una ejecución ya realizada. Renderizar de nuevo únicamente si una corrección de fuente, un problema de reproducibilidad o la falta de una versión lingüística requerida lo hace necesario. La ruta inglesa debe verificarse sin asumir que ya se renderizó con datos reales.
 - Ambos informes salen de la misma copia de trabajo y usan la misma configuración, tablas y decisiones.
 - Las cantidades mostradas se trazan hasta los objetos/cálculos del adaptador y del núcleo; se revisan tablas, figuras, notas, intervalos, dominios, anexos, etiquetas y limitaciones.
 - Registrar commits de núcleo/adaptador, versión de R/Quarto/dependencias, hashes de las entradas y `sessionInfo()` local. No publicar los microdatos ni archivos locales sensibles.
@@ -136,8 +136,8 @@ No son criterios de aceptación del núcleo salvo que el mantenedor los incorpor
 
 **Bloquean la aceptación del caso ENGIH/informes como demostración de v0.1:**
 1. La comprobación manual local de hogares 1, 13 y 40, mientras siga pendiente.
-2. El render y revisión con datos reales de los dos informes.
-3. La etiqueta de `QUINTIL` mientras se presente como «de gasto» sin respaldo directo; debe obtenerse evidencia o aprobarse una etiqueta neutral.
+2. La revisión de los dos informes existentes y la verificación de su procedencia/configuración; un nuevo render no es obligatorio si los artefactos actuales satisfacen la revisión.
+3. La etiqueta de `QUINTIL`: ya se aprobó la etiqueta neutral «Quintil suministrado por la encuesta» / “Survey-provided quintile” mientras no exista documentación directa. Falta implementarla en el adaptador y revisar la nota explicativa.
 4. Cualquier discrepancia numérica/interpretativa material que aparezca al revisar los informes.
 
 **No bloquean por sí solos el núcleo genérico v0.1.0, si se declaran claramente:**
@@ -161,6 +161,6 @@ Ninguno de estos puntos autoriza a presentar como terminado el informe ENGIH cor
 2. Aprobar que A1–A4 históricos se conserven sin repetición automática, sujetos a la comprobación de que el código de cálculo no cambió; verificar por separado el render real de informes y la prueba manual.
 3. Confirmar que la tabla 12c.15 queda fuera del paquete núcleo y continúa como entregable separado del caso ENGIH.
 4. Aprobar que los materiales adicionales de viñetas se clasifiquen después de inspeccionarlos, sin asumir que todos entran en el núcleo.
-5. Decidir si se autoriza el cambio de la etiqueta ENGIH a una forma neutral («Quintil suministrado por la encuesta» / “Survey-provided quintile”) mientras no aparezca documentación directa.
+5. El mantenedor aprobó la etiqueta neutral para el campo ENGIH `quintil`; esta decisión queda registrada en `DECISIONS.md`, D-011. La implementación se realizará como tarea separada y acotada en el adaptador, no en el núcleo.
 
-**No se ha cambiado código ni se ha iniciado M2.** Esta propuesta no declara aceptado el alcance; requiere la decisión del mantenedor.
+**Resultado:** las decisiones de alcance de esta propuesta fueron aprobadas por el mantenedor el 2026-12-16. La aprobación no significa que se hayan cumplido los criterios G1–G5 ni que el release candidate esté aceptado. M2–M5 y la revisión de informes siguen pendientes.
