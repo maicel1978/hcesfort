@@ -1,0 +1,155 @@
+# HCESfort — living roadmap
+
+**Operational status:** bootstrap version, established 2026-12-16.  
+**Repository:** `maicel1978/hcesfort`  
+**Working branch:** `desarrollo-v0.1`  
+**Reference commit at bootstrap:** `f36543a43b9509ec9ff13a7a546c4a865883832a`  
+**Protected release branch:** `main` is intended to be protected, but GitHub currently reports it as **unprotected**. See M0.1.
+
+This is the operational source of truth for what happens next. Update it whenever evidence changes task status, priority or scope. Do not mark a task complete because an older document says it was done.
+
+## Release objective
+
+Prepare a coherent, reproducible and scientifically defensible **HCESfort v0.1.0 release candidate**. The release candidate must have a stable core/API, defensible calculations, meaningful tests, usable documentation, and working reports demonstrated on the agreed real-data workflow. External acceptance by CRAN, rOpenSci or WFP is not implied.
+
+## Status vocabulary
+
+- `DONE`: acceptance criteria met with current evidence.
+- `ACTIVE`: the single task currently being worked on.
+- `PENDING`: not started or not yet evidenced.
+- `BLOCKED`: cannot proceed until a named dependency or maintainer decision is resolved.
+- `DEFERRED`: deliberately outside the v0.1.0 release scope.
+
+Only one task may be `ACTIVE` at a time. Each task must have a defined deliverable and acceptance criteria.
+
+## Current verified baseline
+
+| Item | Current state | Evidence / qualification |
+|---|---|---|
+| Working branch | `desarrollo-v0.1` exists on GitHub | Branch lookup, 2026-12-16 |
+| Working-branch HEAD | `f36543a` | Commit is a maintainer change limited to ignore rules |
+| `main` HEAD | `d6d319f` | Same parent as the working-branch commit |
+| Branch protection | **Not configured** on either branch | GitHub branch metadata reports `protected: false`; repository rulesets query returned none |
+| Last reported local test run | 3,826 passed; 0 failed; 0 warnings; 0 skipped | Maintainer-provided RStudio output; not rerun by this session |
+| Local working tree | Previously reported clean after publishing the branch | Historical maintainer report; must be rechecked locally before the next edit |
+| Package version | `0.0.0.9000` | Current `DESCRIPTION`; not yet a release |
+| External scientific validation | Not established by the above test count | Requires a separate validation plan |
+
+The latest local test output is valuable evidence of software-test status, not proof of scientific validity or report quality.
+
+## Milestones
+
+### M0 — Safe repository and session controls
+
+**Status: ACTIVE — one repository-safety action remains.**
+
+- [x] M0.1 Confirm `desarrollo-v0.1` exists and identify its HEAD.
+- [x] M0.2 Confirm the working branch differs from `main) only by the maintainer's ignore-rules commit at the bootstrap point.
+- [ ] M0.3 Enable branch protection for `main` in GitHub and verify it is active. Recommended minimum: prohibit direct pushes; require pull requests; require the agreed CI checks before merge where available; prohibit force pushes and deletion.
+- [ ] M0.4 Maintainer verifies local branch, upstream tracking and clean working tree.
+- [x] M0.5 Establish this cross-provider collaboration contract, living roadmap, decision log and current handoff.
+
+**Exit criteria:** `main` protection is visibly enabled; local and remote branch state is reconciled; session instructions are unambiguous.
+
+### M1 — Reconstruct the actual project before changing it
+
+**Status: PENDING — next milestone after M0.**
+
+No package-code changes during this milestone.
+
+- [ ] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions.
+- [ ] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Preserve originals; do not delete or rewrite in bulk.
+- [ ] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies.
+- [ ] M1.4 Build a test-evidence map: what each major test group checks, whether it tests structure, numerical values, invariants, error handling, rendering or external references.
+- [ ] M1.5 Trace both report pipelines end to end: public entry point, inputs, shared builders, Quarto templates, generated exhibits and tests.
+- [ ] M1.6 Produce a short discrepancy register linking every material claim to current evidence.
+- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval.
+
+**Exit criteria:** a compact, evidence-backed baseline and an approved definition of v0.1.0. No unresolved contradiction is silently treated as settled.
+
+### M2 — Verify the scientific and computational core
+
+**Status: PENDING.**
+
+- [ ] M2.1 Prioritise calculations by scientific consequence and dependency order.
+- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour.
+- [ ] M2.3 Verify adult-equivalent calculations and apparent-intake transformations.
+- [ ] M2.4 Verify baseline composition, fortification vehicles, scenarios and compliance models.
+- [ ] M2.5 Verify inadequacy and upper-level screening calculations, including stated limitations.
+- [ ] M2.6 Verify complex-survey estimators, domain handling, intervals and presentation flags.
+- [ ] M2.7 Check independent numerical anchors and invariants; distinguish independent references from tests derived from the implementation.
+- [ ] M2.8 Resolve only defects that block the agreed v0.1.0 scope; defer enhancements.
+
+**Exit criteria:** each in-scope core component has an evidence record, an acceptable result or a bounded defect list with an approved resolution.
+
+### M3 — Close the report workflow
+
+**Status: PENDING.**
+
+- [ ] M3.1 Understand the readiness and results reports and their shared data flow.
+- [ ] M3.2 Verify that displayed quantities and decisions are traceable to package outputs.
+- [ ] M3.3 Review the rendered Spanish and English reports for numerical correctness, terminology, caveats and usability.
+- [ ] M3.4 Render both reports using the agreed ENGIH 2018 real-data workflow on the maintainer's machine.
+- [ ] M3.5 Resolve material rendering or interpretation defects.
+- [ ] M3.6 Decide whether the historical errata comparison is required for the v0.1.0 release candidate or can be deferred.
+
+**Exit criteria:** reports are reproducible on the agreed real-data workflow and their claims are supported by package outputs and documented decisions.
+
+### M4 — Complete the user-facing package
+
+**Status: PENDING.**
+
+- [ ] M4.1 Reconcile README and examples with the actual public API.
+- [ ] M4.2 Decide the minimum vignette set required for v0.1.0; do not automatically implement every historical vignette request.
+- [ ] M4.3 Ensure a new user can install the package, understand the input contracts and run the synthetic example.
+- [ ] M4.4 Document limitations, assumptions, external data responsibilities and adapter boundaries.
+- [ ] M4.5 Review dependency declarations, package metadata, licensing and reproducibility.
+
+**Exit criteria:** a competent R user outside the development process can understand the package's purpose, limits and basic workflow.
+
+### M5 — Release-candidate gate
+
+**Status: PENDING.**
+
+- [ ] M5.1 Freeze the v0.1.0 scope and change list.
+- [ ] M5.2 Run full tests, package checks, lint and CI on the release candidate.
+- [ ] M5.3 Run independent numerical checks selected in M2.
+- [ ] M5.4 Review installation and use in a clean environment.
+- [ ] M5.5 Review documentation, examples, reports, NEWS and metadata as one product.
+- [ ] M5.6 Record the maintainer's explicit release/no-release decision.
+
+**Exit criteria:** a release candidate that meets the agreed gates. CRAN submission, rOpenSci review and WFP adoption remain separate later processes.
+
+## Deferred unless scope is explicitly changed
+
+- New features not required to complete or validate the agreed v0.1.0 core.
+- Peru adapter and other country adapters.
+- Interactive reporting and mapping features.
+- Pkgdown, `codemeta.json` and v1.0 presentation work unless a release requirement proves otherwise.
+- Broad refactoring or stylistic rewrites without a demonstrated defect.
+
+## Current task queue
+
+**Only active task after repository-safety closure:** M1.1 — document-authority map.
+
+The first pass should classify, not rewrite, at least:
+- `CLAUDE.md`
+- `docs/handoff.md` and archived handoffs
+- `docs/roadmap.md`
+- `docs/specification.md`
+- `docs/model-routing.md`
+- `docs/report-requirements-v1.md` and `v2.md`
+- `docs/design-reports-v2.md` and `v3.md`
+- `docs/review-*.md`
+- `docs/improvements.md`
+- `README.md`, `DESCRIPTION`, `NEWS.md`
+- report templates and their tests
+
+## Update rules for this roadmap
+
+- Update status only when evidence changes.
+- Record the date, evidence and reason for each material status change.
+- Keep historical detail in the relevant design/review documents; keep this roadmap focused on present and next work.
+- If priorities change, explain why and identify what was displaced.
+- Never add a task merely because an old document contains an uncompleted checkbox.
+- At session end, the handoff must name the single next action.
