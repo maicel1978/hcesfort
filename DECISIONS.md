@@ -59,3 +59,12 @@ This log records decisions that govern scope, architecture and collaboration. It
 - **Decision:** `AGENTS.md`, `ROADMAP.md` and `DECISIONS.md` are the cross-provider operational documents; `docs/handoff.md` is the live session handoff. Existing technical and historical documents remain preserved until reconciled.
 - **Status:** approved.
 - **Constraint:** these documents do not override current code or test evidence; contradictions must be surfaced rather than silently resolved.
+
+
+## D-009 — Defer branch protection temporarily
+
+- **Date:** 2026-12-16
+- **Decision:** defer GitHub branch-protection configuration for `main`; do not block project progress on this administrative task.
+- **Status:** approved by maintainer.
+- **Risk control while deferred:** all AI and human development work remains on `desarrollo-v0.1`; no direct pushes, merges or commits to `main`; no force pushes or destructive Git operations; integration requires explicit maintainer approval.
+- **Revisit:** when convenient, preferably before the first release candidate or any collaborative integration workflow.
