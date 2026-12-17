@@ -3,7 +3,8 @@
 - **Updated:** 2026-12-16
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Working-branch HEAD at update:** to be confirmed after this documentation bootstrap commit sequence.
+- **Working-branch starting HEAD before the documentation bootstrap:** `f36543a43b9509ec9ff13a7a546c4a865883832a`.
+- **Bootstrap commits:** recorded in Git history; all are documentation-only.
 - **Reference `main` HEAD:** `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`
 - **Working-branch starting HEAD:** `f36543a43b9509ec9ff13a7a546c4a865883832a`
 
