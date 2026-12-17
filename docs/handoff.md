@@ -1,103 +1,47 @@
-# Handoff
+# Current handoff
 
-- **Date:** 2026-11-21
-- **Model:** Opus 5.5 (A4 closed; 12c.14a and 12c.14b done).
-- **Branches:** `claude/awesome-fermi-oxv0vv` in `hcesfort` (docs only)
-  and in `hcesfort.engih2018`, both pushed, both from `main`.
-- **Environment:** `R CMD INSTALL .` of `hcesfort` first, then of the
-  adapter, before its tests and lint.
-- **Earlier handoffs:** `git show 363ec93:docs/handoff.md` (the eight
-  questions and the findings on the template), `git show
-  3be3299:docs/handoff.md`.
+- **Updated:** 2026-12-16
+- **Repository:** `maicel1978/hcesfort`
+- **Working branch:** `desarrollo-v0.1`
+- **Working-branch HEAD at update:** to be confirmed after this documentation bootstrap commit sequence.
+- **Reference `main` HEAD:** `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`
+- **Working-branch starting HEAD:** `f36543a43b9509ec9ff13a7a546c4a865883832a`
 
-## Maintainer's answers of 2026-11-21 (on the eight questions)
+## Session objective
 
-1. No hybrid "original" report: only the corrected one is rendered. The
-   comparison with the delivered report comes later as an errata table
-   from `acceptance-results/step2/` (roadmap 12c.15).
-2. Corrected = the state after the last step of step 2; the E8
-   sensitivity as a note in the report, no second render.
-3. `min_coverage`, `min_records_used`, `min_linked_share` = 0 (0.9 has
-   no source); the coverage shown explicitly (1.91% of the grams without
-   a link, without water), said in `decisions.csv`.
-4. 500 to 6000 kcal, the original's choice without a published source,
-   recorded as such.
-5. Region, area and quintile; no province. **The quintile is of
-   "______" (income / expenditure) per capita: the blank was not
-   filled.**
-6. Yes (seven nutrients; iron bioavailability 0.10, sensitivity 0.18).
-7. **`GRUPO_REGION` comes as "______": the blank was not filled.**
-8. Yes (`engih2018_report()` prepares the folder; Quarto renders).
+Establish a stable, provider-independent way to manage HCESfort work across sessions, models and tools. No package code or statistical behaviour is to be changed during this setup.
 
-## What was done (adapter)
+## Completed in this preparation
 
-1. `64d6491`: label tables `inst/report/{es,en}/labels.csv`.
-2. `2ff2591`: `engih2018_report(path, lang)`: the hcesfort template
-   with the adapter's `_inputs.R`, `labels.csv`, `decisions.csv` (14
-   decisions, both languages) and a note on the E8 sensitivity inserted
-   before the appendix of `results.qmd` (fixed figures of
-   `step2_e8_palmitate.csv`: 35.6% [34.1, 37.2] to 49.1% [47.5, 50.7]).
-   `engih2018_exclude_outliers()`: the template acts on an outlier rule
-   through `include`; this sets it for the flagged records, drops
-   `outlier` and counts them in the audit log.
-   - Choice I made, to confirm: `max_small_cells = 1` (no domain is
-     disabled for small cells), by the same rule as answer 3 (the
-     template's 0.5 has no source); the presentation standard still
-     marks each small cell.
-   - Tests: folder, note anchor, outlier exclusion by hand, the intake of
-     the report equal to `run_chain()` on the last state of step 2 on the
-     invented survey (1e-12), and both reports knit in both languages.
-   - Suggests: ggplot2, knitr, rmarkdown, tinytable (only that knit
-     test). `check()` 0/0/0; `test()` FAIL 0, PASS 816, SKIP 43; lint
-     clean.
+- Inspected current branch metadata and key project documents on `desarrollo-v0.1`.
+- Confirmed that the working branch exists and starts one maintainer commit ahead of `main`; that commit changes ignore/build-ignore rules only.
+- Added the operational collaboration contract, living roadmap and decision log.
+- Preserved the previous 2026-11-21 handoff in `docs/archive/handoff-2026-11-21.md`.
+- Replaced this file with the current handoff.
 
-## After the answers on 5, 7 and max_small_cells (2026-11-21)
+## Important verified finding
 
-Adapter `ff797b0`: region values as their text (Este, Gran Santo
-Domingo, Norte o Cibao, Sur), labels equal to it; "Quintil de gasto" /
-"Expenditure quintile", per capita pending the documentation of the ONE
-(`decisions.csv`, `data-raw/SOURCES.md`); `max_small_cells = 1`
-confirmed. `check()` 0/0/0; `test()` FAIL 0, PASS 822, SKIP 43; lint
-clean. Both reports rendered with Quarto (installed in the container)
-on the invented survey, with `_inputs.R` patched in a scratch copy only:
-`readiness.html` and `results.html` created, the E8 note and the
-expenditure quintile in them.
+GitHub reports `main` and `desarrollo-v0.1` as **unprotected**; no repository rulesets were returned. The intended protection of `main` has not yet been implemented. This is the outstanding repository-safety action M0.3 in `ROADMAP.md`.
 
-## Exact next step
+## Test evidence available
 
-1. Maintainer: render both reports with the microdata (review point 1),
-   and send what fails or reads wrong.
-2. Next session (Opus): fix what the render shows; tick 12c.14c and
-   12c.14; then 12c.15 (errata table from `acceptance-results/step2/`).
+The maintainer previously supplied local RStudio output reporting 3,826 tests passed, 0 failed, 0 warnings and 0 skipped (about 30 minutes). This session did not rerun those tests. Treat this as maintainer-reported test evidence, not independent scientific validation.
 
-## Recommended model for the next session
+## Current work status
 
-**Opus.**
+- No package code or statistical methods changed in this preparation.
+- The initial documentation review confirms that the repository contains valuable technical and historical records, but several documents are long, provider-specific or stale as operational instructions.
+- The existing `docs/roadmap.md` is preserved as a historical project record until its tasks are reconciled against the current code and evidence.
+- `docs/specification.md` identifies itself as v0.2 draft; its contents must be reconciled with current code before being treated as a definitive API contract.
+- The reports' real-data ENGIH render remains a separately identified pending item in the prior handoff and must be verified against the current adapter state before it is reactivated.
 
-## Maintainer review points
+## Exact next actions
 
-1. **Render both reports with the microdata** (Spanish first):
+1. Maintainer: enable branch protection for `main` in GitHub and verify it. Until then, do not treat the repository as fully protected.
+2. Maintainer: verify locally that `desarrollo-v0.1` tracks `origin/desarrollo-v0.1` and that the working tree is clean.
+3. Resume M1.1 in `ROADMAP.md`: create the document-authority map, classifying existing material without deleting or rewriting it.
+4. Continue with M1.2–M1.7 in order. No package-code changes until the v0.1.0 scope and acceptance criteria are approved.
 
-   ```r
-   Sys.setenv(ENGIH2018_DATA = "<folder of the microdata>")
-   hcesfort.engih2018::engih2018_report("informe-engih2018", "es")
-   # then, in a shell, from informe-engih2018/:
-   #   quarto render readiness.qmd
-   #   quarto render results.qmd
-   ```
+## Instructions for the next session
 
-2. **The decisions table as the report prints it:**
-
-   ```r
-   hcesfort::read_decisions(system.file("report", "es", "decisions.csv",
-                                        package = "hcesfort.engih2018"))
-   ```
-
-3. **The note of E8 against its source file:**
-
-   ```r
-   # in hcesfort.engih2018
-   d <- read.csv("acceptance-results/step2/step2_e8_palmitate.csv")
-   d[grepl("Energia plausible \\| vitamina_a", d$etapa) &
-       d$medida == "pct_inadecuado", ]   # 35.62 -> 49.12
-   ```
+Read `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and this file. Verify the current branch and commit. Resume the first active roadmap task only. Do not add features or modify package code during M1.
