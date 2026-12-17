@@ -5,10 +5,10 @@
 - **Working branch:** `desarrollo-v0.1`
 - **Last common local/remote HEAD verified by the maintainer:** `c8d4f32c88e279a82e81042ec307e388dceed9ab`.
 - **Local working tree:** clean at that verification; `git status --short --branch` showed `## desarrollo-v0.1...origin/desarrollo-v0.1`.
-- **Remote branch subsequently advanced:** this session added documentation commits `3c4cdc3` and `5e7491` on `desarrollo-v0.1`; therefore the local checkout is now behind the remote unless the maintainer has since pulled. Its current status has not been rechecked.
+- **Remote branch subsequently advanced:** this session added documentation commits `3c4cdc3`, `5e74913`, `3933114` and `b54d228` on `desarrollo-v0.1`; therefore the local checkout is now behind the remote unless the maintainer has since pulled. Its current status has not been rechecked. At this handoff update, GitHub reports `b54d228e9dabb2efdf5f14e262f30ef786353754` as the parent HEAD; this handoff update itself will advance the branch again.
 - **Next local synchronization:** inspect `git status --short --branch`; if there are no local changes, run `git pull --ff-only origin desarrollo-v0.1`. Do not assume local and remote still match.
 - **Bootstrap reference:** `f36543a43b9509ec9ff13a7a546c4a865883832a` remains the historical starting point, not the current HEAD.
-- **Current remote commit date:** GitHub reports the HEAD commit timestamp as 2026-12-17T00:18:19Z; maintainer's local verification was reported on 2026-12-16 (local time).
+- **Timestamp note:** the original `c8d4f32` commit was timestamped 2026-12-17T00:18:19Z in GitHub UTC metadata; the maintainer's local verification was reported on 2026-12-16 (local time).
 
 ## Current objective
 
@@ -44,7 +44,7 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 
 ## Exact next action
 
-Before local work, synchronize the maintainer's checkout as described above. Then resume **M1.2 only**: inspect material entries in `docs/improvements.md` that may affect v0.1.0 or contradict `DECISIONS.md` / `ROADMAP.md`, and compare concrete overlaps in `CLAUDE.md` and `docs/model-routing.md` against `AGENTS.md`. Update `docs/discrepancy-register.md` with evidence and bounded treatment. Do not audit the entire historical register, reactivate old tasks wholesale, or start M1.3 until M1.2 is closed.
+Before local work, synchronize the maintainer's checkout as described above. Then resume **M1.3 only**: map the actual package architecture from public API through internal modules, data contracts, audit log and dependencies. Use source code and tests as evidence; do not infer architecture from design documents alone. Keep the deliverable concise and do not begin test-evidence or report-pipeline mapping (M1.4/M1.5) in parallel.
 
 ## Standing authorization and branch limits
 
