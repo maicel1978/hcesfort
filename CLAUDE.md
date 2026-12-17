@@ -3,11 +3,12 @@
 `hcesfort` is an R package to estimate apparent micronutrient intake and model food fortification scenarios from Household Consumption and Expenditure Surveys (HCES). First case: ENGIH 2018 (Dominican Republic). Next: Peru.
 
 ## Read before working
-- `docs/specification.md`: purpose, architecture, principles.
+- `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md`: current cross-provider contract, active task, approved decisions and continuity state. These govern this file.
+- `docs/specification.md`: purpose, architecture and principles; it is explicitly a v0.2 draft, not a definitive v0.1 contract.
 - `docs/analysis-map.md`: mapping from the ENGIH 2018 analysis to the package, with the errors found (E1–E26).
-- `docs/roadmap.md`: tasks in order; work only on the first open task.
-- `docs/improvements.md`: proposals, their status and the decisions taken. It is long: do not read it whole. Read the items and sections that `docs/handoff.md` names (`grep -n` for their ids), and search it before adding an id so that none is repeated.
-- `docs/model-routing.md`: which model does which work and when to stop and hand off; `docs/handoff.md` (if present): state left by the previous session, continue from it.
+- `docs/roadmap.md`: historical roadmap only. Do not use its first open checkbox as the current task; `ROADMAP.md` is the operational roadmap.
+- `docs/improvements.md`: historical proposals, responses and decisions. It is long: read only the relevant IDs/sections named by the current handoff or task; do not reactivate old items automatically.
+- `docs/model-routing.md`: advisory model-selection and handoff guidance, subordinate to `AGENTS.md` and `ROADMAP.md`.
 
 ## Scope of the package
 - The core is survey-agnostic: no survey, country, food list or fixed set of nutrients in `R/`. It must adapt to any HCES through tables that satisfy the contracts.

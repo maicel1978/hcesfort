@@ -1,5 +1,7 @@
 # Model routing and handoffs
 
+> **Authority note (2026-12-16):** this file is advisory and provider/model-specific. `AGENTS.md` governs collaboration and safety; `ROADMAP.md` governs task priority; `DECISIONS.md` governs approved decisions; `docs/handoff.md` carries current continuity. Do not stop or switch models solely because an old model name is unavailable. Follow the current task and available capabilities; ask the maintainer only when a real limitation blocks the work or a substantive decision is required.
+
 The maintainer's quota is limited. The most capable model (Fable) is used only where its reasoning changes the result; implementation and mechanical work go to Opus or Sonnet. Every session follows this document.
 
 ## At the start of every session

@@ -22,7 +22,7 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 - Completed M1.1 by creating `docs/document-authority-map.md`. This is distinct from the existing `docs/analysis-map.md`: the former classifies document authority and status; the latter is a project/analysis map.
 - Recorded a preliminary document review previously performed in conversation so a new session does not repeat it.
 - Added cross-session continuity, checkpoint and bounded standing-authorization rules to `START-HERE.md` and `AGENTS.md`.
-- Began M1.2 and created `docs/discrepancy-register.md`. Resolved DOC-001 and DOC-002: two design headers incorrectly retained “waiting for approval” despite explicit maintainer answers in `docs/improvements.md`; the corrected headers preserve the amendments and the A-D2 alternative.
+- Completed M1.2 and created `docs/discrepancy-register.md`. Resolved DOC-001 and DOC-002 (stale design approval headers), DOC-006 (historical/provider-specific instructions conflicting with the current contract); classified DOC-003/004/005/007/008. No confirmed duplicate requirement among the operational documents. D-007 remains explicitly unresolved by design.
 
 ## Findings to carry forward (not decisions)
 
@@ -44,7 +44,7 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 
 ## Exact next action
 
-Before local work, synchronize the maintainer's checkout as described above. Then continue **M1.2 only**: inspect material entries in `docs/improvements.md` that may affect v0.1.0 or contradict `DECISIONS.md` / `ROADMAP.md`, and compare concrete overlaps in `CLAUDE.md` and `docs/model-routing.md` against `AGENTS.md`. Update `docs/discrepancy-register.md` with evidence and bounded treatment. Do not audit the entire historical register, reactivate old tasks wholesale, or start M1.3 until M1.2 is closed.
+Before local work, synchronize the maintainer's checkout as described above. Then resume **M1.2 only**: inspect material entries in `docs/improvements.md` that may affect v0.1.0 or contradict `DECISIONS.md` / `ROADMAP.md`, and compare concrete overlaps in `CLAUDE.md` and `docs/model-routing.md` against `AGENTS.md`. Update `docs/discrepancy-register.md` with evidence and bounded treatment. Do not audit the entire historical register, reactivate old tasks wholesale, or start M1.3 until M1.2 is closed.
 
 ## Standing authorization and branch limits
 
