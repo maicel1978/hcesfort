@@ -27,11 +27,12 @@ Only one task may be `ACTIVE` at a time. Each task must have a defined deliverab
 | Item | Current state | Evidence / qualification |
 |---|---|---|
 | Working branch | `desarrollo-v0.1` exists on GitHub | Branch lookup, 2026-12-16 |
-| Working-branch HEAD | `f36543a` | Commit is a maintainer change limited to ignore rules |
+| Working-branch bootstrap HEAD | `f36543a` | Historical starting point for the documentation bootstrap; not the current HEAD |
+| Working-branch HEAD at latest remote/local verification | `c8d4f32c88e279a82e81042ec307e388dceed9ab` | GitHub branch lookup and maintainer's local `rev-parse` output agree |
 | `main` HEAD | `d6d319f` | Same parent as the working-branch commit |
 | Branch protection | **Not configured** on either branch | GitHub branch metadata reports `protected: false`; repository rulesets query returned none |
 | Last reported local test run | 3,826 passed; 0 failed; 0 warnings; 0 skipped | Maintainer-provided RStudio output; not rerun by this session |
-| Local working tree | Previously reported clean after publishing the branch | Historical maintainer report; must be rechecked locally before the next edit |
+| Local working tree | Clean at the maintainer's verification on 2026-12-16 | Maintainer ran `git status --short --branch`; output showed only `## desarrollo-v0.1...origin/desarrollo-v0.1` |
 | Package version | `0.0.0.9000` | Current `DESCRIPTION`; not yet a release |
 | External scientific validation | Not established by the above test count | Requires a separate validation plan |
 
@@ -46,7 +47,7 @@ The latest local test output is valuable evidence of software-test status, not p
 - [x] M0.1 Confirm `desarrollo-v0.1` exists and identify its HEAD.
 - [x] M0.2 Confirm the working branch differs from `main) only by the maintainer's ignore-rules commit at the bootstrap point.
 - [~] M0.3 Branch protection for `main` deferred by maintainer on 2026-12-16. Until enabled, work only on `desarrollo-v0.1`; never push or merge to `main`; require explicit maintainer approval for integration.
-- [ ] M0.4 Maintainer verifies local branch, upstream tracking and clean working tree.
+- [x] M0.4 Maintainer verified local branch, upstream tracking, matching local/remote HEAD and clean working tree on 2026-12-16 (`git fetch origin`, `git rev-parse HEAD`, `git rev-parse origin/desarrollo-v0.1`, `git status --short --branch`, `git pull --ff-only origin desarrollo-v0.1` → `Already up to date`).
 - [x] M0.5 Establish this cross-provider collaboration contract, living roadmap, decision log and current handoff.
 
 **Exit criteria:** session instructions and manual branch safeguards are established. Branch protection remains a recommended future hardening action, not a blocker to M1.
@@ -57,7 +58,7 @@ The latest local test output is valuable evidence of software-test status, not p
 
 No package-code changes during this milestone.
 
-- [ ] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions.
+- [x] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions. Deliverable: [`docs/document-authority-map.md`](docs/document-authority-map.md), created 2026-12-16. It classifies authority and flags contradictions without rewriting historical records.
 - [ ] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Preserve originals; do not delete or rewrite in bulk.
 - [ ] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies.
 - [ ] M1.4 Build a test-evidence map: what each major test group checks, whether it tests structure, numerical values, invariants, error handling, rendering or external references.
@@ -130,7 +131,7 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.1 — document-authority map.
+**Only active task:** M1.2 — reconcile contradictions, stale task statuses, duplicate requirements and unresolved decisions using the authority map. The preliminary review in conversation is recorded in `docs/handoff.md`; do not repeat it from scratch.
 
 The first pass should classify, not rewrite, at least:
 - `CLAUDE.md`

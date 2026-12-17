@@ -41,6 +41,10 @@ Copy and paste this instruction into a new conversation:
 
 A repository URL is not, by itself, a guarantee that every AI service can read it. If the repository is private or the session has no GitHub access, the model must say so. Connect the appropriate GitHub integration or provide the four operational files. Never assume that another provider inherits this session's repository permissions.
 
+## Standing authorization on the working branch
+
+The maintainer has granted standing operational authorization for bounded work on `desarrollo-v0.1`: inspect, edit, test, commit and push changes that belong to the currently active and approved roadmap task. This authorization does not extend to `main`, merges, force pushes, history rewrites, destructive cleanup, or unapproved changes to scientific methods, public APIs, data contracts or project scope. Other agents/providers must still follow this repository contract and must not infer approval for a new methodological or architectural decision.
+
 ## Branch safety note
 
 Branch protection for `main` was deliberately deferred by the maintainer on 2026-12-16. Until enabled and verified:
@@ -48,6 +52,32 @@ Branch protection for `main` was deliberately deferred by the maintainer on 2026
 - do not push, merge or commit to `main`;
 - do not perform force pushes, history rewrites or destructive operations;
 - the maintainer remains responsible for approving integration and release.
+
+## Continuity protocol across conversations
+
+The project has one continuous workstream; conversations are temporary workspaces. Do not rely on chat history as the sole record of project state.
+
+At the start of a session:
+- Recover the operational documents and the first active roadmap task.
+- Verify the remote branch and HEAD. Ask for local Git status only when local changes or synchronization matter.
+- State in plain Spanish what the task is, why it is next, what will change and what will not change.
+- Work in bounded steps and explain material findings before moving to the next stage.
+
+During work:
+- Keep one active task and one designated writing/implementation owner at a time.
+- Default to read-only inspection. Switch to writing only for the active task and within its stated scope.
+- A second section or agent may review independently, but must not edit the same files or duplicate work.
+- Distinguish confirmed facts, documented-but-unverified claims, pending checks and matters that cannot be determined.
+- Do not turn a recommendation, a historical checkbox or an AI-generated proposal into an approved decision.
+
+Checkpoints:
+- Create a checkpoint after a substantial task or milestone, before changing conversation/model/agent, before moving from analysis to implementation, when context becomes unclear, or when the maintainer asks.
+- A checkpoint updates the live handoff and, only when status or priority changes, the roadmap.
+- Avoid creating a separate handoff file for every conversation. Preserve durable findings in the relevant project document.
+
+Useful maintainer commands:
+- `CHECKPOINT`: stop new work, summarize verified progress, blockers, decisions and the single next action, then update the handoff.
+- `CIERRE DE EMERGENCIA`: stop immediately, do not start further tasks, and record the exact state, files touched, commits, uncommitted work and recovery action.
 
 ## Session closure
 

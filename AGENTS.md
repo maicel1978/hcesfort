@@ -25,7 +25,7 @@ Do not add features or broaden scope until the v0.1.0 scope and acceptance crite
 - The current GitHub inspection found both `main` and `desarrollo-v0.1` unprotected. Do not describe either as protected until GitHub confirms it. The maintainer must enable and verify protection for `main`.
 - Before any edit, inspect the branch, commit and working-tree state. Do not overwrite uncommitted work.
 - No destructive operation, history rewrite, deletion, API change or statistical-method change without explicit approval.
-- Make bounded, reversible changes with clear commit messages. Do not commit or push unless the maintainer has authorized that task.
+- Make bounded, reversible changes with clear commit messages. The maintainer has granted standing authorization to commit and push bounded work on `desarrollo-v0.1` when it belongs to the single active roadmap task. This does not authorize work on `main`, merges, force pushes, history rewrites, destructive cleanup or changes outside the approved task. If the task requires a material scientific, methodological, API, data-contract or architectural decision, stop and ask.
 - The maintainer controls local validation and the decision to merge or release.
 
 ## Task discipline
@@ -70,6 +70,18 @@ Do not claim that code works unless the relevant command was run and its output 
 - Never delete, weaken or skip a test merely to make a check pass. Explain legitimate skips.
 - Review generated documentation and user-facing outputs when relevant.
 - No integration into `main` or release without the maintainer's explicit decision.
+
+## Cross-session continuity
+
+The project has one continuous workstream; conversations are temporary workspaces. Repository documents, not chat history, carry the durable state.
+
+- Use `START-HERE.md` as the entry point and follow its reading order.
+- Keep one active roadmap task and one designated writer at a time. Other sessions/agents may perform read-only review but must not edit the same files concurrently.
+- Default to read-only inspection. Writing is limited to the active task and its acceptance criteria.
+- Explain to the maintainer what is being done, why it is next, what evidence supports it and what remains outside scope. Do not reduce communication to a sequence of unexplained "next" steps.
+- Create a checkpoint after a substantial task, before a session/model/agent switch, before analysis becomes implementation, when context becomes unclear, or when requested.
+- A checkpoint updates `docs/handoff.md`; update `ROADMAP.md` only when status, priority or scope changes. Do not create one historical handoff per conversation.
+- `CHECKPOINT` means stop new work and record verified progress, blockers, decisions and one next action. `CIERRE DE EMERGENCIA` means stop immediately and record exact repository state, files touched, commits, uncommitted work and recovery action.
 
 ## Session start and end
 
