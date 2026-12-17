@@ -3,10 +3,9 @@
 - **Updated:** 2026-12-16
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Last common local/remote HEAD verified by the maintainer:** `c8d4f32c88e279a82e81042ec307e388dceed9ab`.
-- **Local working tree:** clean at that verification; `git status --short --branch` showed `## desarrollo-v0.1...origin/desarrollo-v0.1`.
-- **Remote branch subsequently advanced:** this session added documentation commits `3c4cdc3`, `5e74913`, `3933114` and `b54d228` on `desarrollo-v0.1`; therefore the local checkout is now behind the remote unless the maintainer has since pulled. Its current status has not been rechecked. At this handoff update, GitHub reports `b54d228e9dabb2efdf5f14e262f30ef786353754` as the parent HEAD; this handoff update itself will advance the branch again.
-- **Next local synchronization:** inspect `git status --short --branch`; if there are no local changes, run `git pull --ff-only origin desarrollo-v0.1`. Do not assume local and remote still match.
+- **Last local/remote synchronization confirmed by maintainer:** `1de8119ff6cdbeb338d1bd50601958ab211b0c51` on `desarrollo-v0.1`; the supplied terminal output showed a clean working tree and successful fast-forward from `c8d4f32`.
+- **Remote documentation commits after that synchronization:** M1.3 map and roadmap/handoff updates. The local checkout will therefore need a fast-forward before further local work; no local changes were reported at the last check.
+- **Next local synchronization:** run `git status --short --branch`; if clean, run `git pull --ff-only origin desarrollo-v0.1`. If local changes appear, stop and inspect them before pulling.
 - **Bootstrap reference:** `f36543a43b9509ec9ff13a7a546c4a865883832a` remains the historical starting point, not the current HEAD.
 - **Timestamp note:** the original `c8d4f32` commit was timestamped 2026-12-17T00:18:19Z in GitHub UTC metadata; the maintainer's local verification was reported on 2026-12-16 (local time).
 
@@ -23,6 +22,7 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 - Recorded a preliminary document review previously performed in conversation so a new session does not repeat it.
 - Added cross-session continuity, checkpoint and bounded standing-authorization rules to `START-HERE.md` and `AGENTS.md`.
 - Completed M1.2 and created `docs/discrepancy-register.md`. Resolved DOC-001 and DOC-002 (stale design approval headers), DOC-006 (historical/provider-specific instructions conflicting with the current contract); classified DOC-003/004/005/007/008. No confirmed duplicate requirement among the operational documents. D-007 remains explicitly unresolved by design.
+- Completed M1.3 and created `docs/technical-architecture-map.md` from the source modules, `DESCRIPTION`, `NAMESPACE` and the maintainer's local `R/` inventory. The map documents the public API groups, schema/validation layer, `hces_tbl` carrier, audit propagation, analytical flow, complex-survey layer, dependencies and boundaries. No package code, tests, public API or statistical method was changed.
 
 ## Findings to carry forward (not decisions)
 
@@ -35,16 +35,16 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 
 ## Evidence and limitations
 
-- **Confirmed:** the maintainer's local branch name, local HEAD `c8d4f32`, clean status and fast-forward synchronization at the time of the 2026-12-16 terminal output; GitHub branch lookup independently confirmed remote HEAD `c8d4f32` before this session's two documentation commits.
-- **Confirmed:** remote branch was advanced by this session's documentation commits. Local synchronization after those commits is pending.
-- **Confirmed:** operational files and document inventory were read from the remote working branch.
-- **Documented, not verified:** historical test counts and adapter acceptance results in prior project records. No R tests were rerun in this documentation-only pass.
-- **Pending:** M1.2 contradiction and stale-status reconciliation; later M1.3–M1.7.
+- **Confirmed:** maintainer's local branch was `desarrollo-v0.1`; supplied terminal output confirms a clean fast-forward synchronization to `1de8119`.
+- **Confirmed:** M1.3 source inspection and architecture map were completed from branch `desarrollo-v0.1`; map commit is recorded in Git history. The subsequent roadmap/handoff edits are documentation-only.
+- **Confirmed:** `DESCRIPTION`, `NAMESPACE`, core schema/validation, carrier/audit, intake/baseline/scenario/risk and complex-survey modules were inspected.
+- **Documented, not verified:** historical test counts and adapter acceptance results in prior project records. No R tests were rerun; M1.3 is a structural mapping task.
+- **Pending:** M1.4–M1.7.
 - **Not determinable here:** current local state after the maintainer's last terminal output, CI status for the latest commit, and any unshared local changes made since that verification.
 
 ## Exact next action
 
-Before local work, synchronize the maintainer's checkout as described above. Then resume **M1.3 only**: map the actual package architecture from public API through internal modules, data contracts, audit log and dependencies. Use source code and tests as evidence; do not infer architecture from design documents alone. Keep the deliverable concise and do not begin test-evidence or report-pipeline mapping (M1.4/M1.5) in parallel.
+After synchronizing the local checkout, resume **M1.4 only**: map the test evidence by major functional group and classify what tests establish (structure, numerical values, invariants, error handling, rendering or external references). Do not begin report-pipeline tracing (M1.5) in parallel. Do not rerun the full suite merely to populate the map; inspect test source and run only targeted commands if a claim cannot otherwise be established.
 
 ## Standing authorization and branch limits
 
