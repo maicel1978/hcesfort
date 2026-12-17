@@ -28,7 +28,8 @@ Only one task may be `ACTIVE` at a time. Each task must have a defined deliverab
 |---|---|---|
 | Working branch | `desarrollo-v0.1` exists on GitHub | Branch lookup, 2026-12-16 |
 | Working-branch bootstrap HEAD | `f36543a` | Historical starting point for the documentation bootstrap; not the current HEAD |
-| Working-branch HEAD at latest maintainer local verification | `1de8119ff6cdbeb338d1bd50601958ab211b0c51` | Maintainer's terminal output confirms fast-forward from `c8d4f32`; subsequent documentation commit added the M1.3 map |
+| Working-branch HEAD at latest maintainer local verification | `1de8119ff6cdbeb338d1bd50601958ab211b0c51` | Maintainer's terminal output confirms fast-forward from `c8d4f32`; this remains the last verified local HEAD, not the current remote HEAD |
+| Remote working-branch HEAD at start of M1.4 checkpoint | `4dc9a4565e822348ee778e11fc61259b7fcdaec4` | GitHub branch metadata independently checked before the documentation update |
 | `main` HEAD | `d6d319f` | Same parent as the working-branch commit |
 | Branch protection | **Not configured** on either branch | GitHub branch metadata reports `protected: false`; repository rulesets query returned none |
 | Last reported local test run | 3,826 passed; 0 failed; 0 warnings; 0 skipped | Maintainer-provided RStudio output; not rerun by this session |
@@ -61,7 +62,7 @@ No package-code changes during this milestone.
 - [x] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions. Deliverable: [`docs/document-authority-map.md`](docs/document-authority-map.md), created 2026-12-16. It classifies authority and flags contradictions without rewriting historical records.
 - [x] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Deliverable: `docs/discrepancy-register.md`. Resolved stale approval headers and obsolete provider instructions; classified historical roadmap/specification/proposal-register distinctions; preserved D-007 as an explicit unresolved source-semantics issue. No confirmed duplicate requirement among operational documents. Preserve originals; do not delete or rewrite in bulk.
 - [x] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies. Deliverable: [`docs/technical-architecture-map.md`](docs/technical-architecture-map.md), created on `desarrollo-v0.1` after source inspection at `1de8119`. Structural map only; it does not validate numerical or scientific correctness.
-- [ ] M1.4 Build a test-evidence map: what each major test group checks, whether it tests structure, numerical values, invariants, error handling, rendering or external references.
+- [x] M1.4 Build a test-evidence map. Deliverable: [`docs/test-evidence-map.md`](docs/test-evidence-map.md), based on source inspection at commit `4dc9a45`. It classifies 57 test files by functional area and evidence type, including manual/golden values, independent `survey` comparisons, invariants, errors, reference data and report tests. No test suite was run; no code or test files were changed.
 - [ ] M1.5 Trace both report pipelines end to end: public entry point, inputs, shared builders, Quarto templates, generated exhibits and tests.
 - [ ] M1.6 Produce a short discrepancy register linking every material claim to current evidence.
 - [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval.
@@ -131,20 +132,9 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.4 — build the test-evidence map. M1.1, M1.2 and M1.3 are complete; use `docs/document-authority-map.md`, `docs/discrepancy-register.md` and `docs/technical-architecture-map.md` as inputs, and do not repeat their work.
+**Only active task:** M1.5 — trace both report pipelines end to end. M1.1–M1.4 are complete; use `docs/technical-architecture-map.md` and `docs/test-evidence-map.md` as inputs. Do not reopen the completed document-authority or test-evidence mapping.
 
-The first pass should classify, not rewrite, at least:
-- `CLAUDE.md`
-- `docs/handoff.md` and archived handoffs
-- `docs/roadmap.md`
-- `docs/specification.md`
-- `docs/model-routing.md`
-- `docs/report-requirements-v1.md` and `v2.md`
-- `docs/design-reports-v2.md` and `v3.md`
-- `docs/review-*.md`
-- `docs/improvements.md`
-- `README.md`, `DESCRIPTION`, `NEWS.md`
-- report templates and their tests
+Trace only the current package report paths: public entry point, input loading/validation, shared builders, Quarto templates, exhibit registry, generated tables/figures and the tests that exercise each stage. Keep the readiness and results reports distinct where their flows differ. Do not modify report code or templates during this mapping task. Do not incorporate the separate post-Claude HTML materials or user-created worksheet into the package pipeline as requirements; those can be compared later as separate design evidence.
 
 ## Update rules for this roadmap
 
