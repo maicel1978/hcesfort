@@ -28,7 +28,7 @@ Only one task may be `ACTIVE` at a time. Each task must have a defined deliverab
 |---|---|---|
 | Working branch | `desarrollo-v0.1` exists on GitHub | Branch lookup, 2026-12-16 |
 | Working-branch bootstrap HEAD | `f36543a` | Historical starting point for the documentation bootstrap; not the current HEAD |
-| Working-branch HEAD at latest remote/local verification | `c8d4f32c88e279a82e81042ec307e388dceed9ab` | GitHub branch lookup and maintainer's local `rev-parse` output agree |
+| Working-branch HEAD at latest maintainer local verification | `1de8119ff6cdbeb338d1bd50601958ab211b0c51` | Maintainer's terminal output confirms fast-forward from `c8d4f32`; subsequent documentation commit added the M1.3 map |
 | `main` HEAD | `d6d319f` | Same parent as the working-branch commit |
 | Branch protection | **Not configured** on either branch | GitHub branch metadata reports `protected: false`; repository rulesets query returned none |
 | Last reported local test run | 3,826 passed; 0 failed; 0 warnings; 0 skipped | Maintainer-provided RStudio output; not rerun by this session |
@@ -60,7 +60,7 @@ No package-code changes during this milestone.
 
 - [x] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions. Deliverable: [`docs/document-authority-map.md`](docs/document-authority-map.md), created 2026-12-16. It classifies authority and flags contradictions without rewriting historical records.
 - [x] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Deliverable: `docs/discrepancy-register.md`. Resolved stale approval headers and obsolete provider instructions; classified historical roadmap/specification/proposal-register distinctions; preserved D-007 as an explicit unresolved source-semantics issue. No confirmed duplicate requirement among operational documents. Preserve originals; do not delete or rewrite in bulk.
-- [ ] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies.
+- [x] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies. Deliverable: [`docs/technical-architecture-map.md`](docs/technical-architecture-map.md), created on `desarrollo-v0.1` after source inspection at `1de8119`. Structural map only; it does not validate numerical or scientific correctness.
 - [ ] M1.4 Build a test-evidence map: what each major test group checks, whether it tests structure, numerical values, invariants, error handling, rendering or external references.
 - [ ] M1.5 Trace both report pipelines end to end: public entry point, inputs, shared builders, Quarto templates, generated exhibits and tests.
 - [ ] M1.6 Produce a short discrepancy register linking every material claim to current evidence.
@@ -131,7 +131,7 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.3 — build the technical architecture map. M1.1 and M1.2 are complete; use `docs/document-authority-map.md` and `docs/discrepancy-register.md` as inputs, and do not repeat their work.
+**Only active task:** M1.4 — build the test-evidence map. M1.1, M1.2 and M1.3 are complete; use `docs/document-authority-map.md`, `docs/discrepancy-register.md` and `docs/technical-architecture-map.md` as inputs, and do not repeat their work.
 
 The first pass should classify, not rewrite, at least:
 - `CLAUDE.md`
