@@ -63,7 +63,7 @@ No package-code changes during this milestone.
 - [x] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Deliverable: `docs/discrepancy-register.md`. Resolved stale approval headers and obsolete provider instructions; classified historical roadmap/specification/proposal-register distinctions; preserved D-007 as an explicit unresolved source-semantics issue. No confirmed duplicate requirement among operational documents. Preserve originals; do not delete or rewrite in bulk.
 - [x] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies. Deliverable: [`docs/technical-architecture-map.md`](docs/technical-architecture-map.md), created on `desarrollo-v0.1` after source inspection at `1de8119`. Structural map only; it does not validate numerical or scientific correctness.
 - [x] M1.4 Build a test-evidence map. Deliverable: [`docs/test-evidence-map.md`](docs/test-evidence-map.md), based on source inspection at commit `4dc9a45`. It classifies 57 test files by functional area and evidence type, including manual/golden values, independent `survey` comparisons, invariants, errors, reference data and report tests. No test suite was run; no code or test files were changed.
-- [ ] M1.5 Trace both report pipelines end to end: public entry point, inputs, shared builders, Quarto templates, generated exhibits and tests.
+- [x] M1.5 Trace both report pipelines end to end. Deliverable: [`docs/report-pipeline-map.md`](docs/report-pipeline-map.md), based on source inspection at `15d742f`. It traces the template-copy entry point, shared input/preparation chain, separate readiness/results paths, exhibit registry, presentation layer and corresponding tests. It records the distinction between study-specific copied templates and package-wide sources, and the unverified boundary with the maintainer's additional vignette materials. No report, vignette, test or package code was changed.
 - [ ] M1.6 Produce a short discrepancy register linking every material claim to current evidence.
 - [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval.
 
@@ -132,9 +132,9 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.5 — trace both report pipelines end to end. M1.1–M1.4 are complete; use `docs/technical-architecture-map.md` and `docs/test-evidence-map.md` as inputs. Do not reopen the completed document-authority or test-evidence mapping.
+**Only active task:** M1.6 — produce a short discrepancy register linking material claims to current evidence. M1.1–M1.5 are complete; use `docs/document-authority-map.md`, `docs/discrepancy-register.md`, `docs/technical-architecture-map.md`, `docs/test-evidence-map.md` and `docs/report-pipeline-map.md` as inputs. Do not repeat their inventories.
 
-Trace only the current package report paths: public entry point, input loading/validation, shared builders, Quarto templates, exhibit registry, generated tables/figures and the tests that exercise each stage. Keep the readiness and results reports distinct where their flows differ. Do not modify report code or templates during this mapping task. Do not incorporate the separate post-Claude HTML materials or user-created worksheet into the package pipeline as requirements; those can be compared later as separate design evidence.
+Keep M1.6 bounded: identify only material mismatches between operational claims/design statements and current source/test evidence; distinguish confirmed discrepancy, documented limitation, unresolved interpretation and non-issue. Do not rewrite report templates, modify code or reopen the user's separate rendered reports/vignette revisions as package requirements. Record those materials as pending comparison evidence for a later explicit task.
 
 ## Update rules for this roadmap
 
