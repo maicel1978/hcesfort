@@ -7,7 +7,10 @@
 - **Scope approval:** maintainer explicitly approved the v0.1.0 proposal on 2026-12-16.
 - **Decision commits:** D-010/D-011 appended to `DECISIONS.md` in commit `895cfe126c763649f83a9ce727671fe0be729665`.
 - **Approved proposal update:** `docs/release-scope-proposal-v0.1.0.md` updated in `bdc282a9886cf31f108e045c712864b2c1c8a47f`.
-- **Roadmap update:** M1.7 closed and M2.1 activated in `36f0640b3a90cd68460c6f8ec896273ea4a80b37`.
+- **Decision log:** D-010/D-011 recorded in `895cfe126c763649f83a9ce727671fe0be729665`.
+- **Approved proposal:** `docs/release-scope-proposal-v0.1.0.md` updated in `bdc282a9886cf31f108e045c712864b2c1c8a47f`.
+- **M2.1 deliverable:** `docs/core-verification-priorities.md` created in `81b02d184281e13439db2e91802b4da36beeca7f`.
+- **Latest roadmap update:** M2.1 closed and M2.2 activated in `a866d17e07616c9ac9fabb7acadc4b6a9007fd0a`.
 - **Release branch:** `main` remains read-only at `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`. Branch protection remains deferred under D-009.
 
 ## Current objective and approved boundary
@@ -57,14 +60,15 @@ Do **not** rerender solely to duplicate the reported run. First inspect the curr
 - M0: repository and continuity controls established.
 - M1.1–M1.6: authority, discrepancy, architecture, test, report-pipeline and material-evidence maps completed.
 - M1.7: v0.1.0 scope proposal approved and recorded (D-010/D-011).
-- M2.1: **ACTIVE** — prioritise core verification by scientific consequence and dependency order.
-- M2.2–M5: pending.
+- M2.1: DONE — risk/dependency prioritisation recorded in `docs/core-verification-priorities.md`.
+- M2.2: **ACTIVE** — verify contracts, keys, joins, units, missingness and audit-log behaviour, starting with cross-table validation and carrier/key integrity.
+- M2.3–M5: pending.
 
 ## Exact next action
 
-Complete **M2.1 only**: produce the risk- and dependency-ordered verification plan for the approved core scope, reusing existing architecture/test maps and historical A1–A4 evidence. Start with data contracts and cross-table integrity, then units/linkage, AFE/apparent intake, baseline/vehicles/scenarios, nutritional-risk screening, and complex-survey estimation/presentation. Identify independent evidence, targeted checks still required and checks that need maintainer-local data. Do not change code or rerun the full suite as part of this prioritisation task.
+Resume **M2.2 only**. First inspect the full cross-table contract implemented by `validate_survey()` and compare it with the path actually invoked by the report/shared chain, including household-reference integrity and `hces_tbl` key preservation. Then map required checks against existing targeted tests. Execute only the narrow tests needed to resolve a specific evidence gap; do not make code changes until a defect is demonstrated and a bounded acceptance criterion is defined.
 
-The uploaded readiness/results HTML can be reviewed as a read-only input when supplied; that does not change M2.1's scope or authorize edits to the adapter/report templates.
+The current readiness/results HTML have been rendered with real ENGIH data according to the maintainer and are awaiting upload. They may be reviewed read-only when supplied; this is separate from M2.2 and does not authorize report-template or adapter changes.
 
 ## Standing safety and authorization
 
