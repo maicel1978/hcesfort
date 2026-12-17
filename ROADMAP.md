@@ -28,12 +28,13 @@ Only one task may be `ACTIVE` at a time. Each task must have a defined deliverab
 |---|---|---|
 | Working branch | `desarrollo-v0.1` exists on GitHub | Branch lookup, 2026-12-16 |
 | Working-branch bootstrap HEAD | `f36543a` | Historical starting point for the documentation bootstrap; not the current HEAD |
-| Working-branch HEAD at latest maintainer local verification | `1de8119ff6cdbeb338d1bd50601958ab211b0c51` | Maintainer's terminal output confirms fast-forward from `c8d4f32`; this remains the last verified local HEAD, not the current remote HEAD |
-| Remote working-branch HEAD at start of M1.4 checkpoint | `4dc9a4565e822348ee778e11fc61259b7fcdaec4` | GitHub branch metadata independently checked before the documentation update |
-| `main` HEAD | `d6d319f` | Same parent as the working-branch commit |
+| Working-branch HEAD at previous local verification before M1.4 | `1de8119ff6cdbeb338d1bd50601958ab211b0c51` | Historical local verification; superseded by the M1.6 start synchronization below |
+| Remote working-branch HEAD at start of M1.4 checkpoint | `4dc9a4565e822348ee778e11fc61259b7fcdaec4` | Historical reference point; retained for provenance |
+| Remote working-branch HEAD at M1.6 start | `f3d16dbd2204e4aa7f2e4ece7196773981ba67cd` | Confirmed by GitHub branch metadata and matching maintainer local synchronization before M1.6 documentation commits |
+| `main` HEAD | `d6d319fedd15fe9ba117b22145e322cd3a25f0cc` | GitHub branch lookup at M1.6; unchanged and still unprotected |
 | Branch protection | **Not configured** on either branch | GitHub branch metadata reports `protected: false`; repository rulesets query returned none |
 | Last reported local test run | 3,826 passed; 0 failed; 0 warnings; 0 skipped | Maintainer-provided RStudio output; not rerun by this session |
-| Local working tree | Clean at the maintainer's verification on 2026-12-16 | Maintainer ran `git status --short --branch`; output showed only `## desarrollo-v0.1...origin/desarrollo-v0.1` |
+| Local working tree at M1.6 start | Clean and aligned at `f3d16dbd2204e4aa7f2e4ece7196773981ba67cd` | Maintainer's terminal output shows fast-forward from `15d742f` and status `## desarrollo-v0.1...origin/desarrollo-v0.1`; subsequent M1.6 commits have not yet been pulled locally |
 | Package version | `0.0.0.9000` | Current `DESCRIPTION`; not yet a release |
 | External scientific validation | Not established by the above test count | Requires a separate validation plan |
 
@@ -64,8 +65,8 @@ No package-code changes during this milestone.
 - [x] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies. Deliverable: [`docs/technical-architecture-map.md`](docs/technical-architecture-map.md), created on `desarrollo-v0.1` after source inspection at `1de8119`. Structural map only; it does not validate numerical or scientific correctness.
 - [x] M1.4 Build a test-evidence map. Deliverable: [`docs/test-evidence-map.md`](docs/test-evidence-map.md), based on source inspection at commit `4dc9a45`. It classifies 57 test files by functional area and evidence type, including manual/golden values, independent `survey` comparisons, invariants, errors, reference data and report tests. No test suite was run; no code or test files were changed.
 - [x] M1.5 Trace both report pipelines end to end. Deliverable: [`docs/report-pipeline-map.md`](docs/report-pipeline-map.md), based on source inspection at `15d742f`. It traces the template-copy entry point, shared input/preparation chain, separate readiness/results paths, exhibit registry, presentation layer and corresponding tests. It records the distinction between study-specific copied templates and package-wide sources, and the unverified boundary with the maintainer's additional vignette materials. No report, vignette, test or package code was changed.
-- [ ] M1.6 Produce a short discrepancy register linking every material claim to current evidence.
-- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval.
+- [x] M1.6 Produce a short discrepancy register linking every material claim to current evidence. Deliverable: [`docs/material-evidence-register.md`](docs/material-evidence-register.md), completed from source/test comparison at `f3d16db`. No code, tests, report templates or vignettes changed; no test suite was run.
+- [ ] M1.7 Propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. **ACTIVE — next task.**
 
 **Exit criteria:** a compact, evidence-backed baseline and an approved definition of v0.1.0. No unresolved contradiction is silently treated as settled.
 
@@ -132,9 +133,9 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task:** M1.6 — produce a short discrepancy register linking material claims to current evidence. M1.1–M1.5 are complete; use `docs/document-authority-map.md`, `docs/discrepancy-register.md`, `docs/technical-architecture-map.md`, `docs/test-evidence-map.md` and `docs/report-pipeline-map.md` as inputs. Do not repeat their inventories.
+**Only active task:** M1.7 — propose the exact v0.1.0 scope and acceptance criteria for maintainer approval. Use the completed authority, architecture, test, report-pipeline and material-evidence maps; do not rebuild their inventories.
 
-Keep M1.6 bounded: identify only material mismatches between operational claims/design statements and current source/test evidence; distinguish confirmed discrepancy, documented limitation, unresolved interpretation and non-issue. Do not rewrite report templates, modify code or reopen the user's separate rendered reports/vignette revisions as package requirements. Record those materials as pending comparison evidence for a later explicit task.
+Keep M1.7 bounded: define the minimum release deliverable, in-scope capabilities, explicit exclusions, acceptance evidence and release blockers. Reconcile only the material issues already recorded; do not add features or assume the maintainer's unreviewed rendered reports/vignette materials are requirements. Present the proposed scope for maintainer decision before any M2 verification or implementation.
 
 ## Update rules for this roadmap
 
