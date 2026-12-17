@@ -68,3 +68,27 @@ This log records decisions that govern scope, architecture and collaboration. It
 - **Status:** approved by maintainer.
 - **Risk control while deferred:** all AI and human development work remains on `desarrollo-v0.1`; no direct pushes, merges or commits to `main`; no force pushes or destructive Git operations; integration requires explicit maintainer approval.
 - **Revisit:** when convenient, preferably before the first release candidate or any collaborative integration workflow.
+
+
+## D-010 — Approved scope and acceptance boundary for v0.1.0
+
+- **Date:** 2026-12-16
+- **Decision:** HCESfort v0.1.0 targets the generic, survey-agnostic `hcesfort` core. The ENGIH 2018 adapter remains a separate companion package and integration demonstration; its survey-specific parsing, labels, parameters and decisions do not become core defaults.
+- **Status:** approved by maintainer on 2026-12-16.
+- **Evidence:** maintainer approval of `docs/release-scope-proposal-v0.1.0.md`.
+- **Acceptance boundary:**
+  - Preserve the historical A1–A4 acceptance evidence for the unchanged calculation path; do not repeat it solely because a session or adviser changed. Re-run affected acceptance layers when calculation code, reference data, dependencies or contracts change.
+  - Retain the maintainer's manual checks of households 1, 13 and 40 as pending human acceptance evidence; they cannot be replaced by tests authored by the same implementer/AI.
+  - The maintainer reports that the current readiness and results reports were rendered using ENGIH 2018 data. Their visual, numerical, terminological and interpretive review remains pending. Inspect the existing HTML first; do not rerender merely to duplicate an existing run. Rerender only if a source correction or reproducibility check requires it.
+  - The ENGIH errata table 12c.15 remains a separate ENGIH deliverable, not part of the generic core package release scope.
+  - The currently tracked `vignettes/getting-started.Rmd` is the minimum generic vignette proposed for the core. Additional maintainer materials will be classified before inclusion; they are not automatically package requirements.
+  - Do not claim external scientific validation of the method or interpret apparent-intake screening estimates as usual-intake inadequacy prevalences.
+- **Constraint:** no feature expansion; no changes to scientific methods, API or data contracts without separate evidence and maintainer approval.
+
+## D-011 — Neutral display label for the unresolved ENGIH quintile
+
+- **Date:** 2026-12-16
+- **Decision:** until direct source documentation links the ENGIH microdata field `quintil` to a defined statistical construction, the ENGIH reports must not label it as an expenditure quintile or assert that it is the published per-capita income quintile. Use the neutral display label **«Quintil suministrado por la encuesta» / “Survey-provided quintile”**, with a note that HCESfort consumes the supplied variable and does not validate its upstream construction.
+- **Status:** approved by maintainer on 2026-12-16; adapter implementation remains a separate bounded task.
+- **Evidence:** maintainer approval of the v0.1.0 scope proposal; core D-007; adapter `inst/report/{es,en}/labels.csv` at `ff797b0`; `docs/F1-DOC-1-QUINTIL-ENGIH2018.md` in the coordination repository.
+- **Constraint:** this presentation decision does not resolve the underlying variable's semantics. Do not recompute or relabel the data column itself. Any change is limited to labels and explanatory text in the ENGIH adapter/report resources.
