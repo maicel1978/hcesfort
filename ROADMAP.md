@@ -74,8 +74,8 @@ No package-code changes were made during this milestone.
 
 **Status: ACTIVE — v0.1.0 scope approved; begin with risk/dependency prioritisation.**
 
-- [ ] M2.1 Prioritise calculations by scientific consequence and dependency order. **ACTIVE.**
-- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour.
+- [x] M2.1 Prioritise calculations by scientific consequence and dependency order. Deliverable: [`docs/core-verification-priorities.md`](docs/core-verification-priorities.md). Establishes the risk/dependency order, existing evidence and directed gaps; no code or tests changed.
+- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour. **ACTIVE — begin with cross-table validation and carrier/key integrity.**
 - [ ] M2.3 Verify adult-equivalent calculations and apparent-intake transformations.
 - [ ] M2.4 Verify baseline composition, fortification vehicles, scenarios and compliance models.
 - [ ] M2.5 Verify inadequacy and upper-level screening calculations, including stated limitations.
@@ -133,11 +133,11 @@ No package-code changes were made during this milestone.
 
 ## Current task queue
 
-**Only active task:** M2.1 — prioritise core verification by scientific consequence and dependency order, within the approved v0.1.0 scope in `docs/release-scope-proposal-v0.1.0.md`.
+**Only active task:** M2.2 — verify contracts, keys, joins, units, missingness and audit-log behaviour, starting with cross-table validation and carrier/key integrity.
 
-Start from input contracts and cross-table integrity, then units/conversion and linkage, adult equivalents and apparent intake, baseline/vehicles/scenarios, nutritional-risk screening, and complex-survey estimation/presentation. Reuse existing test and architecture maps; do not rerun the full suite or change code as part of prioritisation. Record which checks already have credible independent evidence, which need targeted verification, and which depend on maintainer-only microdata. The manual checks of ENGIH households 1, 13 and 40 remain a separate pending human acceptance item.
+Use `docs/core-verification-priorities.md` for the priority sequence and `docs/technical-architecture-map.md` / `docs/test-evidence-map.md` for the source and test map. First compare the contracts required by `validate_survey()` with the checks actually invoked by the report/shared chain, including orphan household references and key integrity. This is a question to verify, not a confirmed defect. Then cover unit conversion, linkage cardinality, missingness, record retention and audit counts. Run only targeted tests when a specific gap or code path warrants execution; do not change code before evidence identifies a defect and its acceptance criterion.
 
-The maintainer reports that both current reports were rendered with real ENGIH data. Their HTML files are awaiting upload/review; provenance and content should be checked in M3.3 before deciding whether a new render is necessary. M2 may proceed on core contracts independently; do not inspect or transfer microdata.
+The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and are not part of M2.2's package-level contract check. The current readiness/results HTML were reportedly rendered with real ENGIH data and await upload/review in M3.3; do not rerender solely to duplicate the reported run.
 
 ## Update rules for this roadmap
 
