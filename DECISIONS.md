@@ -1,0 +1,61 @@
+# HCESfort — decision log
+
+This log records decisions that govern scope, architecture and collaboration. It is not a transcript. Add an entry only when a decision affects future work; include its status and evidence.
+
+## D-001 — Working branch
+
+- **Date:** 2026-12-16
+- **Decision:** use `desarrollo-v0.1` as the active development branch; keep `main` as the release/reference branch.
+- **Status:** approved.
+- **Evidence:** branch `desarrollo-v0.1` exists remotely at bootstrap commit `f36543a`; `main` is at `d6d319f`.
+- **Constraint:** no direct work on or integration into `main` without an explicit maintainer decision.
+
+## D-002 — Protect the release branch
+
+- **Date:** 2026-12-16
+- **Decision:** `main` must be protected against direct pushes and destructive updates; changes should arrive through reviewed pull requests and agreed checks.
+- **Status:** approved in principle; **implementation pending**.
+- **Evidence:** GitHub currently reports `main` and `desarrollo-v0.1` as unprotected and no repository rulesets were returned.
+- **Next action:** maintainer enables protection in GitHub and verifies the resulting settings. Do not describe the branch as protected before that verification.
+
+## D-003 — First release target
+
+- **Date:** 2026-12-16
+- **Decision:** organise current work around a coherent HCESfort v0.1.0 release candidate before pursuing broader enhancements.
+- **Status:** approved.
+- **Constraint:** this is a project target, not a claim that the package is already ready for release or guaranteed to pass CRAN/rOpenSci review.
+
+## D-004 — Freeze feature expansion during reconstruction
+
+- **Date:** 2026-12-16
+- **Decision:** do not add features while reconstructing the actual state, reconciling documentation and defining v0.1.0 acceptance criteria.
+- **Status:** approved.
+- **Reason:** prevent scope drift and avoid expanding an implementation whose current contracts and report flow have not yet been fully reconstructed.
+
+## D-005 — Evidence categories
+
+- **Date:** 2026-12-16
+- **Decision:** classify material findings as **Confirmed**, **Documented, not verified**, **Pending** or **Not determinable**.
+- **Status:** approved.
+- **Reason:** prevent claims in old handoffs, reports or AI-generated reviews from being mistaken for independently verified facts.
+
+## D-006 — Core and survey-adapter boundary
+
+- **Date:** 2026-12-16 (reaffirmed from prior project decisions)
+- **Decision:** keep the package core survey-agnostic. Survey-specific data preparation, mappings, dictionaries and country-specific choices belong to adapters or source owners unless a demonstrated core contract requires otherwise.
+- **Status:** approved.
+- **Reason:** HCESfort is a fortification-analysis package that should integrate with upstream survey work rather than duplicate or assume responsibility for it.
+
+## D-007 — Upstream quintile semantics
+
+- **Date:** 2026-12-16 (reaffirmed from prior project discussion)
+- **Decision:** HCESfort must not silently relabel an upstream quintile as an expenditure quintile or certify how the source calculated it. Use the source dictionary and adapter evidence; document that the package consumes the supplied variable and does not validate its upstream construction.
+- **Status:** principle approved; the exact ENGIH 2018 label/definition remains unresolved pending source evidence.
+- **Reason:** the BCRD publication and the adapter's historical label have not been reconciled sufficiently to justify an unsupported semantic claim.
+
+## D-008 — Documentation authority
+
+- **Date:** 2026-12-16
+- **Decision:** `AGENTS.md`, `ROADMAP.md` and `DECISIONS.md` are the cross-provider operational documents; `docs/handoff.md` is the live session handoff. Existing technical and historical documents remain preserved until reconciled.
+- **Status:** approved.
+- **Constraint:** these documents do not override current code or test evidence; contradictions must be surfaced rather than silently resolved.
