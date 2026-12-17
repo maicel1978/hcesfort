@@ -3,38 +3,39 @@
 - **Updated:** 2026-12-16
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Source HEAD for M1.5 inspection:** `15d742fd8bac6ee5866218ae2116a6df0abb4554`; the documentation checkpoint below advances the branch from this commit.
-- **Maintainer's local synchronization:** confirmed clean and fast-forwarded by terminal output from `4dc9a45` to `15d742f` immediately before M1.5. After this checkpoint, the local copy will need one further fast-forward.
-- **Local recovery after this checkpoint:** run `git status --short --branch`; if clean, run `git pull --ff-only origin desarrollo-v0.1`. If changes appear, stop and inspect before pulling.
-- **Branch safety:** work only on `desarrollo-v0.1`; `main` remains read-only. No merge or integration is authorized.
+- **M1.6 source baseline:** `f3d16dbd2204e4aa7f2e4ece7196773981ba67cd`
+- **Maintainer's local synchronization at M1.6 start:** confirmed clean and aligned with `origin/desarrollo-v0.1` at `f3d16db`, according to the terminal output supplied in this session.
+- **M1.6 documentation commits before this handoff:** material-evidence register `fe572586365faf970a78900d3f7b883617ae0c54`; roadmap update `35516a8039bdd237da08fa05351b3c51efe5f5eb`. This handoff update is the final continuity record for the checkpoint.
+- **Local recovery:** the remote branch has advanced with the M1.6 documentation commits. Before local work, run `git status --short --branch`; if clean, run `git pull --ff-only origin desarrollo-v0.1`; then check status again. If local changes appear, stop and inspect before pulling.
+- **Release branch:** `main` remains read-only at `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`. GitHub reports both branches unprotected; branch protection remains deferred under D-009.
 
 ## Current objective
 
-Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 release candidate. During M1, do not change package code or statistical behaviour.
+Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 release candidate. During M1, package code and statistical behaviour are not changed. The maintainer remains the decision-maker for release scope and acceptance.
 
 ## Work completed
 
-- M0.4: maintainer previously verified local branch/tracking/clean-state synchronization; latest synchronization to `15d742f` was supplied during this continuity.
-- M1.1: created `docs/document-authority-map.md`.
-- M1.2: created `docs/discrepancy-register.md`; preserved unresolved D-007 and classified historical/provider-specific documents without reactivating old proposals.
-- M1.3: created `docs/technical-architecture-map.md`.
-- M1.4: created `docs/test-evidence-map.md`; source inspection classified 57 test files, 11 helpers, 6 fixture assets and 3 snapshot files.
-- M1.5: created `docs/report-pipeline-map.md` from source inspection at `15d742fd8bac6ee5866218ae2116a6df0abb4554`.
+- M0: repository and continuity controls established; branch protection for `main` deliberately deferred by the maintainer.
+- M1.1: `docs/document-authority-map.md` — authority and precedence of project records.
+- M1.2: `docs/discrepancy-register.md` — documentation conflicts and historical-status distinctions reconciled; D-007 preserved as unresolved.
+- M1.3: `docs/technical-architecture-map.md` — public API, contracts, carrier/audit model and composable data flow.
+- M1.4: `docs/test-evidence-map.md` — test groups and evidence types, including the limits of report tests.
+- M1.5: `docs/report-pipeline-map.md` — template-copy entry point, shared preparation chain, report-specific paths and customization boundaries.
+- M1.6: `docs/material-evidence-register.md` — material claims contrasted with current source/test evidence; the roadmap now activates M1.7.
 
-## M1.5 findings
+## M1.6 conclusions
 
-- **Confirmed:** `use_report_template(path, lang)` copies shared `.R`, `.csv`, `.css` files and the selected language's files from the installed package. It does not render; it refuses to overwrite files in the destination.
-- **Confirmed:** `_inputs.R` is the shared survey/configuration entry point. Both Quarto reports source it and then independently rerun `_chain.R`.
-- **Confirmed:** readiness and results have distinct purposes and builders. Readiness evaluates inventory, quality/linkage and a verdict; results presents vehicle coverage, apparent-intake risk, fortification scenarios, upper levels and food-group contributions subject to that verdict.
-- **Confirmed:** the exhibit registry, shared tables/figures/exhibit scripts and translated resources form a central presentation mechanism.
-- **Confirmed:** report tests cover registry, generated Markdown/exhibits, bilingual chunk consistency and snapshots. Quarto HTML rendering has a separate conditional test.
-- **Confirmed:** only one vignette file is tracked at the inspected HEAD: `vignettes/getting-started.Rmd`.
-- **Maintainer-provided, not yet inspected:** the maintainer has three vignette materials in mind/working form: two aligned with the readiness/results reports and a third on methodology/conversions. Their exact files and content are not established by the current repository tree.
-- **Maintainer-provided, not yet reviewed:** rendered report outputs are held by the maintainer and will be examined later. No rendered report acceptance was made in M1.5.
-- **Observation for later verification, not a defect finding:** `_chain.R` does not explicitly call `validate_survey()`; downstream steps make their own checks. Verify survey-contract coverage in M2.2 rather than assuming either a defect or full validation.
-- **Not established:** visual/numerical/scientific acceptance of the rendered reports on the real-data workflow, or completeness of the additional vignette materials.
+- **Confirmed:** readiness and results are complementary reports with different questions. Readiness is more than raw-data cleaning: when essential inputs exist, it executes AFE, conversion, baseline, composition linkage and apparent-intake computations before issuing its readiness verdict.
+- **Confirmed:** the reports are not a sequential file pipeline. Each independently loads the same `_inputs.R` and reruns `_chain.R`; the readiness HTML or an intermediate object is not passed to results. Render both from the same working copy and unchanged inputs/choices for consistency.
+- **Pending, not a confirmed defect:** `inst/report/_chain.R` does not explicitly call `validate_survey()`. The called stages have their own checks, but the completeness of cross-table validation between households, members and acquisitions must be assessed in M2.2. Do not patch the chain on this observation alone.
+- **Documented limitation:** most report-content tests use `knitr::knit()`. A separate `quarto render` test is conditional (skipped on CRAN and when Quarto or optional dependencies are unavailable); its presence does not establish a successful run in a particular CI or real-data environment.
+- **Pending:** the maintainer's rendered HTML reports have not yet been reviewed or accepted. Their visual, numerical, terminological and scientific review belongs to M3.3–M3.4.
+- **Pending:** only `vignettes/getting-started.Rmd` is tracked in the inspected tree. The maintainer has reported three vignette materials; their exact files/content have not yet been located and compared. Decide the minimum release vignette set in M4.2.
+- **Documented, not verified:** the 3,826-passed test result is maintainer-provided historical output and was not rerun or tied to `f3d16db` during M1.6.
+- **Unresolved interpretation:** D-007 on ENGIH 2018 quintile semantics remains open. Do not relabel or certify the upstream variable without source evidence; this is not a reason to expand the core's responsibility.
+- Git comparison from `1de8119` and `4dc9a45` to `f3d16db` found only documentation-map/roadmap/handoff changes after those inspections, with no changed files under `R/`, `inst/report/`, `tests/` or `vignettes/`. This supports the continued currency of the maps against the inspected source tree, but does not replace test execution or scientific validation.
 
-No Quarto render or report test command was executed in M1.5. No package code, report templates, vignettes, generated outputs or tests were modified; only the mapping document and continuity documents were added/updated.
+No package code, public API, data contract, statistical method, test, report template, vignette or rendered report was modified in M1.6. No test suite or Quarto render was executed.
 
 ## Current roadmap state
 
@@ -43,15 +44,17 @@ No Quarto render or report test command was executed in M1.5. No package code, r
 - M1.3 — DONE
 - M1.4 — DONE
 - M1.5 — DONE
-- **M1.6 — ACTIVE**
-- M1.7 — PENDING
+- M1.6 — DONE
+- **M1.7 — ACTIVE**
+- M2–M5 — PENDING
 
 ## Exact next action
 
-Resume **M1.6 only**: make a short discrepancy register linking material claims/design statements to current repository evidence. Reuse the completed architecture, test-evidence and report-pipeline maps; do not rebuild their inventories. Classify issues as confirmed discrepancy, documented limitation, unresolved interpretation or non-issue.
-
-Keep the maintainer's rendered HTML reports and additional vignette materials separate until they are supplied or located and a specific comparison task is authorized. The third vignette's methodology/conversion boundary remains open; do not prescribe its final scope yet.
+Resume **M1.7 only**: propose the minimum, exact HCESfort v0.1.0 scope and its acceptance criteria for the maintainer's approval. The proposal should define what must be included, what is explicitly deferred, the evidence required for each release gate, and which unresolved items block or do not block v0.1.0. Do not start core verification (M2), report review (M3) or vignette reconciliation (M4) until the scope proposal has been considered and approved.
 
 ## Standing safety and authorization
 
-The maintainer explicitly approved the M1.5 documentation update and its publication to `desarrollo-v0.1`. That approval covers `docs/report-pipeline-map.md`, the corresponding M1.5 status/queue update in `ROADMAP.md`, and this handoff. It does not authorize report-code/template changes, vignette edits, tests, methodological changes, work on `main`, merges or release actions.
+- Work only on `desarrollo-v0.1`; keep `main` read-only.
+- No merges, force pushes, history rewrites or destructive cleanup.
+- M1.6 was documentation-only. Any M2–M5 implementation remains bounded by the active roadmap task, and any material scientific, methodological, API, data-contract or architectural decision requires the maintainer's explicit approval.
+- The maintainer controls local validation, integration and release.
