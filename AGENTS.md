@@ -1,0 +1,89 @@
+# HCESfort — collaboration contract
+
+This file governs every AI-assisted session in this repository, regardless of model or provider. The maintainer remains the decision-maker.
+
+## Source of truth and precedence
+
+1. The current code, tests, package metadata and Git history establish what exists.
+2. `ROADMAP.md` is the operational source of truth for scope, status and the next task.
+3. `DECISIONS.md` records approved decisions and their rationale.
+4. `docs/handoff.md` records the current session state and exact next action.
+5. Existing documents under `docs/` remain technical specifications, evidence or historical records until their status is explicitly reconciled.
+
+If older instructions conflict with these operational documents, stop, identify the conflict and ask the maintainer. `CLAUDE.md` and `docs/model-routing.md` contain useful project rules but include provider- or model-specific instructions; those instructions do not override this contract.
+
+## Mission and scope
+
+The immediate goal is to prepare a coherent, defensible HCESfort v0.1.0 release candidate. This is a development target, not a promise of CRAN acceptance, rOpenSci approval or WFP adoption.
+
+Do not add features or broaden scope until the v0.1.0 scope and acceptance criteria have been reconciled and approved. Prefer completing, validating and documenting the existing core over adding new capabilities.
+
+## Git safety
+
+- Work on `desarrollo-v0.1` unless the maintainer explicitly authorizes another branch.
+- Treat `main` as read-only. Never commit, push, merge or force-update `main`.
+- The current GitHub inspection found both `main` and `desarrollo-v0.1` unprotected. Do not describe either as protected until GitHub confirms it. The maintainer must enable and verify protection for `main`.
+- Before any edit, inspect the branch, commit and working-tree state. Do not overwrite uncommitted work.
+- No destructive operation, history rewrite, deletion, API change or statistical-method change without explicit approval.
+- Make bounded, reversible changes with clear commit messages. Do not commit or push unless the maintainer has authorized that task.
+- The maintainer controls local validation and the decision to merge or release.
+
+## Task discipline
+
+Every task must have, before implementation:
+
+1. A single objective and reason it is next.
+2. Explicit in-scope and out-of-scope items.
+3. Evidence and files/functions affected.
+4. Acceptance criteria that can be checked.
+5. A rollback or recovery approach when code is changed.
+
+Work on one active task at a time. Do not start adjacent tasks merely because they are interesting. If a blocker appears, record it and continue only with work independent of that blocker.
+
+## Evidence and claims
+
+Use these labels consistently:
+
+- **Confirmed:** directly checked in current code, tests, Git state or a reproducible run.
+- **Documented, not verified:** stated in a document or report but not independently checked.
+- **Pending:** a defined check or action remains.
+- **Not determinable:** available evidence is insufficient.
+
+Never convert a documented claim into a confirmed fact by repeating it. Cite exact paths, symbols, commits, test output or source references. Distinguish structural tests, numerical tests, independent validation and real-world use; they are not interchangeable.
+
+Do not claim that code works unless the relevant command was run and its output is available. A test suite passing does not by itself establish scientific validity.
+
+## Statistical and data integrity
+
+- Do not alter statistical estimators, public APIs, data contracts or defaults for style or convenience.
+- Any methodological change requires a written rationale, an appropriate independent reference or derivation, targeted tests and maintainer approval.
+- Do not silently impute, filter, drop, duplicate or relabel records. Preserve explicit auditability.
+- Never place confidential survey microdata in this repository, tests, examples or vignettes.
+- Keep the core survey-agnostic. Survey-specific parsing, labels, dictionaries and upstream variable construction belong to adapters or their source owners unless a demonstrated core contract requires otherwise.
+- Do not infer the meaning of an upstream variable from a convenient label. Record unresolved semantics as unresolved.
+
+## Validation workflow
+
+- For code changes, identify and run the narrowest relevant tests first where execution is available.
+- The maintainer runs the full local `devtools::test()`, `devtools::check()` and other agreed checks in RStudio, and shares the output.
+- Do not repeat a recent successful full test run without a reason (code/dependency/environment change, stale result or unresolved concern).
+- Never delete, weaken or skip a test merely to make a check pass. Explain legitimate skips.
+- Review generated documentation and user-facing outputs when relevant.
+- No integration into `main` or release without the maintainer's explicit decision.
+
+## Session start and end
+
+At session start:
+1. Read this file, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md`.
+2. Verify the current remote branch and commit; ask for local Git/RStudio state if it materially differs or is unknown.
+3. Resume only the first active roadmap task.
+
+At session end:
+1. State what was actually inspected or changed.
+2. Record evidence, unresolved questions and any changed status.
+3. Update the roadmap and handoff if the state changed.
+4. State the exact next action; do not create speculative work for the next session.
+
+## Communication
+
+Communicate with the maintainer in Spanish. Be critical and concise. Separate facts, interpretations, recommendations and decisions. Challenge assumptions respectfully when evidence warrants it. Ask before choosing among materially different methodological interpretations.
