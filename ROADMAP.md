@@ -59,7 +59,7 @@ The latest local test output is valuable evidence of software-test status, not p
 No package-code changes during this milestone.
 
 - [x] M1.1 Build a document-authority map: active operational documents, technical specifications, approved design records, historical reviews, handoffs and provider-specific instructions. Deliverable: [`docs/document-authority-map.md`](docs/document-authority-map.md), created 2026-12-16. It classifies authority and flags contradictions without rewriting historical records.
-- [ ] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Preserve originals; do not delete or rewrite in bulk.
+- [ ] M1.2 Identify contradictions, stale task statuses, duplicate requirements and unresolved decisions. Deliverable: `docs/discrepancy-register.md`. Initial findings DOC-001 and DOC-002 are resolved by correcting stale design approval headers; remaining items are bounded and still under review. Preserve originals; do not delete or rewrite in bulk.
 - [ ] M1.3 Build a technical architecture map from public API through internal modules, data contracts, audit log and package dependencies.
 - [ ] M1.4 Build a test-evidence map: what each major test group checks, whether it tests structure, numerical values, invariants, error handling, rendering or external references.
 - [ ] M1.5 Trace both report pipelines end to end: public entry point, inputs, shared builders, Quarto templates, generated exhibits and tests.
