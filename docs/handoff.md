@@ -20,9 +20,9 @@ Establish a stable, provider-independent way to manage HCESfort work across sess
 - Preserved the previous 2026-11-21 handoff in `docs/archive/handoff-2026-11-21.md`.
 - Replaced this file with the current handoff.
 
-## Important verified finding
+## Repository safety decision
 
-GitHub reports `main` and `desarrollo-v0.1` as **unprotected**; no repository rulesets were returned. The intended protection of `main` has not yet been implemented. This is the outstanding repository-safety action M0.3 in `ROADMAP.md`.
+GitHub reports `main` and `desarrollo-v0.1` as **unprotected**; no repository rulesets were returned. The maintainer chose to defer branch protection for now (D-009). This does not block work. All work must remain on `desarrollo-v0.1`; do not push, merge or commit to `main`; integration requires explicit maintainer approval.
 
 ## Test evidence available
 
@@ -38,11 +38,17 @@ The maintainer previously supplied local RStudio output reporting 3,826 tests pa
 
 ## Exact next actions
 
-1. Maintainer: enable branch protection for `main` in GitHub and verify it. Until then, do not treat the repository as fully protected.
-2. Maintainer: verify locally that `desarrollo-v0.1` tracks `origin/desarrollo-v0.1` and that the working tree is clean.
-3. Resume M1.1 in `ROADMAP.md`: create the document-authority map, classifying existing material without deleting or rewriting it.
-4. Continue with M1.2–M1.7 in order. No package-code changes until the v0.1.0 scope and acceptance criteria are approved.
+1. Maintainer: synchronize the local checkout with `origin/desarrollo-v0.1` and verify the working tree is clean.
+2. Resume M1.1 in `ROADMAP.md`: create the document-authority map, classifying existing material without deleting or rewriting it.
+3. Continue with M1.2–M1.7 in order. No package-code changes until the v0.1.0 scope and acceptance criteria are approved.
+
+Branch protection is deferred and is not a blocker to continuing under the manual safeguards in D-009.
 
 ## Instructions for the next session
 
 Read `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and this file. Verify the current branch and commit. Resume the first active roadmap task only. Do not add features or modify package code during M1.
+
+
+## Cross-session entry point
+
+Use the repository root file `START-HERE.md` when opening a new conversation or switching AI provider. It contains the required reading order, a ready-to-paste continuation prompt, access limitations and session closure rules.
