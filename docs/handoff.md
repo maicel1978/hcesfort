@@ -3,10 +3,10 @@
 - **Updated:** 2026-12-16
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Verified remote HEAD:** `c8d4f32c88e279a82e81042ec307e388dceed9ab` (GitHub branch endpoint).
-- **Verified local HEAD:** `c8d4f32c88e279a82e81042ec307e388dceed9ab` (maintainer terminal output).
-- **Local working tree:** clean; `git status --short --branch` showed `## desarrollo-v0.1...origin/desarrollo-v0.1`.
-- **Synchronization:** `git fetch origin`; local and remote `rev-parse` matched; `git pull --ff-only origin desarrollo-v0.1` returned `Already up to date.`.
+- **Last common local/remote HEAD verified by the maintainer:** `c8d4f32c88e279a82e81042ec307e388dceed9ab`.
+- **Local working tree:** clean at that verification; `git status --short --branch` showed `## desarrollo-v0.1...origin/desarrollo-v0.1`.
+- **Remote branch subsequently advanced:** this session added documentation commits `3c4cdc3` and `5e7491` on `desarrollo-v0.1`; therefore the local checkout is now behind the remote unless the maintainer has since pulled. Its current status has not been rechecked.
+- **Next local synchronization:** inspect `git status --short --branch`; if there are no local changes, run `git pull --ff-only origin desarrollo-v0.1`. Do not assume local and remote still match.
 - **Bootstrap reference:** `f36543a43b9509ec9ff13a7a546c4a865883832a` remains the historical starting point, not the current HEAD.
 - **Current remote commit date:** GitHub reports the HEAD commit timestamp as 2026-12-17T00:18:19Z; maintainer's local verification was reported on 2026-12-16 (local time).
 
@@ -35,7 +35,8 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 
 ## Evidence and limitations
 
-- **Confirmed:** branch name, remote HEAD, matching local HEAD, clean local status and fast-forward synchronization, based on the maintainer's command output and GitHub branch lookup.
+- **Confirmed:** the maintainer's local branch name, local HEAD `c8d4f32`, clean status and fast-forward synchronization at the time of the 2026-12-16 terminal output; GitHub branch lookup independently confirmed remote HEAD `c8d4f32` before this session's two documentation commits.
+- **Confirmed:** remote branch was advanced by this session's documentation commits. Local synchronization after those commits is pending.
 - **Confirmed:** operational files and document inventory were read from the remote working branch.
 - **Documented, not verified:** historical test counts and adapter acceptance results in prior project records. No R tests were rerun in this documentation-only pass.
 - **Pending:** M1.2 contradiction and stale-status reconciliation; later M1.3–M1.7.
@@ -43,7 +44,7 @@ Prepare a coherent, reproducible and scientifically defensible HCESfort v0.1.0 r
 
 ## Exact next action
 
-Continue **M1.2 only**: inspect the material entries in `docs/improvements.md` that may affect v0.1.0 or contradict `DECISIONS.md` / `ROADMAP.md`, and compare concrete overlaps in `CLAUDE.md` and `docs/model-routing.md` against `AGENTS.md`. Update `docs/discrepancy-register.md` with evidence and bounded treatment. Do not audit the entire historical register, reactivate old tasks wholesale, or start M1.3 until M1.2 is closed.
+Before local work, synchronize the maintainer's checkout as described above. Then continue **M1.2 only**: inspect material entries in `docs/improvements.md` that may affect v0.1.0 or contradict `DECISIONS.md` / `ROADMAP.md`, and compare concrete overlaps in `CLAUDE.md` and `docs/model-routing.md` against `AGENTS.md`. Update `docs/discrepancy-register.md` with evidence and bounded treatment. Do not audit the entire historical register, reactivate old tasks wholesale, or start M1.3 until M1.2 is closed.
 
 ## Standing authorization and branch limits
 
