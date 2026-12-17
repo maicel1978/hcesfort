@@ -4,7 +4,7 @@
 **Repository:** `maicel1978/hcesfort`  
 **Working branch:** `desarrollo-v0.1`  
 **Reference commit at bootstrap:** `f36543a43b9509ec9ff13a7a546c4a865883832a`  
-**Protected release branch:** `main` is intended to be protected, but GitHub currently reports it as **unprotected**. See M0.1.
+**Release branch:** `main` is currently unprotected. The maintainer has explicitly deferred branch protection; extra manual safeguards apply. See D-009.
 
 This is the operational source of truth for what happens next. Update it whenever evidence changes task status, priority or scope. Do not mark a task complete because an older document says it was done.
 
@@ -41,19 +41,19 @@ The latest local test output is valuable evidence of software-test status, not p
 
 ### M0 — Safe repository and session controls
 
-**Status: ACTIVE — one repository-safety action remains.**
+**Status: DONE WITH ACCEPTED LIMITATION — branch protection deferred by maintainer.**
 
 - [x] M0.1 Confirm `desarrollo-v0.1` exists and identify its HEAD.
 - [x] M0.2 Confirm the working branch differs from `main) only by the maintainer's ignore-rules commit at the bootstrap point.
-- [ ] M0.3 Enable branch protection for `main` in GitHub and verify it is active. Recommended minimum: prohibit direct pushes; require pull requests; require the agreed CI checks before merge where available; prohibit force pushes and deletion.
+- [~] M0.3 Branch protection for `main` deferred by maintainer on 2026-12-16. Until enabled, work only on `desarrollo-v0.1`; never push or merge to `main`; require explicit maintainer approval for integration.
 - [ ] M0.4 Maintainer verifies local branch, upstream tracking and clean working tree.
 - [x] M0.5 Establish this cross-provider collaboration contract, living roadmap, decision log and current handoff.
 
-**Exit criteria:** `main` protection is visibly enabled; local and remote branch state is reconciled; session instructions are unambiguous.
+**Exit criteria:** session instructions and manual branch safeguards are established. Branch protection remains a recommended future hardening action, not a blocker to M1.
 
 ### M1 — Reconstruct the actual project before changing it
 
-**Status: PENDING — next milestone after M0.**
+**Status: ACTIVE — next milestone.**
 
 No package-code changes during this milestone.
 
@@ -130,7 +130,7 @@ No package-code changes during this milestone.
 
 ## Current task queue
 
-**Only active task after repository-safety closure:** M1.1 — document-authority map.
+**Only active task:** M1.1 — document-authority map.
 
 The first pass should classify, not rewrite, at least:
 - `CLAUDE.md`
