@@ -16,6 +16,7 @@ Prepare a coherent, reproducible and scientifically defensible **HCESfort v0.1.0
 
 - `DONE`: acceptance criteria met with current evidence.
 - `ACTIVE`: the single task currently being worked on.
+- `PAUSED`: deliberately suspended by the maintainer while another approved task takes precedence; not completed, cancelled or removed from scope.
 - `PENDING`: not started or not yet evidenced.
 - `BLOCKED`: cannot proceed until a named dependency or maintainer decision is resolved.
 - `DEFERRED`: deliberately outside the v0.1.0 release scope.
@@ -72,10 +73,10 @@ No package-code changes were made during this milestone.
 
 ### M2 — Verify the scientific and computational core
 
-**Status: ACTIVE — v0.1.0 scope approved; begin with risk/dependency prioritisation.**
+**Status: PAUSED — temporarily reprioritised by the maintainer on 2026-12-16 while the report-review track is active. M2 remains in the v0.1.0 plan and is not cancelled.**
 
 - [x] M2.1 Prioritise calculations by scientific consequence and dependency order. Deliverable: [`docs/core-verification-priorities.md`](docs/core-verification-priorities.md). Establishes the risk/dependency order, existing evidence and directed gaps; no code or tests changed.
-- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour. **ACTIVE — begin with cross-table validation and carrier/key integrity.**
+- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour. **PAUSED — next core task after the maintainer-directed report-review stage, unless the maintainer reorders work again.** Begin with cross-table validation and carrier/key integrity.
 - [ ] M2.3 Verify adult-equivalent calculations and apparent-intake transformations.
 - [ ] M2.4 Verify baseline composition, fortification vehicles, scenarios and compliance models.
 - [ ] M2.5 Verify inadequacy and upper-level screening calculations, including stated limitations.
@@ -85,18 +86,19 @@ No package-code changes were made during this milestone.
 
 **Exit criteria:** each in-scope core component has an evidence record, an acceptable result or a bounded defect list with an approved resolution.
 
-### M3 — Close the report workflow
+### M3 — Review and consolidate the Quarto reports
 
-**Status: PENDING.**
+**Status: ACTIVE — report-first sequencing approved by the maintainer on 2026-12-16; see D-012 and [`docs/report-review-charter.md`](docs/report-review-charter.md).**
 
-- [ ] M3.1 Understand the readiness and results reports and their shared data flow.
-- [ ] M3.2 Verify that displayed quantities and decisions are traceable to package outputs.
-- [ ] M3.3 Review the rendered Spanish and English reports for numerical correctness, terminology, caveats and usability.
-- [ ] M3.4 Render both reports using the agreed ENGIH 2018 real-data workflow on the maintainer's machine. **Maintainer reports that the current readiness/results HTML were already rendered with ENGIH 2018 data; inspection of the existing artifacts and their provenance is pending. Do not rerender merely to duplicate this run.**
-- [ ] M3.5 Resolve material rendering or interpretation defects.
-- [ ] M3.6 Decide whether the historical errata comparison is required for the v0.1.0 release candidate or can be deferred.
+- [ ] **M3.0 — Deliberation and review plan. ACTIVE.** Begin by hearing the maintainer's existing observations, conventions, doubts and suggestions. Debate them critically, including perspectives the maintainer brings from Claude. Do not begin with file inspection, an upload request or a proposed redesign.
+- [ ] M3.1 Understand the source structure and local file layout for readiness/results, including Quarto documents, shared helpers, includes, assets and generated outputs. Inspect only after M3.0 has established the questions to investigate.
+- [ ] M3.2 Reconstruct the two report pipelines and trace major sections, analytical questions and displayed quantities to the relevant HCESfort/adapter functions.
+- [ ] M3.3 Review the existing Spanish and English rendered artifacts, where available, for numerical consistency, terminology, methodological interpretation, caveats, tables, figures, usability and disclosure risk. The maintainer reports that the current readiness/results HTML were rendered with real ENGIH 2018 data; their provenance and content have not yet been independently inspected.
+- [ ] M3.4 Teach and test a safe local-editing workflow on copies: distinguish source `.qmd`/helpers from generated HTML and resources; identify what can be edited directly and what requires a rerender. Do not alter live package templates until a specific change is approved.
+- [ ] M3.5 Decide, item by item, whether to retain, revise or defer proposed changes; implement only changes explicitly accepted by the maintainer, then verify the affected outputs. Do not rerender merely to duplicate the reported real-data run.
+- [ ] M3.6 Consolidate conventions, report-maintenance instructions and the boundary between reports, core vignettes, adapter documentation and the separate ENGIH errata deliverable.
 
-**Exit criteria:** reports are reproducible on the agreed real-data workflow and their claims are supported by package outputs and documented decisions.
+**Exit criteria:** the maintainer understands how both reports are assembled and can safely make or supervise local edits; substantive and presentation decisions are recorded; any accepted changes are verified; the maintainer explicitly decides whether to retain the reports as they are or adopt revisions. No report is considered accepted merely because it renders.
 
 ### M4 — Complete the user-facing package
 
@@ -133,11 +135,13 @@ No package-code changes were made during this milestone.
 
 ## Current task queue
 
-**Only active task:** M2.2 — verify contracts, keys, joins, units, missingness and audit-log behaviour, starting with cross-table validation and carrier/key integrity.
+**Only active task:** M3.0 — begin the Quarto report-review track by hearing the maintainer's existing observations, conventions, doubts and suggestions.
 
-Use `docs/core-verification-priorities.md` for the priority sequence and `docs/technical-architecture-map.md` / `docs/test-evidence-map.md` for the source and test map. First compare the contracts required by `validate_survey()` with the checks actually invoked by the report/shared chain, including orphan household references and key integrity. This is a question to verify, not a confirmed defect. Then cover unit conversion, linkage cardinality, missingness, record retention and audit counts. Run only targeted tests when a specific gap or code path warrants execution; do not change code before evidence identifies a defect and its acceptance criterion.
+Read `docs/report-review-charter.md` before beginning. Do not request or inspect report files until the maintainer has had the opportunity to explain what they want to discuss and the initial questions have been structured. Claude may be a debate/contrast partner through material the maintainer brings into the section; no provider's prior design choices are authoritative by default.
 
-The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and are not part of M2.2's package-level contract check. The current readiness/results HTML were reportedly rendered with real ENGIH data and await upload/review in M3.3; do not rerender solely to duplicate the reported run.
+M2.2 remains the next task within the core-verification sequence but is **PAUSED**, not cancelled. When the report-review stage is closed or the maintainer explicitly changes priorities, resume M2.2 using `docs/core-verification-priorities.md`, `docs/technical-architecture-map.md` and `docs/test-evidence-map.md`. The first technical question remains whether the contracts required by `validate_survey()` are covered by the real report/shared chain, including orphan household references and key integrity. This is an open question, not a confirmed defect.
+
+The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and separate from M2.2. The current readiness/results HTML were reportedly rendered with real ENGIH data; inspect the existing artifacts first when the review reaches that stage. Do not rerender solely to duplicate the reported run.
 
 ## Update rules for this roadmap
 

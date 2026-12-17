@@ -46,4 +46,4 @@ M2.1 queda satisfecho cuando:
 4. quedan separados los controles que solo puede ejecutar el mantenedor en su entorno autorizado;
 5. no se han cambiado código, métodos, API, contratos ni tests durante la priorización.
 
-**Siguiente tarea tras M2.1:** M2.2 — verificar contratos, llaves, joins, unidades, faltantes y audit log empezando por P0a/P0b. Esta etapa de priorización no declara esos componentes ya verificados.
+**Siguiente tarea dentro de M2 (actualmente en pausa):** M2.2 — verificar contratos, llaves, joins, unidades, faltantes y audit log empezando por P0a/P0b. Esta etapa de priorización no declara esos componentes ya verificados. Por decisión D-012, M2.2 no es la tarea activa inmediata: primero se desarrolla M3.0 y la revisión/consolidación de los informes Quarto. Al cerrar esa etapa, M2.2 se reanuda salvo nueva decisión del mantenedor.

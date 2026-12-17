@@ -92,3 +92,14 @@ This log records decisions that govern scope, architecture and collaboration. It
 - **Status:** approved by maintainer on 2026-12-16; adapter implementation remains a separate bounded task.
 - **Evidence:** maintainer approval of the v0.1.0 scope proposal; core D-007; adapter `inst/report/{es,en}/labels.csv` at `ff797b0`; `docs/F1-DOC-1-QUINTIL-ENGIH2018.md` in the coordination repository.
 - **Constraint:** this presentation decision does not resolve the underlying variable's semantics. Do not recompute or relabel the data column itself. Any change is limited to labels and explanatory text in the ENGIH adapter/report resources.
+
+## D-012 — Temporarily prioritise the Quarto report review before M2.2
+
+- **Date:** 2026-12-16
+- **Decision:** at the maintainer's direction, pause M2.2 and open a dedicated, deliberate review-and-consolidation stage for the existing readiness and results Quarto reports before resuming the core-verification sequence.
+- **Status:** approved by maintainer on 2026-12-16.
+- **Reason:** the reports are potential foundations for HCESfort's user documentation and vignettes. Their analytical structure, terminology, conventions, methodological explanations, presentation and maintainability require substantive debate; this is not a quick visual check or a task to perform lightly.
+- **Scope:** first collect the maintainer's pre-existing observations, doubts, conventions and suggestions; then reconstruct the source/file structure and report pipelines; review current rendered artifacts; teach safe local editing on copies; record decisions and accepted changes. Claude may be used as a discussion/contrast partner through material the maintainer supplies, while the maintainer retains final authority.
+- **Sequencing:** M3.0 is the single active task. M2.2 is paused, not cancelled, and remains the next core task after the report-review stage unless the maintainer explicitly changes priorities.
+- **Constraints:** do not modify package code, scientific methods, public APIs, data contracts or live report templates as part of the initial deliberation. Do not rerender merely to duplicate the reported ENGIH real-data rendering. Do not request or transfer household-level ENGIH microdata. Work with copies for any editing exercise and obtain task-specific approval before changes to project sources.
+- **Evidence:** maintainer instruction in the 2026-12-16 continuity session; updated roadmap and `docs/report-review-charter.md`.

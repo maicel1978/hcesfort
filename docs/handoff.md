@@ -1,78 +1,79 @@
-# Current handoff
+# Current handoff — M3 Quarto report review
 
 - **Updated:** 2026-12-16
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Maintainer's local synchronization:** the maintainer supplied clean output aligned with `origin/desarrollo-v0.1` at `6859a4d8e3c24ef57ede25050244ffa8c50433c9` before the current documentation updates. The remote has since advanced; check status and pull fast-forward before local work.
-- **Scope approval:** maintainer explicitly approved the v0.1.0 proposal on 2026-12-16.
-- **Decision commits:** D-010/D-011 appended to `DECISIONS.md` in commit `895cfe126c763649f83a9ce727671fe0be729665`.
-- **Approved proposal update:** `docs/release-scope-proposal-v0.1.0.md` updated in `bdc282a9886cf31f108e045c712864b2c1c8a47f`.
-- **Decision log:** D-010/D-011 recorded in `895cfe126c763649f83a9ce727671fe0be729665`.
-- **Approved proposal:** `docs/release-scope-proposal-v0.1.0.md` updated in `bdc282a9886cf31f108e045c712864b2c1c8a47f`.
-- **M2.1 deliverable:** `docs/core-verification-priorities.md` created in `81b02d184281e13439db2e91802b4da36beeca7f`.
-- **Latest roadmap update:** M2.1 closed and M2.2 activated in `a866d17e07616c9ac9fabb7acadc4b6a9007fd0a`.
-- **Release branch:** `main` remains read-only at `d6d319fedd15fe9ba117b22145e322cd3a25f0cc`. Branch protection remains deferred under D-009.
+- **Remote HEAD inspected before this checkpoint:** `11342833b42bc4c75c8f10c0d01eb4d86588cd68`.
+- **Release scope:** v0.1.0 remains the generic, survey-agnostic `hcesfort` core; the ENGIH adapter remains separate. D-010 and D-011 remain in force.
+- **Local synchronization:** the last maintainer-provided clean local status was aligned at `6859a4d8e3c24ef57ede25050244ffa8c50433c9`, before subsequent documentation-only remote commits. Local status has not been rechecked in this session. Before local work, inspect changes and fast-forward only if safe:
+  ```bash
+  cd /c/trabajo/repos/hcesfor
+  git status --short --branch
+  git pull --ff-only origin desarrollo-v0.1
+  git status --short --branch
+  ```
+  If the first status shows local changes, stop and inspect before pulling.
 
-## Current objective and approved boundary
+## Active task and sequencing
 
-Prepare a coherent HCESfort v0.1.0 release candidate for the **generic, survey-agnostic `hcesfort` core**. The ENGIH 2018 adapter remains a separate companion package and integration demonstration. The scope and gates are approved in `docs/release-scope-proposal-v0.1.0.md`; durable decisions are in `DECISIONS.md`, D-010 and D-011.
+**M3.0 — Deliberation and review plan for the Quarto reports — ACTIVE.**
 
-No feature expansion. No changes to scientific methods, public API or data contracts without separate evidence and maintainer approval. Do not equate reproducibility against the original analysis with external scientific validation.
+By the maintainer's instruction on 2026-12-16, the existing `readiness` and `results` reports receive a dedicated, deliberate review before core verification M2.2 resumes. This sequence is recorded as **D-012** in `DECISIONS.md` and `ROADMAP.md`.
 
-## Decisions approved by the maintainer on 2026-12-16
+**M2.2 is PAUSED, not cancelled.** It remains the next core task after the report-review stage unless the maintainer explicitly changes priorities. Do not run M2.2 in parallel with M3.0.
 
-- **D-010:** approve the v0.1.0 boundary. Core package and ENGIH adapter remain separate; preserve A1–A4 historical evidence for unchanged calculation code; retain local human checks of households 1, 13 and 40; treat the ENGIH errata 12c.15 as a separate deliverable; classify additional vignette materials before inclusion.
-- **D-011:** use the neutral ENGIH display label «Quintil suministrado por la encuesta» / “Survey-provided quintile” until direct documentation establishes the meaning of the source field. Do not recalculate or relabel the data column. Adapter label implementation is a separate bounded task.
+Read `docs/report-review-charter.md` for the complete scope, phases, boundaries and first-session instruction.
 
-## Historical acceptance evidence and interpretation
+## Exact instruction for the next section
 
-The 2026-11-21 adapter handoff is archived at `docs/archive/handoff-2026-11-21.md`. It records:
-- A1–A3 stage and control comparisons.
-- A4 last documented run: 53/53 tests passed on 2026-11-21, adapter commit `10f77c2`, aggregated outputs stored in `acceptance-results/step2/` through `c8fcd78`.
-- The adapter main commit later reached `ff797b0`; subsequent changes added report preparation/resources and recorded outputs without changing calculation modules/A4 tests.
-- The core branch after `main` at `d6d319f` contains documentation changes, not calculation changes.
+1. Recover the operational state from the repository: read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and this handoff. Verify remote branch and HEAD.
+2. Read `docs/report-review-charter.md`.
+3. Confirm that M3.0 is the active task and M2.2 is paused.
+4. **Begin by listening to the maintainer's existing observations, conventions, doubts and suggestions.** Do not ask for the HTML/ZIP or start inspecting files before these have been heard and organised.
+5. Debate substantive options critically. The maintainer may bring Claude's views into the discussion; treat them as input for comparison, not as binding decisions.
+6. Agree the initial questions and only then plan read-only file inspection.
 
-Retain A1–A4 as historical acceptance evidence for the unchanged calculation path. Re-run affected acceptance layers only if calculation code, reference data, dependencies or contracts change. The manual checks of households 1, 13 and 40 remain pending human acceptance evidence; they must not be inferred completed from A4.
+The objective is to make the reports understandable, defensible and maintainable by the maintainer, not merely to make them look better or to produce quick edits.
 
-A1–A3 reproduce the former implementation and A4 checks correction directions. They do **not** independently validate the scientific method. The approved adapter design states that no suitable external HCES end-to-end anchor with public data, food matches and results was identified.
+## What is known about the reports
 
-## Current state of the ENGIH reports
+- The maintainer reports that both current reports were rendered with Dominican ENGIH 2018 data in `C:\trabajo\informe-engih2018`.
+- The maintainer describes the render as functional but imperfect.
+- The HTML artifacts and their provenance/configuration have **not** been independently inspected in this work.
+- No microdata or household-level files are needed for the initial discussion or HTML review.
+- Do not rerender just to duplicate the reported run.
 
-The maintainer now confirms that the current readiness and results reports were rendered using Dominican ENGIH 2018 data in the local folder `C:\trabajo\informe-engih2018`. The user describes the render as successful but imperfect. This changes the earlier status: a real-data rendering has reportedly been performed; it is no longer accurate to describe the first real-data render itself as entirely pending.
+## Technical context already reconstructed
 
-Still pending:
-- inspect the existing HTML artifacts;
-- assess numerical consistency, terminology, caveats, table/figure layout and interpretability;
-- verify source/configuration/commit provenance from report metadata and the user's available local evidence;
-- determine whether any corrections require a new render.
+- HCESfort is a composable, survey-agnostic R package; ENGIH-specific preparation and labels belong to its separate adapter.
+- `use_report_template(path, lang)` copies templates; it does not render.
+- Each report runs `_inputs.R` and the shared `_chain.R` independently; there is no handoff of HTML or serialized objects between readiness and results.
+- Readiness can include AFE, conversion, baseline, linkage, apparent intake, ladder and readiness checks; it is not merely cleaning.
+- `knitr::knit()` tests alone do not prove a full Quarto render.
+- These reports do not establish external scientific validation or usual-intake prevalence estimates.
 
-Do **not** rerender solely to duplicate the reported run. First inspect the current HTML. Rerender only after a source correction, a demonstrated reproducibility gap or a missing language/report artifact. The maintainer has been asked to upload the two HTML files; no microdata or row-level data are needed for the initial report review.
+## Decisions and constraints still in force
 
-## Other ENGIH deliverables and constraints
+- **D-010:** approved v0.1.0 scope; generic core and ENGIH adapter remain separate; historical A1–A4 evidence is retained for unchanged calculations; household manual checks 1/13/40 remain pending; 12c.15 is a separate deliverable; extra vignettes require classification.
+- **D-011:** use «Quintil suministrado por la encuesta» / “Survey-provided quintile” until direct documentation establishes the microdata field's semantics. Do not alter the underlying data column.
+- **D-012:** pause M2.2 and prioritise M3 report review temporarily.
+- Do not modify `main`.
+- Do not change package code, statistical methods, API, data contracts or live templates during initial deliberation.
+- Use copies for local editing exercises; obtain specific maintainer approval before changing source files.
+- Keep ENGIH microdata and household-level information in the maintainer's authorised local environment; do not place them in public repositories or external tools.
+- Do not claim tests, renders or scientific validations that were not performed.
 
-- **Errata 12c.15:** specified in the coordination repository, not yet produced according to the last historical state. It remains separate from the generic core v0.1.0 package; publication requires row-level traceability and disclosure review of small cells.
-- **Quintile semantics:** the BCRD publication describes the published quintiles as current income per capita, but direct linkage to the microdata field `quintil` remains unproven. D-011 governs the display label, not the variable's underlying semantics.
-- **Vignettes:** the core tree currently tracks `vignettes/getting-started.Rmd`. The other materials reported by the maintainer (two report-related and one methodological/conversions) have not yet been inspected. They will be classified in M4.2, not automatically added to core.
-- **Adapter limitations retained in its approved design:** E4, E9, E19, E20, E23 and E25; E8 remains a sensitivity pending the standard text. Document limitations; do not silently broaden v0.1 scope.
+## Work completed in this checkpoint
 
-## Work completed
+- Current operational documents and remote branch state were inspected.
+- D-012 was recorded.
+- `docs/report-review-charter.md` was created.
+- `ROADMAP.md` now has M3.0 as the single active task and M2.2 paused.
+- `START-HERE.md` points the next session to the charter and the correct first action.
+- `docs/core-verification-priorities.md` now retains M2.2 as next within M2 while making its pause explicit.
+- No R/package code, tests, report templates, report outputs or statistical methods were changed.
+- No test suite or Quarto render was run; this was a documentation-only continuity update.
 
-- M0: repository and continuity controls established.
-- M1.1–M1.6: authority, discrepancy, architecture, test, report-pipeline and material-evidence maps completed.
-- M1.7: v0.1.0 scope proposal approved and recorded (D-010/D-011).
-- M2.1: DONE — risk/dependency prioritisation recorded in `docs/core-verification-priorities.md`.
-- M2.2: **ACTIVE** — verify contracts, keys, joins, units, missingness and audit-log behaviour, starting with cross-table validation and carrier/key integrity.
-- M2.3–M5: pending.
+## Next authorised action
 
-## Exact next action
-
-Resume **M2.2 only**. First inspect the full cross-table contract implemented by `validate_survey()` and compare it with the path actually invoked by the report/shared chain, including household-reference integrity and `hces_tbl` key preservation. Then map required checks against existing targeted tests. Execute only the narrow tests needed to resolve a specific evidence gap; do not make code changes until a defect is demonstrated and a bounded acceptance criterion is defined.
-
-The current readiness/results HTML have been rendered with real ENGIH data according to the maintainer and are awaiting upload. They may be reviewed read-only when supplied; this is separate from M2.2 and does not authorize report-template or adapter changes.
-
-## Standing safety and authorization
-
-- Work only on `desarrollo-v0.1`; keep `main` read-only.
-- No merges, force pushes, history rewrites or destructive cleanup.
-- Keep ENGIH microdata and household-level information in the maintainer's authorized local environment. Public repositories may contain only reviewed, non-identifying aggregates.
-- The maintainer controls local validation, integration and release.
+Resume **M3.0 only**: hear, organise and debate the maintainer's existing observations about the reports before requesting files or undertaking inspection. No further implementation is authorised by this handoff.

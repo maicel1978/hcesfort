@@ -21,7 +21,7 @@ Read these files from the repository's `desarrollo-v0.1` branch, in this order:
 3. `DECISIONS.md` — approved decisions and unresolved interpretations.
 4. `docs/handoff.md` — latest state and exact next action.
 
-Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason.
+Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason. If M3.0 (Quarto report review) is active, read `docs/report-review-charter.md` and begin by hearing the maintainer's existing observations; do not request or inspect report files before that discussion.
 
 ## Ready-to-use continuation prompt
 
@@ -31,7 +31,7 @@ Copy and paste this instruction into a new conversation:
 >
 > First read, in this order, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md` from that branch. Treat them as the operational instructions and current handoff. Then verify the branch and latest commit before doing any work.
 >
-> Follow `AGENTS.md` strictly. The roadmap is the living source of truth: resume only its first active task, preserve completed work, and update the roadmap and handoff when evidence changes. Do not add features or change package code unless the current task and maintainer approval explicitly authorize it. Do not work on or push to `main`. Branch protection is currently deferred; therefore use extra care and never claim that `main` is protected.
+> Follow `AGENTS.md` strictly. The roadmap is the living source of truth: resume only its first active task, preserve completed work, and update the roadmap and handoff when evidence changes. Do not add features or change package code unless the current task and maintainer approval explicitly authorize it. Do not work on or push to `main`. Branch protection is currently deferred; therefore use extra care and never claim that `main` is protected. If M3.0 is active, read `docs/report-review-charter.md` and start by listening to the maintainer's observations, conventions, doubts and suggestions; do not begin with file inspection or an upload request.
 >
 > Act as a critical, scope-controlling technical adviser. Distinguish confirmed facts, documented-but-unverified claims, pending work and matters that cannot be determined. Cite concrete paths, symbols, commits and test evidence. Do not repeat successful checks without a reason. Communicate in Spanish. Before making changes, state the task, scope, evidence and acceptance criteria. At the end, report what was actually done, what remains unresolved, and the single next action.
 >
