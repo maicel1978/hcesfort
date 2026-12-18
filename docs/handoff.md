@@ -3,7 +3,7 @@
 - **Updated:** 2026-12-18
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Remote HEAD at this handoff:** `c83d4d93ac0daf3479ca79d87d8c3ec3bc737490`
+- **Remote HEAD:** the commit that updates this handoff on `desarrollo-v0.1` (see this file's commit metadata; the handoff cannot embed its own commit hash).
 - **Canonical detailed review record:** [`docs/report-review-notes.md`](report-review-notes.md), especially §§9–16.
 - **Operational roadmap:** `ROADMAP.md`; M3.2 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
