@@ -4,7 +4,7 @@
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
 - **Previous verified remote HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
-- **Prior checkpoint commits in this update:** notes `777b0fbfd81b2863ca1011cee544f1d6cea158a9`; charter `93dfb99dd93bf99a1280c16284f37e1e2423555e`; decision log `e50a4f8f1199ecbf1f87a203d6d1cb61c48ad15`; roadmap `0d3866fc0bd5efc29e6dfb2ef36badacaf79d0b0`. This handoff is the final document write in the checkpoint.
+- **Prior checkpoint commits:** notes `777b0fbfd81b2863ca1011cee544f1d6cea158a9` and `23ec4d1f9d2932a905c7f6e8ab4e3912956adacf`; charter `93dfb99dd93bf99a1280c16284f37e1e2423555e`; decision log `e50a4f8f1199ecbf1f87a203d6d1cb61c48ad15`; roadmap `0d3866fc0bd5efc29e6dfb2ef36badacaf79d0b0` and `b1de4ef6c827dbcc2c5f56f0c0bc301e5b2832c8`; earlier handoff `af47de8285e17bce8fde888dc0683f877071e18a`. This is the final handoff write in the checkpoint.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
 - **Operational roadmap:** `ROADMAP.md`; M3.3 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
@@ -13,7 +13,7 @@
 
 M3.2 is **DONE with a bounded documentary limitation**. The denominator matrix and the directed comparison are recorded in `docs/report-review-notes.md` §17.
 
-- **Original analysis** (`maicel1978/analisis_ENGIH2018@7caab91)): `scripts/01_import.R` reads the sociodemographic `Base` sheet; `scripts/04_equivalente_adulto.R` builds the household frame `data_ema_hogar.csv`; `scripts/06_escenarios_fortificacion.R` completes missing household–vehicle-group combinations with `g = 0` before estimating coverage using `g > 0`.
+- **Original analysis** (`maicel1978/analisis_ENGIH2018@7caab91`): `scripts/01_import.R` reads the sociodemographic `Base` sheet; `scripts/04_equivalente_adulto.R` builds the household frame `data_ema_hogar.csv`; `scripts/06_escenarios_fortificacion.R` completes missing household–vehicle-group combinations with `g = 0` before estimating coverage using `g > 0`.
 - **Current core:** `R/vehicle-use.R` does not set `food_module_nonresponse` when `food_module_response` is absent; households without rows in grams receive `no_food_records` and `acquired = NA`, rather than automatic `FALSE`.
 - **Consequence:** the original and current computational treatments of absent household–vehicle records are not equivalent.
 - **Not determinable:** the questionnaire-level eligibility and response rule for R1, including whether the `data_ema_hogar.csv` frame matches the eligible/respondent population. Do not infer this from the eight-household difference between R1.4 and R2.2/R3.4.
