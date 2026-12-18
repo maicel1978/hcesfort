@@ -93,7 +93,7 @@ No package-code changes were made during this milestone.
 - [ ] **M3.0 — Deliberation and review plan. ACTIVE.** Begin by hearing the maintainer's existing observations, conventions, doubts and suggestions. Debate them critically, including perspectives the maintainer brings from Claude. Do not begin with file inspection, an upload request or a proposed redesign.
 - [ ] M3.1 Understand the source structure and local file layout for readiness/results, including Quarto documents, shared helpers, includes, assets and generated outputs. Inspect only after M3.0 has established the questions to investigate.
 - [ ] M3.2 Reconstruct the two report pipelines and trace major sections, analytical questions and displayed quantities to the relevant HCESfort/adapter functions.
-- [ ] M3.3 Review the existing Spanish and English rendered artifacts, where available, for numerical consistency, terminology, methodological interpretation, caveats, tables, figures, usability and disclosure risk. The maintainer reports that the current readiness/results HTML were rendered with real ENGIH 2018 data; their provenance and content have not yet been independently inspected.
+- [ ] M3.3 Review the existing Spanish and English rendered artifacts, where available, for numerical consistency, terminology, methodological interpretation, caveats, tables, figures, usability and disclosure risk. A first structural review of the current ENGIH 2018 `readiness.html` and `results.html` was completed on 2026-12-18; detailed section-by-section interpretation and numerical verification remain pending. See [`docs/report-review-notes.md`](docs/report-review-notes.md).
 - [ ] M3.4 Teach and test a safe local-editing workflow on copies: distinguish source `.qmd`/helpers from generated HTML and resources; identify what can be edited directly and what requires a rerender. Do not alter live package templates until a specific change is approved.
 - [ ] M3.5 Decide, item by item, whether to retain, revise or defer proposed changes; implement only changes explicitly accepted by the maintainer, then verify the affected outputs. Do not rerender merely to duplicate the reported real-data run.
 - [ ] M3.6 Consolidate conventions, report-maintenance instructions and the boundary between reports, core vignettes, adapter documentation and the separate ENGIH errata deliverable.
@@ -135,13 +135,13 @@ No package-code changes were made during this milestone.
 
 ## Current task queue
 
-**Only active task:** M3.0 — begin the Quarto report-review track by hearing the maintainer's existing observations, conventions, doubts and suggestions.
+**Only active task:** M3.0 — consolidate the maintainer's initial observations into a short, prioritised review-question set and agree it with the maintainer.
 
-Read `docs/report-review-charter.md` before beginning. Do not request or inspect report files until the maintainer has had the opportunity to explain what they want to discuss and the initial questions have been structured. Claude may be a debate/contrast partner through material the maintainer brings into the section; no provider's prior design choices are authoritative by default.
+The initial observations have been heard and organised, and a first structural inspection of the existing HTML was completed on 2026-12-18. Continue from `docs/report-review-notes.md`; do not repeat the broad HTML inspection or request the same files again. M3.0 remains active until the prioritised questions are agreed. Claude may be a debate/contrast partner through material the maintainer brings into the section; no provider's prior design choices are authoritative by default.
 
 M2.2 remains the next task within the core-verification sequence but is **PAUSED**, not cancelled. When the report-review stage is closed or the maintainer explicitly changes priorities, resume M2.2 using `docs/core-verification-priorities.md`, `docs/technical-architecture-map.md` and `docs/test-evidence-map.md`. The first technical question remains whether the contracts required by `validate_survey()` are covered by the real report/shared chain, including orphan household references and key integrity. This is an open question, not a confirmed defect.
 
-The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and separate from M2.2. The current readiness/results HTML were reportedly rendered with real ENGIH data; inspect the existing artifacts first when the review reaches that stage. Do not rerender solely to duplicate the reported run.
+The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and separate from M2.2. The current readiness/results HTML were structurally inspected on 2026-12-18. Continue from `docs/report-review-notes.md`; inspect individual source sections or figures only when needed to answer an agreed review question. Do not rerender solely to duplicate the existing run.
 
 ## Update rules for this roadmap
 
