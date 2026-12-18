@@ -1,6 +1,6 @@
 # M3 — Revisión y consolidación de los informes Quarto
 
-**Estado:** M3.0 DONE; M3.1 ACTIVE.  
+**Estado:** M3.0 DONE; M3.1 DONE; M3.2 ACTIVE.  
 **Fecha de apertura:** 2026-12-16.  
 **Repositorio:** `maicel1978/hcesfort`.  
 **Rama:** `desarrollo-v0.1`.  
@@ -35,13 +35,15 @@ Claude puede participar como interlocutor de contraste mediante las observacione
 
 **Criterio de salida:** existe una lista breve y priorizada de preguntas de revisión aceptada por el mantenedor. Cumplido el 2026-12-18 con las prioridades registradas en la sección 8 de `docs/report-review-notes.md`.
 
-### M3.1 — Reconstrucción de fuentes y archivos (ACTIVE)
+### M3.1 — Reconstrucción de fuentes y archivos (DONE)
 
 Identificar la estructura real de los informes y del adaptador que los alimenta: archivos `.qmd`, includes, `_inputs.R`, `_chain.R`, helpers, registros de exhibits, CSS/SCSS, recursos, archivos de microdatos esperados, tablas de referencia, scripts que generan tablas congeladas, archivos de etiquetas/decisiones y configuración Quarto.
 
 Distinguir fuentes mantenibles, recursos auxiliares, tablas generadas/congeladas, archivos de entrada externos, copias de plantillas instaladas en el proyecto local y artefactos de salida. No asumir que todos los archivos del directorio de renderizado son necesarios. No simplificar ni mover carpetas hasta conocer las dependencias. No acceder ni transferir microdatos.
 
-### M3.2 — Comprensión funcional y trazabilidad (PENDING)
+**Criterio de salida:** inventario estructural de entradas externas, código del adaptador, generadores y tablas congeladas, fuentes/procedencia, controles de aceptación y archivos de informes. Cumplido el 2026-12-18; ver secciones 9 y 10 de `docs/report-review-notes.md`.
+
+### M3.2 — Comprensión funcional y trazabilidad (ACTIVE)
 
 Reconstruir el recorrido desde cada hoja/sección original hasta las tablas estándar `households`, `members` y `acquisitions`; las claves y relaciones entre ellas; las exclusiones, recodificaciones y supuestos; y la incorporación del crosswalk, composición y demás tablas de parámetros. Después, determinar qué variables son indispensables para el contrato, cuáles habilitan dominios y qué resultados sobreviven cuando faltan variables o datos.
 
@@ -110,7 +112,7 @@ Documentar convenciones aprobadas y una guía de mantenimiento. Clasificar mater
 
 ## 6. Relación con el roadmap
 
-M3.1 es la única tarea activa mientras se desarrolla esta etapa. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
+M3.2 es la única tarea activa mientras se desarrolla esta etapa. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
 
 M3 no amplía por sí mismo el alcance aprobado de v0.1.0 en D-010. La tabla de erratas 12c.15 sigue siendo un entregable ENGIH separado del núcleo.
 
