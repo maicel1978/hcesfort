@@ -585,3 +585,89 @@ No repetir:
 **Siguiente acción de M3.2:** inspeccionar de forma acotada el tratamiento de valores ausentes en variables de diseño y de dominio, separando (a) contrato genérico del core, (b) requisitos de importación del adaptador ENGIH y (c) efecto efectivo en estimaciones nacionales y por dominio. Registrar funciones/rutas concretas y clasificar cada afirmación como Confirmado, Documentado pero no verificado, Pendiente o No determinable. No modificar código ni proponer mecanismos nuevos.
 
 M2.2 permanece PAUSED bajo D-012. M3.2 sigue siendo la única tarea ACTIVE.
+
+## 13. M3.2 — Valores ausentes en variables de diseño y de dominio (2026-12-18)
+
+**Estado:** inspección estática de core y adaptador ENGIH. La lectura del adaptador privado fue posible en esta sesión. No se ejecutó R, no se probaron datos y no se accedió a microdatos.
+
+### 13.1 Contrato genérico del core: variables de diseño
+
+En `R/schema-standard.R::schema_households()`:
+
+- `household_id`, `weight`, `stratum` y `psu` son columnas obligatorias.
+- `weight` debe ser numérico y estrictamente positivo.
+- `stratum` y `psu` deben tener tipo identificador.
+- Ninguna de esas cuatro columnas admite NA en el esquema.
+- `food_module_response` es opcional; si está presente, es lógica y admite NA según el esquema.
+
+En `R/schema-engine.R` y `R/schema-values.R`, la validación comprueba columnas, tipos, clave y valores. En `R/validate-standard.R::validate_households()`, se aplica el esquema y se inicia la auditoría. Por tanto, peso, estrato o UPM parcialmente ausentes no son aceptados por la validación estándar, aunque la columna exista.
+
+`R/readiness-inventory.R::column_rows()` usa `share_missing < 1` para considerar presente una columna. En consecuencia, una columna esencial con algunos NA puede aparecer como presente en el inventario; la validación posterior puede rechazarla. Esto confirma la diferencia entre inventario de disponibilidad y cumplimiento del contrato.
+
+### 13.2 Efecto del diseño muestral
+
+`R/design.R::as_hces_design()` valida hogares antes de construir el diseño `survey/srvyr`, usando `weight`, `stratum` y `psu`. No se construye el diseño si esas columnas incumplen el esquema.
+
+La documentación de `R/design.R` establece que los subconjuntos (regiones, hogares estimables, hogares con energía plausible) se tratan como dominios del diseño completo, no como diseños reducidos. La elección para estratos con una sola UPM se exige explícitamente mediante `lonely_psu`.
+
+**Confirmado:** los NA en las variables esenciales del diseño se rechazan antes de estimar.  
+**No demostrado:** que el flujo actual pueda recuperar o conservar hogares con peso/estrato/UPM ausentes mediante algún camino alternativo; no se inspeccionó ni ejecutó una ruta alternativa.
+
+### 13.3 Variables de dominio en el core
+
+Las variables de dominio como región, área o quintil no forman parte de las cuatro columnas obligatorias del diseño genérico. El esquema conserva columnas adicionales sin validarlas como columnas estándar del diseño.
+
+El comportamiento depende de cómo se usan:
+
+- **Como `by`:** `R/estimate-checks.R::by_cells()` obtiene los valores únicos de la columna en el diseño y crea una celda por combinación presente. Los valores ausentes se conservan como un nivel/celda de dominio, en vez de eliminar automáticamente el hogar.
+- **Como bandera lógica `domain` en la tabla de diseño:** `R/estimate-domain.R::resolve_domain()` utiliza `vars[[domain]] %in% TRUE`. Los valores NA no entran en el dominio.
+- **Como bandera en `domain_from`:** los NA también quedan fuera; `resolve_domain()` cuenta `n_missing` y `domain_log()` registra `domain_flag_missing`.
+- **Como bandera lógica en `x`:** se aplica a los valores de la tabla antes de estimar; la auditoría específica de ausentes no es idéntica a la ruta `domain_from`.
+
+En `R/readiness-domains.R::domain_cell_checks()`, los valores NA de una variable de dominio se convierten en un valor de celda adicional. Se comprueba cuántos hogares con ingesta estimada tiene cada valor, incluido ese grupo NA.
+
+**Consecuencia confirmada:** no existe una única regla genérica para todos los usos de una variable de dominio. Un NA puede formar una celda explícita en una desagregación (`by`) o quedar fuera de una subpoblación definida por bandera lógica (`domain`). No debe describirse todo ello como una simple exclusión de hogares.
+
+### 13.4 Requisitos de importación del adaptador ENGIH
+
+En `hcesfort.engih2018/R/read.R`:
+
+- La hoja de personas exige las columnas `ESTRATO`, `UPM`, `QUINTIL`, `DES_ESTRATO`, `GRUPO_REGION`, `FACTOR_EXPANSION` y otras variables identificadoras.
+- La comprobación de hoja verifica nombres, duplicados y dimensiones registradas; no se observa en esa función una comprobación general de NA por celda.
+
+En `R/households.R::build_households()`:
+
+- Las variables de hogar se extraen de la tabla de personas y deben ser constantes entre miembros del hogar; si varían, el adaptador aborta.
+- `FACTOR_EXPANSION` se convierte a numérico.
+- `area` se deriva de `DES_ESTRATO` mediante búsqueda de la palabra “Rural”.
+- `check_counts()` compara cantidades de hogares, estratos, pares estrato-UPM, regiones, quintiles y provincias con conteos esperados.
+
+El adaptador exige las columnas de región/quintil/estrato descriptivo para su flujo, aunque el core genérico no exige esas variables como columnas de diseño. Son exigencias de importación y construcción del adaptador, no del contrato genérico del core.
+
+**Límite:** no se inspeccionó en esta comprobación toda la cadena posterior de coerción/validación ni se ejecutó el adaptador. No afirmar que los NA de cada campo del adaptador pasan sin consecuencias: `check_counts()`, derivaciones y validación posterior pueden reaccionar de forma distinta.
+
+### 13.5 Clasificación
+
+**Confirmado por código estático:**
+- El core exige peso, estrato y UPM completos y válidos antes de construir el diseño.
+- El inventario puede marcar como presente una columna esencial parcialmente ausente; la validación posterior rechaza sus NA.
+- Las variables de dominio no están sujetas a la misma regla genérica de completitud.
+- En `by`, los valores NA se conservan como celda; en banderas lógicas de dominio, NA queda fuera.
+- El adaptador ENGIH exige determinadas columnas de dominio/diseño en su importación, además del contrato genérico.
+
+**Documentado pero no verificado en ejecución:**
+- El flujo ENGIH completo que convierte los campos importados en tablas estándar y luego llama a validación del core.
+- El efecto concreto de NA en cada variable ENGIH sobre los conteos de categorías y los resultados del informe.
+
+**Pendiente:**
+- Seguir en el adaptador el tratamiento exacto de NA en `FACTOR_EXPANSION`, `ESTRATO`, `UPM`, `GRUPO_REGION`, `QUINTIL` y `DES_ESTRATO` hasta la validación del core.
+- Determinar si los NA de dominios se presentan como una categoría explícita o quedan fuera en cada resultado ENGIH.
+- Verificar si los denominadores y la presentación hacen visible esa diferencia.
+
+**No determinable todavía:**
+- Cuántos hogares ENGIH reales tienen NA en esas variables y qué resultados se afectan; no se han inspeccionado microdatos ni ejecutado código.
+- Si cualquier exclusión derivada de estos NA produce sesgo material.
+
+### 13.6 Siguiente paso
+
+Completar el recorrido estático del adaptador desde `build_households()` hasta la validación/entrada al core, concentrándose solo en conversiones y controles de los campos de diseño y dominio enumerados arriba. No repetir el contrato genérico ya descrito en §13.1–13.3. Después, cerrar la comparación core/adaptador con una tabla breve de campo → regla → consecuencia → evidencia. Sin cambios de código ni propuestas de mecanismo.
