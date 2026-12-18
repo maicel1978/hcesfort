@@ -194,3 +194,75 @@ Fuentes: `R/missing-values.R`, `inst/report/_readiness.R`; tests: `tests/testtha
 ### Siguiente trabajo acordado
 
 Preparar una especificación conceptual breve para las dos colas, distinguiendo claramente los denominadores y el significado de cada recuento. Para D5, evaluar mostrar `n_records` junto a `n_not_linked` y `n_households`, manteniendo visible la vista por gramos y sin cambiar por ahora la semántica de `order = "records"`. Para D3.1, preservar la lectura por nutriente y no tratar gramos como sustituto de importancia nutricional. La propuesta se presenta al mantenedor antes de cualquier cambio de código o plantilla.
+
+
+## 8. Preguntas priorizadas: recorrido de datos, disponibilidad parcial y formas de uso (2026-12-18)
+
+Esta sección incorpora las observaciones del mantenedor sobre la variabilidad de las encuestas y la dificultad de reconocer de dónde salen las tablas normalizadas que utiliza el núcleo. No propone cambios de código ni convierte las hipótesis en requisitos nuevos.
+
+### Prioridad 1 — Reconstruir el recorrido desde los archivos originales hasta las tablas del núcleo
+
+**Pregunta:** ¿cómo se transforma cada hoja/sección de la encuesta, cómo se vinculan sus registros y qué decisiones cambian la población o los valores que llegan al núcleo?
+
+Evidencia inicial inspeccionada en `hcesfort.engih2018` (`main`, `ff797b0`):
+
+- `R/read.R` declara tres entradas: `persons` (hoja `Base` del archivo sociodemográfico), `sec2` y `sec3a` (dos hojas de `Registros_Cuestionario_B.xlsx`). Las columnas se leen como texto, se normalizan sus nombres y se comprueban columnas requeridas y dimensiones registradas.
+- `R/survey.R::engih2018_survey()` verifica los archivos por MD5, lee esas tres hojas y llama a `survey_from_sheets()`.
+- `survey_from_sheets()` construye hogares, miembros y adquisiciones; aplica exclusiones de no alimentos/agua; deriva `outlier_group`; valida las tres tablas con `hcesfort::validate_survey()` y añade el registro de auditoría.
+- `R/households.R::build_households()` obtiene una fila por hogar a partir de la hoja de personas. Comprueba que las variables de hogar sean constantes entre sus miembros; ante discrepancias detiene el proceso en lugar de tomar silenciosamente el primer valor. También deriva `area` a partir de `DES_ESTRATO` y registra esa regla.
+- `R/members.R::build_members()` construye una fila por miembro a partir de `MIEMBRO`, `A403` (edad) y `A402` (sexo).
+- `R/acquisitions.R` construye registros de adquisiciones de las secciones 2 y 3A, crea identificadores de hogar y de registro, normaliza códigos de alimento/unidades y aplica reglas de período, procedencia y participación del hogar. `R/sections.R` trata la superposición de secciones mediante la regla de agotamiento de existencias.
+- `R/tables.R::engih_tables()` reúne tablas de parámetros separadas de las tablas de encuesta.
+- `R/report.R::engih2018_report()` copia la plantilla del core y sustituye `_inputs.R`, etiquetas y decisiones por las del adaptador. `inst/report/_inputs.R` conecta ambas vías y define opciones y pasos de preparación compartidos por los informes.
+
+**Composición de alimentos:** no se incorpora como si fuera otra sección de hogares/personas. En ENGIH, `data-raw/composition.R` consolida INCAP y FNDDS en una tabla normalizada `composition.csv`, conservando el origen en `composition_table`; `data-raw/crosswalk.R` construye la correspondencia de códigos de alimentos de las secciones 2/3A con identificadores de composición y porción comestible. `R/tables-composition.R` carga composición y rellenos; `R/tables-crosswalk.R` aplica y registra dos reparaciones del crosswalk. La plantilla aplica `fill_composition()` antes de construir el baseline.
+
+**Límite:** esta es una primera reconstrucción estática de funciones y archivos. Todavía no se ha verificado cada clave, join, conversión, exclusión ni la correspondencia completa con los scripts originales y sus resultados. No se ejecutaron scripts ni se leyeron microdatos.
+
+### Prioridad 2 — Determinar qué variables son críticas y qué análisis puede sobrevivir a su ausencia
+
+La variabilidad entre encuestas puede producir algo más que un fallo total: un análisis puede ser ejecutable a escala nacional y no permitir determinados dominios, o permitir algunos resultados y no otros.
+
+Preguntas que deben resolverse con el contrato y las funciones reales:
+
+1. ¿Qué variables son indispensables para validar la encuesta y estimar con el diseño muestral?
+2. ¿Qué variables solo habilitan dominios (por ejemplo, región/zona o quintil)?
+3. ¿Cómo se comporta cada resultado cuando falta una variable de dominio, tiene valores ausentes o presenta categorías no utilizables?
+4. ¿Qué resultados se deshabilitan, cuáles siguen disponibles y cómo se explica la limitación al usuario?
+5. ¿La interfaz distingue ausencia de variable, ausencia de valores, dominio insuficiente y falta de precisión?
+
+**Distinción ya visible en el contrato del core:** `R/schema-standard.R` exige `weight`, `stratum` y `psu` en `households`; permite representar diseños sin estratos con una constante y sin conglomerados usando `household_id`. En cambio, `region`, `area` y `quintile` no forman parte de las columnas requeridas del esquema estándar de hogares. Esto sugiere que no deben tratarse como requisitos universales del contrato básico; su papel como dominios y el efecto de su ausencia deben verificarse en la cadena de readiness y estimación antes de concluir qué resultados permanecen disponibles.
+
+No confundir la falta de una variable de dominio con la falta de variables del diseño muestral. Tampoco asumir que una variable presente está completa o es semánticamente correcta.
+
+### Prioridad 3 — Distinguir núcleo, adaptador y plantillas como tres niveles de uso
+
+**Confirmado en documentación y código consultados:**
+
+- El README del core presenta una cadena de funciones públicas que parte de las tablas estándar y de las tablas de referencia suministradas por el analista. No exige copiar las plantillas.
+- `use_report_template()` copia archivos Quarto a una carpeta; su documentación indica que no ejecuta el render.
+- El README de `hcesfort.engih2018` y `R/report.R::engih2018_report()` describen una vía conveniente para preparar los informes ENGIH con las entradas y etiquetas del adaptador; Quarto los renderiza después.
+- Por tanto, las plantillas son una vía de informe preconstruida, no el único modo de llamar al núcleo. Es técnicamente posible componer las funciones exportadas desde un script propio o un documento R Markdown/Quarto.
+
+**Documentado solo parcialmente:** el paquete muestra y documenta el uso directo de la cadena de funciones, pero no se ha identificado todavía una guía completa que presente un informe personalizado como flujo alternativo de extremo a extremo, con sus requisitos, dependencias y límites. No describirlo como una interfaz de informes formalmente soportada hasta revisar la documentación y los ejemplos completos.
+
+### Prioridad 4 — Explicar las tablas de composición y demás parámetros
+
+Determinar cómo el usuario prepara o selecciona:
+- una o varias fuentes de composición y su armonización en la tabla que recibe el core;
+- el crosswalk entre códigos de encuesta y composición;
+- porción comestible, factores de unidades, densidades y rellenos;
+- enriquecimiento, vehículos, grupos de alimentos, escenarios y requerimientos;
+- procedencia, fuente, versión y decisiones de cada tabla.
+
+La experiencia ENGIH demuestra que pueden existir varias fuentes de composición consolidadas antes de entrar al core. No demuestra todavía que el core acepte varias tablas de composición independientes en una misma llamada: la interfaz observada recibe una tabla de composición normalizada y un crosswalk.
+
+### Orden de trabajo acordado para continuar M3
+
+1. Completar el mapa de archivos y fuentes del adaptador, separando microdatos, tablas de referencia, scripts que generan tablas congeladas, entradas de informe y artefactos de salida.
+2. Trazar las claves y transformaciones desde cada hoja original hasta `households`, `members` y `acquisitions`; después, la relación con composición y parámetros.
+3. Contrastar los requisitos de entrada del core con la disponibilidad por resultado y dominio, incluyendo ausencia de variables y datos parciales.
+4. Documentar el uso directo de funciones frente al flujo adaptador + plantillas y distinguir posibilidad técnica de flujo recomendado/documentado.
+5. Volver a las secciones concretas de readiness/results solo cuando estas preguntas permitan explicar una tabla, figura o limitación.
+
+**Fuera de alcance:** no cambiar el núcleo, métodos, API, contratos, adaptador, plantillas ni datos; no ejecutar R, tests, renders ni microdatos en esta fase; no diseñar funciones nuevas ni decidir todavía qué variables deberían convertirse en opcionales.
