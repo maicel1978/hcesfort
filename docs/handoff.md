@@ -3,7 +3,7 @@
 - **Updated:** 2026-12-18
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Remote HEAD before this documentation checkpoint:** `48dbecbcc7de0c990c4663e49304fddb8dbfeccc`.
+- **Remote HEAD before this documentation checkpoint:** `a06b7fa9e4fccd1cd37fe122dbfa8b612eb53a45` (verified at session start).
 - **Consolidated review notes:** [`docs/report-review-notes.md`](report-review-notes.md), first added in commit `46fcc2c`.
 - **Release scope:** v0.1.0 remains the generic, survey-agnostic `hcesfort` core; the ENGIH adapter remains separate. D-010 and D-011 remain in force.
 - **Local synchronization:** the last maintainer-provided clean local status was aligned at `6859a4d8e3c24ef57ede25050244ffa8c50433c9`, before subsequent documentation-only remote commits. Local status has not been rechecked in this session. Before local work, inspect changes and fast-forward only if safe:
@@ -27,12 +27,20 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Exact instruction for the next section
 
-1. Continue from `docs/report-review-notes.md` §§9–11 and `docs/report-review-charter.md`; M3.0 and M3.1 are complete, M3.2 is active.
-2. Map the adapter's source files and data assets: three original input sheets, parsing/validation, household/member/acquisition builders, section/exhaustion rules, parameter-table loaders, composition/crosswalk generators, report inputs and generated outputs.
-3. Distinguish source microdata (not to be accessed/transferred), frozen derived/reference tables, scripts that generate them, and report configuration. Record file/function relationships and any unresolved provenance.
-4. Do not execute R, tests, renders or microdata; do not change package code, adapter code, methods, API, contracts, templates or source data.
-5. Continue the M3.2 trace: investigate the food-module response question and original-analysis denominators, then trace missing design/domain values and partial linkage through national/domain estimates. Distinguish direct-core use from adapter/template use.
-6. M2.2 remains PAUSED under D-012.
+Continue **M3.2 — data lineage and functional availability**, using the evidence already recorded in `docs/report-review-notes.md` §§9–11. M3.0 and M3.1 are complete; do not repeat their broad deliberation or structural inventory.
+
+The governing design principle is now recorded as **D-013 in `DECISIONS.md`**: surveys may have variable information availability, and analytical scope should degrade progressively. Distinguish essential inputs, domain/disaggregation variables and complementary inputs; distinguish a missing column, a fully missing column and partial missingness; trace the effective population and denominator for each result. The principle is approved, but current implementation compliance remains to be verified.
+
+**Next bounded investigation:**
+1. Inspect the existing core readiness and estimation flow to establish how essential inputs, optional tables/columns and requested domains affect national and domain results.
+2. Trace missing design/domain values and partial linkage through the affected estimates, including their effective denominators and excluded/retained households or records.
+3. Investigate the ENGIH adapter's stricter import requirements separately from the generic core contract; do not assume a core limitation from an adapter limitation.
+4. Keep the food-module response question and original-analysis denominator as a specific unresolved case within this broader inquiry; do not let it displace the general availability question.
+5. For each behavior, label evidence Confirmed, Documented but not verified, Pending or Not determinable, and cite exact functions/files.
+
+**Boundaries:** read-only inspection. Do not change core or adapter code, methods, API, contracts, templates, source data or report outputs. Do not execute R, tests or renders, and do not access or transfer microdata. Do not design new functions or mechanisms. First determine what the existing implementation already does and what the reports communicate.
+
+M2.2 remains PAUSED under D-012.
 
 ## What is known about the reports
 
