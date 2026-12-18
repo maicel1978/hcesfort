@@ -1,9 +1,10 @@
 # Current handoff — M3 Quarto report review
 
-- **Updated:** 2026-12-16
+- **Updated:** 2026-12-18
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Remote HEAD inspected before this checkpoint:** `11342833b42bc4c75c8f10c0d01eb4d86588cd68`.
+- **Remote HEAD before this documentation checkpoint:** `48dbecbcc7de0c990c4663e49304fddb8dbfeccc`.
+- **Consolidated review notes:** [`docs/report-review-notes.md`](report-review-notes.md), first added in commit `46fcc2c`.
 - **Release scope:** v0.1.0 remains the generic, survey-agnostic `hcesfort` core; the ENGIH adapter remains separate. D-010 and D-011 remain in force.
 - **Local synchronization:** the last maintainer-provided clean local status was aligned at `6859a4d8e3c24ef57ede25050244ffa8c50433c9`, before subsequent documentation-only remote commits. Local status has not been rechecked in this session. Before local work, inspect changes and fast-forward only if safe:
   ```bash
@@ -26,20 +27,19 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Exact instruction for the next section
 
-1. Recover the operational state from the repository: read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and this handoff. Verify remote branch and HEAD.
-2. Read `docs/report-review-charter.md`.
-3. Confirm that M3.0 is the active task and M2.2 is paused.
-4. **Begin by listening to the maintainer's existing observations, conventions, doubts and suggestions.** Do not ask for the HTML/ZIP or start inspecting files before these have been heard and organised.
-5. Debate substantive options critically. The maintainer may bring Claude's views into the discussion; treat them as input for comparison, not as binding decisions.
-6. Agree the initial questions and only then plan read-only file inspection.
+1. Read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff and `docs/report-review-charter.md`; verify the remote branch and HEAD.
+2. Read `docs/report-review-notes.md` before repeating any report inspection.
+3. M3.0 remains the active task. The maintainer's initial observations have been heard and organised; the exit criterion is still a brief, prioritised set of review questions accepted by the maintainer.
+4. Resume by consolidating and agreeing that question set. Do not ask the maintainer to re-upload the HTML or repeat the structural inspection already recorded.
+5. Once M3.0 is closed, proceed in the agreed order through source structure, analytical traceability and detailed report review. M2.2 remains paused unless the maintainer changes the sequence.
 
-The objective is to make the reports understandable, defensible and maintainable by the maintainer, not merely to make them look better or to produce quick edits.
+The objective remains to make the reports understandable, defensible and maintainable by the maintainer, not merely to make them look better or produce quick edits.
 
 ## What is known about the reports
 
 - The maintainer reports that both current reports were rendered with Dominican ENGIH 2018 data in `C:\trabajo\informe-engih2018`.
 - The maintainer describes the render as functional but imperfect.
-- The HTML artifacts and their provenance/configuration have **not** been independently inspected in this work.
+- The existing HTML artifacts were structurally inspected on 2026-12-18. The review identified the report sections, figures/tables, the distinction between D3.1 and D5, the intentional zero-threshold configuration behind D7/D1, and the ENGIH-specific static vitamin-A sensitivity note. The inspection did **not** constitute a full numerical audit or independent scientific validation; see `docs/report-review-notes.md`.
 - No microdata or household-level files are needed for the initial discussion or HTML review.
 - Do not rerender just to duplicate the reported run.
 
@@ -49,6 +49,8 @@ The objective is to make the reports understandable, defensible and maintainable
 - `use_report_template(path, lang)` copies templates; it does not render.
 - Each report runs `_inputs.R` and the shared `_chain.R` independently; there is no handoff of HTML or serialized objects between readiness and results.
 - Readiness can include AFE, conversion, baseline, linkage, apparent intake, ladder and readiness checks; it is not merely cleaning.
+- D3.1 and D5 are separate queues: missing nutrient values after composition linkage versus foods/records not resolved to composition. The current D5 report order is grams by default, although the core helper also supports records and expenditure.
+- The maintainer recalls using several Excel columns and giving substantial attention to recurring foods (for example, chicken broth); weighing bananas to estimate unit weight was also prompted by recurrence. This is a workflow observation, not an approved ranking algorithm.
 - `knitr::knit()` tests alone do not prove a full Quarto render.
 - These reports do not establish external scientific validation or usual-intake prevalence estimates.
 
@@ -65,15 +67,15 @@ The objective is to make the reports understandable, defensible and maintainable
 
 ## Work completed in this checkpoint
 
-- Current operational documents and remote branch state were inspected.
-- D-012 was recorded.
-- `docs/report-review-charter.md` was created.
-- `ROADMAP.md` now has M3.0 as the single active task and M2.2 paused.
-- `START-HERE.md` points the next session to the charter and the correct first action.
-- `docs/core-verification-priorities.md` now retains M2.2 as next within M2 while making its pause explicit.
-- No R/package code, tests, report templates, report outputs or statistical methods were changed.
-- No test suite or Quarto render was run; this was a documentation-only continuity update.
+- Read the current operational documents and verified that `desarrollo-v0.1` was the active, unprotected working branch; remote HEAD before this checkpoint's commits was `48dbecb`.
+- Inspected the existing `readiness.html` and `results.html` structurally, together with the user's observations and the old glossary draft.
+- Preserved the detailed findings and the maintainer's queue-workflow recollection in `docs/report-review-notes.md`.
+- Confirmed that D7's 0% threshold and D1's enabled sections are consistent with the adapter's explicit zero-threshold configuration; this is not a demonstrated computational bug, though the wording may mislead.
+- Distinguished D3.1 (missing nutrient values after a successful composition link) from D5 (unmatched/unresolved foods).
+- Recorded that the current D5 report uses gram ordering by default, while the core helper supports ordering by records or expenditure as well.
+- Identified the vitamin-A sensitivity note as ENGIH-adapter-specific and based on fixed results from a dated run; detailed numerical verification remains pending.
+- No package code, report templates, statistical methods, tests or rendered outputs were changed or rerun. No microdata or household-level data were accessed.
 
 ## Next authorised action
 
-Resume **M3.0 only**: hear, organise and debate the maintainer's existing observations about the reports before requesting files or undertaking inspection. No further implementation is authorised by this handoff.
+Continue **M3.0** by agreeing a concise, prioritised set of review questions from the maintainer's observations and the findings in `docs/report-review-notes.md`. Do not repeat the completed structural inspection. M2.2 remains paused under D-012.
