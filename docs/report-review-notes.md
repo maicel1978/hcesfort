@@ -721,3 +721,42 @@ Completar el recorrido estático del adaptador desde `build_households()` hasta 
 ### 14.4 Siguiente paso único
 
 Inspeccionar la capa de presentación de los resultados por dominio para determinar cómo se rotulan y muestran las celdas NA y qué información permite al lector identificar su población efectiva. Revisar únicamente los constructores/etiquetas relevantes en `inst/report/_tables.R`, `inst/report/_results.R` y los recursos de términos/labels correspondientes. No rerenderizar ni volver a inspeccionar la estructura general de HTML.
+
+## 15. M3.2 — Presentación de dominios sin dato en los resultados (2026-12-18)
+
+**Estado:** confirmado por inspección estática de los constructores y recursos de etiquetas. No se re-renderizaron informes ni se inspeccionaron nuevos HTML.
+
+### 15.1 Etiqueta de la celda NA
+
+- `inst/report/_results.R::label_columns()` llama a `domain_label()` para las columnas de desagregación.
+- `inst/report/_tables.R::domain_label()` utiliza las etiquetas del adaptador para valores conocidos y sustituye los NA por el término del paquete `no_data`.
+- En `inst/report/es/terms.csv`, `format,no_data` se etiqueta **«Sin dato»**; en inglés, **“No data”**.
+- La celda NA se conserva como fila/categoría separada, no se presenta como una estimación suprimida. Esta regla corresponde a la decisión documentada V-D23 en las notas históricas.
+
+### 15.2 Qué información de denominador se muestra
+
+- `display()` incluye `n` de cada estimación y las columnas adicionales solicitadas por cada constructor; no incorpora automáticamente `n_missing` ni `n_effective`.
+- `print_table()` elimina la columna `n` si es idéntica en todas las filas; `exhibit_note()` muestra entonces una nota común `n = ... hogares`. Si varía entre filas, `n` permanece como columna.
+- No se muestra automáticamente cuántos hogares de cada celda tenían el resultado ausente (`n_missing`) ni el tamaño efectivo (`n_effective`).
+- La etiqueta «Sin dato» identifica la categoría ausente de la variable de dominio, pero por sí sola no cuantifica cuántos hogares la componen antes de la estimación ni permite distinguir todos los motivos por los que un hogar no contribuye al resultado.
+
+### 15.3 Límites y clasificación
+
+**Confirmado:**
+- Los valores NA de las variables de desagregación se conservan como una categoría separada y se rotulan «Sin dato» / “No data”.
+- La tabla puede mostrar el número de hogares que contribuyen a cada estimación mediante `n`, o una nota común cuando ese número es igual en todas las filas.
+- `n_missing` y `n_effective` no se presentan automáticamente en las tablas.
+
+**No demostrado:**
+- Que el lector pueda reconstruir el total de hogares de cada categoría de dominio y separar los no contribuyentes por causa.
+- Que la nota de población energética y la tabla D3 permitan reconstruir el denominador de cada resultado específico.
+
+**Pendiente:**
+- Contrastar estas reglas con las tablas/figuras concretas de los informes renderizados ya disponibles, sin repetir su inventario estructural.
+- Comprobar si el lector puede seguir la diferencia entre población del dominio, hogares con valor estimable y tamaño efectivo en R1–R4.
+
+### 15.4 Punto de control
+
+La inspección de la presentación de celdas NA ya se completó. No volver a abrir `domain_label()`, `display()` ni `print_table()` salvo que una pregunta concreta sobre una tabla renderizada lo requiera.
+
+**Siguiente paso único:** revisar en los informes ya existentes (sin re-renderizar) una secuencia acotada de ejemplos representativos —R1.4, R2.2 y R3.4— para comprobar cómo se manifiestan en la salida las celdas «Sin dato», las diferencias de denominador y las exclusiones energéticas. El objetivo es evaluar legibilidad/trazabilidad, no auditar cifras ni proponer cambios.
