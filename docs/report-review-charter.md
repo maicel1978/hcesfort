@@ -10,7 +10,7 @@
 
 Comprender, debatir, evaluar y, solo cuando esté justificado y aprobado, mejorar los dos informes Quarto de HCESfort: **readiness** (preparación y diagnóstico de datos) y **results** (resultados e interpretación).
 
-El mantenedor informa que ambos informes actuales ya fueron renderizados con datos de ENGIH 2018 de República Dominicana. Describe el resultado como funcional, pero imperfecto. Esta renderización está **documentada por el mantenedor, todavía no verificada independientemente**; los HTML actuales no han sido inspeccionados en esta etapa.
+El mantenedor informó que ambos informes actuales fueron renderizados con datos de ENGIH 2018 de República Dominicana y describió el resultado como funcional, pero imperfecto. En la apertura de esta etapa, los HTML aún no habían sido inspeccionados. Una primera revisión estructural de ambos artefactos se completó el 2026-12-18; sus hallazgos, límites y pendientes están en [`docs/report-review-notes.md`](report-review-notes.md). Esa revisión no constituye una auditoría numérica completa ni validación científica independiente.
 
 Los informes pueden ser la base de las viñetas y de la documentación de uso. Las decisiones tomadas aquí pueden propagarse al resto del proyecto. No se debe cerrar esta etapa por conseguir dos HTML visualmente agradables: deben ser correctos, inteligibles, mantenibles y coherentes con el alcance científico del paquete.
 
@@ -116,6 +116,6 @@ M3 no amplía por sí mismo el alcance aprobado de v0.1.0 en D-010. La tabla de 
 
 ## 7. Primera instrucción para la próxima sección
 
-Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. Después, explicar al mantenedor que M3.0 está activa y abrir la conversación para que exponga sus observaciones, dudas, convenciones y sugerencias.
+Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. Leer también [`docs/report-review-notes.md`](report-review-notes.md). M3.0 sigue activa hasta que el mantenedor acepte una lista breve y priorizada de preguntas de revisión. La siguiente sección debe consolidar y acordar esa lista a partir de las observaciones ya recibidas y de los hallazgos guardados.
 
-**No pedir todavía los HTML, un ZIP, la carpeta completa ni los archivos fuente. No empezar la inspección hasta haber escuchado y organizado el primer bloque de observaciones del mantenedor.**
+No volver a solicitar los HTML ni repetir la inspección estructural general. Revisar fuentes, tablas o figuras concretas solo cuando una pregunta acordada lo requiera.
