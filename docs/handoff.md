@@ -17,7 +17,7 @@
 
 ## Active task and sequencing
 
-**M3.1 — Source and file map for reports and ENGIH adapter — ACTIVE.**
+**M3.2 — Data lineage and functional availability — ACTIVE.**
 
 By the maintainer's instruction on 2026-12-16, the existing `readiness` and `results` reports receive a dedicated, deliberate review before core verification M2.2 resumes. This sequence is recorded as **D-012** in `DECISIONS.md` and `ROADMAP.md`.
 
@@ -66,7 +66,7 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Work completed in this checkpoint
 
-- Read the current operational documents and verified that `desarrollo-v0.1` was the active, unprotected working branch; starting remote HEAD was `c2c7c97`.
+- Re-read the operational documents and verified `desarrollo-v0.1` at starting HEAD `3cfab0e`; adapter `main` remains at `ff797b0`.
 - Inspected the existing `readiness.html` and `results.html` structurally, together with the user's observations and the old glossary draft.
 - Preserved the detailed findings and the maintainer's queue-workflow recollection in `docs/report-review-notes.md`.
 - Confirmed that D7's 0% threshold and D1's enabled sections are consistent with the adapter's explicit zero-threshold configuration; this is not a demonstrated computational bug, though the wording may mislead.
@@ -74,11 +74,13 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 - Recorded that the current D5 report uses gram ordering by default, while the core helper supports ordering by records or expenditure as well.
 - Identified the vitamin-A sensitivity note as ENGIH-adapter-specific and based on fixed results from a dated run; detailed numerical verification remains pending.
 - Consolidated the maintainer's accepted review questions in `docs/report-review-notes.md` §8 and marked M3.0 DONE; M3.1 is now ACTIVE.
-- Mapped the initial adapter source layers in `docs/report-review-notes.md` §9: three microdata sheets, standard-table builders, parameter-table generators, composition/crosswalk consolidation and report inputs. This remains a static, partial map.
+- Completed the structural source/file map in `docs/report-review-notes.md` §§9–10: external microdata sheets, adapter transformations, frozen parameter tables and their source registry, acceptance artifacts, report configuration and template replacement.
+- Confirmed from `readiness_inventory()` and `readiness_verdict()` that the core distinguishes essential schema/table inputs, optional columns/tables and requested domains; national sections can remain enabled when a domain is absent. Partial missingness is measured separately from total column absence.
+- Confirmed that ENGIH's reader requires region/quintile/stratum-label columns even though those are not generic core schema requirements. Missing values within present columns and effective denominators still require tracing.
 - Confirmed that the ENGIH adapter requires region/quintile/stratum-label columns at its import boundary even though region/area/quintile are not required columns in the generic core household schema. Missing values within present columns and partial domain availability remain unverified.
 - Confirmed that the core README demonstrates direct function composition without report templates; a fully documented custom-report workflow has not yet been established.
 - No package code, adapter code, report templates, statistical methods, tests or rendered outputs were changed or rerun. No microdata or household-level data were accessed.
 
 ## Next authorised action
 
-Continue **M3.1** by completing the source/file map for the ENGIH adapter and its report inputs, starting from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/tables.R`, `R/tables-composition.R`, `R/tables-crosswalk.R`, `R/report.R` and `inst/report/_inputs.R`. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
+Continue **M3.2** by tracing household/member/acquisition keys, the Sec. 2/3A exhaustion rule, unit conversion and origin/fortifiability, then crosswalk/composition/fills into intake and report denominators. Start from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/tables.R`, `R/tables-composition.R`, `R/tables-crosswalk.R`, `R/report.R` and `inst/report/_inputs.R`. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
