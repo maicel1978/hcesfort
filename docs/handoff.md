@@ -3,8 +3,8 @@
 - **Updated:** 2026-12-18
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Remote HEAD before this handoff update:** see the preceding checkpoint commits on this branch; this document is the final commit of the present checkpoint.
-- **Previous verified HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
+- **Previous verified remote HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
+- **Prior checkpoint commits in this update:** notes `777b0fbfd81b2863ca1011cee544f1d6cea158a9`; charter `93dfb99dd93bf99a1280c16284f37e1e2423555e`; decision log `e50a4f8f1199ecbf1f87a203d6d1cb61c48ad15`; roadmap `0d3866fc0bd5efc29e6dfb2ef36badacaf79d0b0`. This handoff is the final document write in the checkpoint.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
 - **Operational roadmap:** `ROADMAP.md`; M3.3 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
