@@ -833,19 +833,43 @@ La revisión de R1.4, R2.2 y R3.4 en los HTML existentes queda completada. No vo
 4. **No se ha demostrado un defecto numérico ni sesgo material.** Sí se ha identificado una limitación de trazabilidad/presentación: el lector no recibe automáticamente todos los recuentos de ausentes y efectivos que conserva el core.
 5. La categoría «Sin dato» no aparece en R1.4, R2.2 ni R3.4. Eso describe esas tablas concretas; no prueba que todas las variables de dominio estén completas ni explica exclusiones anteriores.
 
-### 17.2 Decisión de cierre de M3.2
+### 17.2 Contraste dirigido con el análisis original y el flujo actual
 
-La matriz consolida la evidencia disponible sobre denominadores actuales, pero no resuelve la correspondencia con los denominadores del análisis original. Por ello, **M3.2 permanece ACTIVE por una única pregunta acotada**:
+La comprobación dirigida sí identifica la regla **computacional** utilizada por el análisis original para la cobertura de vehículos. No identifica, sin embargo, la regla de elegibilidad o respuesta del cuestionario.
 
-> ¿Qué población elegible y qué regla de respuesta/participación del módulo alimentario utilizaba el análisis original para R1 (cobertura de vehículos), y es esa población comparable con la que usa el adaptador actual?
+**Análisis original** — repositorio `maicel1978/analisis_ENGIH2018`, commit `7caab91`:
 
-La pregunta se mantiene abierta porque el adaptador no aporta food_module_response al core y el flujo actual no permite distinguir, solo a partir de hogares sin adquisiciones tras los filtros, entre no respuesta del módulo, ausencia de adquisiciones y registros eliminados. No se ha comprobado todavía la definición del cuestionario ni la regla exacta del análisis original. La diferencia de ocho hogares no debe utilizarse como sustituto de esa comprobación.
+1. `scripts/01_import.R` importa `Sociodemograficas_e_ingresos.xlsx`, hoja `Base`, como fuente sociodemográfica.
+2. `scripts/04_equivalente_adulto.R` agrupa los registros de personas por `id_hogar_unico`, construye `ema_hogar` y guarda `data_ema_hogar.csv`.
+3. `scripts/06_escenarios_fortificacion.R` obtiene de `data_ema_hogar.csv` el marco de identificadores de hogar. Después agrega los registros observados por hogar y grupo de vehículo y ejecuta `complete(id_hogar_unico = hogar$id_hogar_unico, grupo, fill = list(g = 0))`. La cobertura se calcula posteriormente con `g > 0`.
 
-Esta pregunta no autoriza cambios de código ni implica que exista un defecto. Si la documentación original disponible no permite resolverla sin microdatos, debe registrarse como no determinable y M3.2 podrá cerrarse con esa limitación explícita. No se solicitarán ni transferirán microdatos.
+Referencias de código: [`01_import.R`](https://github.com/maicel1978/analisis_ENGIH2018/blob/7caab91/scripts/01_import.R#L337-L345), [`04_equivalente_adulto.R`](https://github.com/maicel1978/analisis_ENGIH2018/blob/7caab91/scripts/04_equivalente_adulto.R#L181-L219) y [`06_escenarios_fortificacion.R`](https://github.com/maicel1978/analisis_ENGIH2018/blob/7caab91/scripts/06_escenarios_fortificacion.R#L50-L104).
 
-### 17.3 Punto seguro para la siguiente sección
+**Consecuencia que sí puede afirmarse:** en esa implementación, para los hogares presentes en `data_ema_hogar.csv`, la ausencia de una fila hogar–grupo de vehículo se completa con cero antes de estimar `g > 0`. Por tanto, la operación computacional trata esa ausencia como cero adquisición para el indicador. El marco utilizado es el archivo de hogares derivado de la hoja `Base`; esto no demuestra que dicho marco sea idéntico a la población elegible o respondiente del módulo alimentario.
 
-- La matriz de denominadores por bloque queda sintetizada.
-- No repetir el contraste de R1.4, R2.2 y R3.4 ni las inspecciones de §§11–16.
-- Siguiente acción única: buscar en la documentación y scripts del análisis original ya disponibles evidencia explícita de la población elegible y de la respuesta al módulo alimentario para R1; no abrir una nueva inspección general. Si no existe evidencia suficiente, clasificar la cuestión como no determinable y proponer el cierre de M3.2 con esa limitación.
-- Mantener intactos el núcleo, los métodos, el adaptador, las plantillas, los datos y los informes.
+**Core actual de HCESfort:** en [`R/vehicle-use.R`](https://github.com/maicel1978/hcesfort/blob/desarrollo-v0.1/R/vehicle-use.R#L128-L139), cuando `food_module_response` no está presente no se activa `food_module_nonresponse`; si un hogar no aparece en los registros de gramos recibe `no_food_records`. En [la construcción de filas de uso](https://github.com/maicel1978/hcesfort/blob/desarrollo-v0.1/R/vehicle-use.R#L222-L236), `acquired` parte como `NA` y solo se completa para estados distintos de `food_module_nonresponse` y `no_food_records`. La inspección estática del adaptador ENGIH registrada en §§13–14 indica que `build_households()` no entrega `food_module_response` al core. Así, la ausencia de registros no se convierte automáticamente en `acquired = FALSE`; queda como estado no conocido.
+
+**Diferencia confirmada:** el análisis original completa las combinaciones ausentes con cero; el flujo actual conserva como desconocido el estado de adquisición cuando no hay registros de alimentos. Los dos procedimientos no son equivalentes para determinar la proporción de hogares con adquisición conocida.
+
+### 17.3 Límite que permanece no determinable
+
+La inspección de los scripts que construyen el marco y calculan la cobertura permite describir la operación original, pero no establece:
+
+- qué hogares eran elegibles para responder al módulo alimentario;
+- qué variable o regla del cuestionario identificaba una respuesta válida;
+- si la ausencia de registros significaba no adquisición, no respuesta, no aplicabilidad o pérdida/exclusión de registros;
+- si la población de `data_ema_hogar.csv` coincide con la población elegible prevista para R1.
+
+Por tanto, la **regla de elegibilidad/respuesta del cuestionario para R1 se clasifica como NO DETERMINABLE** con la evidencia documental y de código disponible en esta revisión. No debe inferirse a partir de los ocho hogares de diferencia entre R1.4 y R2.2/R3.4, ni a partir de la sola presencia/ausencia de filas. Tampoco se ha demostrado un defecto, sesgo o equivalencia entre ambos denominadores.
+
+Esta limitación no justifica modificar el core, el adaptador, los métodos ni los resultados. Para resolver la semántica haría falta una fuente documental explícita del cuestionario o de la regla de elegibilidad/respuesta; no se solicitarán ni transferirán microdatos para sustituir esa documentación.
+
+### 17.4 Cierre documental de M3.2 y transferencia
+
+M3.2 queda **DONE con una limitación documental explícita**: el recorrido de fuentes, el tratamiento computacional original, el tratamiento actual de estados ausentes y la diferencia entre ambos quedan registrados; la semántica de elegibilidad/respuesta no se presenta como resuelta. Este cierre no significa que el denominador original haya sido validado, que R1 esté corregido ni que los informes hayan sido aceptados.
+
+- No repetir el contraste de R1.4, R2.2 y R3.4 ni la inspección de los scripts ya citados.
+- No convertir la diferencia de tratamiento en un cambio de código sin evidencia adicional y decisión metodológica del mantenedor.
+- La única tarea activa siguiente es **M3.3: revisión crítica, sección por sección, de los informes renderizados existentes en español e inglés**, conforme al charter.
+- Mantener intactos el núcleo, los métodos, el adaptador, las plantillas, los datos y los informes durante esta transición.
+- No se ejecutó R, tests ni Quarto; no se accedió a microdatos.
