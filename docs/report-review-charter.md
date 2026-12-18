@@ -1,6 +1,6 @@
 # M3 — Revisión y consolidación de los informes Quarto
 
-**Estado:** M3.0 ACTIVE.  
+**Estado:** M3.0 DONE; M3.1 ACTIVE.  
 **Fecha de apertura:** 2026-12-16.  
 **Repositorio:** `maicel1978/hcesfort`.  
 **Rama:** `desarrollo-v0.1`.  
@@ -24,7 +24,7 @@ Claude puede participar como interlocutor de contraste mediante las observacione
 
 ## 3. Fases y secuencia
 
-### M3.0 — Deliberación y plan de revisión (ACTIVA)
+### M3.0 — Deliberación y plan de revisión (DONE)
 
 1. Escuchar las observaciones, dudas, convenciones e ideas que el mantenedor ya tiene.
 2. Permitir que exponga el contexto y sus argumentos sin convertir cada comentario inmediatamente en una tarea.
@@ -33,19 +33,19 @@ Claude puede participar como interlocutor de contraste mediante las observacione
 5. Contrastar las propuestas con el propósito de HCESfort, el flujo real del paquete y las limitaciones ya documentadas.
 6. Acordar qué conviene inspeccionar y en qué orden.
 
-**Criterio de salida:** existe una lista breve y priorizada de preguntas de revisión aceptada por el mantenedor. No se requiere haber cargado archivos ni haber propuesto cambios.
+**Criterio de salida:** existe una lista breve y priorizada de preguntas de revisión aceptada por el mantenedor. Cumplido el 2026-12-18 con las prioridades registradas en la sección 8 de `docs/report-review-notes.md`.
 
-### M3.1 — Reconstrucción de fuentes y archivos
+### M3.1 — Reconstrucción de fuentes y archivos (ACTIVE)
 
-Después de M3.0, identificar la estructura real: archivos `.qmd`, includes, `_inputs.R`, `_chain.R`, helpers, registros de exhibits, CSS/SCSS, JavaScript, imágenes, recursos, directorios de salida y configuración Quarto.
+Identificar la estructura real de los informes y del adaptador que los alimenta: archivos `.qmd`, includes, `_inputs.R`, `_chain.R`, helpers, registros de exhibits, CSS/SCSS, recursos, archivos de microdatos esperados, tablas de referencia, scripts que generan tablas congeladas, archivos de etiquetas/decisiones y configuración Quarto.
 
-Distinguir fuentes mantenibles, recursos auxiliares, archivos generados, copias de plantillas instaladas en el proyecto local, recursos compartidos y componentes propios de cada informe. No asumir que todos los archivos del directorio de renderizado son necesarios. No simplificar ni mover carpetas hasta conocer las dependencias.
+Distinguir fuentes mantenibles, recursos auxiliares, tablas generadas/congeladas, archivos de entrada externos, copias de plantillas instaladas en el proyecto local y artefactos de salida. No asumir que todos los archivos del directorio de renderizado son necesarios. No simplificar ni mover carpetas hasta conocer las dependencias. No acceder ni transferir microdatos.
 
-### M3.2 — Comprensión funcional y trazabilidad
+### M3.2 — Comprensión funcional y trazabilidad (PENDING)
 
-Reconstruir qué pregunta responde cada sección y cómo se articula con las funciones de HCESfort y del adaptador ENGIH. Revisar la coherencia entre preparación y readiness; entradas compartidas y ejecuciones independientes; tablas, indicadores y figuras; cálculos de origen; notas, advertencias, limitaciones y estados.
+Reconstruir el recorrido desde cada hoja/sección original hasta las tablas estándar `households`, `members` y `acquisitions`; las claves y relaciones entre ellas; las exclusiones, recodificaciones y supuestos; y la incorporación del crosswalk, composición y demás tablas de parámetros. Después, determinar qué variables son indispensables para el contrato, cuáles habilitan dominios y qué resultados sobreviven cuando faltan variables o datos.
 
-La inspección previa indica que cada informe ejecuta `_inputs.R` y la cadena compartida `_chain.R` por separado; no hay traspaso de HTML u objetos serializados entre ambos. Verificarlo en fuentes solo si es pertinente a las preguntas acordadas.
+Distinguir el uso directo de las funciones del core, el adaptador de encuesta y las plantillas de informe. Separar posibilidad técnica, flujo recomendado y flujo documentado. Revisar la coherencia entre entradas compartidas, readiness/results, funciones, tablas, indicadores y figuras.
 
 ### M3.3 — Revisión crítica de los resultados renderizados
 
@@ -110,7 +110,7 @@ Documentar convenciones aprobadas y una guía de mantenimiento. Clasificar mater
 
 ## 6. Relación con el roadmap
 
-M3.0 es la única tarea activa mientras se desarrolla esta etapa. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
+M3.1 es la única tarea activa mientras se desarrolla esta etapa. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
 
 M3 no amplía por sí mismo el alcance aprobado de v0.1.0 en D-010. La tabla de erratas 12c.15 sigue siendo un entregable ENGIH separado del núcleo.
 
