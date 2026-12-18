@@ -1,6 +1,14 @@
-# HCESfort — decision log
+# HCESfort — decision and design-principles log
 
-This log records decisions that govern scope, architecture and collaboration. It is not a transcript. Add an entry only when a decision affects future work; include its status and evidence.
+This is the canonical repository record for approved decisions **and durable design principles** that govern scope, architecture, interpretation and collaboration. It is not a transcript or a proposal register. Record only principles/decisions that must remain valid across tasks and sessions, with status, rationale, evidence and limits.
+
+## How to interpret entries
+
+- **Approved decision:** a choice made by the maintainer that governs future work.
+- **Approved design principle:** a durable criterion that guides implementation and interpretation, but does not assert that the current code already complies.
+- **Unresolved:** a question or semantic interpretation deliberately left open; it must not be silently treated as settled.
+
+An approved principle is not proof of implementation. Verify current code, tests and outputs separately. Recommendations and hypotheses do not become approved entries without maintainer agreement.
 
 ## D-001 — Working branch
 
@@ -103,3 +111,20 @@ This log records decisions that govern scope, architecture and collaboration. It
 - **Sequencing:** M3.0 is the single active task. M2.2 is paused, not cancelled, and remains the next core task after the report-review stage unless the maintainer explicitly changes priorities.
 - **Constraints:** do not modify package code, scientific methods, public APIs, data contracts or live report templates as part of the initial deliberation. Do not rerender merely to duplicate the reported ENGIH real-data rendering. Do not request or transfer household-level ENGIH microdata. Work with copies for any editing exercise and obtain task-specific approval before changes to project sources.
 - **Evidence:** maintainer instruction in the 2026-12-16 continuity session; updated roadmap and `docs/report-review-charter.md`.
+
+
+## D-013 — Variable availability and progressive analytical scope
+
+- **Date:** 2026-12-18
+- **Type:** approved design principle.
+- **Decision/principle:** HCESfort must be understood and evaluated against surveys with variable information availability. The absence of a variable or domain must not automatically prevent analyses that remain valid with the available essential inputs. Analytical scope should degrade progressively: missing information may disable only the calculations or disaggregations that depend on it, while preserving national or other independent results when their requirements are met.
+- **Required distinctions:**
+  1. **Essential inputs:** required for a particular calculation or result.
+  2. **Domain/disaggregation variables:** enable regional, rural/urban, quintile or other subgroup analyses; their absence should not by itself invalidate a national result.
+  3. **Complementary inputs:** enrich interpretation or enable additional outputs without being prerequisites for unrelated results.
+  4. **Availability states:** distinguish a missing column, a present column with all values missing, and a present column with partial missingness. Do not treat these states as equivalent.
+  5. **Effective populations and denominators:** make clear which records/households contribute to each estimate, how missing values affect the denominator, and what coverage limitations follow.
+- **Integrity constraint:** preserve the distinction between observed data, derived classifications, assumptions and unknown values. Do not silently impute, recode, filter or exclude records. Any assumption introduced by the user, adapter or analysis must be explicit, traceable and open to independent review.
+- **Recovery and bias:** seek the greatest defensible recovery of usable records/households without introducing selection bias. Where recovery is partial, quantify what is included and excluded and assess whether the retained subset differs in ways that may affect results. Do not equate a larger recovered sample with unbiased recovery.
+- **Status and evidence boundary:** approved by the maintainer in the continuity discussion on 2026-12-18. This is a governing design principle, **not a finding that every current core function, adapter or report already implements it**. M3.2 must establish actual behavior from code and evidence. Do not change core functions or methods merely to force conformance during the current reconstruction.
+- **Scope constraint:** first identify what the existing implementation already supports and what the current workflow exposes. Do not design or implement new mechanisms until the current behavior and any genuine gap are understood and separately approved.
