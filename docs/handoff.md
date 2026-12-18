@@ -1,60 +1,61 @@
-# Current handoff — M3.2 denominator reconciliation
+# Current handoff — M3.3 critical report review
 
 - **Updated:** 2026-12-18
-- **Repository:** maicel1978/hcesfort
-- **Working branch:** desarrollo-v0.1
-- **Verified remote HEAD before this checkpoint:** ff22ac4938add97a1eeef1769a67f817667146c1; comparison with the live branch returned identical (0 ahead / 0 behind).
-- **Canonical detailed review record:** docs/report-review-notes.md, especially §§11–17.
-- **Operational roadmap:** ROADMAP.md; M3.2 remains the only ACTIVE task. M2.2 remains PAUSED under D-012.
-- **Local synchronization:** not checked. Before local work, inspect git status --short --branch; pull with git pull --ff-only origin desarrollo-v0.1 only if the working tree is clean. Do not overwrite local changes.
+- **Repository:** `maicel1978/hcesfort`
+- **Working branch:** `desarrollo-v0.1`
+- **Remote HEAD before this handoff update:** see the preceding checkpoint commits on this branch; this document is the final commit of the present checkpoint.
+- **Previous verified HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
+- **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
+- **Operational roadmap:** `ROADMAP.md`; M3.3 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
+- **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
 
-## 1. Active task and exact point reached
+## 1. M3.2 completed — findings and boundary
 
-**M3.2 — Data lineage and functional availability — ACTIVE.**
+M3.2 is **DONE with a bounded documentary limitation**. The denominator matrix and the directed comparison are recorded in `docs/report-review-notes.md` §17.
 
-M3.0 and M3.1 are complete. M3.2's source lineage, availability behavior, missing-domain treatment and rendered denominator evidence are recorded in notes §§11–16. The compact denominator matrix is now recorded in §17.
+- **Original analysis** (`maicel1978/analisis_ENGIH2018@7caab91)): `scripts/01_import.R` reads the sociodemographic `Base` sheet; `scripts/04_equivalente_adulto.R` builds the household frame `data_ema_hogar.csv`; `scripts/06_escenarios_fortificacion.R` completes missing household–vehicle-group combinations with `g = 0` before estimating coverage using `g > 0`.
+- **Current core:** `R/vehicle-use.R` does not set `food_module_nonresponse` when `food_module_response` is absent; households without rows in grams receive `no_food_records` and `acquired = NA`, rather than automatic `FALSE`.
+- **Consequence:** the original and current computational treatments of absent household–vehicle records are not equivalent.
+- **Not determinable:** the questionnaire-level eligibility and response rule for R1, including whether the `data_ema_hogar.csv` frame matches the eligible/respondent population. Do not infer this from the eight-household difference between R1.4 and R2.2/R3.4.
+- **Not established:** a defect, bias, scientific invalidity or correct replacement denominator.
 
-The matrix distinguishes:
-- R1 coverage/quantity: known acquisition states; R1.4 shows 7,996.
-- R0/R2 risk: estimated intake and nutrient-specific availability; D3 reports 8,778 estimated, 790 energy exclusions, leaving 7,988; R2.2 shows 7,988.
-- R3 scenario differences: paired household values; R3.4 shows 7,988.
-- R4 food-group shares: ratio of weighted totals, not a mean of household proportions; no comparable rendered household total was established in the evidence reviewed.
-
-The eight-household difference between R1.4 and R2.2/R3.4 is compatible with the eight D3 households whose records were all lost, because vehicle coverage can retain acquisition information without nutrient-composition linkage. This is convergent evidence, not household-level identification and not a demonstrated defect.
+No code, methods, adapter, data, report template or rendered output was changed. No R code, tests or Quarto render was run; no household-level microdata was accessed or transferred.
 
 ## 2. Findings already established — do not repeat
 
-1. Denominators vary by result, nutrient, domain and scenario; there is no single survey-wide denominator for all result blocks. See notes §§12 and 17.
-2. The core retains some n_missing and n_effective information that is not automatically passed to report tables. See §§12.2 and 15.
-3. Retained records, households with estimated intake and nutrient-specific coverage are distinct availability levels. See §§11–12.
-4. Missing design variables, missing domain columns, partial missingness and logical domain flags have different behavior. See §§13–14.
-5. R1.4 shows 7,996, while R2.2/R3.4 show 7,988. The eight-household difference is compatible with D3's eight all_records_lost households but is not linked at household level. See §§16–17.
-6. No numerical defect, material bias or scientific inadequacy has been established.
-7. No code, method, API, contract, template, data or report output was changed in this checkpoint.
+1. Denominators vary by result, nutrient, domain and scenario; there is no single survey-wide denominator for every result block.
+2. R1.4 shows 7,996; R2.2/R3.4 show 7,988. The eight-household difference is compatible with D3's eight `all_records_lost` households but is not linked at household level.
+3. The original zero-fill operation is documented in `scripts/06_escenarios_fortificacion.R` at commit `7caab91`; the current core's unknown/no-record behavior is in `R/vehicle-use.R`.
+4. The exact questionnaire-level eligibility/response semantics are not determinable from the available evidence. Do not reopen this question without new documentary evidence.
+5. The first structural review of the existing readiness/results HTML was completed. Detailed section-by-section critical review remains pending.
+6. The maintainer's manual checks of households 1, 13 and 40 remain pending and are not replaced by this report-review work.
 
-## 3. Single next action
+## 3. Single next action — M3.3
 
-Search only the documentation and original-analysis scripts already available for explicit evidence of the **eligible population and food-module response/participation rule used for R1 vehicle coverage**. Do not reopen broad source or code inspection. The adapter does not supply food_module_response to the core, and households without retained acquisitions cannot be classified from the current flow alone as module nonresponse, no acquisition, or records removed by filters.
+Continue the **critical review of the existing rendered reports**, section by section, in the order presented by each report:
 
-If existing documentation does not resolve the rule without household microdata, classify it as **Not determinable**, state the limitation, and propose closing M3.2 with that bounded limitation. Do not request or transfer microdata.
+- Review readiness and results separately, then compare concepts/terms shared between them.
+- Use the existing Spanish and English artifacts already supplied and structurally inspected; do not request the same files again or re-render merely to duplicate the prior run.
+- For each concrete observation, record the report, section/table/figure, what is visible, the applicable source or rule, and its classification: Confirmed, Documented but not verified, Pending, or Not determinable.
+- Prioritize consistency of terminology, denominators, population descriptions, interpretation, notes/limitations and the relationship between readiness and results. Distinguish numerical/methodological issues from editorial or visual preferences.
+- Open source code or a specific table/figure only when needed to answer a defined observation. Do not expand into general re-inspection.
 
 ## 4. Boundaries
 
-- Read-only documentary check only.
-- Do not modify core or adapter code, methods, API, contracts, templates, source data or report outputs.
-- Do not execute R, tests, scripts or renders.
-- Do not access, request or transfer household-level ENGIH microdata.
-- Do not design new functions/mechanisms or convert findings into development tasks.
-- Do not modify main; work only on desarrollo-v0.1.
-- Do not claim runtime verification for behavior established only by static inspection.
+- Work only on `desarrollo-v0.1`; `main` remains read-only and unprotected.
+- No code, methods, API, data contracts, adapter, templates, report outputs or data changes as part of the initial M3.3 reading.
+- No R execution, tests or render unless a later, specific reproducibility or accepted-edit task requires it.
+- Do not request, access or transfer household-level ENGIH microdata.
+- Do not treat the original zero-fill behavior as approval to reproduce it in HCESfort; semantic equivalence requires questionnaire/source evidence and an explicit maintainer decision.
+- Do not turn report observations into implementation tasks until evidence, consequences and alternatives are recorded.
 
 ## 5. Session and local safety
 
-The live remote branch was compared with baseline ff22ac4938add97a1eeef1769a67f817667146c1 and reported identical. The local working tree and local branch synchronization have not been verified. This checkpoint used repository documentation and previously inspected rendered artifacts only; no R, tests, scripts, renders or microdata.
+The remote branch was verified at task start as `82c4cdba305908571716c7697dd8e4f68932388b`. This checkpoint writes only documentary updates on `desarrollo-v0.1`. The local working tree and local synchronization have not been verified.
 
 At the next session:
-1. Read START-HERE.md, AGENTS.md, ROADMAP.md, DECISIONS.md, this handoff and notes §17.
-2. Verify remote HEAD; if it differs, inspect intervening commits before proceeding.
+1. Read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, the M3 charter and notes §17.
+2. Verify remote HEAD; if it differs from the handoff's task-start baseline, inspect intervening commits before proceeding.
 3. Verify local status before pulling or editing locally.
-4. Resume only the documentary check in §3.
-5. At close, update the notes and handoff if evidence changes. Do not create a parallel continuity document.
+4. Resume only M3.3 using the already existing rendered artifacts and the prioritized questions in notes §8.
+5. At close, update the review notes and handoff; update the roadmap only if task status or priority changes. Do not create a parallel continuity document.
