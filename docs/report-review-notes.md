@@ -145,3 +145,52 @@ Por ahora, D7/D1 se clasifican como configuración deliberada con una posible de
 - Mantener separadas observaciones, hechos confirmados, recomendaciones, decisiones y pendientes.
 
 **Punto seguro:** hay una primera revisión estructural de ambos HTML y una clasificación inicial de las dudas. No se ha demostrado un nuevo error computacional a partir de los problemas de presentación discutidos. La cola necesita ser evaluada según el flujo real del analista, con frecuencia de registros y otras métricas visibles. La siguiente sección debe acordar una lista priorizada de preguntas de revisión y continuar desde estas notas, sin repetir inspecciones ya realizadas.
+
+
+## 7. Trazabilidad técnica de las colas D5 y D3.1 (2026-12-18)
+
+Esta ampliación responde a la autorización del mantenedor de continuar por la cola de trabajo, empezando por reconstruir D5 y D3.1. Se inspeccionaron las funciones del core y los tests correspondientes en la rama `desarrollo-v0.1`. No se ejecutaron tests ni se modificó código.
+
+### D5 — qué significa realmente cada recuento
+
+Fuentes: `R/unmatched.R`, `R/unmatched-helpers.R`, `R/record-measures.R`, `inst/report/_readiness.R`; tests: `tests/testthat/test-unmatched-foods.R` y `tests/testthat/test-report-readiness.R`.
+
+- La función recibe los registros incluidos (`include = TRUE`) y devuelve una fila por alimento que tiene al menos un registro no validado/enlazado.
+- `n_records` cuenta **todos los registros incluidos de ese alimento**, también los que sí están validados.
+- `n_not_linked` cuenta solo los registros incluidos que siguen sin validar/enlazar. Es el recuento usado por `order = "records"`.
+- `n_households` cuenta hogares con al menos un registro no enlazado de ese alimento; no es el total de hogares donde aparece el alimento.
+- `n_no_grams` cuenta los registros incluidos del alimento sin gramos; `qty_g_d_not_linked` y el gasto corresponden a los registros no enlazados.
+- `order = "records"` ordena por `n_not_linked` descendente y, en empate, por gramos no enlazados; **no** ordena por `n_records` (todas las apariciones incluidas).
+- El informe llama `unmatched_foods(content, households)` sin `order`, por lo que utiliza `grams`.
+- `format_queue()` en `inst/report/_readiness.R` no muestra `n_records`, `n_households`, `n_no_grams` ni la cantidad ponderada en gramos como columna explícita; sí muestra `n_not_linked`, razones, unidades sin gramos y participaciones/cobertura acumulada. La información calculada por el core no está plenamente expuesta en la tabla D5.
+
+**Consecuencia para el recuerdo del mantenedor:** su criterio práctico de recurrencia podría corresponder a `n_records`, pero el orden por registros que existe hoy corresponde a `n_not_linked`. No son equivalentes. El ejemplo del caldo de pollo no permite decidir todavía cuál de esos dos recuentos guiaba la priorización en Excel. Conviene mostrar ambos y no cambiar el significado de la ordenación existente sin una decisión explícita.
+
+### D3.1 — qué cuenta y cómo prioriza
+
+Fuentes: `R/missing-values.R`, `inst/report/_readiness.R`; tests: `tests/testthat/test-missing-values.R` y `tests/testthat/test-report-readiness.R`.
+
+- Se calcula por nutriente y alimento, usando solo registros incluidos y validados/enlazados cuya columna de ese nutriente está ausente.
+- `n_records` y `n_households` se refieren a los registros/hogares con ese valor nutricional faltante, no a todas las apariciones del alimento.
+- `qty_edible_g_d` son gramos comestibles por día ponderados por el peso del hogar. `share_grams` usa como denominador los gramos comestibles de todos los registros incluidos y enlazados.
+- La ordenación es por gramos comestibles ponderados descendentes, luego número de registros y código del alimento. No hay parámetro de ordenación alternativo.
+- La documentación de la función advierte expresamente que los gramos no miden la importancia nutricional del faltante: un alimento de poco peso, pero concentrado en un nutriente (por ejemplo, hígado y vitamina A), puede ser decisivo. La cola hace visible el problema para que lo evalúe una persona con conocimiento del alimento.
+- La tabla del informe ya expone nutriente, alimento, registros, hogares, participación de gramos sin valor y cobertura acumulada tras completar alimentos.
+
+### Cobertura de los tests
+
+- `test-unmatched-foods.R` comprueba el orden alternativo por registros y gasto, recuentos, participaciones y acumulados. En ese test, “por registros” significa `n_not_linked`, conforme a la implementación.
+- `test-missing-values.R` comprueba recuentos y orden por gramos, además de la lógica por nutriente; no hay una opción alternativa de orden.
+- `test-report-readiness.R` comprueba que D5 y D3.1 se generen y que los acumulados sean coherentes, pero no exige que D5 muestre `n_records` ni `n_households`.
+
+### Clasificación y límites
+
+- **Confirmado:** hay diferencia semántica entre `n_records` y `n_not_linked`; la vista D5 usa gramos por defecto y omite medidas que el core calcula.
+- **Confirmado:** D3.1 ya presenta registros y hogares afectados, pero su prioridad principal es gramos y se separa por nutriente.
+- **No es un error computacional demostrado:** los cálculos y las ordenaciones corresponden a sus contratos documentados y están cubiertos por tests existentes.
+- **Pregunta de diseño pendiente:** si el flujo operativo debe destacar frecuencia total del alimento (`n_records`), cantidad de registros no resueltos (`n_not_linked`), hogares afectados, gramos, o permitir alternar estas vistas. No hay evidencia suficiente para introducir una puntuación compuesta ni un orden por importancia nutricional automática.
+- **Límite importante:** las medidas actuales respetan `include = TRUE`; no se debe asumir que equivalen a todas las menciones del alimento en los archivos originales de encuesta.
+
+### Siguiente trabajo acordado
+
+Preparar una especificación conceptual breve para las dos colas, distinguiendo claramente los denominadores y el significado de cada recuento. Para D5, evaluar mostrar `n_records` junto a `n_not_linked` y `n_households`, manteniendo visible la vista por gramos y sin cambiar por ahora la semántica de `order = "records"`. Para D3.1, preservar la lectura por nutriente y no tratar gramos como sustituto de importancia nutricional. La propuesta se presenta al mantenedor antes de cualquier cambio de código o plantilla.
