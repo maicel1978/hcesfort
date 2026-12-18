@@ -812,3 +812,40 @@ El código de `vehicle_coverage()` no utiliza el estado `all_records_lost` de `a
 La revisión de R1.4, R2.2 y R3.4 en los HTML existentes queda completada. No volver a inspeccionar esos tres cuadros/figuras ni a reconstruir sus denominadores desde cero.
 
 **Siguiente paso único:** sintetizar en una matriz compacta los denominadores por bloque (R1, R2/R0, R3 y R4), separando definición, recuento observado cuando exista, dato que el informe muestra y limitación de interpretación. Usar únicamente evidencia ya reunida en §§11–16; no abrir una nueva inspección de código ni de microdatos. Esta síntesis permitirá decidir si M3.2 puede cerrarse o qué única pregunta concreta permanece abierta.
+
+
+## 17. M3.2 — Matriz de denominadores por bloque de resultados (2026-12-18)
+
+**Estado:** síntesis documental basada exclusivamente en la evidencia ya reunida en §§11–16 y en los HTML renderizados previamente inspeccionados. No se abrió una nueva inspección de código, no se ejecutó R/tests/render y no se accedió a microdatos.
+
+| Bloque | Población/denominador analítico | Recuento observado | Qué muestra el informe | Límite interpretativo |
+|---|---|---:|---|---|
+| **R1 — Cobertura/cantidad de vehículos** | R1.1/R1.2 estiman proporciones entre hogares con estado de adquisición conocido; los estados NA no se convierten en no adquisición. R1.3 estima cantidad entre hogares adquirentes con cantidad estimable. R1.4 usa el complemento de adquisición para cualquier vehículo; los estados desconocidos no cuentan como ausencia. | R1.4: **7.996** en total, suma de los cinco quintiles. No hay en la evidencia reunida un total consolidado equivalente para R1.1–R1.3. | R1.4 presenta n por quintil: 1.882, 1.756, 1.623, 1.525 y 1.210. No aparece fila «Sin dato» en esta tabla. | No debe generalizarse el total de R1.4 a todas las medidas R1. El informe no explica en esa tabla por qué su población difiere en ocho hogares de R2.2/R3.4. Tampoco se ha reconciliado el denominador de cobertura con el análisis original. |
+| **R0/R2 — Ingesta aparente/riesgo** | R0 resume el contexto de resultados; R2.1/R2.2 estiman riesgo con valores disponibles por hogar, nutriente y dominio. Los hogares deben tener ingesta estimada y superar el filtro energético para los resultados sujetos a esa exclusión. El denominador puede variar por nutriente. | D3: **8.778** hogares con ingesta estimada; **790** excluidos por energía; quedan **7.988**. R2.2 suma 7.988 en sus cinco quintiles. No se ha establecido un recuento independiente para cada nutriente de R2.1. | R2.2 presenta n por quintil: 1.880, 1.756, 1.621, 1.525 y 1.206. La nota energética comunica 790 exclusiones de 8.778. | El total 7.988 no debe asumirse idéntico para todos los nutrientes, dominios o resultados sin comprobar sus valores disponibles. La información visible no reconstruye automáticamente n_missing ni n_effective. |
+| **R3 — Escenarios y diferencias** | Las diferencias se estiman con pares de valores disponibles para el mismo hogar y escenario/comparador. La población es emparejada, no la unión de dos muestras independientes. | R3.4: **7.988**, con recuentos por quintil iguales a R2.2. | R3.4 muestra los mismos n por quintil a través de los escenarios comparados. | La igualdad observada respalda una comparación emparejada sobre esa población efectiva; no demuestra que todos los resultados R3 compartan siempre el mismo denominador ni que no existan ausencias específicas por nutriente/escenario. |
+| **R4 — Aporte por grupos alimentarios** | R4.1 (food_group_shares()) calcula una razón entre totales ponderados de aporte del grupo y total del nutriente. No es una media de proporciones individuales. Si el total ponderado es cero, la participación no se estima. | No hay un total consolidado de hogares visible en la evidencia reunida para asignarlo a R4.1. El constructor conserva n y n_missing, pero la tabla no los recibe automáticamente todos. | La información general de presentación indica que las tablas pueden mostrar n o una nota común, pero no incorporan automáticamente n_missing/n_effective. No se documentó aquí un recuento renderizado específico de R4.1. | No se debe inventar ni trasladar a R4 el denominador de R2/R3. Para interpretar la participación hay que distinguir la razón de totales ponderados de un porcentaje de hogares. La población contribuyente y los faltantes no pueden reconstruirse con el material actualmente consolidado. |
+
+### 17.1 Lectura transversal
+
+1. **Los denominadores son específicos del resultado.** Cambian según adquisición conocida, cantidad estimable, ingesta estimada, nutriente disponible, filtro energético y disponibilidad emparejada entre escenarios.
+2. **Los recuentos publicados son tamaños contribuyentes por celda**, no necesariamente el total de hogares elegibles antes de faltantes o exclusiones.
+3. **La diferencia R1.4 (7.996) frente a R2.2/R3.4 (7.988)** coincide con los ocho hogares D3 clasificados como all_records_lost. El flujo de cobertura de vehículos puede conservar información de adquisición aunque no exista ingesta nutricional estimable. Es una explicación fuertemente compatible con la evidencia, no una identificación de los mismos ocho hogares.
+4. **No se ha demostrado un defecto numérico ni sesgo material.** Sí se ha identificado una limitación de trazabilidad/presentación: el lector no recibe automáticamente todos los recuentos de ausentes y efectivos que conserva el core.
+5. La categoría «Sin dato» no aparece en R1.4, R2.2 ni R3.4. Eso describe esas tablas concretas; no prueba que todas las variables de dominio estén completas ni explica exclusiones anteriores.
+
+### 17.2 Decisión de cierre de M3.2
+
+La matriz consolida la evidencia disponible sobre denominadores actuales, pero no resuelve la correspondencia con los denominadores del análisis original. Por ello, **M3.2 permanece ACTIVE por una única pregunta acotada**:
+
+> ¿Qué población elegible y qué regla de respuesta/participación del módulo alimentario utilizaba el análisis original para R1 (cobertura de vehículos), y es esa población comparable con la que usa el adaptador actual?
+
+La pregunta se mantiene abierta porque el adaptador no aporta food_module_response al core y el flujo actual no permite distinguir, solo a partir de hogares sin adquisiciones tras los filtros, entre no respuesta del módulo, ausencia de adquisiciones y registros eliminados. No se ha comprobado todavía la definición del cuestionario ni la regla exacta del análisis original. La diferencia de ocho hogares no debe utilizarse como sustituto de esa comprobación.
+
+Esta pregunta no autoriza cambios de código ni implica que exista un defecto. Si la documentación original disponible no permite resolverla sin microdatos, debe registrarse como no determinable y M3.2 podrá cerrarse con esa limitación explícita. No se solicitarán ni transferirán microdatos.
+
+### 17.3 Punto seguro para la siguiente sección
+
+- La matriz de denominadores por bloque queda sintetizada.
+- No repetir el contraste de R1.4, R2.2 y R3.4 ni las inspecciones de §§11–16.
+- Siguiente acción única: buscar en la documentación y scripts del análisis original ya disponibles evidencia explícita de la población elegible y de la respuesta al módulo alimentario para R1; no abrir una nueva inspección general. Si no existe evidencia suficiente, clasificar la cuestión como no determinable y proponer el cierre de M3.2 con esa limitación.
+- Mantener intactos el núcleo, los métodos, el adaptador, las plantillas, los datos y los informes.
