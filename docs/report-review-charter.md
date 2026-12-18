@@ -1,6 +1,6 @@
 # M3 — Revisión y consolidación de los informes Quarto
 
-**Estado:** M3.0 DONE; M3.1 DONE; M3.2 ACTIVE.  
+**Estado:** M3.0 DONE; M3.1 DONE; M3.2 DONE (limitación no determinable); M3.3 ACTIVE.  
 **Fecha de apertura:** 2026-12-16.  
 **Repositorio:** `maicel1978/hcesfort`.  
 **Rama:** `desarrollo-v0.1`.  
@@ -18,7 +18,7 @@ Los informes pueden ser la base de las viñetas y de la documentación de uso. L
 
 **Primero debatir; después inspeccionar; luego decidir; finalmente, si procede, editar.**
 
-El mantenedor ya tiene convenciones, preguntas, preocupaciones y sugerencias que desea exponer. La siguiente sección debe comenzar escuchándolas. No debe pedir los archivos, imponer una lista de revisión ni proponer un rediseño antes de conocer esas observaciones.
+Al abrir M3.0, el mantenedor expuso convenciones, preguntas, preocupaciones y sugerencias antes de definir la lista de revisión. Esa deliberación quedó completada y sus preguntas priorizadas están registradas en §8 de `docs/report-review-notes.md`. No se debe reiniciar M3.0 ni tratar sus instrucciones iniciales como la tarea vigente.
 
 Claude puede participar como interlocutor de contraste mediante las observaciones o respuestas que el mantenedor aporte. Las decisiones históricas de Claude son evidencia sobre cómo se construyeron los informes, no autoridad automática sobre cómo deben quedar. El asesor debe ofrecer juicio independiente, señalar desacuerdos y justificar alternativas.
 
@@ -43,15 +43,15 @@ Distinguir fuentes mantenibles, recursos auxiliares, tablas generadas/congeladas
 
 **Criterio de salida:** inventario estructural de entradas externas, código del adaptador, generadores y tablas congeladas, fuentes/procedencia, controles de aceptación y archivos de informes. Cumplido el 2026-12-18; ver secciones 9 y 10 de `docs/report-review-notes.md`.
 
-### M3.2 — Comprensión funcional y trazabilidad (ACTIVE)
+### M3.2 — Comprensión funcional y trazabilidad (DONE; cierre con limitación documental)
 
-Reconstruir el recorrido desde cada hoja/sección original hasta las tablas estándar `households`, `members` y `acquisitions`; las claves y relaciones entre ellas; las exclusiones, recodificaciones y supuestos; y la incorporación del crosswalk, composición y demás tablas de parámetros. Después, determinar qué variables son indispensables para el contrato, cuáles habilitan dominios y qué resultados sobreviven cuando faltan variables o datos.
+Se reconstruyó el recorrido de fuentes, tablas estándar, claves, transformaciones, parámetros, funciones del core, adaptador e informes, y se documentó el comportamiento ante disponibilidad parcial y faltantes. La matriz de denominadores y la comprobación dirigida del análisis original están en §§17.1–17.4 de `docs/report-review-notes.md`.
 
-Distinguir el uso directo de las funciones del core, el adaptador de encuesta y las plantillas de informe. Separar posibilidad técnica, flujo recomendado y flujo documentado. Revisar la coherencia entre entradas compartidas, readiness/results, funciones, tablas, indicadores y figuras.
+**Resultado de cierre:** el análisis original completa con cero las combinaciones hogar–vehículo ausentes dentro del marco derivado de `data_ema_hogar.csv`; el core actual conserva como desconocidos los hogares sin registros de alimentos (`no_food_records`, `acquired = NA`). Se confirma la diferencia computacional, pero no la regla de elegibilidad/respuesta del cuestionario para R1. Esa semántica queda **No determinable** con la evidencia disponible. No se modifica código, métodos, adaptador ni informes; el cierre no equivale a validar el denominador original ni a aceptar los informes.
 
-### M3.3 — Revisión crítica de los resultados renderizados
+### M3.3 — Revisión crítica de los resultados renderizados (ACTIVE)
 
-Revisar los HTML existentes cuando el mantenedor los proporcione, sin solicitar microdatos ni archivos individuales de hogares.
+Continuar la revisión de los HTML existentes de readiness y results en español e inglés. Ya se realizó una primera inspección estructural y se dispone de los artefactos previamente aportados por el mantenedor; no volver a pedirlos ni re-renderizarlos para duplicar esa ejecución. Si un archivo no está accesible en una sesión futura, solicitar solo el fragmento necesario para la pregunta concreta. No solicitar microdatos ni archivos individuales de hogares.
 
 Evaluar por separado:
 - corrección y coherencia de cantidades;
@@ -112,12 +112,12 @@ Documentar convenciones aprobadas y una guía de mantenimiento. Clasificar mater
 
 ## 6. Relación con el roadmap
 
-M3.2 es la única tarea activa mientras se desarrolla esta etapa. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
+M3.3 es la única tarea activa mientras se desarrolla esta etapa. M3.2 quedó completada con la limitación documental descrita en §17 de `docs/report-review-notes.md`. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
 
 M3 no amplía por sí mismo el alcance aprobado de v0.1.0 en D-010. La tabla de erratas 12c.15 sigue siendo un entregable ENGIH separado del núcleo.
 
 ## 7. Primera instrucción para la próxima sección
 
-Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. Leer también [`docs/report-review-notes.md`](report-review-notes.md). M3.0 sigue activa hasta que el mantenedor acepte una lista breve y priorizada de preguntas de revisión. La siguiente sección debe consolidar y acordar esa lista a partir de las observaciones ya recibidas y de los hallazgos guardados.
+Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. Leer este charter y continuar desde §§17.2–17.4 de [`docs/report-review-notes.md`](report-review-notes.md). M3.0, M3.1 y M3.2 están completadas; no reiniciar su deliberación, inventario ni conciliación de denominadores.
 
-No volver a solicitar los HTML ni repetir la inspección estructural general. Revisar fuentes, tablas o figuras concretas solo cuando una pregunta acordada lo requiera.
+La tarea activa es **M3.3**: revisar críticamente, sección por sección y en el orden de cada informe, los artefactos readiness/results existentes en español e inglés. Contrastar cuando corresponda los conceptos y términos compartidos entre ambos informes; para cada observación, separar lo confirmado de lo documentado/no verificado, lo pendiente y lo no determinable. No re-renderizar para duplicar la ejecución existente, no repetir la inspección estructural y no solicitar microdatos. Abrir archivos fuente, cuadros o figuras concretos solo cuando sea necesario para responder una observación precisa.
