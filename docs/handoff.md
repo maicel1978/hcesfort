@@ -27,11 +27,11 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Exact instruction for the next section
 
-1. Continue from `docs/report-review-notes.md` §8 and `docs/report-review-charter.md`; M3.0 is complete and M3.1 is active.
+1. Continue from `docs/report-review-notes.md` §§9–11 and `docs/report-review-charter.md`; M3.0 and M3.1 are complete, M3.2 is active.
 2. Map the adapter's source files and data assets: three original input sheets, parsing/validation, household/member/acquisition builders, section/exhaustion rules, parameter-table loaders, composition/crosswalk generators, report inputs and generated outputs.
 3. Distinguish source microdata (not to be accessed/transferred), frozen derived/reference tables, scripts that generate them, and report configuration. Record file/function relationships and any unresolved provenance.
 4. Do not execute R, tests, renders or microdata; do not change package code, adapter code, methods, API, contracts, templates or source data.
-5. After the file map is complete, move to M3.2: trace keys and transformations end to end, then test the question of indispensable versus domain-only variables and direct-core versus adapter/template use.
+5. Continue the M3.2 trace: investigate the food-module response question and original-analysis denominators, then trace missing design/domain values and partial linkage through national/domain estimates. Distinguish direct-core use from adapter/template use.
 6. M2.2 remains PAUSED under D-012.
 
 ## What is known about the reports
@@ -73,7 +73,7 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 - Distinguished D3.1 (missing nutrient values after a successful composition link) from D5 (unmatched/unresolved foods).
 - Recorded that the current D5 report uses gram ordering by default, while the core helper supports ordering by records or expenditure as well.
 - Identified the vitamin-A sensitivity note as ENGIH-adapter-specific and based on fixed results from a dated run; detailed numerical verification remains pending.
-- Consolidated the maintainer's accepted review questions in `docs/report-review-notes.md` §8 and marked M3.0 DONE; M3.1 is now ACTIVE.
+- Consolidated the maintainer's accepted review questions in `docs/report-review-notes.md` §8; M3.0 DONE and M3.1 DONE.
 - Completed the structural source/file map in `docs/report-review-notes.md` §§9–10: external microdata sheets, adapter transformations, frozen parameter tables and their source registry, acceptance artifacts, report configuration and template replacement.
 - Began M3.2 and recorded the first data-lineage trace in §11: household key = dwelling + household; persons split into household/member tables; Sec. 2/3A unified with separate row IDs; stored-purchase rule links them by household + storable-food key; origin/share rules; non-food/water exclusions; unit conversion; crosswalk/composition/fills; intake status and nutrient coverage.
 - Important unresolved point: ENGIH households do not include food_module_response. Core defaults missing response flags to TRUE, so explicit food-module nonresponse is not represented by that field in this adapter. Households with no records after exclusions can be no_food_records, but this does not establish why records are absent.
@@ -85,4 +85,4 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Next authorised action
 
-Continue **M3.2** by investigating the food-module response question and original-analysis denominators, then trace how missing design/domain values and partial linkage affect each national/domain result. Do not infer a misclassification without questionnaire/original-analysis evidence. Start from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/tables.R`, `R/tables-composition.R`, `R/tables-crosswalk.R`, `R/report.R` and `inst/report/_inputs.R`. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
+Continue **M3.2** by investigating the food-module response question and original-analysis denominators, then trace how missing design/domain values and partial linkage affect each national/domain result. Do not infer a misclassification without questionnaire/original-analysis evidence. Start from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/sections.R`, `R/origin.R`, `R/period.R`, core `R/units.R`, `R/composition.R`, `R/intake.R` and readiness functions. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
