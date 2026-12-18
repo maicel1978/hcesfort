@@ -66,14 +66,18 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Work completed in this checkpoint
 
-- Read the current operational documents and verified that `desarrollo-v0.1` was the active, unprotected working branch; remote HEAD before this checkpoint's commits was `48dbecb`.
+- Read the current operational documents and verified that `desarrollo-v0.1` was the active, unprotected working branch; starting remote HEAD was `c2c7c97`.
 - Inspected the existing `readiness.html` and `results.html` structurally, together with the user's observations and the old glossary draft.
 - Preserved the detailed findings and the maintainer's queue-workflow recollection in `docs/report-review-notes.md`.
 - Confirmed that D7's 0% threshold and D1's enabled sections are consistent with the adapter's explicit zero-threshold configuration; this is not a demonstrated computational bug, though the wording may mislead.
 - Distinguished D3.1 (missing nutrient values after a successful composition link) from D5 (unmatched/unresolved foods).
 - Recorded that the current D5 report uses gram ordering by default, while the core helper supports ordering by records or expenditure as well.
 - Identified the vitamin-A sensitivity note as ENGIH-adapter-specific and based on fixed results from a dated run; detailed numerical verification remains pending.
-- No package code, report templates, statistical methods, tests or rendered outputs were changed or rerun. No microdata or household-level data were accessed.
+- Consolidated the maintainer's accepted review questions in `docs/report-review-notes.md` §8 and marked M3.0 DONE; M3.1 is now ACTIVE.
+- Mapped the initial adapter source layers in `docs/report-review-notes.md` §9: three microdata sheets, standard-table builders, parameter-table generators, composition/crosswalk consolidation and report inputs. This remains a static, partial map.
+- Confirmed that the ENGIH adapter requires region/quintile/stratum-label columns at its import boundary even though region/area/quintile are not required columns in the generic core household schema. Missing values within present columns and partial domain availability remain unverified.
+- Confirmed that the core README demonstrates direct function composition without report templates; a fully documented custom-report workflow has not yet been established.
+- No package code, adapter code, report templates, statistical methods, tests or rendered outputs were changed or rerun. No microdata or household-level data were accessed.
 
 ## Next authorised action
 
