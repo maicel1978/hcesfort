@@ -327,3 +327,102 @@ La regla de secciones merece explicación explícita: el adaptador crea filas de
 - Identificar qué partes del informe se copian del core, cuáles se reemplazan y cuáles se insertan específicamente por el adaptador.
 - No inferir a partir de los requisitos de nombres de columnas el tratamiento de valores ausentes o dominios no disponibles; eso corresponde a M3.2.
 
+
+## 10. Cierre del mapa estructural M3.1 y primeros hallazgos de disponibilidad parcial (2026-12-18)
+
+**Estado:** M3.1 completada en su alcance de inventario estructural. M3.2 debe verificar las transformaciones y los efectos funcionales con mayor detalle. No se ejecutó código ni se accedió a microdatos.
+
+### 10.1 Capas de archivos del adaptador ENGIH
+
+El árbol completo de hcesfort.engih2018@ff797b0 permite separar:
+
+| Capa | Ubicación | Función |
+|---|---|---|
+| Código de importación y transformación | R/read.R, survey.R, households.R, members.R, acquisitions.R, sections.R, period.R, origin.R, storable.R, vehicles.R | Leer las tres hojas, formar tablas estándar, construir claves, normalizar registros y aplicar reglas específicas de ENGIH. |
+| Código de parámetros | R/tables*.R, R/options.R, R/checksums.R, R/verify.R, R/sources.R | Leer tablas congeladas, aplicar opciones, verificar fuentes/checksums y exponer el registro de procedencia. |
+| Generadores de tablas | data-raw/*.R y data-raw/SOURCES.md | Reconstruir CSV distribuidos en inst/extdata/ a partir de fuentes documentadas. |
+| Tablas congeladas | inst/extdata/*.csv | Insumos de referencia versionados del adaptador; no son microdatos ni se regeneran al renderizar. |
+| Configuración de informes | inst/report/_inputs.R, inst/report/{es,en}/labels.csv, decisions.csv, note.md | Conectar datos/parametrización ENGIH con las plantillas del core y aportar etiquetas, decisiones y nota específica. |
+| Controles de aceptación | tests/testthat/, inst/acceptance/, acceptance-results/ | Tests, fixtures sintéticos y resultados agregados de aceptación por etapas. No son entradas ordinarias del análisis de usuario. |
+
+Los archivos originales de microdatos no están incluidos en el repositorio. El README y R/read.R identifican dos libros y tres hojas. inst/checksums.csv y R/checksums.R forman parte de la verificación de archivos; engih2018_verify() permite comprobar el directorio de datos. La lectura real se hace al llamar engih2018_survey()/renderizar, no al preparar la carpeta del informe.
+
+### 10.2 Procedencia de tablas congeladas: límites que el propio adaptador declara
+
+data-raw/SOURCES.md es el registro de procedencia de inst/extdata/. Señala que los scripts comprueban MD5 de las fuentes originales y que el estado verified significa que se leyó el valor de la fuente y el script lo reproduce; **no significa que la fuente o la interpretación sea científicamente correcta**. pending identifica bases, unidades u orígenes aún no comprobados.
+
+Ejemplos explícitos de incertidumbre que deben permanecer visibles:
+
+- Composición INCAP/FNDDS: valores reproducidos, pero base por 100 g comestibles y algunas unidades INCAP pendientes de confirmación documental.
+- Cinco fracciones de vehículos de trigo: provisionales y sin documento fuente.
+- Quintil: etiqueta de quintil de gasto; si es per cápita sigue pendiente de documentación de la ONE.
+- Niveles de escenarios: valores reproducidos desde archivos del análisis original, pero la interpretación normativa de varios niveles sigue pendiente de contrastar con las normas correspondientes.
+- Requerimientos: valores reproducidos, pero las referencias IOM citadas en el archivo fuente no fueron abiertas durante la sesión de elaboración de ese registro.
+- Asignación de grupos de alimentos: 75 filas revisadas; 724 sin revisión registrada.
+
+Una tabla puede estar congelada y reproducir fielmente la fuente del análisis anterior sin que todas sus asunciones estén validadas. No tratar verified como sinónimo de validación científica.
+
+### 10.3 Controles de aceptación no son datos de entrada
+
+- inst/acceptance/ contiene resultados agregados de aceptación por etapas, controles y anexos.
+- acceptance-results/step2/ contiene exportaciones agregadas de resultados de aceptación (cobertura, escenarios, faltantes, alimentos no enlazados y otros controles).
+- tests/testthat/ contiene tests, helpers y fixtures; test-no-microdata.R forma parte de las salvaguardas.
+- Estos artefactos permiten comparar o verificar etapas de desarrollo. No sustituyen los microdatos ni las tablas de referencia de la ejecución normal.
+
+### 10.4 Qué copia el adaptador y qué cambia en el informe
+
+Confirmado por R/report.R::engih2018_report():
+
+1. Llama a hcesfort::use_report_template(path, lang), que copia la plantilla del core.
+2. Reemplaza _inputs.R, {lang}/labels.csv y {lang}/decisions.csv por las versiones del adaptador.
+3. Inserta la nota técnica de ENGIH en results.qmd antes del apéndice.
+4. No lee microdatos al preparar la carpeta. Estos se leen cuando Quarto renderiza los informes, a través de engih2018_data_dir().
+5. Los informes ES/EN comparten helpers del core; los documentos .qmd contienen la estructura editorial y llaman los helpers.
+
+Por tanto, el adaptador no es solo un lector: también prepara la configuración específica que conecta una encuesta con una plantilla genérica. La plantilla tampoco es el adaptador: es la capa de presentación y orquestación del informe.
+
+### 10.5 Primer hallazgo funcional: el núcleo sí distingue requisitos globales, opcionales y dominios
+
+Fuentes: R/readiness-inventory.R, R/readiness-verdict.R, R/readiness-domains.R, R/schema-standard.R, inst/report/_chain.R.
+
+**Contrato básico de las tablas estándar:**
+
+- households: household_id, weight, stratum, psu son requeridos; food_module_response es opcional.
+- members: household_id, member_id, age_years, sex son requeridos; edad en meses, embarazo, lactancia, proporción de comidas en casa y peso corporal son opcionales.
+- acquisitions: identificador de registro, hogar, alimento, cantidad, unidad, sección, período y regla de inclusión forman el contrato requerido; procedencia y participación del hogar son opcionales.
+- Tablas de usuario: unit_factors, crosswalk y composition son esenciales. enrichment, vehicles, scenarios y food_groups son opcionales para el inventario de readiness, aunque su ausencia limita las secciones que dependen de ellas.
+
+**Presencia y valores ausentes no son lo mismo:** readiness_inventory() considera presente una columna si existe y tiene menos del 100% de valores ausentes. Una columna con algunos NA permanece presente; una columna completamente NA se marca no presente. El inventario informa share_missing, pero no convierte automáticamente cualquier NA parcial en ausencia total.
+
+**Efecto sobre los resultados:**
+
+- Si falta un insumo esencial del inventario, el veredicto deshabilita todas las secciones; el informe de resultados termina sin ejecutar la cadena analítica.
+- coverage y quantity necesitan la tabla vehicles.
+- scenarios necesita vehicles y scenarios.
+- food_groups necesita food_groups.
+- risk no requiere esas tablas opcionales, pero está sujeto a los controles de preparación.
+- Los controles que no se cumplen pueden deshabilitar secciones sujetas a ellos; si un nutriente no alcanza la cobertura pero otros sí, se deja fuera ese nutriente sin necesariamente deshabilitar toda la sección.
+- Una columna de dominio ausente deshabilita ese dominio, no necesariamente el resultado nacional. Un dominio con demasiadas celdas pequeñas también puede quedar deshabilitado por separado.
+
+**Matiz importante sobre dominios incompletos:** domain_cell_checks() convierte los valores de la variable a texto y cuenta NA como un valor más, igual que las celdas de estimate_households(). No elimina silenciosamente hogares con dominio desconocido. Sin embargo, esto no significa que el informe explique suficientemente el significado de esa categoría ni que todos los estimadores tengan el mismo denominador efectivo; hay que seguir cada cálculo.
+
+### 10.6 Diferencia de capas: requisito del adaptador ENGIH frente al contrato del core
+
+El esquema estándar del core no exige region, area ni quintile; son columnas opcionales que pueden solicitarse como dominios. En cambio, el lector ENGIH exige en la hoja Base las columnas originales GRUPO_REGION, QUINTIL y DES_ESTRATO, además de otras columnas de diseño/identificación.
+
+Consecuencia: si falta por completo una de esas columnas en el Excel ENGIH, el adaptador puede detenerse durante la lectura aunque el core genérico no necesite esa variable para un cálculo nacional. Esta rigidez pertenece al adaptador ENGIH observado; no prueba que el paquete core imponga esa exigencia a otras encuestas.
+
+Todavía no se ha comprobado el tratamiento de valores ausentes dentro de esas columnas ni si el lector podría operar con una columna opcional ausente mediante una configuración alternativa. No se debe asumir que puede hacerlo.
+
+### 10.7 Límites de la evidencia y entrada a M3.2
+
+El mapa de fuentes y archivos está completo a nivel estructural, pero no se ha trazado cada join, clave, filtro y conversión. M3.2 debe concentrarse en:
+
+1. reconstruir exactamente las claves de hogar, miembro, registro y alimento, y sus relaciones;
+2. seguir la regla de secciones 2/3A y el agotamiento de existencias hasta include;
+3. seguir cantidades/unidades y procedencia hasta gramos, fortifiable y cobertura;
+4. seguir crosswalk, composición, porción comestible y rellenos hasta ingesta;
+5. verificar con las funciones del core cómo se reflejan NA parciales, dominios y denominadores;
+6. distinguir qué requisitos provienen del contrato genérico y cuáles de la implementación ENGIH.
+
+No se ejecutaron R, tests, renders ni scripts de data-raw/; no se descargaron ni inspeccionaron microdatos. Las afirmaciones de esta sección son inspección estática del código y documentación en los commits indicados.
