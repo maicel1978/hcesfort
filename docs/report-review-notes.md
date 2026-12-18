@@ -671,3 +671,53 @@ El adaptador exige las columnas de región/quintil/estrato descriptivo para su f
 ### 13.6 Siguiente paso
 
 Completar el recorrido estático del adaptador desde `build_households()` hasta la validación/entrada al core, concentrándose solo en conversiones y controles de los campos de diseño y dominio enumerados arriba. No repetir el contrato genérico ya descrito en §13.1–13.3. Después, cerrar la comparación core/adaptador con una tabla breve de campo → regla → consecuencia → evidencia. Sin cambios de código ni propuestas de mecanismo.
+
+## 14. M3.2 — Recorrido del adaptador ENGIH hasta la validación del core (2026-12-18)
+
+**Estado:** recorrido estático completado para los campos de diseño y dominio enumerados. Repositorio privado del adaptador accesible durante esta sesión. No se ejecutó el adaptador ni se inspeccionaron microdatos.
+
+### 14.1 Secuencia observada
+
+1. `R/read.R::read_engih_sheet()` lee las hojas como texto, con `na = ""`, normaliza nombres y comprueba columnas requeridas, nombres duplicados y dimensiones esperadas.
+2. La comprobación de hoja no realiza una validación general de valores ausentes por columna.
+3. `R/households.R::build_households()` extrae las variables de hogar y exige que sean constantes entre los miembros de cada hogar. Si una variable cambia dentro del hogar, aborta.
+4. `R/utils.R::as_num()` convierte texto vacío a NA y texto no numérico a error. Por tanto, un factor de expansión vacío se convierte en NA, no en cero ni en un valor imputado.
+5. `build_households()` deriva `area` buscando “Rural” en `DES_ESTRATO`; los valores ausentes de la etiqueta pueden producir `area = NA`.
+6. `check_counts()` compara los conteos observados de hogares, estratos, pares estrato-UPM, regiones, quintiles y provincias con los conteos registrados. No se observa una comprobación explícita de completitud de cada columna de dominio.
+7. `R/survey.R::survey_from_sheets()` pasa la tabla de hogares, miembros y adquisiciones a `hcesfort::validate_survey()`.
+8. La validación del core aplica el esquema genérico: NA en `weight`, `stratum` o `psu` no se acepta. Región, quintil, provincia, etiqueta de estrato y área son columnas adicionales, no columnas obligatorias del esquema genérico de hogares.
+
+### 14.2 Matriz campo → regla → consecuencia → evidencia
+
+| Campo de origen | Campo adaptado | Regla estática observada | Consecuencia |
+|---|---|---|---|
+| `FACTOR_EXPANSION` | `weight` | Texto vacío pasa a NA; texto no numérico no vacío aborta; core exige peso numérico > 0 y no NA. | Peso ausente puede llegar a la validación del core como NA y ser rechazado. |
+| `ESTRATO` | `stratum` | Se conserva como identificador; la hoja exige la columna; core no acepta NA. | Estrato ausente puede ser rechazado por el core. |
+| `UPM` | `psu` | Se conserva como identificador; la hoja exige la columna; core no acepta NA. | UPM ausente puede ser rechazado por el core. |
+| `GRUPO_REGION` | `region` | Se conserva como variable adicional; `check_counts()` comprueba número de valores únicos, no una regla explícita de completitud. | NA puede afectar el conteo de categorías; si pasa, el core no lo rechaza por el esquema genérico. |
+| `QUINTIL` | `quintile` | Igual: columna requerida y conteo de valores únicos; sin regla explícita de completitud en el esquema genérico. | NA puede afectar el conteo; si pasa, el core puede conservarlo como celda de dominio. |
+| `DES_ESTRATO` | `stratum_label` | Columna requerida; usada para derivar `area`; no se observa validación genérica de completitud. | NA puede propagarse a `area`; ambas son variables adicionales para el core. |
+| Derivado | `area` | `ifelse(grepl("Rural", stratum_label), "rural", "urban")`. | Etiqueta ausente puede dar `area = NA`; al usarse como `by`, NA puede constituir una celda. |
+
+### 14.3 Límites y clasificación
+
+**Confirmado por código estático:**
+- El adaptador exige la presencia de las columnas de origen, pero `check_engih_sheet()` no valida la completitud general de sus celdas.
+- Los textos vacíos se convierten en NA al convertir `FACTOR_EXPANSION`; los textos no numéricos no vacíos generan error.
+- El core rechaza NA en peso, estrato y UPM durante validación.
+- Las variables región, quintil y área son adicionales al contrato genérico y pueden conservar NA, que después tiene el comportamiento por uso descrito en §13.3.
+- El adaptador compara conteos de categorías, pero esa comprobación no equivale a una regla general de no-missing.
+
+**Pendiente:**
+- Comprobar qué mensajes/errores concretos se producen con ejemplos sintéticos de NA. No ejecutar ahora, por el límite de solo lectura estática.
+- Verificar cómo las tablas y etiquetas de los informes presentan las celdas NA de dominio y si el lector distingue esa categoría de una población sin dato.
+- Reconciliar las categorías de dominio y denominadores de los informes con los del análisis original.
+
+**No determinable:**
+- Frecuencia real de NA en los archivos ENGIH y número de hogares afectados.
+- Si los conteos esperados del adaptador pasan cuando hay NA en cada variable; depende de la distribución real de valores.
+- Efecto numérico o sesgo resultante en ENGIH.
+
+### 14.4 Siguiente paso único
+
+Inspeccionar la capa de presentación de los resultados por dominio para determinar cómo se rotulan y muestran las celdas NA y qué información permite al lector identificar su población efectiva. Revisar únicamente los constructores/etiquetas relevantes en `inst/report/_tables.R`, `inst/report/_results.R` y los recursos de términos/labels correspondientes. No rerenderizar ni volver a inspeccionar la estructura general de HTML.
