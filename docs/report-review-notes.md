@@ -266,3 +266,64 @@ La experiencia ENGIH demuestra que pueden existir varias fuentes de composición
 5. Volver a las secciones concretas de readiness/results solo cuando estas preguntas permitan explicar una tabla, figura o limitación.
 
 **Fuera de alcance:** no cambiar el núcleo, métodos, API, contratos, adaptador, plantillas ni datos; no ejecutar R, tests, renders ni microdatos en esta fase; no diseñar funciones nuevas ni decidir todavía qué variables deberían convertirse en opcionales.
+
+
+## 9. M3.1 — Inventario inicial de fuentes y archivos del adaptador (2026-12-18)
+
+**Estado:** mapa parcial basado en árbol del repositorio y lectura estática de fuentes. No es todavía una trazabilidad completa de cada transformación.
+
+### 9.1 Entradas externas
+
+El README y `R/read.R` del adaptador identifican dos archivos de microdatos:
+
+- `Registros_Cuestionario_B.xlsx`: hojas `Cuest. B Sec 2` y `Cuest. B Sec 3A`.
+- `Sociodemograficas_e_ingresos.xlsx`: hoja `Base`.
+
+El adaptador declara columnas requeridas y dimensiones de referencia en `engih_sheets`; lee las columnas como texto, normaliza los nombres y comprueba columnas y dimensiones. `engih2018_survey()` verifica además MD5 antes de leer. Los microdatos no están en el repositorio y no fueron descargados ni inspeccionados en esta revisión.
+
+### 9.2 Construcción de tablas estándar
+
+| Tabla estándar | Fuente | Constructor / evidencia |
+|---|---|---|
+| `households` | Hoja sociodemográfica `Base` | `build_households()`: una fila por hogar; peso, estrato, UPM, región, quintil, provincia; deriva `area` desde `DES_ESTRATO`. |
+| `members` | La misma hoja `Base` | `build_members()`: una fila por miembro, con edad y sexo. |
+| `acquisitions` | Secciones 2 y 3A del Cuestionario B | `build_acquisitions()`: une los registros de ambas secciones en la estructura estándar; crea claves, códigos, unidad, cantidad, período, procedencia y participación del hogar. |
+
+La clave de hogar se forma con vivienda + hogar (`household_key()`), porque el número de hogar se repite entre viviendas. Los identificadores de registro se generan con prefijos `S2-` y `S3A-`; los códigos de alimento se prefijan con `S2:` y `S3A:`. El adaptador comprueba claves completas/no duplicadas en tablas de parámetros y miembros. El core vuelve a validar las tablas y comprueba que cada miembro/adquisición refiera a un hogar existente.
+
+La regla de secciones merece explicación explícita: el adaptador crea filas de ambas secciones, pero con la opción habitual `both_exhaustion` deja fuera los registros de Sec. 2 del cálculo principal y excluye de Sec. 3A las compras de alimentos almacenables que aún aparecen en existencias finales de Sec. 2. Es una regla de análisis, no una unión accidental de filas. Las opciones `sections` y `stock_missing` pueden cambiar su aplicación.
+
+### 9.3 Tablas de referencia y composición
+
+- Los archivos fuente de parámetros se registran en `inst/extdata/sources.csv`; `R/sources.R` expone el registro y la ubicación de microdatos.
+- Los scripts de `data-raw/` convierten fuentes de la investigación original en CSV congelados bajo `inst/extdata/`. `data-raw/SOURCES.md` relaciona cada tabla, script, archivo fuente, número de filas y estado de verificación/procedencia.
+- Entre las tablas congeladas están alimentos, unidades/factores, crosswalk, composición, rellenos, densidades, enriquecimiento, vehículos, grupos, escenarios, requerimientos y alimentos almacenables.
+- `engih_tables()` y `engih2018_tables()` cargan y reúnen las tablas que después se entregan a las funciones correspondientes del core.
+- `data-raw/composition.R` consolida las fuentes INCAP y FNDDS en una tabla `composition.csv` con 8.549 filas y conserva `composition_table` como procedencia. No son dos objetos de composición independientes en la llamada que hace el informe.
+- `data-raw/crosswalk.R` genera la correspondencia desde los códigos de alimento de Sec. 2/3A hacia `composition_id`, tipo/validación de correspondencia y porción comestible.
+- `fill_composition()` aplica por separado los rellenos explícitos antes de construir el baseline.
+
+**Límite importante:** la interfaz observada del core recibe una tabla de composición normalizada y un crosswalk. El caso ENGIH muestra cómo consolidar varias fuentes antes de entregarlas; no demuestra que una misma llamada acepte varias tablas independientes sin armonización previa.
+
+### 9.4 Capa de informes
+
+- `hcesfort::use_report_template()` copia los archivos del informe base.
+- `hcesfort.engih2018::engih2018_report()` usa esa función y reemplaza `_inputs.R`, `labels.csv` y `decisions.csv` por las versiones del adaptador; añade una nota técnica específica de ENGIH.
+- `inst/report/_inputs.R` carga las tablas del adaptador, define `make_afe()`, `make_grams()`, las opciones de cumplimiento y los dominios compartidos por readiness/results.
+- Los dos informes ejecutan después la cadena del core de forma independiente, según el mapa previo de pipelines.
+
+### 9.5 Qué revela ya sobre variabilidad y uso directo
+
+1. **Adaptador específico:** ENGIH requiere una estructura concreta de hojas, columnas y dimensiones. No es un importador genérico para cualquier Excel de encuesta.
+2. **Core genérico:** el core trabaja con tablas estándar y contratos propios. Otro estudio puede construir esas tablas de otra manera, siempre que respete los contratos.
+3. **Diferencia entre presencia de columna y disponibilidad de dominio:** en `R/schema-standard.R`, región/zona/quintil no son columnas obligatorias del contrato estándar de hogares. Sin embargo, en el adaptador ENGIH actual, `R/read.R` incluye `GRUPO_REGION`, `QUINTIL` y `DES_ESTRATO` entre las columnas requeridas de la hoja de personas. Si una de esas columnas falta por completo, el lector del adaptador falla antes de llegar a la generación de informes. Esto no prueba qué ocurriría si la columna existe pero tiene valores ausentes; queda para M3.2.
+4. **Diseño muestral:** el contrato del core sí requiere `weight`, `stratum` y `psu`; permite representar una encuesta sin estratos con una constante y sin conglomerados usando el identificador de hogar. No debe confundirse con los dominios analíticos.
+5. **Uso directo:** el README del core muestra el encadenamiento de funciones públicas sin usar plantillas. El informe preconstruido es una comodidad de presentación. Un script o R Markdown/Quarto propio puede llamar las funciones; la documentación de un flujo completo personalizado aún debe evaluarse.
+
+### 9.6 Pendientes antes de cerrar M3.1
+
+- Completar el mapa de todos los generadores `data-raw/` y su relación con `inst/extdata/`, sin asumir que el nombre del archivo basta para conocer la procedencia.
+- Distinguir las tablas congeladas del adaptador de los ficheros del proyecto de análisis original y de los productos de aceptación agregados.
+- Identificar qué partes del informe se copian del core, cuáles se reemplazan y cuáles se insertan específicamente por el adaptador.
+- No inferir a partir de los requisitos de nombres de columnas el tratamiento de valores ausentes o dominios no disponibles; eso corresponde a M3.2.
+
