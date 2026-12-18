@@ -27,13 +27,11 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Exact instruction for the next section
 
-1. Read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff and `docs/report-review-charter.md`; verify the remote branch and HEAD.
-2. Read `docs/report-review-notes.md` before repeating any report inspection.
-3. M3.0 remains the active task. The maintainer's initial observations have been heard and organised; the exit criterion is still a brief, prioritised set of review questions accepted by the maintainer.
-4. Resume by consolidating and agreeing that question set. Do not ask the maintainer to re-upload the HTML or repeat the structural inspection already recorded.
-5. Once M3.0 is closed, proceed in the agreed order through source structure, analytical traceability and detailed report review. M2.2 remains paused unless the maintainer changes the sequence.
-
-The objective remains to make the reports understandable, defensible and maintainable by the maintainer, not merely to make them look better or produce quick edits.
+1. Resume from `docs/report-review-notes.md`; do not repeat the broad HTML inspection or request the same files.
+2. The maintainer has authorised a queue-first continuation of M3.0. The source trace of D5 and D3.1 is now recorded in section 7 of the review notes.
+3. Prepare a concise conceptual specification for the two queues, including exact definitions/denominators for `n_records`, `n_not_linked`, `n_households`, missing nutrient records and weighted grams. Keep the distinction between total included appearances and unresolved records explicit.
+4. Present the proposed workflow and columns to the maintainer before any code/template changes. Do not change the current meaning of `order = "records"`, invent composite scores, or automate nutritional importance.
+5. M3.0 remains ACTIVE until the prioritised review questions are agreed. M2.2 remains PAUSED under D-012.
 
 ## What is known about the reports
 
