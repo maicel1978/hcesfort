@@ -21,7 +21,7 @@
 
 By the maintainer's instruction on 2026-12-16, the existing `readiness` and `results` reports receive a dedicated, deliberate review before core verification M2.2 resumes. This sequence is recorded as **D-012** in `DECISIONS.md` and `ROADMAP.md`.
 
-**M2.2 is PAUSED, not cancelled.** It remains the next core task after the report-review stage unless the maintainer explicitly changes priorities. Do not run M2.2 in parallel with M3.0.
+**M2.2 is PAUSED, not cancelled.** It remains the next core task after the report-review stage unless the maintainer explicitly changes priorities. Do not run M2.2 in parallel with M3.1/M3.2 while the report-review track is active.
 
 Read `docs/report-review-charter.md` for the complete scope, phases, boundaries and first-session instruction.
 
