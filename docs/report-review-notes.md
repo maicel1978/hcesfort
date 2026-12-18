@@ -501,3 +501,87 @@ El adaptador no incorpora food_module_response a households. El núcleo, cuando 
 5. ¿Los filtros de agua/no alimentos y agotamiento se aplican igual en las cifras de control originales y en el flujo del adaptador actual?
 
 No se han comparado cifras de salida ni ejecutado el análisis original. Las reglas descritas proceden de código estático; su adecuación al cuestionario y a la intención del análisis permanece pendiente.
+
+## 12. M3.2 — Denominadores efectivos, disponibilidad parcial y frontera de validación (2026-12-18)
+
+**Estado:** avance confirmado por inspección estática del core y de los constructores de resultados. No se ejecutó R, tests ni renders; no se accedió a microdatos. No implica aprobación de cambios.
+
+### 12.1 Denominadores por bloque de resultados
+
+La población efectiva debe leerse por resultado, no inferirse del total de hogares de la encuesta.
+
+- **R1.1/R1.2 — cobertura de vehículos:** `vehicle_coverage()` produce estados por hogar y vehículo/grupo/combinación. Las proporciones se estiman con valores conocidos de `acquired`; `NA` no se convierte en no adquisición.
+- **R1.3 — cantidad:** estima la cantidad entre hogares adquirentes con cantidad estimable. La adquisición puede ser conocida aunque la cantidad no sea estimable, por ejemplo, cuando falta AFE válida.
+- **R1.4 — hogares sin vehículo:** usa el complemento de `acquired` para cualquier vehículo; los estados desconocidos permanecen desconocidos y no entran como ausencia.
+- **R0/R2.1/R2.2 — riesgo:** `inadequacy()` produce `p_inadequate` por hogar y nutriente. La estimación utiliza los valores disponibles de cada nutriente y dominio; el denominador puede variar entre nutrientes.
+- **R3.2/R3.4 — diferencias de escenarios:** `estimate_difference()` alinea por hogar los valores del escenario y su comparador; la diferencia utiliza pares con ambos valores disponibles. No equivale a comparar dos muestras independientes.
+- **R3.3 — UL:** el resultado puede referirse a ingesta total o solo a la parte añadida cuando no está disponible la parte dietética. En este último caso el resultado es un límite inferior, no una estimación completa de ingesta total.
+- **R4.1 — grupos alimentarios:** `food_group_shares()` calcula una razón de totales ponderados de aporte del grupo respecto al total del nutriente. No es una media de proporciones individuales; si el total ponderado es cero, la participación no se estima.
+
+### 12.2 Información del estimador que no llega automáticamente a las tablas
+
+- `estimate_households()` conserva `n`, `n_missing` y `n_effective` (cuando corresponde).
+- `estimate_difference()` conserva `n` y `n_missing`.
+- `food_group_shares()` conserva `n` y `n_missing`.
+- `inst/report/_tables.R::display()` selecciona `n` y los campos de presentación, pero no incorpora automáticamente `n_missing` ni `n_effective`.
+- `print_table()` puede omitir `n` cuando es idéntico en todas las filas.
+
+**Hallazgo confirmado:** parte de la información de denominadores calculada por el núcleo no llega automáticamente a las tablas. **No demostrado:** que el lector pueda reconstruir los denominadores específicos de cada resultado usando el resto de los informes. Esto es una brecha de trazabilidad/presentación observada, no un error de estimación demostrado ni una propuesta de añadir columnas.
+
+### 12.3 Disponibilidad de hogares, registros y valores nutricionales
+
+Se distinguen al menos tres niveles:
+
+1. **Registros:** `linkage_ladder()` sigue registros incluidos, con cantidad/unidad, convertidos a gramos y enlazados/validados. Las métricas por registros, gramos y gasto tienen bases distintas.
+2. **Hogares:** `apparent_intake()` conserva una fila por hogar de `households` y asigna estados, incluidos `no_food_records`, `all_records_lost`, `no_afe` y `estimated`. La pérdida parcial de registros no implica necesariamente perder el hogar si quedan registros utilizables.
+3. **Nutrientes:** un registro enlazado puede carecer del valor de un nutriente. No necesariamente se pierde el registro completo, pero ese nutriente no recibe su aporte y su cobertura debe examinarse por separado.
+
+Estas medidas no son intercambiables. Un porcentaje de gramos enlazados no demuestra por sí solo la cobertura de valores para cada nutriente ni ausencia de sesgo.
+
+### 12.4 Dominios y disponibilidad de columnas
+
+- `readiness_inventory()` distingue insumos esenciales, tablas/columnas opcionales y variables de dominio solicitadas.
+- La ausencia de una columna de dominio puede deshabilitar la desagregación correspondiente sin impedir necesariamente los resultados nacionales.
+- Una columna presente con valores parciales ausentes no equivale a una columna ausente. Los valores NA de dominio se conservan como valores de dominio en los controles de celdas y en las estimaciones por dominios; para dominios derivados, una bandera NA puede excluir el hogar de ese dominio y quedar registrada.
+- Los controles de celdas de dominio se basan en hogares con `intake_status == "estimated"`, no en el tamaño efectivo de la estimación. Se calculan antes de aplicar la exclusión energética que puede operar en resultados; por tanto, sus recuentos no tienen por qué ser idénticos a la población final de cada resultado.
+
+### 12.5 Frontera entre inventario de disponibilidad y validación de contratos
+
+- En `inst/report/_chain.R`, la cadena compartida se ejecuta solo si todos los insumos clasificados como esenciales aparecen presentes en `readiness_inventory()`.
+- El inventario considera presente una columna que existe y no está completamente vacía; no comprueba por sí solo que todos sus valores cumplan el contrato.
+- La validación posterior aplica reglas más estrictas. Por ejemplo, el esquema de hogares requiere `household_id`, `weight`, `stratum` y `psu`; las columnas de diseño tienen restricciones sobre valores NA. `validate_survey()` también comprueba tipos compatibles y referencias de hogar en las tablas de miembros y adquisiciones.
+- Por tanto, una columna esencial presente con faltantes parciales puede superar el inventario y fallar después en validación. Esto se observó estáticamente; no se ejecutó un caso de prueba para reproducir el error.
+
+**Interpretación:** el inventario de readiness no debe confundirse con validación integral del contrato. La condición global de insumos esenciales y la degradación parcial por dominios/resultados son niveles distintos del flujo.
+
+### 12.6 Clasificación y cuestiones abiertas
+
+**Confirmado por código estático:**
+- Los constructores de resultados utilizan poblaciones efectivas que pueden variar por resultado, nutriente, dominio y escenario.
+- Las comparaciones de escenarios requieren disponibilidad emparejada por hogar.
+- El núcleo conserva algunos recuentos de ausentes/efectivos que no llegan automáticamente a las tablas.
+- La pérdida de registros, la disponibilidad del hogar y la cobertura nutricional se controlan por separado.
+- La detección de presencia en readiness precede a validaciones de contrato más estrictas.
+
+**Pendiente:**
+- Precisar el efecto de NA en peso, estrato y UPM y separar lo que el contrato genérico rechaza de lo que el adaptador ENGIH exige.
+- Determinar cómo se tratan los hogares con dominios ausentes en cada estimador y qué se muestra en cada salida.
+- Contrastar los denominadores de cobertura y riesgo con los del análisis original, sin asumir que todos los resultados comparten población.
+- Determinar si el informe comunica suficientemente las diferencias de población y exclusión energética.
+
+**No determinable todavía:**
+- Si las diferencias observadas producen sesgo material en los resultados ENGIH.
+- Si las reglas de exclusión y los requisitos de diseño son metodológicamente adecuados para todos los usos previstos.
+- Si el lector puede reconstruir los denominadores por resultado con la información actual.
+
+### 12.7 Control antideriva y siguiente paso único
+
+No repetir:
+- inventario estructural general de los HTML (M3.1);
+- mapa inicial de hojas y transformaciones ya documentado en §11;
+- reconstrucción general de los bloques de resultados y denominadores de esta sección;
+- inspección o ejecución de microdatos, R, tests o renders.
+
+**Siguiente acción de M3.2:** inspeccionar de forma acotada el tratamiento de valores ausentes en variables de diseño y de dominio, separando (a) contrato genérico del core, (b) requisitos de importación del adaptador ENGIH y (c) efecto efectivo en estimaciones nacionales y por dominio. Registrar funciones/rutas concretas y clasificar cada afirmación como Confirmado, Documentado pero no verificado, Pendiente o No determinable. No modificar código ni proponer mecanismos nuevos.
+
+M2.2 permanece PAUSED bajo D-012. M3.2 sigue siendo la única tarea ACTIVE.
