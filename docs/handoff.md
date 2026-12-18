@@ -17,7 +17,7 @@
 
 ## Active task and sequencing
 
-**M3.0 — Deliberation and review plan for the Quarto reports — ACTIVE.**
+**M3.1 — Source and file map for reports and ENGIH adapter — ACTIVE.**
 
 By the maintainer's instruction on 2026-12-16, the existing `readiness` and `results` reports receive a dedicated, deliberate review before core verification M2.2 resumes. This sequence is recorded as **D-012** in `DECISIONS.md` and `ROADMAP.md`.
 
@@ -27,11 +27,12 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Exact instruction for the next section
 
-1. Resume from `docs/report-review-notes.md`; do not repeat the broad HTML inspection or request the same files.
-2. The maintainer has authorised a queue-first continuation of M3.0. The source trace of D5 and D3.1 is now recorded in section 7 of the review notes.
-3. Prepare a concise conceptual specification for the two queues, including exact definitions/denominators for `n_records`, `n_not_linked`, `n_households`, missing nutrient records and weighted grams. Keep the distinction between total included appearances and unresolved records explicit.
-4. Present the proposed workflow and columns to the maintainer before any code/template changes. Do not change the current meaning of `order = "records"`, invent composite scores, or automate nutritional importance.
-5. M3.0 remains ACTIVE until the prioritised review questions are agreed. M2.2 remains PAUSED under D-012.
+1. Continue from `docs/report-review-notes.md` §8 and `docs/report-review-charter.md`; M3.0 is complete and M3.1 is active.
+2. Map the adapter's source files and data assets: three original input sheets, parsing/validation, household/member/acquisition builders, section/exhaustion rules, parameter-table loaders, composition/crosswalk generators, report inputs and generated outputs.
+3. Distinguish source microdata (not to be accessed/transferred), frozen derived/reference tables, scripts that generate them, and report configuration. Record file/function relationships and any unresolved provenance.
+4. Do not execute R, tests, renders or microdata; do not change package code, adapter code, methods, API, contracts, templates or source data.
+5. After the file map is complete, move to M3.2: trace keys and transformations end to end, then test the question of indispensable versus domain-only variables and direct-core versus adapter/template use.
+6. M2.2 remains PAUSED under D-012.
 
 ## What is known about the reports
 
@@ -76,4 +77,4 @@ Read `docs/report-review-charter.md` for the complete scope, phases, boundaries 
 
 ## Next authorised action
 
-Continue **M3.0** by agreeing a concise, prioritised set of review questions from the maintainer's observations and the findings in `docs/report-review-notes.md`. Do not repeat the completed structural inspection. M2.2 remains paused under D-012.
+Continue **M3.1** by completing the source/file map for the ENGIH adapter and its report inputs, starting from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/tables.R`, `R/tables-composition.R`, `R/tables-crosswalk.R`, `R/report.R` and `inst/report/_inputs.R`. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
