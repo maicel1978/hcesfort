@@ -582,9 +582,9 @@ No repetir:
 - reconstrucción general de los bloques de resultados y denominadores de esta sección;
 - inspección o ejecución de microdatos, R, tests o renders.
 
-**Siguiente acción de M3.2:** inspeccionar de forma acotada el tratamiento de valores ausentes en variables de diseño y de dominio, separando (a) contrato genérico del core, (b) requisitos de importación del adaptador ENGIH y (c) efecto efectivo en estimaciones nacionales y por dominio. Registrar funciones/rutas concretas y clasificar cada afirmación como Confirmado, Documentado pero no verificado, Pendiente o No determinable. No modificar código ni proponer mecanismos nuevos.
+**Paso completado:** el tratamiento de valores ausentes en las variables de diseño y dominio se inspeccionó de forma estática y quedó registrado en §13. El recorrido del adaptador se completó después en §14. La instrucción que sigue fue vigente en este punto histórico, no es la tarea actual.
 
-M2.2 permanece PAUSED bajo D-012. M3.2 sigue siendo la única tarea ACTIVE.
+En este punto histórico, M2.2 permanecía PAUSED bajo D-012 y M3.2 era la tarea ACTIVE. El estado vigente de los hitos se mantiene únicamente en `ROADMAP.md`.
 
 ## 13. M3.2 — Valores ausentes en variables de diseño y de dominio (2026-12-18)
 
@@ -670,7 +670,7 @@ El adaptador exige las columnas de región/quintil/estrato descriptivo para su f
 
 ### 13.6 Siguiente paso
 
-Completar el recorrido estático del adaptador desde `build_households()` hasta la validación/entrada al core, concentrándose solo en conversiones y controles de los campos de diseño y dominio enumerados arriba. No repetir el contrato genérico ya descrito en §13.1–13.3. Después, cerrar la comparación core/adaptador con una tabla breve de campo → regla → consecuencia → evidencia. Sin cambios de código ni propuestas de mecanismo.
+**Paso completado:** el recorrido estático del adaptador hasta la validación del core y la matriz campo → regla → consecuencia → evidencia están registrados en §14. No repetir esa inspección salvo que una observación concreta revele una laguna.
 
 ## 14. M3.2 — Recorrido del adaptador ENGIH hasta la validación del core (2026-12-18)
 
@@ -720,7 +720,7 @@ Completar el recorrido estático del adaptador desde `build_households()` hasta 
 
 ### 14.4 Siguiente paso único
 
-Inspeccionar la capa de presentación de los resultados por dominio para determinar cómo se rotulan y muestran las celdas NA y qué información permite al lector identificar su población efectiva. Revisar únicamente los constructores/etiquetas relevantes en `inst/report/_tables.R`, `inst/report/_results.R` y los recursos de términos/labels correspondientes. No rerenderizar ni volver a inspeccionar la estructura general de HTML.
+**Paso completado:** la capa de presentación de las celdas NA y la información de denominador quedó inspeccionada y registrada en §15. La revisión de ejemplos en los HTML existentes se documentó en §16; no repetir la inspección de constructores/etiquetas.
 
 ## 15. M3.2 — Presentación de dominios sin dato en los resultados (2026-12-18)
 
