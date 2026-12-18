@@ -8,7 +8,8 @@ This file governs every AI-assisted session in this repository, regardless of mo
 2. `ROADMAP.md` is the operational source of truth for scope, status and the next task.
 3. `DECISIONS.md` records approved decisions and their rationale.
 4. `docs/handoff.md` records the current session state and exact next action.
-5. Existing documents under `docs/` remain technical specifications, evidence or historical records until their status is explicitly reconciled.
+5. `DECISIONS.md` also contains the canonical approved design principles; these govern reasoning across tasks but do not prove current implementation.
+6. Existing documents under `docs/` remain technical specifications, evidence or historical records until their status is explicitly reconciled.
 
 If older instructions conflict with these operational documents, stop, identify the conflict and ask the maintainer. `CLAUDE.md` and `docs/model-routing.md` contain useful project rules but include provider- or model-specific instructions; those instructions do not override this contract.
 
@@ -51,6 +52,8 @@ Use these labels consistently:
 
 Never convert a documented claim into a confirmed fact by repeating it. Cite exact paths, symbols, commits, test output or source references. Distinguish structural tests, numerical tests, independent validation and real-world use; they are not interchangeable.
 
+Approved design principles in `DECISIONS.md` are normative criteria, not evidence of implementation. For each active task, identify which principles apply and verify actual behavior independently. Keep observed data, derived values, assumptions, unknowns and exclusions distinguishable. Never silently turn an assumption into an observation.
+
 Do not claim that code works unless the relevant command was run and its output is available. A test suite passing does not by itself establish scientific validity.
 
 ## Statistical and data integrity
@@ -80,15 +83,19 @@ The project has one continuous workstream; conversations are temporary workspace
 - Default to read-only inspection. Writing is limited to the active task and its acceptance criteria.
 - Explain to the maintainer what is being done, why it is next, what evidence supports it and what remains outside scope. Do not reduce communication to a sequence of unexplained "next" steps.
 - Create a checkpoint after a substantial task, before a session/model/agent switch, before analysis becomes implementation, when context becomes unclear, or when requested.
+- At each checkpoint, classify newly surfaced material: (a) approved durable decision/principle, (b) recommendation or hypothesis, (c) confirmed finding, (d) unresolved question, or (e) temporary session detail. Only (a) belongs in `DECISIONS.md`; findings belong in the relevant evidence/review document; temporary state belongs in the handoff.
+- Do not close a checkpoint while a durable principle or decision remains only in chat. If its status is unclear, ask the maintainer rather than promoting it.
 - A checkpoint updates `docs/handoff.md`; update `ROADMAP.md` only when status, priority or scope changes. Do not create one historical handoff per conversation.
 - `CHECKPOINT` means stop new work and record verified progress, blockers, decisions and one next action. `CIERRE DE EMERGENCIA` means stop immediately and record exact repository state, files touched, commits, uncommitted work and recovery action.
 
 ## Session start and end
 
 At session start:
-1. Read this file, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md`.
-2. Verify the current remote branch and commit; ask for local Git/RStudio state if it materially differs or is unknown.
-3. Resume only the first active roadmap task.
+1. Read `START-HERE.md`, then this file, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md` from the active working branch.
+2. Identify the approved design principles relevant to the active task; do not rely on chat memory as their authority.
+3. Verify the current remote branch and HEAD. Compare the handoff's recorded baseline with the actual HEAD; if it is stale, establish what changed before relying on its next-action instructions.
+4. Ask for local Git/RStudio state only when local changes or synchronization materially matter.
+5. Resume only the first active roadmap task. If the operational documents conflict or the active task cannot be determined, stop and surface the conflict.
 
 At session end:
 1. State what was actually inspected or changed.
