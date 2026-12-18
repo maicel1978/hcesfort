@@ -759,7 +759,7 @@ Inspeccionar la capa de presentación de los resultados por dominio para determi
 
 La inspección de la presentación de celdas NA ya se completó. No volver a abrir `domain_label()`, `display()` ni `print_table()` salvo que una pregunta concreta sobre una tabla renderizada lo requiera.
 
-**Siguiente paso único:** revisar en los informes ya existentes (sin re-renderizar) una secuencia acotada de ejemplos representativos —R1.4, R2.2 y R3.4— para comprobar cómo se manifiestan en la salida las celdas «Sin dato», las diferencias de denominador y las exclusiones energéticas. El objetivo es evaluar legibilidad/trazabilidad, no auditar cifras ni proponer cambios.
+**Paso completado:** la revisión de R1.4, R2.2 y R3.4 en los informes existentes se registró en §16. No volver a inspeccionar esos cuadros para repetir la misma comprobación; cualquier revisión posterior debe responder a una observación concreta.
 
 ## 16. M3.2 — Contraste de denominadores en los informes ENGIH renderizados (2026-12-18)
 
@@ -811,7 +811,7 @@ El código de `vehicle_coverage()` no utiliza el estado `all_records_lost` de `a
 
 La revisión de R1.4, R2.2 y R3.4 en los HTML existentes queda completada. No volver a inspeccionar esos tres cuadros/figuras ni a reconstruir sus denominadores desde cero.
 
-**Siguiente paso único:** sintetizar en una matriz compacta los denominadores por bloque (R1, R2/R0, R3 y R4), separando definición, recuento observado cuando exista, dato que el informe muestra y limitación de interpretación. Usar únicamente evidencia ya reunida en §§11–16; no abrir una nueva inspección de código ni de microdatos. Esta síntesis permitirá decidir si M3.2 puede cerrarse o qué única pregunta concreta permanece abierta.
+**Paso completado:** la matriz compacta de denominadores por bloque está registrada en §17. No repetir la síntesis ni abrir una nueva inspección general. La única cuestión que persistía —elegibilidad/respuesta del módulo alimentario para R1— fue contrastada y clasificada como No determinable en §§17.2–17.3.
 
 
 ## 17. M3.2 — Matriz de denominadores por bloque de resultados (2026-12-18)
