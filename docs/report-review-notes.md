@@ -426,3 +426,78 @@ El mapa de fuentes y archivos está completo a nivel estructural, pero no se ha 
 6. distinguir qué requisitos provienen del contrato genérico y cuáles de la implementación ENGIH.
 
 No se ejecutaron R, tests, renders ni scripts de data-raw/; no se descargaron ni inspeccionaron microdatos. Las afirmaciones de esta sección son inspección estática del código y documentación en los commits indicados.
+
+## 11. M3.2 — Primer tramo de trazabilidad: hojas originales hasta tablas estándar y composición (2026-12-18)
+
+**Estado:** avance parcial de M3.2 por inspección estática. No se ejecutó R ni se accedió a microdatos.
+
+### 11.1 Identificador y relación de hogares/personas
+
+- La clave estándar del hogar se construye como concatenación de VIVIENDA y HOGAR con guion bajo: household_key().
+- La razón documentada es que el número de hogar se repite entre viviendas.
+- La hoja Base contiene personas; build_households() selecciona las variables de nivel hogar y exige que sean constantes entre miembros del mismo hogar. Si una variable difiere, el adaptador aborta. El comentario dice expresamente que el análisis original tomaba el primer miembro; el adaptador no reproduce esa selección silenciosa.
+- La tabla households conserva una fila por clave y convierte FACTOR_EXPANSION a numérico. También deriva area = rural cuando DES_ESTRATO contiene "Rural", urban en caso contrario, y registra la regla.
+- build_members() produce una fila por persona usando la misma clave, MIEMBRO como member_id, A403 como edad en años y A402 como sexo. Los códigos 1/2 se recodifican a male/female; cualquier otro código queda NA y se cuenta en auditoría.
+
+**Control específico del adaptador:** además de validar estructura, check_counts() exige los conteos registrados para ENGIH: 8.892 hogares, 8 estratos, 933 pares estrato-UPM, 4 regiones, 5 quintiles y 32 provincias. Por tanto, este adaptador no es una plantilla abierta para cualquier encuesta ni para cualquier versión/tamaño del archivo ENGIH: comprueba una estructura y unos conteos concretos.
+
+### 11.2 Cómo se forman las adquisiciones de las secciones 2 y 3A
+
+Los registros de ambas hojas se convierten a una tabla común, pero mantienen el origen:
+
+- Sec. 2: record_id S2- más número de fila; food_code S2: más VARIEDAD; quantity = CONSUMO_EXCLUSIVO_HOGAR; period_days = 7; unit prioriza la unidad de presentación y, si falta, la unidad base; origin y fortifiable quedan NA.
+- Sec. 3A: record_id S3A- más número de fila; food_code S3A: más ID_VARIEDAD; quantity = CANTIDAD_ADQUIRIDA; period_days según los días distintos con registros del hogar (days = with_record) o 7 (days = design); unidad con la misma prioridad; procedencia desde QUIEN_PAGO1; participación del hogar desde PORCENTAJE_HOGAR / 100.
+- Si ambas unidades (presentación y base) faltan, la unidad se convierte en el código explícito no_unit, para que pueda tener un factor propio.
+- Los identificadores S2-/S3A- se generan por orden de fila de cada hoja. No se observó una unión de registros individuales de una sección con registros individuales de la otra.
+
+### 11.3 Regla de agotamiento: relación entre Sec. 2 y Sec. 3A
+
+La relación entre secciones no se hace por record_id ni por una unión directa de filas. Se hace mediante hogar + clave del alimento almacenable:
+
+1. stock_table() crea una tabla de existencias finales de Sec. 2 con household_id, food_code S2:VARIEDAD y CANTIDAD_FINAL.
+2. storable_key() asigna la clave de alimento almacenable desde la tabla congelada storable.csv, generada a partir de patrones sobre descripciones de alimentos.
+3. Para cada hogar y clave almacenable, stored_purchases() suma la existencia final de Sec. 2.
+4. Una adquisición de Sec. 3A se considera stored cuando pertenece al mismo hogar y clave almacenable y el total final es positivo.
+5. Con sections = both_exhaustion (preset habitual), todas las filas Sec. 2 quedan fuera del cálculo principal y también quedan fuera las compras Sec. 3A clasificadas como stored. Las demás adquisiciones de Sec. 3A permanecen incluidas.
+6. stock_missing = no_stock hace que una suma con algún valor final ausente quede NA y no se considere stock positivo; stock_missing = known suma los valores conocidos. Es una decisión explícita del adaptador que afecta la identificación de compras almacenadas.
+
+Las opciones sections = both, sec2 o sec3a cambian qué se incluye. No son equivalentes a la configuración principal.
+
+### 11.4 Procedencia y fortificabilidad
+
+- QUIEN_PAGO1 se recodifica: compra, producción propia, negocio propio, en especie, regalo (códigos 5–10) y otro.
+- own_production da fortifiable = FALSE; otras procedencias conocidas dan TRUE; procedencia ausente da NA.
+- Sec. 2 no recibe esa clasificación y queda con fortifiable = NA.
+- PORCENTAJE_HOGAR se valida en rango 0–100 y se convierte a proporción. Con share = absent, el adaptador elimina la columna y el core asume participación 1; con share = survey, usa la participación declarada.
+- La regla fortifiable = use en el informe excluye los FALSE, pero los NA se cuentan como fortificables desconocidos y quedan señalados. No es una confirmación de fortificabilidad.
+
+### 11.5 Exclusiones anteriores al núcleo
+
+Después de construir las adquisiciones:
+- se eliminan alimentos cuyo crosswalk tiene match_type = no_alimento_excluir;
+- con water = non_food, se eliminan además dos códigos de agua de beber;
+- se registran los conteos y los hogares cuyas adquisiciones eran todas agua (o agua y no alimentos);
+- esos hogares pueden quedar sin registros de alimentos y salir del denominador de cobertura como no_food_records.
+
+El adaptador no incorpora food_module_response a households. El núcleo, cuando esa columna falta, asume que todos respondieron al módulo (respuesta TRUE por defecto). Por tanto, en el flujo ENGIH actual el estado food_module_nonresponse no puede activarse a partir de una variable explícita de respuesta. Los hogares que quedan sin adquisiciones tras las exclusiones pueden recibir no_food_records, pero eso no permite distinguir no respuesta del módulo de ausencia de adquisiciones o de registros eliminados por filtros. No concluir todavía que existe una clasificación errónea: falta comprobar el cuestionario, el análisis original y la definición de población de los indicadores.
+
+### 11.6 De unidades a nutrientes
+
+- convert_units() conserva una fila por adquisición. Selecciona un factor por alimento/unidad o uno genérico según priority; convierte masa, volumen (con densidad) o conteo (con peso por pieza).
+- Gramos por día = gramos adquiridos × household_share / period_days. Si no existe household_share, el núcleo usa 1. No aplica todavía porción comestible.
+- Los registros no convertibles se conservan con qty_g ausente y un grams_status; el motivo queda en auditoría.
+- link_composition() hace left join por food_code con crosswalk y, solo para filas validated = TRUE, enlaza composition_id. Aplica edible_portion y yield_factor; si yield_factor falta, asume 1 y lo registra.
+- Un registro sin enlace validado, sin gramos o sin porción comestible queda sin nutrientes, pero no desaparece: recibe composition_status y permanece disponible para medir pérdida de cobertura.
+- fill_composition() solo completa celdas nutricionales ausentes y registra las celdas rellenadas/no necesarias con su fuente. No modifica celdas que ya tienen valor.
+- unfortified_baseline() aplica las reglas de enriquecimiento para construir la composición basal que después se enlaza a las adquisiciones.
+- apparent_intake() conserva una fila por hogar de households. Suma los registros incluidos y enlazados, divide por AFE y mantiene hogares no estimados con su estado. Los valores nutricionales ausentes no se convierten explícitamente en cero: cada nutriente tiene su propia cobertura de gramos.
+
+### 11.7 Preguntas aún abiertas
+
+1. ¿Qué variable o regla del cuestionario y del análisis original identifica la respuesta efectiva al módulo alimentario? ¿Existe una variable que el adaptador no incorporó?
+2. ¿Qué denominador utilizaba el análisis original para cobertura de vehículos: todos los hogares elegibles, hogares con módulo respondido, hogares con registros tras filtros u otra población?
+3. ¿Qué efecto tienen los valores ausentes de GRUPO_REGION, QUINTIL, DES_ESTRATO, UPM y FACTOR_EXPANSION, frente a la ausencia completa de la columna?
+4. ¿Qué denominador efectivo utiliza cada resultado del informe y cómo se reflejan hogares con dominios NA, no AFE, registros sin gramos o sin composición?
+5. ¿Los filtros de agua/no alimentos y agotamiento se aplican igual en las cifras de control originales y en el flujo del adaptador actual?
+
+No se han comparado cifras de salida ni ejecutado el análisis original. Las reglas descritas proceden de código estático; su adecuación al cuestionario y a la intención del análisis permanece pendiente.
