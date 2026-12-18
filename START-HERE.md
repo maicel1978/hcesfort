@@ -21,6 +21,8 @@ Read these files from the repository's `desarrollo-v0.1` branch, in this order:
 3. `DECISIONS.md` — approved decisions and unresolved interpretations.
 4. `docs/handoff.md` — latest state and exact next action.
 
+`DECISIONS.md` is also the canonical register of approved durable design principles. Identify the principles relevant to the active task; they are governing criteria, not proof that the implementation already complies.
+
 Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason. If M3.0 (Quarto report review) is active, read `docs/report-review-charter.md` and begin by hearing the maintainer's existing observations; do not request or inspect report files before that discussion.
 
 ## Ready-to-use continuation prompt
@@ -59,7 +61,8 @@ The project has one continuous workstream; conversations are temporary workspace
 
 At the start of a session:
 - Recover the operational documents and the first active roadmap task.
-- Verify the remote branch and HEAD. Ask for local Git status only when local changes or synchronization matter.
+- Identify applicable approved design principles in `DECISIONS.md`.
+- Verify the remote branch and HEAD. Compare the handoff baseline with the live branch; if it is stale, inspect the intervening changes before following its instructions. Ask for local Git status only when local changes or synchronization matter.
 - State in plain Spanish what the task is, why it is next, what will change and what will not change.
 - Work in bounded steps and explain material findings before moving to the next stage.
 
@@ -72,6 +75,8 @@ During work:
 
 Checkpoints:
 - Create a checkpoint after a substantial task or milestone, before changing conversation/model/agent, before moving from analysis to implementation, when context becomes unclear, or when the maintainer asks.
+- Before closing, classify new material as approved durable principle/decision, recommendation/hypothesis, confirmed finding, unresolved question or temporary session detail.
+- Record approved durable principles/decisions in `DECISIONS.md`; record findings in the relevant evidence/review document; keep only current state and the exact next action in the live handoff. Do not leave an agreed principle solely in chat.
 - A checkpoint updates the live handoff and, only when status or priority changes, the roadmap.
 - Avoid creating a separate handoff file for every conversation. Preserve durable findings in the relevant project document.
 
