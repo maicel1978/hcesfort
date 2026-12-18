@@ -760,3 +760,55 @@ Inspeccionar la capa de presentación de los resultados por dominio para determi
 La inspección de la presentación de celdas NA ya se completó. No volver a abrir `domain_label()`, `display()` ni `print_table()` salvo que una pregunta concreta sobre una tabla renderizada lo requiera.
 
 **Siguiente paso único:** revisar en los informes ya existentes (sin re-renderizar) una secuencia acotada de ejemplos representativos —R1.4, R2.2 y R3.4— para comprobar cómo se manifiestan en la salida las celdas «Sin dato», las diferencias de denominador y las exclusiones energéticas. El objetivo es evaluar legibilidad/trazabilidad, no auditar cifras ni proponer cambios.
+
+## 16. M3.2 — Contraste de denominadores en los informes ENGIH renderizados (2026-12-18)
+
+**Estado:** hallazgo observado en los HTML ya existentes y contrastado con el flujo estático del core. No se re-renderizó, no se ejecutó código y no se accedió a microdatos.
+
+### 16.1 Recuentos visibles
+
+En las tablas por quintil de gasto del informe de resultados:
+
+- **R1.4 (hogares que no adquieren ningún vehículo):** los valores de `n` son 1.882, 1.756, 1.623, 1.525 y 1.210; suman **7.996**.
+- **R2.2 (ingesta aparente inadecuada):** los valores de `n` son 1.880, 1.756, 1.621, 1.525 y 1.206; suman **7.988**.
+- **R3.4 (diferencias entre escenarios):** los recuentos por quintil coinciden con R2.2; el denominador emparejado mostrado es **7.988**.
+
+La frase de población del informe indica que se excluyen 790 hogares fuera del rango energético plausible, de 8.778 hogares con energía aparente estimada. La resta deja **7.988** hogares con energía estimada dentro del rango. En readiness D3 se muestran 106 hogares sin registros de alimentos, 8 con todos los registros perdidos, 0 sin AFE y 8.778 con estimación.
+
+### 16.2 Interpretación de la diferencia de ocho hogares
+
+La diferencia entre R1.4 (7.996) y R2.2/R3.4 (7.988) es exactamente ocho hogares, igual al recuento D3 de hogares con todos los registros perdidos.
+
+El código de `vehicle_coverage()` no utiliza el estado `all_records_lost` de `apparent_intake()`: clasifica como `no_food_records` los hogares sin registros en la tabla de gramos y calcula adquisición con registros de vehículos, incluso cuando no existe enlace a composición nutricional. En cambio, R2.2/R3.4 dependen de ingesta estimada y del filtro energético.
+
+**Interpretación fuertemente compatible con la evidencia:** los ocho hogares con registros perdidos para la ingesta pueden seguir teniendo estado de adquisición conocido para la cobertura de vehículos; por eso R1.4 puede incluirlos mientras R2.2/R3.4 no. La diferencia no demuestra por sí misma un error: las preguntas analíticas y sus poblaciones efectivas son distintas.
+
+**Límite:** no se ha demostrado que sean exactamente los mismos ocho hogares, porque no se han vinculado registros individuales ni se han inspeccionado microdatos. La coincidencia de recuentos y la lógica del código constituyen evidencia convergente, no identificación individual.
+
+### 16.3 Qué se muestra al lector
+
+- Las tablas de R1.4, R2.2 y R3.4 sí muestran `n` por categoría de dominio; por tanto, el denominador de cada celda está visible en el apéndice de tablas.
+- En estos tres conjuntos no aparece una fila «Sin dato». Esto confirma que la categoría no se muestra en estas salidas concretas; no demuestra por sí solo que las columnas originales estén completas ni explica posibles exclusiones anteriores.
+- La frase de exclusión energética informa el número de hogares fuera de rango, pero no explica por qué R1.4 tiene ocho hogares más que R2.2/R3.4.
+- R3.4 presenta el mismo `n` por quintil a través de los escenarios mostrados, consistente con comparaciones emparejadas sobre la misma población efectiva.
+
+### 16.4 Clasificación
+
+**Confirmado en los informes renderizados:**
+- R1.4 suma 7.996; R2.2 y R3.4 suman 7.988 por quintil.
+- D3 informa 8 hogares con todos los registros perdidos, 106 sin registros alimentarios, 0 sin AFE y 8.778 con estimación.
+- La nota de energía informa 790 exclusiones de 8.778 hogares con energía estimada.
+- Las tablas de los tres bloques muestran `n` por celda; no muestran una fila «Sin dato».
+
+**Inferencia apoyada por código, no verificada a nivel de hogar:**
+- Los ocho hogares con todos los registros perdidos para la ingesta explican la diferencia de ocho entre cobertura de vehículos y riesgo, porque la cobertura no exige enlace nutricional para conocer adquisición.
+
+**Pendiente:**
+- Determinar si el texto de los informes explica suficientemente esta diferencia de población entre R1.4 y R2.2/R3.4.
+- Completar la secuencia R1.1–R1.3 solo si hace falta para cerrar el bloque de cobertura; no repetir los denominadores ya establecidos.
+
+### 16.5 Punto de control antideriva
+
+La revisión de R1.4, R2.2 y R3.4 en los HTML existentes queda completada. No volver a inspeccionar esos tres cuadros/figuras ni a reconstruir sus denominadores desde cero.
+
+**Siguiente paso único:** sintetizar en una matriz compacta los denominadores por bloque (R1, R2/R0, R3 y R4), separando definición, recuento observado cuando exista, dato que el informe muestra y limitación de interpretación. Usar únicamente evidencia ya reunida en §§11–16; no abrir una nueva inspección de código ni de microdatos. Esta síntesis permitirá decidir si M3.2 puede cerrarse o qué única pregunta concreta permanece abierta.
