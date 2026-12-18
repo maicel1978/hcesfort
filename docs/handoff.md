@@ -1,96 +1,64 @@
-# Current handoff — M3 Quarto report review
+# Current handoff — M3.2 functional availability and denominator trace
 
 - **Updated:** 2026-12-18
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Remote HEAD before this documentation checkpoint:** `a06b7fa9e4fccd1cd37fe122dbfa8b612eb53a45` (verified at session start).
-- **Consolidated review notes:** [`docs/report-review-notes.md`](report-review-notes.md), first added in commit `46fcc2c`.
-- **Release scope:** v0.1.0 remains the generic, survey-agnostic `hcesfort` core; the ENGIH adapter remains separate. D-010 and D-011 remain in force.
-- **Local synchronization:** the last maintainer-provided clean local status was aligned at `6859a4d8e3c24ef57ede25050244ffa8c50433c9`, before subsequent documentation-only remote commits. Local status has not been rechecked in this session. Before local work, inspect changes and fast-forward only if safe:
-  ```bash
-  cd /c/trabajo/repos/hcesfor
-  git status --short --branch
-  git pull --ff-only origin desarrollo-v0.1
-  git status --short --branch
-  ```
-  If the first status shows local changes, stop and inspect before pulling.
+- **Remote HEAD at this handoff:** `2e2e56d55784e65a6a5ac8a9982cc755ee600797`
+- **Canonical detailed review record:** [`docs/report-review-notes.md`](report-review-notes.md), especially §§9–12.
+- **Operational roadmap:** `ROADMAP.md`; M3.2 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
+- **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
 
-## Active task and sequencing
+## 1. Active task and exact point reached
 
 **M3.2 — Data lineage and functional availability — ACTIVE.**
 
-By the maintainer's instruction on 2026-12-16, the existing `readiness` and `results` reports receive a dedicated, deliberate review before core verification M2.2 resumes. This sequence is recorded as **D-012** in `DECISIONS.md` and `ROADMAP.md`.
+M3.0 and M3.1 are complete. Do not repeat their broad deliberation or structural HTML/source inventory. The first lineage trace is in §11 of `docs/report-review-notes.md`; the denominator and availability findings are in §12.
 
-**M2.2 is PAUSED, not cancelled.** It remains the next core task after the report-review stage unless the maintainer explicitly changes priorities. Do not run M2.2 in parallel with M3.1/M3.2 while the report-review track is active.
+The current question is not whether to redesign the core. It is to establish exactly how the existing system handles variable availability and what the current reports communicate, distinguishing generic core contracts from ENGIH adapter requirements.
 
-Read `docs/report-review-charter.md` for the complete scope, phases, boundaries and first-session instruction.
+## 2. Findings already established — do not repeat
 
-## Exact instruction for the next section
+1. **Denominators vary by result.** R1 coverage uses known acquisition states; R1 quantity uses estimable quantities among acquirers; risk estimates use available household/nutrient values; scenario differences use paired household values; R4.1 is a ratio of weighted totals. See notes §12.1.
+2. **Denominator metadata is partly hidden from report tables.** Estimators retain `n_missing` and/or `n_effective`, but `display()` does not automatically pass these to tables. See §12.2.
+3. **Three distinct availability levels must not be conflated:** retained records, households with an estimable intake, and nutrient-specific values/coverage. See §12.3.
+4. **Domain availability is separate from national availability.** A missing domain column can disable a disaggregation without necessarily disabling national results. Partial missingness and derived-domain flags have distinct behavior. See §12.4.
+5. **Readiness inventory is not full contract validation.** An essential column may be present but partially missing, pass the inventory presence check, and then fail stricter validation. See §12.5.
+6. **No numerical defect or material bias has been established.** The above are static code findings and traceability questions, not a scientific validation or an approved change.
 
-Continue **M3.2 — data lineage and functional availability**, using the evidence already recorded in `docs/report-review-notes.md` §§9–11. M3.0 and M3.1 are complete; do not repeat their broad deliberation or structural inventory.
+## 3. Single next action
 
-The governing design principle is now recorded as **D-013 in `DECISIONS.md`**: surveys may have variable information availability, and analytical scope should degrade progressively. Distinguish essential inputs, domain/disaggregation variables and complementary inputs; distinguish a missing column, a fully missing column and partial missingness; trace the effective population and denominator for each result. The principle is approved, but current implementation compliance remains to be verified.
+Inspect the treatment of missing values in **survey-design variables and domain variables**, separating:
 
-**Next bounded investigation:**
-1. Inspect the existing core readiness and estimation flow to establish how essential inputs, optional tables/columns and requested domains affect national and domain results.
-2. Trace missing design/domain values and partial linkage through the affected estimates, including their effective denominators and excluded/retained households or records.
-3. Investigate the ENGIH adapter's stricter import requirements separately from the generic core contract; do not assume a core limitation from an adapter limitation.
-4. Keep the food-module response question and original-analysis denominator as a specific unresolved case within this broader inquiry; do not let it displace the general availability question.
-5. For each behavior, label evidence Confirmed, Documented but not verified, Pending or Not determinable, and cite exact functions/files.
+- (a) the generic core contract and validation;
+- (b) stricter ENGIH adapter import requirements;
+- (c) actual effects on national and domain estimates and report availability.
 
-**Boundaries:** read-only inspection. Do not change core or adapter code, methods, API, contracts, templates, source data or report outputs. Do not execute R, tests or renders, and do not access or transfer microdata. Do not design new functions or mechanisms. First determine what the existing implementation already does and what the reports communicate.
+Trace exact functions and source paths. Classify each conclusion as **Confirmed**, **Documented but not verified**, **Pending**, or **Not determinable**. Avoid re-reading unrelated code.
 
-M2.2 remains PAUSED under D-012.
+## 4. Boundaries
 
-## What is known about the reports
+- Read-only inspection only.
+- Do not modify core or adapter code, methods, API, contracts, templates, source data or report outputs.
+- Do not execute R, tests, scripts or renders.
+- Do not access, request or transfer household-level ENGIH microdata.
+- Do not design new functions/mechanisms or convert findings into development tasks.
+- Do not modify `main`; work only on `desarrollo-v0.1`.
+- Do not claim a behavior was runtime-tested when it was only inferred from static source inspection.
 
-- The maintainer reports that both current reports were rendered with Dominican ENGIH 2018 data in `C:\trabajo\informe-engih2018`.
-- The maintainer describes the render as functional but imperfect.
-- The existing HTML artifacts were structurally inspected on 2026-12-18. The review identified the report sections, figures/tables, the distinction between D3.1 and D5, the intentional zero-threshold configuration behind D7/D1, and the ENGIH-specific static vitamin-A sensitivity note. The inspection did **not** constitute a full numerical audit or independent scientific validation; see `docs/report-review-notes.md`.
-- No microdata or household-level files are needed for the initial discussion or HTML review.
-- Do not rerender just to duplicate the reported run.
+## 5. Context that remains open but must not displace the next action
 
-## Technical context already reconstructed
+- The ENGIH adapter does not provide `food_module_response` to the core household table. This does not establish whether the questionnaire contains a response indicator or why a household has no food records.
+- Original-analysis denominators differ by analytical block; prior scripts were inspected, but the original denominator definitions and their comparability with current outputs are not fully reconciled.
+- Energy exclusions and readiness domain-cell checks occur at different points in the flow; reader-facing explanation remains to be assessed.
+- These questions remain within M3.2 but do not replace the single next action in §3.
 
-- HCESfort is a composable, survey-agnostic R package; ENGIH-specific preparation and labels belong to its separate adapter.
-- `use_report_template(path, lang)` copies templates; it does not render.
-- Each report runs `_inputs.R` and the shared `_chain.R` independently; there is no handoff of HTML or serialized objects between readiness and results.
-- Readiness can include AFE, conversion, baseline, linkage, apparent intake, ladder and readiness checks; it is not merely cleaning.
-- D3.1 and D5 are separate queues: missing nutrient values after composition linkage versus foods/records not resolved to composition. The current D5 report order is grams by default, although the core helper also supports records and expenditure.
-- The maintainer recalls using several Excel columns and giving substantial attention to recurring foods (for example, chicken broth); weighing bananas to estimate unit weight was also prompted by recurrence. This is a workflow observation, not an approved ranking algorithm.
-- `knitr::knit()` tests alone do not prove a full Quarto render.
-- These reports do not establish external scientific validation or usual-intake prevalence estimates.
+## 6. Session and local safety
 
-## Decisions and constraints still in force
+The last remote verification found branch `desarrollo-v0.1` at the HEAD above. The local working tree and local branch synchronization have not been verified. No R code, tests, renders or microdata were used in the documentation checkpoint that produced this handoff.
 
-- **D-010:** approved v0.1.0 scope; generic core and ENGIH adapter remain separate; historical A1–A4 evidence is retained for unchanged calculations; household manual checks 1/13/40 remain pending; 12c.15 is a separate deliverable; extra vignettes require classification.
-- **D-011:** use «Quintil suministrado por la encuesta» / “Survey-provided quintile” until direct documentation establishes the microdata field's semantics. Do not alter the underlying data column.
-- **D-012:** pause M2.2 and prioritise M3 report review temporarily.
-- Do not modify `main`.
-- Do not change package code, statistical methods, API, data contracts or live templates during initial deliberation.
-- Use copies for local editing exercises; obtain specific maintainer approval before changing source files.
-- Keep ENGIH microdata and household-level information in the maintainer's authorised local environment; do not place them in public repositories or external tools.
-- Do not claim tests, renders or scientific validations that were not performed.
-
-## Work completed in this checkpoint
-
-- Re-read the operational documents and verified `desarrollo-v0.1` at starting HEAD `3cfab0e`; adapter `main` remains at `ff797b0`.
-- Inspected the existing `readiness.html` and `results.html` structurally, together with the user's observations and the old glossary draft.
-- Preserved the detailed findings and the maintainer's queue-workflow recollection in `docs/report-review-notes.md`.
-- Confirmed that D7's 0% threshold and D1's enabled sections are consistent with the adapter's explicit zero-threshold configuration; this is not a demonstrated computational bug, though the wording may mislead.
-- Distinguished D3.1 (missing nutrient values after a successful composition link) from D5 (unmatched/unresolved foods).
-- Recorded that the current D5 report uses gram ordering by default, while the core helper supports ordering by records or expenditure as well.
-- Identified the vitamin-A sensitivity note as ENGIH-adapter-specific and based on fixed results from a dated run; detailed numerical verification remains pending.
-- Consolidated the maintainer's accepted review questions in `docs/report-review-notes.md` §8; M3.0 DONE and M3.1 DONE.
-- Completed the structural source/file map in `docs/report-review-notes.md` §§9–10: external microdata sheets, adapter transformations, frozen parameter tables and their source registry, acceptance artifacts, report configuration and template replacement.
-- Began M3.2 and recorded the first data-lineage trace in §11: household key = dwelling + household; persons split into household/member tables; Sec. 2/3A unified with separate row IDs; stored-purchase rule links them by household + storable-food key; origin/share rules; non-food/water exclusions; unit conversion; crosswalk/composition/fills; intake status and nutrient coverage.
-- Important unresolved point: ENGIH households do not include food_module_response. Core defaults missing response flags to TRUE, so explicit food-module nonresponse is not represented by that field in this adapter. Households with no records after exclusions can be no_food_records, but this does not establish why records are absent.
-- Confirmed from `readiness_inventory()` and `readiness_verdict()` that the core distinguishes essential schema/table inputs, optional columns/tables and requested domains; national sections can remain enabled when a domain is absent. Partial missingness is measured separately from total column absence.
-- Confirmed that ENGIH's reader requires region/quintile/stratum-label columns even though those are not generic core schema requirements. Missing values within present columns and effective denominators still require tracing.
-- Confirmed that the ENGIH adapter requires region/quintile/stratum-label columns at its import boundary even though region/area/quintile are not required columns in the generic core household schema. Missing values within present columns and partial domain availability remain unverified.
-- Confirmed that the core README demonstrates direct function composition without report templates; a fully documented custom-report workflow has not yet been established.
-- No package code, adapter code, report templates, statistical methods, tests or rendered outputs were changed or rerun. No microdata or household-level data were accessed.
-
-## Next authorised action
-
-Continue **M3.2** by investigating the food-module response question and original-analysis denominators, then trace how missing design/domain values and partial linkage affect each national/domain result. Do not infer a misclassification without questionnaire/original-analysis evidence. Start from the already inspected `R/read.R`, `R/survey.R`, `R/households.R`, `R/members.R`, `R/acquisitions.R`, `R/sections.R`, `R/origin.R`, `R/period.R`, core `R/units.R`, `R/composition.R`, `R/intake.R` and readiness functions. Do not repeat the broad HTML inspection. M2.2 remains paused under D-012.
+At the next session:
+1. Read `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff and notes §12.
+2. Verify remote HEAD; if it differs, inspect intervening commits before proceeding.
+3. Verify local status before pulling or editing locally.
+4. Resume only the single next action in §3.
+5. At close, append durable findings to `docs/report-review-notes.md` and update this handoff; do not create a parallel continuity document.
