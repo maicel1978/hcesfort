@@ -1306,7 +1306,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-06 | La etiqueta «quintil de gasto» aparece en readiness y results (D8, D10, DA1, R1, R2, R3), en contradicción con D-011. | Contradicción documental confirmada; posición del mantenedor y etiqueta neutral registradas en §40.1. | Decisión terminológica aprobada; implementación no autorizada. | Usar «Quintil suministrado por la encuesta» / “Survey-provided quintile” cuando se autorice la implementación. No reinterpretar ni recalcular la variable; no afirmar que HCESfort la valida. |
 | M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el rótulo corto. | Valores y ruta de estimación/presentación confirmados; causa de las medianas concretas de 0 g no determinable (§§35, 48). | **Resuelto editorialmente** (§48); causa concreta no determinable. | Expansión EMA/AFE aprobada para el primer uso visible. Implementación en recursos/plantillas e informes requiere autorización separada. Mantener estimaciones, IC y método sin cambios. |
 | M3.3-08 | R1.4: eje 0–100 % para estimaciones 0,3–2,1 %. | Presentación poco informativa confirmada; recomendación específica aprobada editorialmente (§47). | **Resuelto editorialmente**; implementación pendiente y no autorizada. | Aplicar solo a R1.4 o figuras que demuestren el mismo problema: eje lineal desde 0 y límite superior basado en el mayor extremo superior del IC más margen razonable. No cambiar globalmente `fig_interval()`. |
-| M3.3-09 | R3.2: el identificador común se repite para distintas instancias por nutriente; el mantenedor acepta conservarlo. | Correspondencia de exhibición y repetición por nutriente confirmadas; claridad de títulos, notas y referencias de cada instancia aún pendiente (§40.1). | Revisión de claridad editorial; no es un defecto de numeración demostrado. | Revisar la claridad de las instancias R3.2 en los artefactos ya existentes, sin renumerar ni reabrir la cuestión de folato. La ausencia visual de IC de folato se separa como M3.3-19. |
+| M3.3-09 | R3.2: el identificador común se repite para distintas instancias por nutriente; el mantenedor acepta conservarlo. | Correspondencia de exhibición, repetición por nutriente y claridad de identificación de cada figura/tabla confirmadas; no se identificó ambigüedad adicional en notas o referencias (§55). | **Resuelto analíticamente; decisión editorial aprobada para el título genérico de las tablas del apéndice.** No es un defecto de numeración. | Conservar R3.2 y los títulos específicos de cada figura. En una eventual implementación M3.5, usar «Efecto de cada escenario en la ingesta aparente inadecuada de los nutrientes seleccionados, % y puntos porcentuales (IC 95 %)» / “Effect of each scenario on inadequate apparent intake of selected nutrients, % and percentage points (95% CI)” para las tablas del apéndice; separar el título de tabla del título específico de figura. No reabrir M3.3-19. |
 | M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
 | M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
 | M3.3-12 | D10 reúne opciones aplicadas, supuestos sin fuente publicada y asuntos pendientes, pero no dispone de una columna de estado; la columna «Evidencia» mezcla tipos de respaldo no equivalentes. | Estructura y contenido confirmados por inspección estática; validación externa de cada decisión no presumida (§52). | **Resuelto editorialmente** (§53); no se demuestra defecto computacional. | Título y nota bilingües aprobados. No añadir columna ni alterar el contrato. Implementación en recursos/plantillas y verificación requieren autorización separada. |
@@ -2181,7 +2181,54 @@ La matriz de §29 refleja ahora el estado editorial más reciente de los hallazg
 - **Confirmado:** D8 no es la siguiente tarea; su resolución editorial está en §43. D7 y D10 tienen aprobación editorial en §53.
 - **Confirmado:** la observación sobre repetición de R3.2 y la ausencia visual de IC de folato son asuntos distintos y deben mantenerse separados.
 - **Documentado, no verificado:** los artefactos HTML ENGIH y los valores que originaron las observaciones no se reprodujeron en esta reconciliación.
-- **Pendiente:** revisión de claridad de las instancias R3.2 (M3.3-09), y continuación de los restantes hallazgos según la matriz reconciliada.
+- **Confirmado y resuelto analíticamente:** revisión de claridad de las instancias R3.2 (M3.3-09), registrada en §55. La decisión sobre el título genérico de las tablas del apéndice fue aprobada por el mantenedor en esta sesión; su eventual implementación permanece para M3.5.
 - **No determinable:** causa concreta de la ausencia visual de los IC de folato (M3.3-19) sin una salida agregada ya existente y segura.
 
 No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se accedió ni transfirió microdatos. No se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes renderizados. Esta actualización es exclusivamente documental.
+
+
+## 55. M3.3-09 — Claridad de las instancias R3.2 por nutriente (2026-12-19)
+
+### 55.1 Objetivo y alcance
+
+Comprobar si la repetición del identificador R3.2 para distintas instancias por nutriente permite al lector distinguir los resultados, y si títulos, notas y referencias mantienen esa distinción. La pregunta pertenece a la evaluación de la capacidad genérica de HCESfort para producir informes comprensibles al aplicarse a encuestas distintas; los HTML ENGIH son una aplicación de referencia, no la definición del core.
+
+Se reutilizó la inspección de los HTML readiness/results en español e inglés ya disponible y se contrastó con los recursos y constructores compartidos. No se re-renderizaron informes, no se ejecutó R ni se accedió a microdatos.
+
+### 55.2 Evidencia estructural
+
+- `inst/report/exhibits.csv` registra R3.2 como figura construida por `effect_figure`, habilitada por la sección `scenarios` y repetida por `nutrient`.
+- En `inst/report/_scenarios.R`, `show_effects()` identifica los nutrientes añadidos por los escenarios y llama a `show_exhibit("R3.2", n)` para cada nutriente. La función `effect_figure()` construye la figura para la instancia recibida.
+- `inst/report/es/terms.csv` y `inst/report/en/terms.csv` incorporan `{instance}` al título R3.2. El constructor común de títulos (`exhibit_title()`) localiza el título e inserta la instancia; la tabla del apéndice reutiliza actualmente ese mismo título.
+- El esquema de escenarios vincula `nutrient` con los nutrientes definidos en el registro suministrado por el usuario. El contrato genérico no limita el conjunto a micronutrientes; el registro contempla también energía. Por ello, «micronutrientes» sería demasiado restrictivo como denominación genérica.
+- En los HTML ya revisados, cada figura R3.2 identifica el nutriente en su título y/o leyenda. Las tablas del apéndice identifican la instancia en su columna «Nutriente» / “Nutrient”. Las notas metodológicas comunes no introducen una ambigüedad adicional observada.
+- La diferencia en el número de instancias entre los HTML españoles ENGIH y los ejemplos ingleses responde a que no representan la misma encuesta ni el mismo conjunto de datos. No constituye una falta de paridad numérica.
+
+### 55.3 Deliberación terminológica y decisión del mantenedor
+
+Se evaluaron tres posibles objetos del título: micronutrientes, nutrientes seleccionados y vehículos seleccionados para fortificación.
+
+- «Micronutrientes» restringiría indebidamente el alcance del contrato genérico, que admite nutrientes definidos por el usuario y no excluye energía.
+- «Vehículos seleccionados para fortificación» no describe el resultado R3.2: los vehículos son los alimentos portadores de la intervención; R3.2 presenta el efecto de los escenarios sobre la ingesta aparente inadecuada de nutrientes. Los vehículos se describen en otros resultados, no son la unidad de resultado de R3.2.
+- El mantenedor confirmó «nutrientes seleccionados» / “selected nutrients” como formulación genérica para las tablas del apéndice.
+
+Texto aprobado para el título genérico de las tablas del apéndice:
+
+**Español:** «Efecto de cada escenario en la ingesta aparente inadecuada de los nutrientes seleccionados, % y puntos porcentuales (IC 95 %).»
+
+**English:** “Effect of each scenario on inadequate apparent intake of selected nutrients, % and percentage points (95% CI).”
+
+La decisión se refiere al título genérico de la tabla que agrupa las instancias. No sustituye los títulos específicos de las figuras, que deben seguir identificando el nutriente correspondiente.
+
+### 55.4 Dictamen y clasificación
+
+- **Confirmado:** R3.2 se genera por instancia de nutriente y conserva un identificador común. La instancia se identifica en los títulos de las figuras y en la columna de las tablas del apéndice.
+- **Confirmado:** no se observó ambigüedad adicional en las notas o referencias de las instancias revisadas.
+- **Confirmado:** el constructor compartido reutiliza actualmente el mismo título dinámico para figura y tabla del apéndice.
+- **Decisión editorial aprobada:** título genérico de las tablas del apéndice con «nutrientes seleccionados» / “selected nutrients”.
+- **Pendiente para M3.5:** si se implementan cambios editoriales, separar el título específico de cada figura del título genérico de la tabla del apéndice mediante una solución común, bilingüe y compatible con adaptadores. Esta observación no autoriza por sí sola la modificación de recursos o plantillas.
+- **Separado y no reabierto:** M3.3-19, ausencia visual de los IC 95 % de folato en la figura. La causa sigue No determinable según §§36–37.
+
+M3.3-09 queda **resuelto analíticamente**. No se renumera R3.2. No se declara aceptado el informe ni validada científicamente la ejecución.
+
+No se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes renderizados. No se ejecutaron R, tests o Quarto; no se accedió ni transfirió microdatos.
