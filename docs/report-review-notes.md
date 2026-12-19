@@ -2509,3 +2509,23 @@ Las aprobaciones editoriales previas respaldan orientaciones de texto/presentaci
 - **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto o pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
 
 **Estado:** matriz preliminar para deliberación del mantenedor; no es aceptación de los informes ni orden de implementación.
+
+## 63. M3.5 — decisiones del mantenedor: readiness D4–D9 (2026-12-19)
+
+El mantenedor acepta las cinco recomendaciones provisionales de §62.2 como **orientación editorial**:
+
+| Ítem | Orientación aceptada | Límite explícito |
+|---|---|---|
+| M3.3-01 — D4, bases y etapas | **Revisar** | Aclarar denominadores y etapas; no cambiar filtros, recuentos ni secuencia analítica. |
+| M3.3-02 — D5/D6, cola acumulada | **Revisar** | Aclarar acumulación, denominadores, unidades y prioridad; no reordenar ni eliminar filas por inferencia. |
+| M3.3-03 — D7, mínimo configurado | **Revisar** | Explicar que el cero es configuración, no estándar; no proponer otro umbral ni cambiar configuración. |
+| M3.3-04 — D8, marcas e IC | **Revisar** | Explicar la evaluación con límites no redondeados; no cambiar estimador, IC ni regla. |
+| M3.3-05 — D9, porcentaje ponderado y n | **Revisar** | Distinguir porcentaje ponderado y recuento no ponderado; no recalcular ni confundir sus significados. |
+
+**Alcance de la aceptación:** se aprueba la orientación editorial de estos cinco ítems, no el texto final ni su ubicación exacta. No se autoriza editar fuentes, recursos, plantillas o informes, ni re-renderizar. M3.4 sigue siendo prerrequisito para cualquier implementación y cada cambio requerirá autorización específica.
+
+**Evidencia:** respuesta explícita del mantenedor en la deliberación de M3.5: «SI», en respuesta a la pregunta que enumeró los cinco ítems y pidió aceptar sus orientaciones dejando pendiente la autorización de implementación.
+
+**Clasificación:** decisión de orientación editorial confirmada; contenido exacto y ejecución pendientes. Las cifras que no fueron reproducidas permanecen documentadas, no verificadas. No se modifica la clasificación de evidencia de los hallazgos subyacentes.
+
+Los demás ítems de §62.2 permanecen sin deliberar y conservan su estado preliminar.
