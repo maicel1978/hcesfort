@@ -109,3 +109,14 @@ A concise instruction block for the private ChatGPT Project is prepared in the s
 - **Single next action:** continue M3.3 with readiness section 5 (D5, work queue), without repeating D4 or D1–D3.
 
 The remote working branch was at `f6777b95c1698ad3b6765f93ce2d85daab514a7c` immediately before this handoff update. Local working-tree status and synchronization remain unverified.
+
+## 9. M3.3 progress — readiness D5/D6 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §20.
+- **Confirmed:** D5 is a 731-row operational queue. Some rows have no measurable gram share (`—`) but remain in the queue because they have units without grams or unmatched records. D6 is titled as the proportion linked as foods in the queue are resolved.
+- **Reader-facing ambiguities:** the last D5 column appears cumulative but does not say so or define its denominator; «unidades sin gramos» is undefined; the report does not state the ordering/prioritisation criterion or distinguish clearly between items with and without measurable gram contribution.
+- **Not established:** an incorrect calculation, a wrong queue order, or that all 731 items contribute positive grams. The 1.4% aggregate reported in D1 was not recalculated.
+- **Boundaries respected:** no code, method, adapter, template, report, data or contract changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with readiness section 6 (stop rule and its cost; D7/D8), without repeating D5/D6 or D1–D4.
+
+The remote working branch was at `3299047697e9384e65d3c4c3710ba292f27876a0` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
