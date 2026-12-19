@@ -885,3 +885,20 @@ Continuar M3.5 con **M3.3-17 — cautela sobre ingesta aparente**: recuperar el 
 ### 39.1 Única próxima acción
 
 Continuar M3.5 con el siguiente ítem de §62.2 que aún requiera deliberación, sin reabrir M3.3-17. Mantener M3.4 como prerrequisito de cualquier implementación y conservar la separación entre aprobación editorial y autorización específica de cambios.
+
+
+## 40. Checkpoint — M3.5, disclosure de datos sintéticos en informes de demostración (2026-12-19)
+
+- **Rama/HEAD de partida:** desarrollo-v0.1; HEAD remoto verificado al recuperar la tarea: 12bb6e4c6895fc597408d9fcd69bc6ab5f0594f1.
+- **Tarea:** M3.5, deliberación editorial del ítem “Disclosure de ejemplo sintético” de §62.2.
+- **Decisión del mantenedor:** acepta la alternativa C. El aviso será específico de informes de demostración con datos sintéticos; no se añadirá de forma fija a las plantillas genéricas ni se aplicará automáticamente a informes de encuestas reales.
+- **Registro:** docs/report-review-notes.md §68 documenta el texto inglés y español propuesto, la ubicación propuesta debajo del título, el fundamento, los límites y la clasificación de evidencia.
+- **Texto acordado como propuesta editorial:** “Synthetic demonstration data. This report is an illustrative example based on synthetic data. It does not describe an actual survey or population.” / “Datos sintéticos de demostración. Este informe es un ejemplo ilustrativo basado en datos sintéticos. No describe una encuesta ni una población reales.”
+- **Límite de autorización:** se acepta la orientación editorial, no la implementación. M3.4 sigue siendo prerrequisito; cualquier modificación de fuentes, recursos, plantillas o informes y cualquier re-renderizado requieren autorización específica. No se ha diseñado un mecanismo automático de detección de procedencia.
+- **Commit:** bcba402db024937d07933c37fb46c57d810c37ff — docs: approve synthetic demo disclosure guidance — actualizó únicamente docs/report-review-notes.md.
+- **No realizado:** no se modificaron .qmd, recursos, plantillas, código, cálculos, métodos, API, contratos, adaptador ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
+- **Estado local:** no verificado. No afirmar que el clon local esté limpio o sincronizado.
+
+### 40.1 Única próxima acción
+
+Continuar M3.5 con el siguiente ítem aún pendiente de deliberación en la matriz §62.2: **D2 — variables opcionales y AFE**. Antes de proponer cambios, recuperar §§58.2 y la evidencia de fuentes ya inspeccionada para determinar si la ambigüedad de “Needed by” afecta la comprensión del usuario, sin alterar requisitos, cálculos ni comportamiento. Mantener M3.4 como prerrequisito de implementación.
