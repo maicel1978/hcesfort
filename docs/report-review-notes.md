@@ -1267,3 +1267,27 @@ Corregir conceptualmente el encabezado de RT2 para que el valor no lleve una uni
 ### 27.5 Siguiente paso único
 
 Completar la revisión de las tablas del apéndice de `results.html` verificando estructura, rótulos y consistencia con las exhibiciones principales; no repetir la auditoría de los valores ya revisados.
+
+## 28. M3.3 — Revisión estructural del apéndice de tablas de results (2026-12-19)
+
+**Alcance:** inventario estructural de las 23 tablas del apéndice de `results.html` en español: encabezados, número de filas, correspondencia con las exhibiciones R0–R4/RT1–RT3 y coherencia de rótulos. Se hicieron comprobaciones aritméticas puntuales ya descritas en §§24–27; no se re-auditaron todos los valores de cada tabla.
+
+### 28.1 Resultado del inventario
+
+- Se identificaron 23 tablas: R0 (28 filas); R1.1 (9), R1.2 (2), R1.3 (9), R1.4 por región/zona/quintil (4/2/5); R2.1 (7), R2.2 por región/zona/quintil (28/14/35); R3.1 (105), R3.2 por nutriente (6/3/6/3/3), R3.3 (18), R3.4 por nutriente (30/15/30/15/15); R4.1 (100); RT1 (7), RT2 (7) y RT3 (2).
+- Las tablas principales corresponden a las figuras y exhibiciones revisadas. Los encabezados de R1.3, R1.4, R2.2, R3.4 y RT2 conservan los problemas de rotulación ya registrados en §§24–27.
+- En las tablas R3.2 y R3.4, la diferencia se presenta como contraste pareado. La resta de los porcentajes marginales ya redondeados puede diferir en 0,1 puntos de la diferencia publicada; la comprobación puntual no mostró discrepancias superiores a 0,1. No se interpreta como error.
+- El apéndice ofrece detalle numérico y de IC que complementa las figuras. Las limitaciones visuales de las figuras no significan que los intervalos estén ausentes de las tablas.
+
+### 28.2 Cierre y límites
+
+- **Confirmado:** existen 23 tablas y su estructura corresponde a las secciones principales; los recuentos y rótulos se inventariaron.
+- **Hallazgos ya registrados, no duplicados:** RT2 «Valor (%)» con unidades heterogéneas (§27); quintil «de gasto» contrario a D-011 (§22–26); IC no visibles en la figura R3.2 de folato (§26); recorte/legibilidad de R4.1 (§27).
+- **No demostrado:** error generalizado en las tablas, incoherencia de los valores con las figuras o fallo de cálculo en las diferencias pareadas.
+- **Límite:** no se verificaron una por una las 23 tablas contra código, microdatos o archivos fuente de resultados.
+
+**Cierre de la revisión del HTML español:** se completó la lectura de las secciones principales, nota técnica y apéndice de tablas de `results.html` en español, con las comprobaciones y límites registrados en §§24–28. Esto no equivale a validación estadística integral, aceptación del informe ni revisión bilingüe completa. El HTML renderizado en inglés sigue sin estar disponible en la Library accesible.
+
+### 28.3 Siguiente paso único
+
+Consolidar los hallazgos de readiness y results en una matriz de cierre de M3.3, separando correcciones editoriales, cuestiones que requieren evidencia del adaptador/core y asuntos que exigen decisión metodológica del mantenedor. No modificar los informes todavía.
