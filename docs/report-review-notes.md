@@ -1374,3 +1374,21 @@ La etiqueta `Expenditure quintile` del ejemplo sintético no se clasifica aquí 
 
 Solicitar al mantenedor una decisión sobre la disponibilidad de los HTML ENGIH en inglés o sobre el límite de aceptación de M3.3. Después, continuar con la resolución de la matriz §29 y los hallazgos ingleses §§30.3, sin modificar plantillas hasta contar con decisiones específicas.
 
+
+
+## 31. M3.3 — alcance bilingüe y simetría de arquitectura (2026-12-19)
+
+El mantenedor confirma que no dispone de informes ingleses correspondientes al análisis ENGIH 2018: ese trabajo se realizó únicamente en español. Por tanto, no se espera ni se exige una comparación numérica ENGIH español–inglés para cerrar esta revisión histórica.
+
+Esta limitación no reduce el requisito de simetría bilingüe del paquete. Para la versión publicable, la arquitectura de informes debe mantener equivalencia entre idiomas en:
+
+- **Estructura:** mismas secciones, tablas, figuras, componentes y capacidades en las plantillas es y en.
+- **Recursos:** cobertura equivalente y correspondencia coherente de términos, etiquetas, decisiones y demás textos gestionados por idioma.
+- **Contenido metodológico y cautelas:** ambos idiomas deben comunicar los mismos conceptos, restricciones, advertencias y decisiones cuando se renderice un mismo análisis.
+- **Resultados:** cuando se generen ambos idiomas para los mismos datos y configuración, deben corresponder al mismo análisis; no se exige igualdad entre ejemplos que utilicen datos diferentes.
+
+Los HTML ingleses sintéticos disponibles permiten inspeccionar estructura y presentación del ejemplo, pero no prueban equivalencia de resultados ENGIH. La equivalencia integral de una misma ejecución en ambos idiomas queda como comprobación de publicación futura, cuando exista una ejecución bilingüe del mismo análisis.
+
+**Clasificación:** inexistencia de informes ENGIH ingleses disponibles para esta revisión: Confirmado por el mantenedor. Correspondencia estructural y cobertura de recursos inspeccionadas: Confirmado en el alcance ya descrito en §30. Equivalencia semántica completa y renderizado bilingüe de una misma ejecución: Pendiente de verificación futura.
+
+**Decisión de alcance para M3.3:** completar la revisión con los informes ENGIH españoles y la revisión estructural/editorial de los ejemplos sintéticos ingleses. No bloquear M3.3 por una pareja ENGIH inglesa inexistente. Mantener la simetría bilingüe como criterio de calidad de la versión publicable; no modificar plantillas ni recursos en esta etapa sin especificación y autorización concretas.
