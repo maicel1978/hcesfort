@@ -1690,7 +1690,7 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 ### 40.3 Estado y límites
 
-- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15 y 17.
+- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15, 16 y 17. M3.3-16 mantiene aceptación en principio; la discrepancia entre descripciones sigue pendiente de reconciliación.
 - **Con comentarios que requieren precisión o resolución editorial:** M3.3-04, 05 y 08.
 - **Sin respuesta:** M3.3-07.
 - **Discrepancias de correspondencia pendientes:** M3.3-09 y M3.3-16. En M3.3-09, la observación del checklist sobre identificadores repetidos se mantiene separada del hallazgo canónico de IC de folato. En M3.3-16, no se ha reconciliado la descripción del checklist con §30.3.
