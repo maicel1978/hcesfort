@@ -209,3 +209,14 @@ The remote working branch was at `0cbf229ab761116aaf5cf27a0186b32573c2b007` imme
 - **Single next action:** consolidate readiness/results findings into an M3.3 closure matrix, separating editorial corrections, items requiring adapter/core evidence, and matters requiring maintainer methodological decisions. Do not edit reports yet.
 
 The remote working branch was at `cf27ac93a7dde4724e1674c1c1072c03ce1ebae0` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 18. M3.3 consolidation matrix and current continuation point (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §29 consolidates the findings from readiness/results without creating a parallel document.
+- **Matrix outcome:** 12 grouped findings: D4 denominator/stage semantics; D5 queue semantics; D7 zero threshold; D8 rounded CIs; D9 energy denominator/weighting and range; D-011 quintile label; R1.3 zero medians/EMA; R1.4 scale; R3.2 folate CI display; R4.1 clipping/CI visibility; RT2 mixed-unit header; D10 decision-status clarity.
+- **Keep:** apparent-intake caveat; exclusion note; cumulative scenario explanation; multiple-comparison caveat; the already reconciled eight-household difference; ENGIH errata 12c.15 as a separate deliverable.
+- **Review boundary:** Spanish readiness/results HTMLs reviewed; English rendered HTML not located in accessible Library. Selected numerical checks only, not full statistical validation. No report, template, code, method, API, contract or data changed.
+- **M3.3 status:** remains ACTIVE. Spanish review is documented but not a complete bilingual review or report acceptance.
+- **Single next action:** ask the maintainer to decide whether the English rendered HTML can be supplied/located or whether M3.3 acceptance should be explicitly limited to Spanish; then resolve the grouped findings in the matrix in the order evidence/decisions require.
+
+The remote working branch was at `2fee41737942153d373f3a97d2bb434c09bcc12b` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
