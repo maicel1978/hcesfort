@@ -995,3 +995,45 @@ Si se revisa esta sección, aclarar en una nota breve la base y el carácter acu
 ### 20.5 Siguiente paso único
 
 Continuar M3.3 con la sección 6 de `readiness.html` (regla de parada y su costo; D7/D8), sin repetir D5/D6 ni D1–D4 salvo que aparezca evidencia nueva.
+
+## 21. M3.3 — Lectura crítica de readiness: D7–D8 (regla de parada y dominios) (2026-12-19)
+
+**Alcance:** revisión dirigida del contenido visible de la sección 6 y los cuadros D7/D8 de `readiness.html` en español. Se inspeccionaron el texto de la regla, los recuentos, los intervalos y las notas. No se abrió código fuente para validar los estimadores ni se re-renderizó el informe. No se accedió a microdatos.
+
+### 21.1 Contenido observado
+
+- D7 informa una proporción no vinculada de **1,4 %** de los gramos, con IC 95 % **[1,3; 1,5]**, y declara: «Regla: vincular al menos el 0 % de los gramos incluidos. La regla se cumple»; el tamaño indicado es **8.892 hogares**.
+- D8 por región presenta cuatro dominios: Este (n = 1.971; 1,7 %), Gran Santo Domingo (n = 1.959; 1,3 %), Norte o Cibao (n = 2.730; 1,4 %) y Sur (n = 2.232; 1,2 %). Los n suman 8.892.
+- D8 por quintil presenta n = 2.023, 1.889, 1.757, 1.731 y 1.492; suman también 8.892. La proporción no vinculada va de 1,1 % en quintil 1 a 1,6 % en quintil 5.
+- Las dos tablas D8 comparan cada dominio con el «resto de los hogares» e informan diferencia en puntos porcentuales, IC 95 % y una marca sí/no. La nota declara que no se ajusta por comparaciones múltiples.
+- Tras la tabla por quintil, el texto indica que ningún valor de la variable de dominio «zona» difiere del resto de los hogares.
+
+### 21.2 Hallazgos de interpretación y presentación
+
+1. **La regla de parada sigue siendo no informativa con el umbral mostrado.** D7 vuelve a mostrar un umbral de 0 % y lo declara cumplido, pese a que la proporción no vinculada es 1,4 %. La cuestión del umbral cero ya estaba identificada en la revisión previa de D1; se registra aquí como persistencia en D7, no como una nueva auditoría del cálculo. No se concluye que el código haya aplicado mal el umbral: falta determinar si el valor cero es una configuración deliberada, un valor por defecto o una entrada de esta aplicación.
+
+2. **El «costo» de la regla de parada no se define en términos interpretativos.** D7 muestra la proporción de gramos no vinculados, pero no explica en el texto qué representa ese 1,4 % como costo de detener la vinculación ni qué consecuencias analíticas tiene. No debe interpretarse como costo monetario.
+
+3. **Los intervalos redondeados pueden parecer incompatibles con la marca sí/no.** En la tabla por quintil, quintil 2 aparece como «sí» aunque el límite superior mostrado es 0,0; quintil 5 también aparece como «sí» con límite inferior mostrado de 0,0. La nota define la diferencia mediante exclusión de cero. Es posible que los intervalos no redondeados excluyan cero y que el redondeo a una decimal produzca 0,0; sin valores de precisión completa no puede confirmarse una contradicción estadística. La presentación sí puede confundir al lector.
+
+4. **La comparación con el resto de los hogares necesita una frase de interpretación.** El cuadro presenta contrastes de cada región/quintil contra su complemento, no comparaciones pareadas entre todas las regiones o entre todos los quintiles. Aunque el encabezado «Resto de los hogares» lo sugiere, una frase aclaratoria evitaría que las marcas «sí/no» se lean como diferencias entre todos los dominios.
+
+5. **La advertencia por comparaciones múltiples está presente y debe conservarse.** La nota declara explícitamente que no se aplica ajuste por comparaciones múltiples. Por tanto, los resultados significativos por región/quintil deben interpretarse como contrastes exploratorios no ajustados, no como evidencia confirmatoria de diferencias globales.
+
+### 21.3 Clasificación y límites
+
+- **Confirmado en el HTML:** D7 muestra 1,4 % [1,3; 1,5] y una regla de al menos 0 %; los n de las cuatro regiones y cinco quintiles suman 8.892; las tablas comparan cada dominio con el resto; la nota de ausencia de ajuste por comparaciones múltiples está presente.
+- **Problema de comunicación confirmado:** el umbral cero produce una declaración de cumplimiento poco informativa; no se explica el sentido del «costo»; la comparación con el resto puede beneficiarse de una frase interpretativa.
+- **Ambigüedad de redondeo, no error demostrado:** las marcas «sí» de quintil 2 y 5 acompañan intervalos cuyos extremos se muestran como 0,0. Los intervalos sin redondear no están disponibles en el HTML.
+- **No determinable:** si el umbral cero es deliberado o un valor por defecto; si los intervalos sin redondear excluyen cero; si las diferencias observadas son robustas a un ajuste por comparaciones múltiples.
+- **No demostrado:** error en los estimadores, clasificación incorrecta de significación, sesgo o defecto de cobertura.
+
+### 21.4 Recomendación de revisión, no decisión de edición
+
+Si se revisa esta sección, explicar el significado sustantivo de la proporción no vinculada como costo, hacer visible el umbral configurado y su origen, y considerar mostrar más precisión en los extremos de los IC cuando la marca de diferencia dependa de un valor próximo a cero. Mantener la advertencia sobre comparaciones múltiples. No cambiar umbrales, intervalos ni criterios de significación sin inspeccionar el constructor y acordar una decisión metodológica.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 21.5 Siguiente paso único
+
+Continuar M3.3 con la sección 7 de `readiness.html` (D9, plausibilidad de la energía), sin repetir D7/D8 ni D1–D6 salvo que aparezca evidencia nueva.
