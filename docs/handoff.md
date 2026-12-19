@@ -1,10 +1,10 @@
 # Current handoff — M3.3 critical report review
 
-- **Updated:** 2026-12-18
+- **Updated:** 2026-12-19
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
 - **Previous verified remote HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
-- **Checkpoint verification:** comparison from the task-start HEAD confirms that only five documentation files changed; see Git history for the commit sequence. This handoff is the final document write in the checkpoint.
+- **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
 - **Operational roadmap:** `ROADMAP.md`; M3.3 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
@@ -71,3 +71,30 @@ At the next session:
 - **Single next action:** review readiness section 4 (D4, linkage ladder), then record only new concrete observations. Do not repeat D1–D3 or reopen M3.2.
 
 The working-tree/local synchronization remains unverified; check local Git status before pulling.
+
+
+## 7. Continuity protocol review and current remote checkpoint (2026-12-19)
+
+**Remote state verified:** the current desarrollo-v0.1 HEAD before this handoff update was dd49c4a29a7bca7c7713fad92d2b9200e0648d52 (docs: align branch protection contract with D-009). The immediately preceding report-review checkpoint is 6f9d2a081fe4a589997e280642e2e41a6fab590f (docs: checkpoint readiness D1-D3 report review). The current remote HEAD was resolved by fetching the branch ref directly; do not confuse the repository-wide commit-search result or main HEAD with the working-branch tip.
+
+### Protocol review outcome
+
+- **Confirmed:** START-HERE.md is the entry point and already describes the reading order, access limitations, standing authorization boundaries, cross-session continuity, checkpoint rules and closure requirements.
+- **Confirmed:** AGENTS.md already contains the cross-provider collaboration contract: one active task, one writing owner, read-only independent review, evidence classifications, bounded scope, maintainer validation and checkpoint requirements.
+- **Confirmed:** ROADMAP.md remains the operational source for task status and next action; DECISIONS.md is the canonical record of durable approved decisions/principles; docs/handoff.md is the live state transfer. No additional parallel protocol document is needed.
+- **Corrected:** AGENTS.md previously said the maintainer must enable and verify protection for main, which conflicted with the explicit deferral in D-009 and with START-HERE.md/ROADMAP.md. Commit dd49c4a now states that branch protection is deferred, is not a current blocker, and that D-009's manual safeguards apply until it is revisited.
+- **No further protocol gap requiring a repository edit was identified.** Existing rules for separate review and writing ownership already address controlled multi-model collaboration. Avoid adding another overlapping checklist or handoff file.
+
+### Current status and boundaries
+
+- M3.2 remains DONE with the documentary limitation in docs/report-review-notes.md §17.3.
+- M3.3 remains the only ACTIVE roadmap task. D1–D3 are recorded in docs/report-review-notes.md §18.
+- **Single next action:** continue M3.3 by critically reviewing readiness section 4 (D4, linkage ladder), recording only new, concrete observations. Do not repeat D1–D3 or reopen M3.2.
+- M2.2 remains PAUSED under D-012.
+- The review of the continuity documents did not modify code, tests, methods, APIs, data contracts, adapters, report templates, rendered reports or microdata. No R command, test suite or Quarto render was run.
+- The separate English rendered HTML was not found in the accessible Library during the previous review; bilingual real-data report review therefore remains incomplete. Do not claim otherwise.
+- Local working-tree status and local synchronization remain unverified. Before local work, inspect git status --short --branch; only pull with git pull --ff-only origin desarrollo-v0.1 if the tree is clean.
+
+### Continuation instructions prepared outside the repository
+
+A concise instruction block for the private ChatGPT Project is prepared in the session response. It should be pasted into the Project's instruction settings by the maintainer; no ChatGPT Project settings were changed from this repository session.
