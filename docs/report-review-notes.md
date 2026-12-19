@@ -1533,7 +1533,7 @@ Los recursos vigentes presentan una correspondencia conceptual coherente, pero n
 
 ### 35.6 Siguiente paso único
 
-Continuar M3.3 trazando M3.3-09 (R3.2: visibilidad de los intervalos de confianza en la figura de folato) a través del constructor de figura y sus datos, sin re-renderizar. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
+La trazabilidad estática del constructor se completó en §36. El siguiente paso es la comprobación local mínima de los datos y mapeos que llegan a la capa de intervalos, según §36.1; no re-renderizar. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
 
 
 ## 36. M3.3 — trazabilidad de R3.2: constructor de diferencias y figura de folato (2026-12-19)
