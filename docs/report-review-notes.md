@@ -1422,3 +1422,14 @@ No se intentará inferir esos detalles desde los cuadros HTML ni sustituir la in
 ### 32.3 Siguiente paso único
 
 Continuar la revisión de M3.3 con hallazgos resolubles desde las fuentes de `hcesfort`, sin abrir cambios de implementación. Mantener D4/D5/D6 pendientes hasta disponer de acceso autorizado al código del adaptador; llevar la recomendación de RT2 a la deliberación de cambios de M3.5, no aplicarla ahora.
+
+
+### 32.3 R1.4 — escala de la figura
+
+Se inspeccionó `inst/report/_coverage.R::no_vehicle_by_domain()` y la función compartida `inst/report/_figures.R::fig_interval()`. El builder de R1.4 calcula la proporción de hogares sin vehículo por dominio y llama a `fig_interval(..., percent = TRUE)`. Esta última función establece explícitamente los límites del eje en `c(0, 100)` cuando `percent = TRUE`.
+
+**Conclusión:** la escala 0–100 % observada no es un artefacto aislado del HTML: está prescrita por la ruta compartida de presentación para figuras porcentuales. Eso explica el origen del eje, pero no demuestra que sea la escala más legible para una distribución cuyos valores observados son 0,3–2,1 %. La decisión entre conservar el marco completo 0–100 % (comparabilidad/interpretación directa) y usar una ventana más estrecha (detalle visual) es editorial y debe considerar el riesgo de exagerar diferencias pequeñas.
+
+**Recomendación no aprobada:** valorar una ampliación visual acotada o una alternativa de presentación que mantenga explícito el rango completo de referencia y no oculte el cero. No cambiar automáticamente el helper compartido, porque afectaría otras figuras porcentuales; primero determinar si la excepción debe ser específica de R1.4 y revisar ambas lenguas.
+
+**Clasificación:** origen técnico de la escala 0–100 %: Confirmado; adecuación de la escala al propósito del gráfico: juicio editorial pendiente; cambio del helper compartido: no autorizado ni recomendado sin análisis de impacto.
