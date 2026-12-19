@@ -1291,3 +1291,42 @@ Completar la revisión de las tablas del apéndice de `results.html` verificando
 ### 28.3 Siguiente paso único
 
 Consolidar los hallazgos de readiness y results en una matriz de cierre de M3.3, separando correcciones editoriales, cuestiones que requieren evidencia del adaptador/core y asuntos que exigen decisión metodológica del mantenedor. No modificar los informes todavía.
+
+## 29. Matriz de cierre de M3.3 — hallazgos de readiness/results (2026-12-19)
+
+Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazgos nuevos ni autoriza ediciones. La prioridad indica el orden recomendado para resolver la incertidumbre o preparar una revisión; no equivale a severidad científica ni a una decisión de aceptación.
+
+| ID | Hallazgo consolidado | Estado de evidencia | Tipo | Siguiente paso antes de editar |
+|---|---|---|---|---|
+| M3.3-01 | D4: bases de «Registros (%)» y «Gramos (%)», significado de las dos etapas finales y regla de exclusión de 2.271 registros no quedan definidos junto al cuadro. | Ambigüedad de presentación confirmada; semántica de etapas y regla no verificada. | Trazabilidad de adaptador/constructor. | Inspeccionar el constructor de D4 y la regla de inclusión del adaptador; documentar denominadores exactos sin inferirlos del HTML. |
+| M3.3-02 | D5/D6: la última columna parece acumulada; «unidades sin gramos» y criterio de orden no están definidos; la cola mezcla filas con y sin gramos medibles. | Ambigüedad confirmada; fórmula y orden no verificados. | Trazabilidad de cola/constructor. | Inspeccionar la construcción de la cola, el significado de los códigos de unidad y la fórmula acumulada. |
+| M3.3-03 | D7/D10: el umbral de vinculación es 0 % y la regla se declara cumplida; D10 dice que no existe mínimo de cobertura y que esos umbrales no tienen fuente. | Confirmado en los informes; decisión de calidad no validada externamente. | Decisión metodológica del mantenedor. | Decidir si se conserva explícitamente «sin umbral mínimo» o si se propone un umbral defendible; no cambiarlo por inferencia del asesor. |
+| M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
+| M3.3-05 | D9/D10: 790/8.778 ≈ 9,0 %, mientras se informa 8,7 %; podría ser estimación ponderada frente a recuento no ponderado. No se aclara si n incluye los 524 hogares no dibujados. | Diferencia aritmética confirmada; ponderación y base de n no determinables desde el HTML. | Denominador/estimador y decisión sobre plausibilidad energética. | Verificar peso, estimador y población de la figura; revisar la procedencia del rango 500–6.000, que D10 atribuye al análisis original sin fuente publicada. |
+| M3.3-06 | La etiqueta «quintil de gasto» aparece en readiness y results (D8, D10, DA1, R1, R2, R3), en contradicción con D-011. | Contradicción documental confirmada. | Corrección editorial ya decidida; implementación en recursos del adaptador. | Aplicar en una tarea separada la etiqueta aprobada «Quintil suministrado por la encuesta» / “Survey-provided quintile”, sin reinterpretar ni recalcular la variable. |
+| M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el eje. | Valores confirmados; causa del 0 no determinable desde el HTML. | Trazabilidad de estimador y presentación. | Verificar redondeo, población condicionante y cantidades antes de explicar o cambiar los valores; desarrollar EMA en la presentación. |
+| M3.3-08 | R1.4: eje 0–100 % para estimaciones 0,3–2,1 %. | Presentación confirmada como poco informativa. | Corrección editorial/gráfica. | Considerar escala más estrecha, preservando límites e IC correctos. |
+| M3.3-09 | R3.2: la figura de folato no muestra visualmente los IC 95 % que sí aparecen en la tabla. | Discrepancia de presentación confirmada; causa técnica no identificada. | Constructor/render de figura. | Inspeccionar el builder y corregir la representación de IC solo después de reproducir la causa. |
+| M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
+| M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
+| M3.3-12 | D10 mezcla decisiones aplicadas con supuestos y fuentes pendientes sin indicar estado. | Ambigüedad de presentación confirmada. | Corrección editorial. | Distinguir decisión vigente, supuesto provisional y documentación pendiente, sin cambiar el contenido de la decisión. |
+
+### 29.1 Elementos que deben conservarse
+
+- La cautela de R0/R2: las cifras son de **ingesta aparente**, no ingesta habitual, y no deben presentarse como prevalencia de inadecuación usual.
+- La nota de que los 790 hogares fuera del rango energético permanecen en el diseño muestral, aunque se excluyen de todas las estimaciones del informe de resultados.
+- La explicación de escenarios acumulativos y de que solo gramos fortificables reciben fortificante.
+- La nota de ausencia de ajuste por comparaciones múltiples en D8.
+- La tabla de erratas ENGIH 12c.15 sigue siendo un entregable separado; esta revisión no la reemplaza.
+- La diferencia de ocho hogares entre n = 7.996 en R1 y n = 7.988 en resultados nutricionales ya fue tratada en M3.2; no reabrir sin evidencia nueva.
+
+### 29.2 Límites de la revisión
+
+- Se revisaron los HTML renderizados en español existentes. Los HTML renderizados en inglés no se localizaron en la Library accesible; la revisión bilingüe sigue pendiente.
+- Las comprobaciones numéricas fueron puntuales (recuentos, sumas, razones y concordancia de valores seleccionados entre figuras/tablas), no una auditoría de todos los estimadores ni una reproducción independiente con microdatos.
+- No se inspeccionó el código del adaptador/core para resolver las cuestiones de trazabilidad; no se solicitaron ni utilizaron microdatos.
+- No se modificaron informes, plantillas, código, métodos, APIs, contratos ni datos. Los únicos cambios de esta etapa son registros documentales de revisión y handoff.
+
+### 29.3 Criterio de cierre parcial
+
+El análisis crítico del contenido español queda registrado y listo para deliberación. M3.3 **no está DONE** hasta que se revise la versión renderizada en inglés o el mantenedor decida explícitamente limitar la aceptación de esta etapa al español, y hasta que se clasifiquen los hallazgos que requieran decisión o evidencia adicional. No se autoriza por esta matriz ninguna modificación de informe, adaptador, core o método.
