@@ -268,3 +268,16 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 
 - `docs/report-review-notes.md` §32.3 now records that `inst/report/_coverage.R::no_vehicle_by_domain()` requests a percentage figure and `inst/report/_figures.R::fig_interval()` explicitly fixes its axis to 0–100 when `percent=TRUE`.
 - This confirms the source of the scale, not that the scale is optimal. A narrower axis could exaggerate small differences and changing the shared helper could affect other figures. Keep the issue as a presentation decision; no code or template changed.
+
+
+## 22. M3.3 — D8 interval rounding traced to source (2026-12-19)
+
+- **Remote branch HEAD verified:** `242c82429a60b4c44c9d414aeebcdbb2deaed2fb` on `desarrollo-v0.1` before this documentation update.
+- **Review record:** `docs/report-review-notes.md` §33.
+- **Confirmed source path:** `inst/report/_readiness.R::unlinked_table()` applies `pct()` to D8 estimates and interval limits but carries the `differs` flag separately. `inst/report/_tables.R::pct()` is `round(100 * x, 1)`. In `R/estimate-unlinked-helpers.R::unlinked_cell()`, `differs` is derived from the numerical interval limits before report formatting.
+- **Interpretation:** one-decimal display rounding can make a small nonzero interval endpoint appear as 0.0 while the unrounded interval excludes zero. This is a confirmed mechanism consistent with the reviewed HTML, not proof of the exact unrounded values for quintiles 2 and 5; those values are unavailable in the HTML.
+- **Classification:** display rounding and pre-formatting flag derivation **Confirmed**; exact unrounded endpoints **Not determinable** from the available HTML; statistical error **Not demonstrated**. Keep M3.3-04 as a presentation ambiguity, not a demonstrated inferential contradiction.
+- **Boundaries:** no report was re-rendered; no R/tests were run; no code, report, template, method, API, contract, adapter or data changed; no microdata was accessed.
+- **M3.3:** remains ACTIVE; M2.2 remains PAUSED under D-012. Local working-tree status and synchronization remain unverified.
+
+**Single next action:** continue M3.3 with the next finding resolvable from available sources; carry any D8 display refinement to the M3.5 editorial decision stage and do not change the estimator or decision rule.
