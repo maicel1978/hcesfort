@@ -2475,7 +2475,7 @@ Las aprobaciones editoriales previas respaldan orientaciones de texto/presentaci
 | M3.3-13 — “Composition rows” | Results, tabla de composición | Columna `composition_id` contiene identificadores como C08 (§§30.3, 38). | **Revisar — orientación aprobada** | Usar «Identificador de composición» / “Composition identifier”. | Decisión editorial aprobada en §44. Implementación pendiente; no autoriza editar recursos/plantillas ni re-renderizar. |
 | M3.3-14 — “At compliance 1” | Results, escenarios | `compliance = 1` representa cumplimiento completo del vehículo fortificable (§39). | **Revisar — orientación aprobada** | Usar «Por encima del UL con cumplimiento del 100 % (%)» / “Above UL at 100% compliance (%)”. | Decisión editorial aprobada en §44. No cambiar valores ni función de cota superior. Implementación pendiente y requiere autorización específica. |
 | M3.3-15 — frase energy_action | Readiness, nota energética | `energy_action` admite `keep` y `exclude`; el texto actual expone el identificador interno (§§30.3, 42). | **Revisar — orientación aprobada** | Usar la variante bilingüe aprobada en §42 según la configuración efectiva, sin exponer el identificador interno y remitiendo a D10. | Decisión editorial aprobada en §42. No convertir `exclude` en regla universal. Implementación pendiente y requiere autorización específica. |
-| M3.3-16 — resultados no proporcionales | Results R1.3/R3.2 | Criterio documentado; claridad para lectores no especializados pendiente (§30.3). | **Diferir** | No reescribir hasta definir qué explicación falta. | Riesgo de simplificar incorrectamente el criterio; error metodológico no demostrado. |
+| M3.3-16 — resultados no proporcionales | Results R1.3/R3.2 | Las formulaciones S1 y S3 y su fundamento ya fueron aprobados y documentados (§41). | **Conservar — orientación editorial aprobada** | Mantener S1 y S3 separadas: S1 delimita el alcance de NCHS y las salvaguardas para estimadores no proporcionales; S3 distingue estimaciones suprimidas de estimaciones señaladas para revisión. | La aprobación cubre las formulaciones editoriales, no su incorporación en recursos/plantillas ni re-renderizado. M3.4 y autorización específica siguen siendo requisitos de implementación. |
 | M3.3-17 — cautela de ingesta aparente | Results R0/R2 | Presencia de advertencia confirmada (§30.3). | **Conservar** | Mantener que es ingesta aparente, no habitual, y no prevalencia de inadecuación usual. | D-010 y D-014; conservar equivalencia semántica bilingüe. |
 | M3.3-18 — resultados pequeños | Readiness/results, cuando aplique | Formulación bilingüe aprobada (§49), no diagnóstico de resultados concretos. | **Conservar** | No inferir mala calidad/escasez por magnitud; describir limitaciones solo con evidencia específica. | No atribuir causas sin recuentos, IC u otra evidencia. |
 | M3.3-19 — IC folato R3.2 | Results R3.2 | Discrepancia documentada; valores de capa y causa no determinables (§§36–37, 40.1). | **Diferir** | Esperar salida agregada preexistente y segura. | No ejecutar pipeline ni solicitar/transferir microdatos. |
@@ -2568,3 +2568,29 @@ La revisión de continuidad identificó que la matriz preliminar de §62.2 no re
 **Límite común:** ninguna de estas aprobaciones autoriza por sí sola la implementación. No se han editado recursos lingüísticos, plantillas, código, adaptador ni informes; no se ha autorizado re-renderizar. M3.4 continúa siendo prerrequisito de cualquier implementación y cada cambio requerirá autorización específica. Se conservan los valores, cálculos, contratos y semántica de las opciones.
 
 **Clasificación:** decisiones editoriales previas **Confirmadas documentalmente**; implementación **Pendiente**; necesidad de una nueva aprobación de estas cinco orientaciones **No existe**, salvo que el mantenedor decida revisarlas expresamente.
+
+
+## 66. M3.5 — reconciliación de M3.3-16 con la aprobación editorial previa (2026-12-19)
+
+La continuidad de M3.5 confirmó que M3.3-16 ya estaba resuelto en su componente editorial: §41.1 contiene la formulación S1 para estimaciones no proporcionales y §41.2 contiene la formulación S3 para estimaciones señaladas para revisión. §41.3 documenta el fundamento y los límites; §41.4 declara expresamente resuelto el componente editorial. Por tanto, la clasificación preliminar «Diferir» de la fila M3.3-16 en §62.2 estaba desactualizada y no representaba una cuestión editorial aún pendiente.
+
+El mantenedor aceptó la recomendación de reconciliar la matriz, sin reabrir el contenido aprobado. La fila de §62.2 se actualiza a **«Conservar — orientación editorial aprobada»**.
+
+**Alcance de la decisión y fundamento:**
+
+- **S1:** mantener separada la explicación de que NCHS (2017) se refiere a proporciones y no establece umbrales de amplitud de intervalos para medianas, diferencias pareadas y aportes de grupos de alimentos. Conservar la descripción de las salvaguardas HCESfort documentadas para esos estimadores, sin atribuirlas a NCHS.
+- **S3:** mantener separada la distinción entre estimaciones suprimidas por considerarse no fiables y estimaciones señaladas para revisión estadística, cuya presentación depende de la configuración. Conservar la exigencia de explicar mediante nota el motivo de señalamiento o supresión.
+- No fusionar S1 y S3: describen cuestiones distintas (alcance de criterios aplicables a estimadores y tratamiento de presentación de estimaciones señaladas). No añadir umbrales, garantías ni afirmaciones sobre revisión humana individual que no estén demostradas.
+
+**Separación de autorizaciones:** esta reconciliación confirma la orientación editorial ya aprobada; no constituye autorización para editar recursos lingüísticos, plantillas, código, adaptador o informes, ni para re-renderizar. M3.4 continúa siendo prerrequisito de cualquier implementación y cada cambio requerirá autorización específica. No se cambia ningún método, cálculo, API, contrato ni comportamiento de supresión/señalamiento.
+
+**Clasificación de evidencia:**
+
+- **Confirmado:** las formulaciones bilingües y su aprobación editorial constan en §41; la matriz §62.2 contenía una clasificación desactualizada.
+- **Documentado, no verificado:** las afirmaciones de §41 sobre comportamiento del core y la capa de presentación se conservan como evidencia documental de la revisión previa; esta reconciliación no vuelve a ejecutar ni verificar el código.
+- **Pendiente:** implementación editorial, sujeta a M3.4 y autorización específica.
+- **No determinable:** incidencia de intervalos ausentes/supresiones en cada informe y revisión humana individual de cada estimación señalada, según los límites ya indicados en §41.3.
+
+**No realizado:** no se modificaron recursos, plantillas, código, cálculos, métodos, API, contratos, adaptador ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificó `main`.
+
+**Siguiente paso:** continuar M3.5 con el siguiente ítem que permanezca realmente sin deliberar en §62.2, M3.3-17. No reabrir S1/S3 ni interpretar esta reconciliación como permiso de implementación.
