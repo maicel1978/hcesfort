@@ -1083,3 +1083,31 @@ Si se revisan estos apartados, indicar explícitamente la base de n y si los por
 ### 22.5 Siguiente paso único
 
 Completar la revisión de `readiness.html` con su apéndice/inventario y luego pasar a la revisión sección por sección de `results.html`, sin repetir D1–D10.
+
+## 23. M3.3 — Cierre de readiness: apéndice DA1 (2026-12-19)
+
+**Alcance:** revisión de la estructura y el contenido tabular del apéndice DA1 de `readiness.html` en español. Se extrajeron las 36 filas de la tabla. No se contrastaron todos los campos con microdatos ni con el constructor del inventario.
+
+### 23.1 Contenido observado
+
+- DA1 es un inventario de 36 filas con las columnas: tabla, variable, papel, presente, faltantes (%) y necesaria para.
+- DA1 contiene variables esenciales y opcionales, incluidas variables opcionales presentes y completas. El texto de D2 ya indica que esas variables opcionales presentes y completas solo aparecen en DA1; por tanto, DA1 y D2 cumplen funciones distintas y no son duplicados exactos.
+- DA1 confirma que `households$food_module_response` es opcional y no está presente; la finalidad indicada es «estado de cada hogar». Este dato ya está tratado en §18 y no se reabre.
+- DA1 describe `households$quintile` como necesaria para «análisis por quintil de gasto».
+
+### 23.2 Hallazgo
+
+**La etiqueta de quintil vuelve a contradecir D-011.** DA1 usa «análisis por quintil de gasto» para `households$quintile`, en línea con D8/D10, mientras que D-011 exige el rótulo neutral «Quintil suministrado por la encuesta» hasta que exista documentación directa de su definición. Se trata de la misma inconsistencia terminológica ya registrada en §22. No se cuenta como un hallazgo independiente ni se interpreta como prueba de que la variable esté mal calculada.
+
+### 23.3 Clasificación y límites
+
+- **Confirmado:** DA1 tiene 36 filas y distingue inventario completo de la selección más acotada de D2.
+- **Confirmado:** la etiqueta de quintil no está alineada con D-011.
+- **No demostrado:** duplicación funcional entre DA1 y D2, error en los datos de presencia/faltantes o problema computacional del inventario.
+- **Límite:** no se auditó la exactitud de cada porcentaje de faltantes ni la correspondencia de todas las variables con sus contratos.
+
+**Cierre de readiness:** la lectura dirigida de las secciones 1–8 y DA1 queda completada para el HTML en español disponible, con las limitaciones y hallazgos registrados en §§18–23. Esto no equivale a aceptación del informe, verificación de cálculos ni revisión bilingüe completa: el HTML renderizado en inglés sigue sin estar disponible en la Library accesible.
+
+### 23.4 Siguiente paso único
+
+Iniciar M3.3 sobre `results.html` en español, empezando por su primera sección y sin trasladar automáticamente los hallazgos de readiness: cada resultado debe revisarse en su propio contexto.
