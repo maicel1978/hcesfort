@@ -1533,4 +1533,4 @@ Los recursos vigentes presentan una correspondencia conceptual coherente, pero n
 
 ### 35.6 Siguiente paso único
 
-Continuar M3.3 con el siguiente hallazgo de la matriz §29 que pueda resolverse con fuentes disponibles, sin repetir D8, D9 ni R1.3. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
+Continuar M3.3 trazando M3.3-09 (R3.2: visibilidad de los intervalos de confianza en la figura de folato) a través del constructor de figura y sus datos, sin re-renderizar. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
