@@ -1225,3 +1225,45 @@ Revisar el constructor/render de la figura R3.2 de folato para comprobar por qu�
 ### 26.5 Siguiente paso único
 
 Continuar M3.3 con la sección 4 de `results.html` (R4, aporte de cada grupo de alimentos), sin repetir R3.
+
+## 27. M3.3 — Lectura crítica de results: R4 y nota técnica (2026-12-19)
+
+**Alcance:** revisión de la figura/cuadro R4.1 y de los cuadros RT1–RT3 y notas técnicas de `results.html` en español. Se inspeccionó la figura R4.1 y se extrajeron sus 100 filas; se comprobaron sumas por nutriente y se revisaron las tablas de requerimientos, norma de presentación y sensibilidad del hierro. No se rehicieron estimaciones ni se abrió código fuente. No se accedió a microdatos.
+
+### 27.1 Contenido observado
+
+- R4.1 presenta la proporción de la ingesta aparente aportada por grupos de alimentos, por nutriente. El Cuadro R4.1 contiene 100 filas y proporciones con IC 95 %.
+- Las proporciones publicadas suman, por nutriente, 100,0 % para hierro, zinc, vitamina A, vitamina B12 y vitamina D; 99,8 % para folato y 100,1 % para vitamina E. Las diferencias son compatibles con redondeo a una decimal.
+- La nota técnica aclara que los 790 hogares con energía aparente fuera de 500–6.000 kcal por equivalente/día se excluyen de todas las estimaciones, aunque permanecen en el diseño muestral.
+- RT1 documenta EAR y UL por nutriente con sus unidades y fuentes. RT2 documenta los criterios de presentación de estimaciones. RT3 presenta sensibilidad de hierro a 10 % y 18 % de biodisponibilidad (79,7 % y 48,1 % de ingesta aparente inadecuada, respectivamente).
+- La nota de sensibilidad de vitamina A del azúcar explica que el informe, como el análisis original, interpreta los 10 mg/kg de NORDOM 602 como retinol hasta consultar el texto de la norma; la lectura como palmitato de retinilo cambia la estimación del escenario 1c de 35,6 % a 49,1 %.
+
+### 27.2 Hallazgos de interpretación y presentación
+
+1. **R4.1 recorta visualmente etiquetas de contribuciones pequeñas.** En la figura, los valores cercanos a 0 % quedan pegados al borde izquierdo de cada panel y algunos rótulos aparecen parcialmente cortados (por ejemplo, valores mostrados como «,0» o «,1»). El cuadro sí conserva los valores completos. El problema es de presentación, no de suma: los porcentajes por nutriente son compatibles con 100 % tras redondeo.
+
+2. **Los IC de R4.1 no son legibles en la figura.** El título indica IC 95 % y la tabla los contiene, pero las barras no se distinguen con claridad en el gráfico, probablemente por su estrechez en la escala utilizada. La tabla aporta los intervalos; la figura no permite leerlos visualmente.
+
+3. **RT2 utiliza una columna «Valor (%)» para magnitudes de unidades distintas.** La columna contiene 0,95 (nivel de confianza), 30 (número mínimo de hogares), 30 (tamaño efectivo mínimo), 0,05 y 0,30 (anchos absolutos en escala de proporción), 1,30 (ancho relativo) y 8 (grados de libertad). No son todos porcentajes ni comparten unidad. El encabezado es objetivamente inadecuado y puede inducir a interpretar 0,05 como 0,05 % en vez de 5 puntos porcentuales, o 30 como 30 % en vez de 30 hogares.
+
+4. **La sensibilidad del hierro está identificada, pero su alcance debe mantenerse visible.** RT3 y la nota técnica muestran que cambiar la biodisponibilidad de 10 % a 18 % reduce la proporción estimada de 79,7 % a 48,1 %. La nota aclara que las demás exhibiciones usan 10 %. Esta es una sensibilidad sustantiva y no debe confundirse con una estimación alternativa de igual estatus en el cuerpo principal.
+
+5. **La sensibilidad de vitamina A del azúcar sigue siendo una decisión pendiente de fuente.** La nota declara que la lectura como retinol se mantiene hasta consultar el texto de NORDOM 602 y cuantifica un cambio importante si se lee como palmitato de retinilo. La transparencia es adecuada; la interpretación no debe presentarse como resuelta o validada externamente.
+
+### 27.3 Clasificación y límites
+
+- **Confirmado en el HTML:** 100 filas en R4.1; valores e IC tabulados; sumas por nutriente dentro de 0,2 puntos porcentuales de 100; contenido de RT1–RT3 y notas de sensibilidad.
+- **Problema de presentación confirmado:** encabezado «Valor (%)» de RT2 mezcla unidades incompatibles.
+- **Problemas de legibilidad:** etiquetas pequeñas recortadas y IC de R4.1 no distinguibles en la figura.
+- **Documentado, no verificado:** la interpretación de NORDOM 602 como retinol y la sensibilidad alternativa como palmitato; el informe declara que falta consultar el texto de la norma.
+- **No demostrado:** error en las contribuciones por grupo, en los intervalos, en los requerimientos o en la sensibilidad.
+
+### 27.4 Recomendación de revisión, no decisión de edición
+
+Corregir conceptualmente el encabezado de RT2 para que el valor no lleve una unidad única; considerar una columna de unidad o valores con unidades explícitas por criterio. Ajustar R4.1 para evitar recortes y, si se desea mantener IC en el título, hacerlos legibles o aclarar que el detalle está en la tabla. Mantener explícitas las sensibilidades de hierro y vitamina A y el carácter pendiente de la fuente NORDOM. No cambiar requerimientos, fuentes o valores sin revisión metodológica.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 27.5 Siguiente paso único
+
+Completar la revisión de las tablas del apéndice de `results.html` verificando estructura, rótulos y consistencia con las exhibiciones principales; no repetir la auditoría de los valores ya revisados.
