@@ -1307,7 +1307,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el rótulo corto. | Valores y ruta de estimación/presentación confirmados; causa de las medianas concretas de 0 g no determinable (§§35, 48). | **Resuelto editorialmente** (§48); causa concreta no determinable. | Expansión EMA/AFE aprobada para el primer uso visible. Implementación en recursos/plantillas e informes requiere autorización separada. Mantener estimaciones, IC y método sin cambios. |
 | M3.3-08 | R1.4: eje 0–100 % para estimaciones 0,3–2,1 %. | Presentación poco informativa confirmada; recomendación específica aprobada editorialmente (§47). | **Resuelto editorialmente**; implementación pendiente y no autorizada. | Aplicar solo a R1.4 o figuras que demuestren el mismo problema: eje lineal desde 0 y límite superior basado en el mayor extremo superior del IC más margen razonable. No cambiar globalmente `fig_interval()`. |
 | M3.3-09 | R3.2: el identificador común se repite para distintas instancias por nutriente; el mantenedor acepta conservarlo. | Correspondencia de exhibición, repetición por nutriente y claridad de identificación de cada figura/tabla confirmadas; no se identificó ambigüedad adicional en notas o referencias (§55). | **Resuelto analíticamente; decisión editorial aprobada para el título genérico de las tablas del apéndice.** No es un defecto de numeración. | Conservar R3.2 y los títulos específicos de cada figura. En una eventual implementación M3.5, usar «Efecto de cada escenario en la ingesta aparente inadecuada de los nutrientes seleccionados, % y puntos porcentuales (IC 95 %)» / “Effect of each scenario on inadequate apparent intake of selected nutrients, % and percentage points (95% CI)” para las tablas del apéndice; separar el título de tabla del título específico de figura. No reabrir M3.3-19. |
-| M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
+| M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC son poco legibles en la figura, aunque están tabulados. | Mecanismo estructural del posible recorte confirmado en código; observación visual documentada, no reproducida. No se demuestra defecto de cálculo. | **Resuelto analíticamente con decisión editorial parcial aprobada:** conservar eje 0–100 %, no modificar globalmente `fig_interval()` y tratar la tabla como referencia completa de IC, con remisión clara desde la figura. | Cualquier ajuste futuro de etiquetas debe ser específico de R4.1 y selectivo para valores próximos a cero. La decisión de presentación/implementación concreta queda para M3.5; no cambiar la escala ni el constructor compartido por analogía. |
 | M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
 | M3.3-12 | D10 reúne opciones aplicadas, supuestos sin fuente publicada y asuntos pendientes, pero no dispone de una columna de estado; la columna «Evidencia» mezcla tipos de respaldo no equivalentes. | Estructura y contenido confirmados por inspección estática; validación externa de cada decisión no presumida (§52). | **Resuelto editorialmente** (§53); no se demuestra defecto computacional. | Título y nota bilingües aprobados. No añadir columna ni alterar el contrato. Implementación en recursos/plantillas y verificación requieren autorización separada. |
 | M3.3-18 | Comunicación de resultados pequeños: no inferir mala calidad ni escasez de datos por la magnitud de una estimación. Una disponibilidad limitada de información o una población analítica efectiva reducida puede afectar precisión o estabilidad cuando exista evidencia para el resultado concreto. | Comentario del mantenedor y formulación bilingüe aprobada editorialmente (§49); no demuestra una causa para ningún resultado específico. | Cautela interpretativa/editorial. | Aplicar solo cuando la limitación esté documentada para el resultado; acompañar con recuentos e intervalos pertinentes y no atribuir causas sin evidencia. |
@@ -1680,7 +1680,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-07 | Aprobado editorialmente; resolución registrada en §48 | Desarrollar EMA/AFE en el primer uso visible. Mantener los valores e IC sin cambios y no atribuir una causa a las medianas concretas de 0 g, que siguen siendo No determinable. La implementación en recursos/plantillas requiere autorización separada. |
 | M3.3-18 | Aprobado editorialmente; formulación bilingüe acordada en §49 | No inferir mala calidad ni escasez de datos por la magnitud de una estimación. Cuando exista evidencia específica de disponibilidad limitada o de población analítica efectiva reducida, describir que puede afectar la precisión o estabilidad del resultado; acompañar la cautela con recuentos e intervalos pertinentes. No atribuir una causa sin evidencia. La implementación en recursos, plantillas o informes requiere autorización separada. |
 | M3.3-09 | Comentario reconciliado; decisión editorial del mantenedor registrada | El mantenedor confirma que la observación del checklist se refiere a la repetición del identificador R3.2 para distintas instancias por nutriente y acepta conservar el identificador común, sin renumerar por ahora. La inspección estática de `exhibits.csv` y `_scenarios.R` confirma una única exhibición R3.2 que se invoca una vez por nutriente; el título bilingüe incluye `{instance}`. Revisar la claridad de cada instancia en títulos, notas y referencias, sin asumir que la repetición sea un defecto de numeración. Este asunto permanece separado del hallazgo de §29/§37 sobre IC 95 % de folato no visibles: no se elimina ni se cierra, y su causa visual sigue sin determinarse. |
-| M3.3-10 | Aceptado en principio | Conservar la mejora editorial de etiquetas, márgenes y legibilidad de R4.1. No implica autorización de modificar ahora la figura. |
+| M3.3-10 | Decisión editorial parcial aprobada; diagnóstico analítico registrado en §56 | Mantener el eje 0–100 %, no modificar globalmente `fig_interval()` y usar la tabla como referencia completa de los IC, con remisión clara desde la figura. Cualquier tratamiento de etiquetas próximas a cero debe ser específico de R4.1 y selectivo; la solución concreta queda para M3.5. No se autoriza implementación ahora. |
 | M3.3-11 | Aceptado en principio | Conservar la mejora editorial de RT2: el encabezado y las unidades deben permitir distinguir la naturaleza de cada valor. La evidencia y las alternativas no aprobadas permanecen en §32.1. |
 | M3.3-12 | Aceptado en principio | Conservar la distinción explícita entre decisiones aplicadas, supuestos provisionales y documentación pendiente en D10. |
 | M3.3-13 | Aprobado editorialmente; formulación bilingüe acordada en §44 | Para `composition_id`, usar «Identificador de composición» / “Composition identifier”. El contenido son identificadores como C08, no filas de composición. No repetir la inspección de recursos. |
@@ -2232,3 +2232,50 @@ La decisión se refiere al título genérico de la tabla que agrupa las instanci
 M3.3-09 queda **resuelto analíticamente**. No se renumera R3.2. No se declara aceptado el informe ni validada científicamente la ejecución.
 
 No se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes renderizados. No se ejecutaron R, tests o Quarto; no se accedió ni transfirió microdatos.
+
+
+## 56. M3.3-10 — R4.1: etiquetas próximas a cero e intervalos de confianza (2026-12-19)
+
+### 56.1 Objetivo, alcance y fuentes
+
+Determinar si las observaciones de legibilidad de R4.1 tienen una explicación estructural en el constructor de la figura y separar las opciones editoriales de cualquier cambio de cálculo o de alcance.
+
+Revisión estática de la rama `desarrollo-v0.1`, HEAD previo a esta actualización `cbb9719232646aae9e3493c8defe30fdb50a5125`:
+
+- `inst/report/_scenarios.R::food_group_figure()`
+- `inst/report/_figures.R::fig_interval()`
+- `inst/report/_exhibits.R::save_figure()`
+- Registro y hallazgos visuales anteriores de R4.1 en §§27 y 29.
+
+No se re-renderizaron informes ni se ejecutaron R, tests o Quarto. No se accedió a microdatos.
+
+### 56.2 Evidencia estructural
+
+- `food_group_figure()` construye R4.1 llamando a `fig_interval(..., percent = TRUE)`.
+- En `fig_interval()`, `geom_text()` centra la etiqueta en la coordenada horizontal del punto; `nudge_y = 0.3` solo desplaza verticalmente. No hay una alineación horizontal alternativa ni una expansión específica para etiquetas próximas a cero.
+- Para `percent = TRUE`, el eje X se limita explícitamente a `c(0, 100)`. Por tanto, cuando el punto está muy cerca de cero, una etiqueta centrada puede extenderse más allá del límite izquierdo del panel y quedar recortada.
+- La figura incluye los IC mediante `geom_linerange()` con `ci_low` y `ci_high`. El mismo eje 0–100 % y el ancho de salida de 7 pulgadas pueden hacer que intervalos estrechos sean difíciles de distinguir. La tabla de R4.1 conserva los valores e intervalos completos.
+- `fig_interval()` es un helper compartido por otras figuras. Una modificación global para resolver un caso específico de R4.1 podría alterar resultados ajenos a este hallazgo.
+
+### 56.3 Decisión editorial del mantenedor
+
+El mantenedor aprueba los siguientes criterios para orientar cualquier revisión posterior:
+
+1. **Conservar el eje 0–100 %.** No ampliar, truncar ni hacer zoom en la escala de R4.1 para aumentar visualmente los IC. La escala completa mantiene la referencia composicional de las contribuciones por grupos alimentarios y evita que una mejora de legibilidad distorsione la lectura del conjunto.
+2. **No modificar ahora el constructor compartido `fig_interval()`.** El problema debe tratarse, si se decide hacerlo, en el contexto específico de R4.1; no se generaliza a otras figuras por analogía.
+3. **Etiquetas próximas a cero:** una eventual solución debe actuar selectivamente sobre esas etiquetas (por ejemplo, una alineación horizontal específica), sin desplazar indiscriminadamente todas las etiquetas. Su diseño concreto queda para M3.5.
+4. **Intervalos de confianza:** la tabla es la referencia para consultar los límites completos. La figura puede cumplir una función de resumen visual, pero su relación con la tabla debe quedar explícita para no sugerir que los IC son legibles en el gráfico cuando no lo son.
+
+Esta decisión no cambia los valores, los intervalos, el estimador, la escala ni el contrato de R4.1. Tampoco autoriza una edición de la plantilla o del informe en esta etapa.
+
+### 56.4 Clasificación y estado
+
+- **Confirmado en código:** R4.1 usa el helper compartido con eje 0–100 %; las etiquetas se centran en el punto y no reciben desplazamiento horizontal; los IC se dibujan mediante `geom_linerange()`.
+- **Documentado, no reproducido:** el recorte visible de algunas etiquetas y la escasa legibilidad de los IC observados en el HTML existente. La inspección estática explica un mecanismo compatible con el recorte, pero no constituye una nueva reproducción visual.
+- **Confirmado en la estructura de presentación:** la tabla de R4.1 contiene los valores y los IC; la figura no sustituye esa referencia tabular.
+- **No demostrado:** error en las contribuciones, en sus sumas o en los intervalos de confianza.
+- **Decisión editorial aprobada:** mantener el eje 0–100 %, no modificar globalmente `fig_interval()` y hacer explícita la consulta de los IC en la tabla.
+- **Pendiente para M3.5:** decidir si se implementa una solución específica y selectiva para las etiquetas próximas a cero y definir la remisión textual exacta entre figura y tabla.
+- **Estado de M3.3-10:** resuelto analíticamente en cuanto a la causa estructural y los criterios editoriales; no implica implementación ni aceptación del informe.
+
+No se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos, plantillas ni informes renderizados. No se ejecutaron R, tests o Quarto; no se accedió ni transfirió microdatos.
