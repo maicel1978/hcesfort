@@ -1842,3 +1842,44 @@ El mantenedor aprueba la nota bilingüe propuesta en §45 para distinguir la est
 **Decisión:** M3.3-05 queda **resuelto editorialmente**. La aprobación no demuestra igualdad entre las poblaciones válidas de las estimaciones de mediana y proporción, ni convierte `n` en denominador directo del porcentaje ponderado. No se identifica un error estadístico.
 
 **Alcance:** la incorporación a recursos lingüísticos, plantillas o informes renderizados y la verificación posterior requieren una tarea de implementación separada y autorización expresa. No se modificaron esos artefactos ni se ejecutaron R, Quarto, tests o pipeline ENGIH; no se accedió a microdatos.
+
+
+## 47. R1.4 — aprobación editorial de escala ampliada y criterio para figuras comparables (2026-12-19)
+
+El mantenedor aprueba aplicar una escala porcentual ampliada, específica de la figura, cuando una escala fija de 0–100 % comprima estimaciones pequeñas hasta hacerlas poco legibles. La decisión se aplica a R1.4 y establece un criterio editorial reutilizable para otras figuras que cumplan realmente la misma condición; no ordena ampliar indiscriminadamente todos los ejes porcentuales.
+
+### 47.1 Especificación editorial aprobada
+
+- Mantener un eje lineal que comience en **0 %**.
+- Determinar el límite superior a partir del mayor extremo superior de los IC 95 % representados, añadiendo un margen visual razonable. No fijar un máximo arbitrario ni basarlo solo en la estimación puntual máxima.
+- Mantener sin modificación las estimaciones, los IC 95 %, los pesos, los denominadores y los datos.
+- Identificar claramente que se utiliza una escala ampliada. La tabla conserva los valores e intervalos numéricos completos.
+- Limitar la excepción a R1.4 o a otras figuras que demuestren el mismo problema; no cambiar el comportamiento general de fig_interval() sin análisis de impacto.
+
+**Nota editorial condicionada a la implementación — ES:**
+
+> La figura utiliza una escala ampliada del eje porcentual para facilitar la lectura de estimaciones pequeñas. Los valores estimados y sus intervalos de confianza del 95 % se mantienen sin modificación.
+
+**Conditional editorial note — EN:**
+
+> The figure uses an expanded percentage-axis scale to improve the readability of small estimates. The estimated values and their 95% confidence intervals remain unchanged.
+
+La nota solo debe incorporarse si la figura efectivamente adopta esa escala.
+
+### 47.2 Aplicabilidad a otros hallazgos ya registrados
+
+La revisión de los hallazgos existentes no justifica extender automáticamente esta solución:
+
+- **R4.1 (§27):** las contribuciones pequeñas se recortan y los IC son poco legibles, pero la figura representa contribuciones de grupos que, en conjunto, suman aproximadamente 100 %. El hallazgo requiere resolver márgenes/etiquetas y visibilidad de IC; no se ha demostrado que una escala ampliada desde cero sea adecuada para toda la figura.
+- **R2.2 (§25):** el problema registrado es el amontonamiento de etiquetas cerca del extremo superior, no la compresión de estimaciones pequeñas junto a cero.
+- **D6 (§2):** la curva acumulada comienza cerca de 99 % y alcanza 100 %; su semántica y el rango de variación son distintos de una figura de estimaciones pequeñas. No se le aplica esta decisión.
+
+Por tanto, **R1.4 es el único caso actualmente confirmado** en la revisión donde se ha documentado exactamente el patrón de estimaciones pequeñas (0,3–2,1 %) comprimidas por el eje 0–100 %. Otros casos futuros deberán evaluarse por separado antes de aplicar el criterio.
+
+### 47.3 Colisión de identificador y límites
+
+Se detecta una colisión documental que debe resolverse antes de reconciliar la matriz: §29 identifica el hallazgo de R1.4 como **M3.3-08**, mientras que §40.1 reutiliza **M3.3-08** para un comentario distinto sobre cómo comunicar resultados pequeños y limitaciones de datos. Esta aprobación se vincula inequívocamente a **R1.4 por nombre de exhibición**, sin reasignar ni duplicar el identificador. La reconciliación de la matriz queda pendiente.
+
+**Clasificación:** problema de legibilidad de R1.4 y origen del eje 0–100 %: Confirmados (§32.3); recomendación de escala ampliada específica: Aprobada editorialmente por el mantenedor; aplicabilidad a R4.1, R2.2 y D6: No establecida y no autorizada por analogía; colisión del identificador M3.3-08: Confirmada documentalmente.
+
+**Alcance:** esta aprobación es editorial. No autoriza cambios en _figures.R, _coverage.R, plantillas, recursos, informes renderizados ni otros componentes. No se ejecutó R, Quarto ni tests; no se accedió a microdatos ni se modificaron cálculos, métodos, API, contratos o adaptadores.
