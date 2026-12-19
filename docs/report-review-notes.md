@@ -1681,7 +1681,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-13 | Aceptado en principio | Hallazgo ya confirmado y trazado en §38. No repetir la inspección de los recursos; la formulación sustitutiva sigue pendiente. |
 | M3.3-14 | Aceptado en principio | Hallazgo ya delimitado en §39. No repetir la trazabilidad. La elección del encabezado bilingüe sigue pendiente de resolución editorial del mantenedor. |
 | M3.3-15 | Aceptado en principio; propuesta bilingüe documentada, implementación pendiente | La mejora de la frase que expone `choice energy_action` / «elección `energy_action`» está aceptada en principio. La inspección del core confirma que `energy_action` es una opción de configuración con alternativas `keep` y `exclude`, no una regla universal. Propuesta genérica: ES «Los hogares cuya ingesta aparente de energía quedó fuera del intervalo de plausibilidad establecido [se excluyeron de / se mantuvieron en] los resultados, según la decisión adoptada para este análisis»; EN “Households whose apparent energy intake fell outside the established plausibility range [were excluded from / were retained in] the results, according to the decision adopted for this analysis.” La alternativa debe corresponder a la configuración efectiva. No trasladar cifras ni límites específicos de ENGIH al core. La observación del mantenedor sobre el identificador impreso en D9 no equivale a una auditoría del HTML ENGIH ni del adaptador privado. |
-| M3.3-16 | Aceptado en principio; pasaje exacto identificado; redacción definitiva pendiente | El pasaje es `sentence,s1` en ambos `terms.csv`: afirma que el intervalo de las estimaciones no proporcionales «se muestra siempre» / “is always shown”. `sentence,s3` indica que las estimaciones señaladas para revisión pueden mostrarse tras la revisión o suprimirse. La contradicción es de redacción: la ausencia de umbrales de amplitud no garantiza que todos los intervalos se publiquen. Propuesta candidata: ES «Para las estimaciones que no son proporciones (medianas, diferencias pareadas y aportes de los grupos de alimentos), la norma no establece umbrales de amplitud para los intervalos. Su presentación sigue sujeta a los criterios relativos al número de hogares, los grados de libertad y la revisión estadística. Por tanto, la ausencia de umbrales de amplitud no implica que todos los intervalos deban mostrarse»; EN “For estimates other than proportions (medians, paired differences, and food-group contributions), the standard does not set interval-width thresholds. Their presentation remains subject to criteria concerning the number of households, degrees of freedom, and statistical review. Therefore, the absence of interval-width thresholds does not mean that every interval must be shown.” Esta formulación queda como candidata, no aprobada: antes de adoptarla debe cotejarse con la norma citada y comprobar que no atribuye a S1 criterios que pertenecen exclusivamente a S3. |
+| M3.3-16 | Aprobado por el mantenedor; formulación bilingüe acordada; incorporación documental autorizada | Se sustituye la afirmación absoluta de `sentence,s1` («se muestra siempre» / “is always shown”) y se precisa `sentence,s3`. El mantenedor acepta las formulaciones generales de S1 y S3 registradas en §41, que distinguen el alcance de la norma NCHS para proporciones de las reglas generales y opciones configurables de las plantillas HCESfort. La aprobación es editorial/documental; no autoriza cambios en recursos lingüísticos, plantillas, código ni informes renderizados. |
 | M3.3-17 | Aceptado en principio | Conservar la advertencia de que las cifras representan ingesta aparente, no ingesta habitual, y no equivalen a prevalencia de inadecuación. La presencia ya documentada en §29.1 y §30.3 no requiere nueva verificación. |
 
 ### 40.2 Criterio editorial transversal
@@ -1700,3 +1700,40 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 ### 40.4 Siguiente paso único
 
 Preparar una revisión editorial transversal de títulos, identificadores y referencias de figuras/tablas, empezando por la claridad de las instancias R3.2, y cotejar la propuesta S1 de M3.3-16 con la norma citada antes de solicitar aprobación final. Mantener abierto M3.3-07 y no reabrir la investigación de folato sin nueva evidencia agregada segura.
+
+
+## 41. M3.3-16 — aprobación editorial de las formulaciones S1 y S3 (2026-12-19)
+
+El mantenedor aceptó las formulaciones bilingües revisadas para describir las reglas generales de presentación de las plantillas HCESfort. La revisión contrastó su alcance con NCHS (2017), *National Center for Health Statistics Data Presentation Standards for Proportions*, Series 2, No. 175. La norma se refiere a proporciones; no establece umbrales específicos de amplitud de intervalos para medianas, diferencias pareadas u otros estimadores no proporcionales. La descripción de HCESfort se mantiene separada de las prescripciones de NCHS.
+
+### 41.1 S1 — estimaciones no proporcionales
+
+**ES**
+
+> Desviación S1. La norma NCHS citada se aplica a proporciones y no establece umbrales de amplitud de los intervalos para otras estimaciones (medianas, diferencias pareadas y aportes de grupos de alimentos). En las plantillas HCESfort, estas estimaciones se suprimen cuando el número de hogares no alcanza el mínimo establecido y se señalan para revisión cuando los grados de libertad están por debajo del umbral correspondiente. No se les aplican los umbrales de amplitud de intervalo establecidos específicamente para proporciones. El intervalo se muestra cuando está definido y la estimación no se suprime.
+
+**EN**
+
+> Departure S1. The cited NCHS standard applies to proportions and does not establish confidence-interval width thresholds for other estimates (medians, paired differences, and food-group contributions). In HCESfort templates, these estimates are suppressed when the number of households falls below the specified minimum and flagged for review when the degrees of freedom fall below the corresponding threshold. The interval-width thresholds established specifically for proportions are not applied to these estimates. The interval is displayed when it is defined and the estimate is not suppressed.
+
+### 41.2 S3 — estimaciones señaladas para revisión
+
+**ES**
+
+> Desviación S3. En el ámbito de las proporciones, la norma NCHS distingue las estimaciones identificadas como no fiables, que se suprimen, de las estimaciones señaladas para revisión estadística, que pueden presentarse o suprimirse según el resultado de la revisión. Cuando una estimación se señala o se suprime, debe indicarse el motivo mediante una nota. En las plantillas HCESfort, las estimaciones señaladas para revisión pueden mostrarse con la marca † y la nota del motivo, o suprimirse, según la configuración de presentación seleccionada.
+
+**EN**
+
+> Departure S3. For proportions, the NCHS standard distinguishes estimates identified as unreliable, which are suppressed, from estimates flagged for statistical review, which may be presented or suppressed depending on the outcome of the review. When an estimate is flagged or suppressed, the reason must be indicated in a footnote. In HCESfort templates, estimates flagged for review can be displayed with the † mark and a note giving the reason, or suppressed, depending on the selected presentation setting.
+
+### 41.3 Fundamento, clasificación y límites
+
+- **Confirmado:** el alcance de NCHS (2017) se limita a proporciones; la norma no proporciona umbrales de amplitud de intervalo para otros estimadores. El código del core permite supresión por tamaño muestral y señalamiento por grados de libertad para estimadores no proporcionales; no les aplica los umbrales de amplitud propios de proporciones. La capa de presentación puede ocultar valores e intervalos suprimidos y permite mostrar o suprimir estimaciones señaladas según la opción configurada.
+- **Confirmado:** las formulaciones describen reglas generales de las plantillas y distinguen explícitamente las reglas NCHS de las opciones de HCESfort.
+- **No demostrado:** que se haya realizado una revisión humana individual de cada estimación señalada en una ejecución concreta.
+- **No determinable:** incidencia real de intervalos ausentes o supresiones en cada informe renderizado; no se hizo inventario fila a fila ni se ejecutó el flujo de encuesta.
+- **Límites:** esta aprobación no modifica recursos lingüísticos, plantillas, código, cálculos, métodos, API, contratos, adaptadores ni informes. No se ejecutó R, Quarto ni tests; no se accedió a microdatos.
+
+### 41.4 Estado y siguiente paso
+
+M3.3-16 queda **resuelto en su componente editorial** para S1 y S3. La incorporación de estos textos a los recursos lingüísticos y la verificación de los informes renderizados son trabajo de implementación separado, no incluido en esta autorización documental. La revisión global M3.3 continúa ACTIVE; este cierre no acepta los informes ni altera la próxima prioridad de la hoja de ruta.
