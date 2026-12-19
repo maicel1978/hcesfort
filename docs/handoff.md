@@ -770,3 +770,19 @@ Completar la inspección visual de las figuras D6 y D9 en el HTML inglés de rea
 ### 31.1 Única próxima acción
 
 Solicitar al mantenedor su decisión explícita sobre el cierre de M3.3 con las limitaciones registradas y el traslado de los pendientes editoriales a M3.5. No iniciar M3.5 ni modificar `ROADMAP.md` hasta recibir esa decisión.
+
+
+
+## 32. M3.3 closure approved; M3.5 activated (2026-12-19)
+
+- **Maintainer approval:** the maintainer explicitly approved closing M3.3 with the limitations recorded in §31 and transferring the editorial pending items to M3.5. This is a roadmap/status decision, not a new scientific or methodological principle; therefore it is recorded here and in `ROADMAP.md`, not promoted to `DECISIONS.md`.
+- **M3.3 status:** DONE WITH BOUNDED LIMITATIONS. The agreed review scope is complete: Spanish ENGIH readiness/results and English synthetic-example readiness/results have been reviewed within the evidence available. English readiness D6/D9 visual inspection is recorded in `docs/report-review-notes.md` §61; English results visual inspection is in §60. M3.3-19 (R3.2 folate CI) remains a bounded pending item, reconsiderable only if an already-existing safe aggregate output becomes available. D-014's same-analysis bilingual rendering check remains a publication-stage gate. Closure does not imply report acceptance, numerical reproduction or external scientific validation.
+- **M3.5 status:** ACTIVE as the single active task. Its first deliverable is an item-by-item editorial decision matrix for the proposals/findings consolidated in `docs/report-review-notes.md` §§29–31 and 58–61. No source, template, resource or report change is authorized by this activation.
+- **Sequencing safeguard:** M3.4 remains PENDING and must be completed before implementing any changes accepted during M3.5. M3.5 may begin with deliberation and decision recording, but implementation must wait until the safe-copy editing workflow in M3.4 has been taught/tested and the maintainer has explicitly approved each change. M3.6 remains PENDING. M2.2 remains PAUSED under D-012 until the report-review stage is complete; do not resume it now while M3.5/M3.4/M3.6 remain.
+- **Roadmap update:** `ROADMAP.md` was updated to close M3.3 with bounded limitations, activate M3.5, retain M3.4 as an implementation prerequisite, and clarify the current task queue. Commit: `74f99db582ff04dd0de1906ddbb727853d29bc26`.
+- **No other scope change:** `DECISIONS.md` was not changed. No code, data, methods, API, contracts, adapter, resources, templates or rendered reports were modified. No R, tests, Quarto or ENGIH pipeline was run; no microdata were accessed or transferred. `main` was not modified; no merge or publication occurred.
+- **Verified remote state before this handoff update:** branch `desarrollo-v0.1`; the M3.3 evidence and handoff checkpoint commits were followed by the roadmap commit above. Final HEAD will be recorded after this handoff commit. Local clone status remains unverified; before local work, inspect `git status --short --branch` and use fast-forward only if needed.
+
+### 32.1 Única próxima acción
+
+Iniciar M3.5 en modo deliberación: construir la matriz de decisión editorial, con cada ítem clasificado como conservar, revisar o diferir, su evidencia, impacto, dependencias y autorización requerida. No implementar cambios; M3.4 debe preceder a cualquier implementación.
