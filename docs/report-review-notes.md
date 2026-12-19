@@ -2142,4 +2142,18 @@ La recomendación es editorial: no propone añadir una columna de estado, altera
 - **Pendiente:** aprobación o revisión por el mantenedor de las dos propuestas editoriales. No se autoriza su implementación en recursos, plantillas o informes renderizados.
 - **No realizado:** no se ejecutaron R, tests, Quarto ni el pipeline ENGIH; no se accedió a microdatos; no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes.
 
-M3.3-03 queda trazado en su componente de configuración/semántica. M3.3-12 queda trazado en su componente de presentación. Ninguno se declara aceptado editorialmente ni implementado por esta anotación.
+M3.3-03 queda trazado en su componente de configuración/semántica. M3.3-12 queda trazado en su componente de presentación. Las propuestas editoriales de ambos apartados fueron aprobadas expresamente por el mantenedor el 2026-12-19. La aprobación es de redacción y no equivale a autorización para modificar recursos, plantillas o informes.
+
+
+## 53. Aprobación editorial de D7/D10 y siguiente revisión (2026-12-19)
+
+El mantenedor aprobó expresamente las dos propuestas bilingües de §52.2 (D7) y §52.3 (D10), sin solicitar cambios de redacción.
+
+- **D7:** queda aprobada la nota que explica que no se estableció un umbral mínimo positivo, que el 0 % es el mínimo configurado y que el 1,4 % observado de gramos no vinculados no debe confundirse con una evaluación de calidad.
+- **D10:** queda aprobado el título «Decisiones, supuestos y fuentes pendientes de esta aplicación» / “Application decisions, assumptions and pending sources”, junto con la nota introductoria bilingüe que explica el alcance y la heterogeneidad de la evidencia.
+- **Alcance de la aprobación:** aprobación editorial del texto propuesto. No autoriza todavía cambios en los CSV del adaptador, recursos lingüísticos, plantillas Quarto ni informes renderizados. La implementación y su verificación requieren autorización específica posterior.
+- **Estado:** propuestas editoriales aprobadas; implementación pendiente y no realizada. La aprobación no convierte en validación externa los fundamentos documentales de las decisiones ni reproduce las cifras del HTML.
+
+### 53.1 Siguiente elemento de la matriz
+
+La siguiente revisión pendiente por orden de la matriz es **M3.3-04 / D8**: recuperar y contrastar los límites de los intervalos de confianza sin redondear para las marcas «sí» cuyo extremo se presenta como 0,0, y determinar si la ambigüedad procede del redondeo de presentación. La tarea se limitará a trazabilidad y propuesta editorial; no modificar estimadores, métodos, cálculos, recursos ni figuras. No reabrir D7/D10 salvo evidencia nueva.
