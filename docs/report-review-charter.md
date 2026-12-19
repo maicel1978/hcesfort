@@ -1,6 +1,6 @@
 # M3 — Revisión y consolidación de los informes Quarto
 
-**Estado:** M3.0 DONE; M3.1 DONE; M3.2 DONE (limitación no determinable); M3.3 ACTIVE.  
+**Estado:** M3.0 DONE; M3.1 DONE; M3.2 DONE (limitación no determinable); M3.3 DONE WITH BOUNDED LIMITATIONS; M3.5 ACTIVE; M3.4 PENDING AS IMPLEMENTATION PREREQUISITE.  
 **Fecha de apertura:** 2026-12-16.  
 **Repositorio:** `maicel1978/hcesfort`.  
 **Rama:** `desarrollo-v0.1`.  
