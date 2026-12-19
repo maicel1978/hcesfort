@@ -935,7 +935,7 @@ Continuar M3.5 con **D9/D10 — rango y exclusión energética** de §62.2. Recu
 - **Estado de decisión:** pendiente de respuesta del mantenedor. No se ha aprobado el texto ni su ubicación. Aprobación editorial y autorización de implementación siguen separadas.
 - **M3.4:** continúa siendo prerrequisito de implementación; cualquier edición posterior requiere autorización específica.
 - **No realizado:** no se cambiaron límites, filtros, población, denominadores, cálculos, código, métodos, API, contratos, adaptador, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
-- **Commit de evidencia:** se añadió §70 a `docs/report-review-notes.md` mediante un cambio documental acotado. Este checkpoint debe quedar vinculado al commit documental resultante tras verificar el HEAD actualizado.
+- **Commits documentales:** `3f850f5d5b6d8dfc42eba672a6b7b188aa2e6457` — `docs: trace D9 D10 energy range and exclusion` (añadió §70 a `docs/report-review-notes.md`); `64ef5e1dded3182743f7ad2708b3958368bcfc82` — `docs: checkpoint D9 D10 energy review` (añadió este checkpoint a `docs/handoff.md`). **HEAD remoto final verificado:** `64ef5e1dded3182743f7ad2708b3958368bcfc82`; la comparación con `desarrollo-v0.1` devuelve estado idéntico.
 
 ### 42.1 Única próxima acción
 
