@@ -2735,3 +2735,64 @@ La aceptación comprende la orientación de transparencia de procedencia y el te
 ### 70.8 Única próxima acción
 
 Completar M3.4: enseñar y verificar el flujo seguro de edición local sobre copias, identificando fuentes `.qmd`, helpers, recursos y HTML generado, y distinguiendo edición directa de cambios que requieren re-renderizado. No implementar todavía los cambios editoriales aceptados; después de M3.4, definir su ubicación exacta y solicitar autorización específica.
+
+
+## 71. Revisión crítica independiente de la etapa M3 (2026-12-19)
+
+### 71.1 Alcance y criterio
+
+Se realizó una segunda lectura crítica de la etapa M3 a partir de `ROADMAP.md`, `DECISIONS.md`, este documento, `docs/report-review-charter.md`, `docs/report-pipeline-map.md`, `DESCRIPTION` y `R/report-template.R`. El objetivo fue evaluar coherencia de decisiones, arquitectura, límites científicos, mantenibilidad y preparación para continuar hacia v0.1.0. Esta es una revisión crítica documental del estado del repositorio; no es una segunda evaluación humana/externa, una auditoría completa del código, una reproducción numérica ni validación científica externa.
+
+### 71.2 Evaluación global
+
+**Conclusión:** la dirección de diseño de M3 es coherente y debe conservarse. No se identificó evidencia que justifique una refactorización de la arquitectura de informes ni cambios metodológicos o de API durante esta etapa. Sin embargo, M3 no está cerrada como producto: quedan decisiones editoriales, prerrequisitos de edición segura e implementación/verificación pendientes.
+
+Fortalezas:
+
+- La separación entre core survey-agnostic y adaptadores específicos (D-006/D-010) protege la generalidad del paquete.
+- La disponibilidad progresiva de variables (D-013) es apropiada para encuestas heterogéneas y evita bloquear resultados independientes sin justificación.
+- La paridad bilingüe semántica/estructural (D-014) es un criterio de publicación más sólido que la traducción literal.
+- La cautela sobre semántica no demostrada del quintil (D-007/D-011) y sobre ingesta aparente frente a ingesta usual preserva la honestidad interpretativa.
+- La separación entre revisión editorial, autorización de implementación y verificación reduce el riesgo de cambios prematuros.
+- El uso de copias locales antes de modificar plantillas es una salvaguarda adecuada para el mantenedor.
+
+### 71.3 Riesgos y limitaciones que deben permanecer visibles
+
+1. **Revisión no equivale a validación.** La inspección de HTML, recursos y constructores, junto con comprobaciones puntuales, no valida integralmente los estimadores ni reproduce los resultados ENGIH. Las cifras históricas no reproducidas deben permanecer como documentadas, no verificadas.
+2. **Denominadores y poblaciones efectivas.** M3.2 identificó una diferencia entre el tratamiento de combinaciones hogar–vehículo en el análisis original y el core actual, pero no determinó la regla de elegibilidad/respuesta del cuestionario para R1. Esta limitación no demuestra un defecto ni valida el denominador original. M2.2 debe abordar contratos, llaves, joins, unidades, faltantes y audit log cuando se reanude.
+3. **Ejecución independiente de informes.** Readiness y results vuelven a ejecutar `_inputs.R` y `_chain.R`. No es por sí mismo un defecto, pero requiere inputs y choices coherentes para que ambos informes representen el mismo análisis. No se recomienda introducir ahora objetos intermedios compartidos sin evidencia de un problema concreto.
+4. **Niveles de personalización.** Editar inputs, etiquetas o decisiones de una copia no tiene el mismo riesgo que modificar helpers, constructores, `exhibits.csv` o la cadena compartida. M3.4 debe enseñar esa diferencia y no presentar todo archivo editable como punto de extensión igualmente seguro.
+5. **Paridad bilingüe.** La correspondencia estructural y de recursos inspeccionada no demuestra equivalencia semántica completa ni equivalencia numérica de una misma ejecución. La verificación bilingüe de una misma configuración permanece como gate de publicación según D-014.
+6. **Pruebas de informes.** Los tests basados en `knitr::knit()` no equivalen a un render Quarto completo; el test de render puede omitirse según el entorno. La existencia del test no prueba que el render se haya ejecutado en una validación concreta.
+7. **Rango energético.** La orientación A aceptada en §70 es epistemológicamente prudente, pero no aporta validación científica al rango 500–6.000 kcal por AFE/día ni valida su idoneidad para otras encuestas.
+
+### 71.4 Reconciliación documental necesaria
+
+- La cabecera de `docs/report-review-charter.md` seguía mostrando M3.3 ACTIVE, en contradicción con el estado más reciente de `ROADMAP.md`. Se actualiza en este checkpoint para reflejar M3.0–M3.3 completadas con sus límites, M3.5 activa y M3.4 pendiente como prerrequisito de implementación.
+- La matriz general de §62.2 no refleja todavía de forma uniforme las orientaciones editoriales aceptadas posteriormente para D2 (§69) y D9/D10 (§70). Debe reconciliarse cuando se complete la deliberación de M3.5, sin convertir aceptación editorial en autorización o verificación de implementación.
+- La secuencia no debe interpretarse como contradicción entre roadmap y handoff: M3.5 sigue siendo la etapa activa de decisiones y cambios controlados, mientras M3.4 es el prerrequisito práctico que debe completarse antes de implementar. La siguiente acción inmediata registrada en el handoff es M3.4.
+
+### 71.5 Recomendaciones independientes
+
+1. Conservar la arquitectura actual y evitar refactorizaciones no justificadas.
+2. Completar M3.4 sobre copias locales, sin editar plantillas activas ni procesar microdatos ENGIH.
+3. Reconciliar la matriz de decisiones de M3.5 con las decisiones posteriores, manteniendo estados distintos para orientación aceptada, autorización, implementación y verificación.
+4. Tras M3, reanudar M2.2 según D-012 y ROADMAP; no interpretar la revisión de informes como sustituto de la verificación del core.
+5. Antes de v0.1.0, exigir evidencia trazable para contratos, comportamiento de faltantes/exclusiones, denominadores, estimadores, resultados numéricos independientes y render bilingüe de una misma ejecución cuando corresponda.
+6. Mantener el alcance v0.1.0 genérico y survey-agnostic; los asuntos específicos de ENGIH deben permanecer en su adaptador o entregables separados.
+
+Estas recomendaciones no crean nuevas decisiones metodológicas, arquitectónicas o de alcance. No autorizan cambios de código, métodos, API, contratos, adaptadores, recursos, plantillas ni informes.
+
+### 71.6 Clasificación y estado
+
+- **Confirmado:** la dirección de diseño descrita en 71.2 coincide con los principios aprobados en `DECISIONS.md`; la arquitectura documentada separa inputs/configuración, cadena compartida, informes, recursos lingüísticos y presentación; el estado del charter requería reconciliación.
+- **Documentado, no verificado:** cifras históricas de HTML no reproducidas; afirmaciones de ejecuciones previas sin salida de validación disponible en esta revisión.
+- **Pendiente:** completar M3.4; reconciliar la matriz M3.5; resolver/diferir explícitamente los asuntos abiertos; autorizar e implementar solo cambios concretos; verificar sus salidas.
+- **No determinable:** validez científica externa de todos los procedimientos/umbrales; equivalencia numérica bilingüe de una misma ejecución no realizada; validez de denominadores R1 sin la evidencia de cuestionario necesaria; preparación integral para publicación.
+- **No realizado:** no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; no se modificaron código, métodos, API, contratos, adaptadores, recursos, plantillas o informes; `main` no se modificó.
+
+**Estado:** revisión crítica documental completada. M3 permanece abierta; esta evaluación no constituye aceptación final de los informes ni validación científica externa.
+
+### 71.7 Única próxima acción
+
+Completar M3.4 mediante un ejercicio de edición segura sobre una copia local controlada, una vez verificados rama y estado local; no implementar todavía los cambios editoriales aceptados.
