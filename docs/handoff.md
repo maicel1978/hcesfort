@@ -714,6 +714,6 @@ No change to `ROADMAP.md` or `DECISIONS.md` is required: M3.3 remains the single
 - **Changes in this checkpoint:** documentation only — `docs/report-review-notes.md` updated first, then this handoff. No code, data, methods, API, contracts, adapter, resources, templates or reports were changed. No R, tests or Quarto render was run; no microdata was accessed or transferred.
 - **Branch:** `desarrollo-v0.1`; `main` remains untouched.
 - **M3.3-11 status:** editorially resolved; implementation pending separate authorization.
-- **Single next action:** continue the remaining M3.3 review using the current matrix and charter, without reopening RT2 or implementing its approved wording now.
+- **Single next action:** begin the structural/editorial review of the existing English synthetic-example `readiness` report, following the charter and roadmap. Review terminology, methodological interpretation, caveats, tables, figures, usability and bilingual parity; do not compare its numerical outputs with ENGIH. Then proceed to the English synthetic-example `results` report in report order. Do not reopen RT2 or implement its approved wording now.
 
 No change to `ROADMAP.md` or `DECISIONS.md` is required: M3.3 remains the single ACTIVE task, M2.2 remains PAUSED under D-012, and this is an exhibit-specific editorial decision rather than a new general design principle.
