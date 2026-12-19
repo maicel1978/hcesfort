@@ -308,4 +308,4 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Boundaries:** no R/tests/Quarto run; no report rerender; no code, report, template, method, API, contract, adapter or data changed. M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. Roadmap status and decisions did not change.
 - **Local state:** not verified in this session; no claim of local synchronization or clean working tree.
 
-**Single next action:** continue M3.3 with the next unresolved finding in docs/report-review-notes.md §29 that can be resolved from available source evidence, without repeating D8, D9 or R1.3; carry R1.3 wording/display recommendations to the later decision stage.
+**Single next action:** continue M3.3 by tracing M3.3-09 (R3.2: visibility of the folate confidence intervals in the figure) through the figure builder and its data, without rerendering; carry R1.3 wording/display recommendations to the later decision stage.
