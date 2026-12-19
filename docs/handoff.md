@@ -957,3 +957,20 @@ Obtener la decisión editorial del mantenedor sobre la alternativa A y la propue
 ### 43.1 Única próxima acción
 
 Iniciar M3.4 sobre copias controladas: identificar fuentes, helpers, recursos y salidas generadas; practicar la edición segura sin tocar plantillas activas y documentar cuándo es necesario re-renderizar. No implementar D9/D10 todavía.
+
+
+## 44. Checkpoint — revisión crítica independiente de M3 (2026-12-19)
+
+- **Rama/HEAD de partida:** `desarrollo-v0.1`; HEAD remoto verificado antes de este checkpoint: `18712a1c7c55f51c3d1deca5dd0982d6facd678c`. Estado local no verificado.
+- **Revisión:** se realizó una segunda lectura crítica documental de `ROADMAP.md`, `DECISIONS.md`, charter, notas M3, mapa del pipeline, `DESCRIPTION` y `R/report-template.R`. El resultado está en `docs/report-review-notes.md` §71.
+- **Conclusión independiente:** la dirección de diseño de M3 es coherente; no hay evidencia suficiente para refactorizar la arquitectura ni cambiar métodos/API. La revisión de informes no equivale a validación numérica integral, reproducción ENGIH ni validación científica externa.
+- **Fortalezas:** separación core/adaptador, disponibilidad progresiva (D-013), paridad semántica bilingüe (D-014), cautela sobre semántica del quintil e ingesta aparente, separación entre aprobación editorial y autorización de implementación.
+- **Riesgos que permanecen:** denominador/semántica R1 no determinados; cifras históricas no reproducidas; dos informes ejecutan por separado la cadena compartida y requieren inputs/choices coherentes; tests de knit no equivalen a render Quarto; la paridad de una misma ejecución bilingüe sigue siendo gate de publicación.
+- **Reconciliación:** se actualizó la cabecera de `docs/report-review-charter.md` para reflejar M3.0–M3.3 completadas con límites, M3.5 activa y M3.4 pendiente como prerrequisito de implementación. La matriz de §62.2 aún debe reconciliar las orientaciones aceptadas posteriormente para D2/D9/D10 al completar la deliberación M3.5.
+- **Decisiones:** no se añadieron decisiones nuevas a `DECISIONS.md`; §71 contiene recomendaciones, no decisiones metodológicas/arquitectónicas aprobadas.
+- **No realizado:** no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; no se modificaron código, métodos, API, contratos, adaptadores, recursos, plantillas o informes; `main` no se modificó.
+- **Commits documentales:** `e73636f153873380990dfc229a87362769b35a62` — revisión crítica §71; `18712a1c7c55f51c3d1deca5dd0982d6facd678c` — reconciliación de cabecera del charter.
+
+### 44.1 Única próxima acción
+
+Completar M3.4 sobre una copia local controlada, después de verificar rama y estado local. Mantener M3.5 abierta; no implementar cambios editoriales hasta completar M3.4 y obtener autorización específica.
