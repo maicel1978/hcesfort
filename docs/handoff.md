@@ -468,3 +468,20 @@ Obtain the maintainer's editorial decision on the bilingual M3.3-05 proposal in 
 ### 19.1 Single next action
 
 Continue M3.3 with the already documented M3.3-08 presentation issue in R1.4: prepare a bounded editorial recommendation for making estimates of 0.3–2.1% legible on the 0–100% axis, without changing estimates or confidence intervals. Reuse existing evidence; do not repeat source tracing or implement any graph/template change without separate authorization.
+
+
+## 20. M3.3 checkpoint — R1.4 expanded percentage scale approved editorially (2026-12-19)
+
+- **Repository/branch:** maicel1978/hcesfort, desarrollo-v0.1.
+- **Verified remote HEAD before this handoff update:** 7c85b531eccb597c22943e895159eb7dd22a1b4b, containing the R1.4 editorial approval in docs/report-review-notes.md §47.
+- **Maintainer decision:** approve a figure-specific expanded percentage scale when a fixed 0–100% axis compresses small estimates and makes them difficult to read. For R1.4, retain a linear axis starting at 0%; set the upper limit from the largest upper 95% CI endpoint plus a reasonable visual margin; preserve estimates and CIs unchanged; identify the expanded scale clearly. The bilingual explanatory note is conditional on actually implementing the scale.
+- **Scope of “all of this type”:** the criterion may be reused for other figures only when the same compression pattern is demonstrated. The current review confirms R1.4 as the only exact match. R4.1 has clipped labels and illegible CIs but represents food-group contributions summing to approximately 100%; R2.2 has labels crowded near the upper boundary; D6 is a cumulative curve near 99–100%. These are different presentation problems and are not automatically assigned the R1.4 solution.
+- **Identifier collision found:** §29 labels R1.4 as M3.3-08, while §40.1 uses M3.3-08 for a different maintainer comment about communicating small results/data limitations. The decision is therefore recorded against the exhibit name R1.4 without silently reusing or reallocating the ID. Reconcile the matrix identifiers before further status updates.
+- **Not performed:** no graph/helper, template, language resource, rendered report, code, calculation, method, API, contract, adapter or data was changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. No roadmap priority or durable methodological decision changed; ROADMAP.md and DECISIONS.md were not changed.
+- **Local state:** local working-tree status and synchronization remain unverified.
+- **Branch safety:** main was not modified; no merge or publication was performed.
+
+### 20.1 Single next action
+
+Reconcile the duplicate M3.3-08 identifier in docs/report-review-notes.md §§29 and 40.1, preserving the distinct R1.4 scale decision and the separate maintainer comment. Do not implement the graph change or proceed with other matrix status changes until the identifier collision is resolved.
