@@ -667,3 +667,24 @@ The maintainer has approved the bilingual editorial proposals in `docs/report-re
 ### 25.1 Única acción de continuidad
 
 Sincronizar el clon local con el HEAD remoto que se informe tras este checkpoint y abrir una nueva sección para M3.3-09, con la revisión limitada a la claridad de las instancias R3.2 en artefactos existentes. No comenzar implementación ni reabrir D8, D7 o D10.
+
+
+## 26. Checkpoint de relevo — cierre analítico de M3.3-09 (2026-12-19)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto verificado al iniciar esta continuación:** `437bc1530c85895dc449318edd1e0a04bc332405` (`docs: checkpoint M3.3 review reconciliation`). El handoff anterior tenía una referencia histórica obsoleta; se comparó el baseline `82c4cdb` con el HEAD actual y se inspeccionaron los cambios documentales intermedios (109 commits, seis archivos documentales afectados). La rama está 109 commits por delante de ese baseline y no está detrás.
+- **Estado local:** no verificado en esta sesión. Antes de trabajo local, ejecutar `git status --short --branch`; solo si el árbol está limpio, sincronizar con `git pull --ff-only origin desarrollo-v0.1`. No usar reset ni sobrescribir cambios locales.
+- **Autoridad recuperada:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, este handoff, `docs/report-review-charter.md` y `docs/report-review-notes.md`. M3.3 sigue siendo la única tarea ACTIVE; M2.2 sigue PAUSED bajo D-012. No se requiere cambio de estado en ROADMAP ni nueva decisión general en DECISIONS.
+- **M3.3-09 — R3.2:** revisión analítica completada y registrada en `docs/report-review-notes.md` §55. La matriz §29 y la reconciliación §54 se actualizaron para retirar M3.3-09 de pendientes.
+- **Hallazgo confirmado:** R3.2 se genera por instancia de nutriente con identificador común. Las figuras identifican el nutriente en sus títulos/leyendas y las tablas del apéndice en la columna «Nutriente» / “Nutrient”. No se identificó ambigüedad adicional en notas o referencias.
+- **Decisión editorial del mantenedor:** para el título genérico de las tablas del apéndice, usar «Efecto de cada escenario en la ingesta aparente inadecuada de los nutrientes seleccionados, % y puntos porcentuales (IC 95 %)» / “Effect of each scenario on inadequate apparent intake of selected nutrients, % and percentage points (95% CI)”. «Micronutrientes» sería demasiado restrictivo para el contrato genérico; «vehículos» describe el medio de intervención, no el resultado de R3.2. Las figuras conservan títulos específicos por nutriente.
+- **Pendiente de M3.5:** si se implementan cambios editoriales, separar el título específico de figura del título genérico de tabla de apéndice en la lógica compartida, de forma bilingüe y compatible con adaptadores. No hay autorización de implementación en esta etapa.
+- **Separación obligatoria:** M3.3-19 (IC 95 % de folato no visibles en figura R3.2) es un hallazgo independiente. Su causa sigue No determinable; no ejecutar `results.qmd`, `_inputs.R` ni `_chain.R`, no re-renderizar/reprocesar y no solicitar microdatos.
+- **Registro documental:** commit `35d796f48c2d512e8eeb636cbddace772c67993d` actualizó únicamente `docs/report-review-notes.md` con §55 y la reconciliación de la matriz. Este handoff se actualiza en un commit documental separado. No se modificaron `ROADMAP.md` ni `DECISIONS.md`, porque M3.3 continúa ACTIVE y no surgió una decisión de diseño general.
+- **No realizado:** no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes renderizados. No se afirma aceptación de informes ni validación científica externa.
+- **Límites de M3.3 que siguen abiertos:** revisión de R4.1 (M3.3-10), RT2 (M3.3-11), revisión restante de resultados, y revisión estructural/editorial de los ejemplos sintéticos ingleses conforme a D-014. La revisión de resultados en español no debe confundirse con paridad numérica entre conjuntos de datos distintos.
+- **Rama de seguridad:** solo se actualizó `desarrollo-v0.1`; `main` no se modificó. No hubo merge ni publicación.
+
+### 26.1 Única próxima acción
+
+Continuar M3.3 con **M3.3-10 — R4.1**, revisando el problema ya señalado de etiquetas cercanas a 0 % recortadas y de intervalos de confianza poco legibles frente a la tabla. Reutilizar el hallazgo de la matriz §29; abrir únicamente el fragmento o constructor específico que haga falta para determinar la causa y la posible aclaración/alternativa editorial. No repetir R3.2, no reabrir M3.3-19 y no implementar cambios sin pasar por M3.5 y autorización específica.
