@@ -59,3 +59,15 @@ At the next session:
 3. Verify local status before pulling or editing locally.
 4. Resume only M3.3 using the already existing rendered artifacts and the prioritized questions in notes §8.
 5. At close, update the review notes and handoff; update the roadmap only if task status or priority changes. Do not create a parallel continuity document.
+
+
+## 6. M3.3 progress — readiness D1–D3 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §18.
+- **Confirmed reader-facing issue:** D2 shows `food_module_response` absent; D3 shows zero households in «No respuesta al módulo de alimentos». In `R/vehicle-use.R`, an absent response column makes `food_module_nonresponse` false for every household. The displayed zero is therefore a default-derived status count, not evidence that the questionnaire had no nonrespondents.
+- **Classification:** presentation/interpretation ambiguity; no computational defect established. The real questionnaire eligibility/response rule remains **Not determinable** as closed in M3.2 §17.3.
+- **Boundaries respected:** no code, method, adapter, template, report, data or contract changed; no R/tests/Quarto run; no microdata accessed.
+- **Artifact availability:** Spanish `readiness.html` and `results.html` were recovered from the accessible Library. A separate English rendered HTML was not located in the current Library search; bilingual real-data review remains pending.
+- **Single next action:** review readiness section 4 (D4, linkage ladder), then record only new concrete observations. Do not repeat D1–D3 or reopen M3.2.
+
+The working-tree/local synchronization remains unverified; check local Git status before pulling.
