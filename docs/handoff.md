@@ -398,3 +398,24 @@ Reconcile the exact checklist/report passages underlying M3.3-09 and M3.3-16 usi
 ### 15.1 Siguiente acción única
 
 Continuar la revisión crítica de M3.3 desde la siguiente observación pendiente según `docs/report-review-notes.md` y la secuencia vigente, sin reabrir S1/S3 ni empezar su implementación de recursos lingüísticos en esta fase.
+
+## 16. M3.3 checkpoint — M3.3-15 approved editorial wording and continuity handoff (2026-12-19)
+
+- **Repository:** `maicel1978/hcesfort`.
+- **Working branch:** `desarrollo-v0.1`.
+- **Verified remote HEAD before this checkpoint update:** `5207eb37a71a350fa07d99ee938a600363c6b8ed`, created by the update to `docs/report-review-notes.md` in this session.
+- **Review record:** `docs/report-review-notes.md` §42 contains the maintainer-approved bilingual wording for M3.3-15, its two configuration variants (`keep` / `exclude`), evidence and scope limits. §40.3 and §40.4 were reconciled so earlier instructions are not mistaken for current work.
+- **Editorial decision:** M3.3-15 is closed editorially. The wording removes the internal `energy_action` identifier, describes whether out-of-range households were excluded or retained in the results report, and points to the decision in Table D10.
+- **Not authorized/performed:** no changes to `inst/report/es/terms.csv`, `inst/report/en/terms.csv`, templates, code, calculations, methods, API, contracts, adapters or rendered reports. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred. Implementation and report verification require a separate, explicit authorization.
+- **Other M3.3 findings:** S1/S3 are editorially resolved in §41; R3.2 identifier repetition is retained and no longer needs renumbering. The folate visual cause remains not determinable and must not be reopened without new safe aggregated evidence. M3.3-13 label choice and M3.3-14 bilingual header choice remain pending maintainer decision; M3.3-07 remains unanswered. Preserve their existing evidence and do not repeat source inspections.
+- **Roadmap:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. `ROADMAP.md` and `DECISIONS.md` were not changed because no task priority/status or durable methodological decision changed.
+- **Local state:** the user's local working-tree cleanliness and synchronization were not checked. Do not claim the local repository is synchronized or clean.
+- **Branch safety:** no changes were made to `main`; no merge or publication was performed.
+
+### Single next action
+
+Continue M3.3 with a maintainer-facing editorial decision on M3.3-13 (the bilingual label for `composition_id`), using the already documented evidence in `docs/report-review-notes.md` §§30.3 and 38. Present a concise, justified bilingual label recommendation and ask for the decision; do not edit language resources before explicit implementation authorization. After M3.3-13, address the already documented M3.3-14 header choice without repeating its source trace.
+
+### Handoff protocol for the next conversation
+
+The next conversation must first recover `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, `docs/report-review-charter.md` and `docs/report-review-notes.md`; verify the current remote HEAD and inspect intervening commits if it differs from this checkpoint. Verify local Git status before any local update. Treat this §16 as the latest continuity checkpoint and supersede older “single next action” entries above. Continue only the one action stated above. Do not assume this handoff grants implementation authority.
