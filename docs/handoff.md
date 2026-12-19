@@ -309,3 +309,14 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Local state:** not verified in this session; no claim of local synchronization or clean working tree.
 
 **Single next action:** continue M3.3 by tracing M3.3-09 (R3.2: visibility of the folate confidence intervals in the figure) through the figure builder and its data, without rerendering; carry R1.3 wording/display recommendations to the later decision stage.
+
+
+## 25. M3.3 progress — R3.2 folate figure source trace (2026-12-19)
+
+- **Remote branch HEAD verified at session start and source inspection:** `a529b3a81a47d20242eae2a9fb7778df3032fec7` on `desarrollo-v0.1`. This is the branch commit, not a file/blob SHA. Local status and synchronization remain unverified.
+- **Review record:** `docs/report-review-notes.md` §36.
+- **Confirmed source path:** `_scenarios.R::compute_effects()` calls `estimate_difference()`; `effect_exhibit()` derives table and figure presentations from the same estimates; `effect_display()` preserves `ci_low`/`ci_high` for the figure and renames them only for the table; `fig_effect()` uses those columns in its interval layer. R3.2 is registered to `effect_figure` in `exhibits.csv`.
+- **Confirmed limitation:** no folate-specific branch was found in the inspected builder. Static source inspection does not identify why the folate intervals are not visible. The table's displayed limits alone do not prove what values reached the plotted layer.
+- **Not determinable:** whether the cause is data, filtering, aesthetic/geom mapping, scale or rendering. No estimation defect has been demonstrated.
+- **Boundaries:** no R/tests/Quarto run, no rerender, no microdata access or transfer, and no code, report, template, method, API, contract, adapter or data changes.
+- **Single next action:** prepare a minimal local RStudio diagnostic for R3.2 folate that inspects the data passed to `fig_effect()` and the interval layer's mappings/data; request only aggregated, anonymized output.
