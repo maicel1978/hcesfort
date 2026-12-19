@@ -1556,4 +1556,30 @@ Se inspeccionó la ruta de construcción en el HEAD remoto de `desarrollo-v0.1`,
 
 ### 36.1 Siguiente paso único
 
-Preparar una comprobación local mínima en RStudio que inspeccione, para R3.2 folato, los datos de entrada de `fig_effect()` y los mapeos/datos de la capa de intervalos. Solicitar al mantenedor únicamente la salida agregada y anonimizada necesaria; no solicitar ni transferir microdatos.
+No ejecutar una comprobación dinámica mediante `results.qmd`, `_inputs.R` o `_chain.R`: la primera carga `setup`, `_inputs.R` llama a `engih2018_survey(engih2018_data_dir(), options)` y `_chain.R` ejecuta cálculos de preparación. Esto entraría en el flujo que lee microdatos y procesa la encuesta. La inspección dinámica queda descartada en esta revisión; mantener la causa visual como No determinable. No solicitar ni transferir microdatos. Solo reconsiderar R3.2 si aparece una salida agregada ya disponible que permita inspeccionar las filas de folato y los metadatos de la capa sin volver a ejecutar el flujo de la encuesta.
+
+
+## 37. M3.3 — límite seguro de la investigación R3.2 folato (2026-12-19)
+
+Se completó una inspección estática adicional de las carpetas locales de informes generadas mediante `use_report_template()`, sin ejecutar sus fuentes ni acceder a microdatos:
+
+- `/c/trabajo/informe-engih2018/results.qmd` carga en el bloque `setup` `_inputs.R`, `_chain.R` y los componentes de construcción; después llama a `show_exhibit()` y `show_effects()`. El render también escribe `results-sessionInfo.txt`.
+- `_inputs.R` carga `hcesfort` y `hcesfort.engih2018`, y llama a `engih2018_survey(engih2018_data_dir(), options)`. El propio archivo documenta que los microdatos se leen desde `engih2018_data_dir()` (variable `ENGIH2018_DATA`).
+- `_chain.R`, después de definir funciones, ejecuta validaciones y operaciones en el nivel principal: `check_choices()`, `standard_thresholds()`, `keep_vehicles()`, `readiness_inventory()` y la construcción de objetos de estado (`ready`, `absent`, `domains`, entre otros). No es seguro cargarlo con `source()` como diagnóstico aislado.
+- Los archivos `_scenarios.R` y `_figures.R` de las carpetas española e inglesa comparadas son idénticos según `diff -u` (sin salida). Esto solo confirma igualdad de esos dos archivos, no equivalencia de datos o resultados.
+- La lista de nutrientes difiere entre los dos `_inputs.R`, pero el informe inglés disponible es un ejemplo sintético, no una versión inglesa del análisis ENGIH. Por D-014, esa diferencia no demuestra una falta de paridad de resultados ni un defecto.
+- Una prueba sintética independiente con ggplot2 4.0.3 confirmó que `geom_linerange()` con `xmin`/`xmax` y la estética `y` heredada produce un intervalo horizontal (`flipped_aes = TRUE`). Por tanto, la incompatibilidad básica de esa geometría no explica el hallazgo.
+
+**Conclusión:** la inspección estática confirma que la ruta de presentación conserva `ci_low`/`ci_high` para la figura y que la geometría admite intervalos horizontales. No explica por qué las barras no se ven en el panel de folato. Ejecutar `results.qmd` o hacer `source()` de `_inputs.R`/`_chain.R` no es una comprobación aislada segura: entraría en el flujo de lectura y procesamiento de la encuesta. Se detiene la investigación dinámica para no acceder ni procesar microdatos.
+
+**Clasificación actualizada:**
+- **Confirmado:** ruta estática de los límites del IC hasta la capa prevista; compatibilidad de `geom_linerange()` con intervalos horizontales; ausencia de una rama específica para folato en el constructor inspeccionado; carga de datos de encuesta desde `_inputs.R`; ejecución de operaciones en nivel principal por `_chain.R`.
+- **Documentado, no verificado:** el informe HTML muestra puntos de folato sin barras mientras la tabla presenta IC.
+- **No determinable:** valores exactos que llegaron a la capa en el render observado y causa concreta de la ausencia visual (datos, filtrado, escala o renderizado).
+- **No demostrado:** error de estimación o del cálculo de los intervalos.
+
+**Límites:** solo se leyeron fragmentos de texto con `sed` y se compararon archivos con `diff`; no se ejecutó R, Quarto, tests ni `source()`; no se accedió ni transfirió microdatos; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos.
+
+### 37.1 Siguiente paso único
+
+Mantener M3.3-09 como pendiente/no determinable y continuar con el siguiente hallazgo de M3.3 que pueda resolverse mediante evidencia documental o fuentes del core sin ejecutar el flujo ENGIH ni acceder a microdatos. Reabrir R3.2 solo si aparece una salida agregada ya disponible que permita inspeccionar las filas de folato y la capa sin reprocesar la encuesta.
