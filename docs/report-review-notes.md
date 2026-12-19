@@ -1304,12 +1304,13 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
 | M3.3-05 | D9: distinguir el 8,7 % ponderado, el recuento no ponderado de 790 hogares y el origen de la columna n. | Distinción confirmada por la ruta del core y documentada en §34. | Aclaración editorial bilingüe aprobada en §46; incorporación a recursos/plantillas y verificación de salidas quedan pendientes de autorización de implementación. | No repetir la trazabilidad; implementar únicamente tras autorización específica. |
 | M3.3-06 | La etiqueta «quintil de gasto» aparece en readiness y results (D8, D10, DA1, R1, R2, R3), en contradicción con D-011. | Contradicción documental confirmada. | Corrección editorial ya decidida; implementación en recursos del adaptador. | Aplicar en una tarea separada la etiqueta aprobada «Quintil suministrado por la encuesta» / “Survey-provided quintile”, sin reinterpretar ni recalcular la variable. |
-| M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el eje. | Valores confirmados; causa del 0 no determinable desde el HTML. | Trazabilidad de estimador y presentación. | Verificar redondeo, población condicionante y cantidades antes de explicar o cambiar los valores; desarrollar EMA en la presentación. |
+| M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el rótulo corto. | Valores y ruta de estimación/presentación confirmados; causa de las medianas concretas de 0 g no determinable. | Trazabilidad del estimador y presentación. | Resolución editorial aprobada: desarrollar «equivalente de mujer adulta (EMA)» / “adult female equivalent (AFE)” en el primer uso visible. No atribuir una causa a los 0 g ni alterar estimaciones o IC; cualquier implementación en recursos/plantillas requiere autorización separada. |
 | M3.3-08 | R1.4: eje 0–100 % para estimaciones 0,3–2,1 %. | Presentación confirmada como poco informativa. | Corrección editorial/gráfica. | Considerar escala más estrecha, preservando límites e IC correctos. |
 | M3.3-09 | R3.2: la figura de folato no muestra visualmente los IC 95 % que sí aparecen en la tabla. | Discrepancia de presentación confirmada; causa técnica no identificada. | Constructor/render de figura. | Inspeccionar el builder y corregir la representación de IC solo después de reproducir la causa. |
 | M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
 | M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
 | M3.3-12 | D10 mezcla decisiones aplicadas con supuestos y fuentes pendientes sin indicar estado. | Ambigüedad de presentación confirmada. | Corrección editorial. | Distinguir decisión vigente, supuesto provisional y documentación pendiente, sin cambiar el contenido de la decisión. |
+| M3.3-18 | Comentario general del mantenedor: comunicar resultados pequeños y limitaciones de disponibilidad sin atribuirlos automáticamente a mala calidad de datos. | Comentario documentado; precisión editorial pendiente para evitar explicaciones causales no demostradas. | Cautela interpretativa. | Mantener la distinción entre limitación de datos y diagnóstico de un resultado concreto; no generalizar causas ni reutilizar la decisión gráfica específica de R1.4. |
 
 ### 29.1 Elementos que deben conservarse
 
@@ -1523,18 +1524,20 @@ Los recursos vigentes presentan una correspondencia conceptual coherente, pero n
 
 **Conclusión:** el concepto y la unidad son estructuralmente paralelos en ambos idiomas; la abreviatura aparece en el rótulo de la tabla/figura sin una expansión parentética explícita identificada en los recursos inspeccionados. El título de R1.3 sí escribe el término completo, por lo que el contexto permite inferir la sigla, pero no sustituye una definición explícita en el primer uso.
 
-**Recomendación no aprobada:** considerar que la primera mención visible en cada informe escriba «equivalente de mujer adulta (EMA)» / «adult female equivalent (AFE)» y que los usos posteriores mantengan la abreviatura. Revisar el contexto de primera aparición en el informe completo antes de decidir. No se modificaron recursos ni plantillas.
+**Recomendación aprobada editorialmente por el mantenedor:** la primera mención visible en cada informe debe escribir «equivalente de mujer adulta (EMA)» / «adult female equivalent (AFE)»; los usos posteriores pueden mantener la abreviatura. La aprobación no autoriza por sí sola cambios en recursos ni plantillas.
 
 ### 35.5 Clasificación y límites
 
 - **Confirmado:** fórmula y unidad conceptual de qty_vehicle_g_d; mediana de hogares adquirentes mediante svyquantile(); separación entre clasificación de precisión y redondeo de presentación; redondeo a gramos enteros de estimación e intervalos; posibilidad de que hogares adquirentes con registros sin gramos contribuyan cantidad cero; correspondencia bilingüe de los términos completos y abreviados.
 - **No determinable:** origen de las medianas concretas de 0 g en los vehículos del informe ENGIH; proporción de hogares adquirentes con todos o algunos registros sin gramos; si los valores internos concretos son cero o positivos pequeños.
-- **Recomendación pendiente:** expansión explícita de EMA/AFE en el primer uso visible y posible aclaración de la interpretación de la cantidad adquirida.
+- **Recomendación editorial aprobada:** expansión explícita de EMA/AFE en el primer uso visible. La incorporación a recursos, plantillas o informes queda pendiente de autorización de implementación.
 - **Límites:** no se solicitaron ni consultaron microdatos; no se ejecutaron R, tests ni Quarto; no se re-renderizaron informes; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos.
 
-### 35.6 Siguiente paso único
+### 35.6 Resolución y límites
 
-La trazabilidad estática del constructor se completó en §36. El siguiente paso es la comprobación local mínima de los datos y mapeos que llegan a la capa de intervalos, según §36.1; no re-renderizar. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
+La trazabilidad estática de R1.3 está completada en este apartado. La referencia anterior a §36.1 era incorrecta: ese apartado corresponde a R3.2 (folato), no a R1.3, y no constituye una comprobación pendiente para este hallazgo. No se ejecutará el pipeline ENGIH ni se solicitarán microdatos para intentar identificar el origen de las medianas concretas.
+
+La resolución editorial aprobada y sus límites se registran en §48. M3.3-07 queda **cerrado editorialmente**; la causa concreta de los valores 0 g permanece **No determinable**. La incorporación de la expansión EMA/AFE a recursos, plantillas o informes renderizados queda fuera de esta aprobación y requiere autorización específica.
 
 
 ## 36. M3.3 — trazabilidad de R3.2: constructor de diferencias y figura de folato (2026-12-19)
@@ -1673,7 +1676,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-04 | Aprobado editorialmente; formulación bilingüe acordada en §43 | Mantener los límites del IC a una decimal y añadir una nota que explique que la marca «Sí/No» se determina con límites no redondeados. No inferir los valores internos concretos de los intervalos ENGIH ni cambiar el estimador, el intervalo o la regla de decisión. |
 | M3.3-05 | Comentario; requiere corregir la correspondencia del señalamiento | El mantenedor aclara que D9 es una figura de ingesta aparente de energía, D10 es el cuadro de decisiones y que el identificador `energy_action` aparece impreso en D9. Esta observación no resuelve ni sustituye la discrepancia aritmética/ponderada 790/8.778 frente a 8,7 % registrada en §29: la ponderación y la base del recuento siguen sin determinarse desde el HTML. Mantener separados ambos asuntos. |
 | M3.3-06 | Comentario sustantivo; posición del mantenedor expresada | El quintil es suministrado por la encuesta; HCESfort no tiene como objetivo calcularlo. Mantener D-011 y la denominación «Quintil suministrado por la encuesta» / “Survey-provided quintile”. El paquete puede recibir y utilizar la variable, pero no atribuirle una construcción o semántica no demostrada ni afirmar que la valida. |
-| M3.3-07 | Sin respuesta | Permanece abierto. No inferir aceptación, rechazo ni una explicación de los valores de R1.3. |
+| M3.3-07 | Aprobado editorialmente; resolución registrada en §48 | Desarrollar EMA/AFE en el primer uso visible. Mantener los valores e IC sin cambios y no atribuir una causa a las medianas concretas de 0 g, que siguen siendo No determinable. La implementación en recursos/plantillas requiere autorización separada. |
 | M3.3-18 | Comentario; mantener abierto para precisión editorial | No atribuir automáticamente resultados pequeños a mala calidad de los datos ni afirmar una causa no demostrada. Explicar, cuando corresponda y con fundamento, que la escasez o limitación de datos disponibles puede afectar la estabilidad o interpretación de determinados resultados. No convertir esa explicación general en diagnóstico de un resultado concreto. |
 | M3.3-09 | Comentario reconciliado; decisión editorial del mantenedor registrada | El mantenedor confirma que la observación del checklist se refiere a la repetición del identificador R3.2 para distintas instancias por nutriente y acepta conservar el identificador común, sin renumerar por ahora. La inspección estática de `exhibits.csv` y `_scenarios.R` confirma una única exhibición R3.2 que se invoca una vez por nutriente; el título bilingüe incluye `{instance}`. Revisar la claridad de cada instancia en títulos, notas y referencias, sin asumir que la repetición sea un defecto de numeración. Este asunto permanece separado del hallazgo de §29/§37 sobre IC 95 % de folato no visibles: no se elimina ni se cierra, y su causa visual sigue sin determinarse. |
 | M3.3-10 | Aceptado en principio | Conservar la mejora editorial de etiquetas, márgenes y legibilidad de R4.1. No implica autorización de modificar ahora la figura. |
@@ -1695,7 +1698,7 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 - **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44), M3.3-15 (§42) y M3.3-16 (§41). La incorporación de estas formulaciones a recursos lingüísticos, plantillas o informes renderizados queda fuera de esta fase y requiere autorización de implementación.
 - **Con comentarios que requieren precisión o resolución editorial:** M3.3-18.
 - **Aprobado editorialmente:** M3.3-05 (§46), además de M3.3-04, 13, 14, 15 y 16. La implementación en recursos/plantillas y la verificación de salidas requieren autorización separada.
-- **Sin respuesta:** M3.3-07.
+- **Aprobado editorialmente:** M3.3-07 (§48). La causa concreta de las medianas de 0 g sigue siendo No determinable; la implementación en recursos/plantillas no está autorizada.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; las formulaciones S1/S3 quedaron aprobadas y registradas en §41.
 - Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
 - No se modificaron código, cálculos, métodos, API, contratos, adaptadores, plantillas, recursos lingüísticos ni informes; no se ejecutaron R, Quarto, tests ni pipelines; no se accedió a microdatos.
@@ -1884,3 +1887,25 @@ La reconciliación conserva **M3.3-08** para el hallazgo gráfico de R1.4, ya in
 **Clasificación:** problema de legibilidad de R1.4 y origen del eje 0–100 %: Confirmados (§32.3); recomendación de escala ampliada específica: Aprobada editorialmente por el mantenedor; aplicabilidad a R4.1, R2.2 y D6: No establecida y no autorizada por analogía; identificadores M3.3-08 (R1.4) y M3.3-18 (cautela interpretativa): reconciliados documentalmente.
 
 **Alcance:** esta aprobación es editorial. No autoriza cambios en _figures.R, _coverage.R, plantillas, recursos, informes renderizados ni otros componentes. No se ejecutó R, Quarto ni tests; no se accedió a microdatos ni se modificaron cálculos, métodos, API, contratos o adaptadores.
+
+## 48. M3.3-07 — resolución editorial de R1.3 (2026-12-19)
+
+El mantenedor aprueba la resolución editorial propuesta para R1.3, con la cautela expresa de no atribuir una causa a las medianas presentadas como 0 g para galletas dulces y repostería.
+
+### 48.1 Decisión aprobada
+
+- Desarrollar la abreviatura en el primer uso visible de cada informe: **«equivalente de mujer adulta (EMA)»** / **“adult female equivalent (AFE)”**. Los usos posteriores pueden mantener EMA/AFE.
+- Conservar sin cambios las estimaciones, los intervalos de confianza, los recuentos y el método de estimación.
+- No añadir una explicación causal para las medianas concretas de 0 g. La revisión confirma que el redondeo a gramos enteros y la contribución cero de registros sin gramos convertibles son mecanismos posibles en la ruta documentada; no determina cuál explica los valores concretos ni su contribución relativa.
+- No interpretar automáticamente 0 g como consumo realmente nulo ni como prueba de un error de cálculo.
+
+### 48.2 Clasificación de evidencia
+
+- **Confirmado:** definición de la cantidad estimada como mediana de gramos diarios por EMA/AFE entre hogares clasificados como adquirentes; uso de survey::svyquantile() con intervalo Woodruff; redondeo de estimación e intervalos a gramos enteros; posibilidad documentada de hogares adquirentes con cantidad calculada cero cuando faltan gramos convertibles; coherencia conceptual bilingüe de los términos completos y abreviados.
+- **No determinable:** origen concreto de las medianas de 0 g para galletas dulces y repostería; proporción de hogares adquirentes afectados por ausencia total o parcial de gramos convertibles; contribución relativa del redondeo y de las cantidades calculadas en cero.
+- **Aprobado editorialmente:** expansión EMA/AFE en el primer uso visible.
+- **Pendiente de autorización:** incorporación de la formulación a terms.csv, plantillas o informes renderizados, y verificación de cualquier salida modificada.
+
+### 48.3 Límites
+
+Esta decisión no autoriza cambios en código, cálculos, métodos, contratos, API, adaptadores, recursos lingüísticos, plantillas ni informes. No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos ni se solicitaron o transfirieron datos individuales. No constituye validación científica externa ni reproducción independiente de los valores ENGIH.
