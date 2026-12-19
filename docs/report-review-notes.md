@@ -2301,3 +2301,35 @@ Tras revisar el recurso fuente `data-raw/presentation_standard.csv`, su document
 - **No realizado:** no se modificaron recursos, plantillas, constructor, informes ni valores. Esta aprobación editorial no sustituye la autorización específica de implementación.
 
 La referencia NCHS de Parker et al. (2017) se conserva. No se ejecutaron R, tests o Quarto ni se accedió o transfirió microdatos.
+
+
+## 58. M3.3 — Revisión estructural/editorial de readiness en inglés (ejemplo sintético) (2026-12-19)
+
+**Artefactos revisados:** `readiness(3).html` (HTML en inglés, actualizado el 2026-12-19) y, únicamente para paridad estructural/terminológica, `readiness(2).html` (HTML en español, actualizado el 2026-12-19). Se inspeccionó el HTML existente; no se renderizó de nuevo. La revisión no compara cifras del ejemplo inglés con ENGIH ni valida numéricamente el contenido.
+
+### 58.1 Estructura y paridad bilingüe
+
+- **Confirmado:** ambos informes contienen las mismas ocho secciones numeradas —veredicto, variables, cantidad/calidad, escalera de vinculación, cola de trabajo, regla de parada, plausibilidad energética y decisiones— y un apéndice. La secuencia principal de exhibits D1–D10 es estructuralmente paralela.
+- **Confirmado:** las tablas conservan encabezados y funciones equivalentes en ambos idiomas. Las diferencias de columnas y valores asociadas a la disponibilidad de datos del ejemplo no se interpretan como defectos de traducción ni se comparan numéricamente.
+- **Pendiente de armonización terminológica:** el dominio interno `area` aparece como “Area” en inglés y «Zona» en español. La correspondencia puede ser válida para el vocabulario del proyecto, pero debe contrastarse con el glosario/convención aprobada antes de cerrar la paridad semántica; esta inspección no basta para declarar error.
+- **Confirmado:** el título inglés es “Data readiness report”; el cuerpo no presenta en su encabezado una identificación prominente de “synthetic example”. El apéndice sí identifica como inventados los factores de conversión y la tabla de composición de `hces_example`. **No determinable solo a partir del HTML:** si todos los registros de encuesta del ejemplo están inequívocamente identificados como sintéticos en otra fuente/artefacto. La transparencia de los datos de demostración debe quedar clara al lector del informe, no solo en los recursos auxiliares.
+
+### 58.2 Hallazgos de contenido e interpretación
+
+1. **Ambigüedad editorial en D2 — variables opcionales y AFE.** Las variables `age_months`, `meals_home_share` y `weight_kg` aparecen ausentes, como opcionales, y con “adult female equivalents” en la columna “Needed by”. A la vez, D3 informa 1.928 hogares con estimación de AFE (96,4 %) y D9 presenta resultados por equivalente de mujer adulta. No se demuestra una contradicción de cálculo: el texto no aclara si esas variables son refinamientos opcionales, vías alternativas o requisitos para subcomponentes concretos. **Confirmado:** la ambigüedad existe en la presentación. **Pendiente:** precisar qué función cumplen y qué cambia cuando faltan, sin alterar cálculos.
+
+2. **D9/D10 — justificación del rango y de la exclusión energética.** El informe muestra el rango plausible 500–6.000 kcal por equivalente de mujer adulta y registra en D10 que los hogares fuera del rango quedan excluidos de los resultados. La explicación menciona errores de registro, compras almacenadas y alimentos regalados, pero no aporta en el propio informe una referencia o justificación explícita para los límites ni desarrolla suficientemente el efecto del filtro sobre la población/denominadores de resultados. **Confirmado:** los límites y la decisión de exclusión se muestran; la justificación documental no queda trazada en el HTML. **Pendiente:** identificar el origen de los límites y explicar que el filtro es una elección analítica de esta aplicación y afecta la población de las estimaciones. No se cuestiona ni modifica el rango ni la decisión en esta revisión.
+
+3. **D1/D3 — alcance del veredicto.** D1 declara que las secciones se soportan nacionalmente y en todos los dominios; D3 registra dominios con pocos hogares y marca el control correspondiente como cumplido. La tabla muestra el porcentaje de categorías afectadas y el umbral, por lo que no se confirma contradicción interna. **Confirmado:** el informe presenta el veredicto y el control de celdas pequeñas. **Pendiente:** comprobar que una nota explique al lector qué significa “supported” y cómo interpretar el control de dominios pequeños, especialmente antes de aplicar el informe a encuestas reales.
+
+4. **Visualización.** El HTML contiene las figuras D6 y D9 incrustadas como imágenes. La inspección disponible permitió confirmar presencia, títulos y texto explicativo, pero no evaluar de forma fiable la legibilidad visual de los píxeles/etiquetas en esta sesión. **Pendiente:** revisión visual de las figuras en el artefacto HTML por el mantenedor; no se solicita un nuevo render.
+
+### 58.3 Clasificación y límites
+
+- **Confirmado:** estructura de ocho secciones y apéndice; exhibits principales paralelos; variables opcionales de AFE ausentes con descripción ambigua; rango 500–6.000 y elección de exclusión documentados en D9/D10; las dos figuras están presentes.
+- **Documentado, no verificado:** la revisión es de estructura, texto y tablas HTML; no constituye validación de los datos sintéticos, cálculos, estimadores, IC, diseño muestral ni comportamiento del paquete.
+- **Pendiente:** aclaración de la columna “Needed by”; trazabilidad y explicación del rango/filtro energético; identificación prominente del carácter sintético; confirmación de la equivalencia terminológica “Area”/«Zona»; revisión visual de D6 y D9.
+- **No determinable:** si el conjunto completo de registros del ejemplo queda identificado como sintético fuera de las notas parciales del apéndice; calidad visual efectiva de las figuras en pantalla; validez externa de los límites energéticos.
+- **No realizado:** no se compararon cifras con ENGIH; no se accedió a microdatos; no se ejecutaron R, tests o Quarto; no se modificaron código, recursos, plantillas ni informes.
+
+La siguiente revisión dentro de M3.3 es el HTML inglés de resultados del ejemplo sintético, siguiendo el charter. No reabrir RT2 ni implementar los puntos pendientes sin decisión y autorización específicas.
