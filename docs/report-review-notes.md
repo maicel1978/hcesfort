@@ -2333,3 +2333,35 @@ La referencia NCHS de Parker et al. (2017) se conserva. No se ejecutaron R, test
 - **No realizado:** no se compararon cifras con ENGIH; no se accedió a microdatos; no se ejecutaron R, tests o Quarto; no se modificaron código, recursos, plantillas ni informes.
 
 La siguiente revisión dentro de M3.3 es el HTML inglés de resultados del ejemplo sintético, siguiendo el charter. No reabrir RT2 ni implementar los puntos pendientes sin decisión y autorización específicas.
+
+## 59. M3.3 — revisión estructural/editorial del informe inglés de resultados (ejemplo sintético) (2026-12-19)
+
+**Artefacto:** results(3).html, HTML actualizado el 2026-12-19, con lang="en" y título “Fortification of staple foods: results”. Se revisó el texto, los encabezados, las leyendas y la estructura de tablas del artefacto existente. No se volvió a renderizar.
+
+### 59.1 Estructura y alcance
+
+- **Confirmado:** el informe presenta “Main findings”, cuatro secciones numeradas (cobertura de vehículos; ingesta aparente inadecuada; escenarios de fortificación; contribución por grupo alimentario), “Technical note” y “Appendix of tables”.
+- **Confirmado:** se identificaron 21 leyendas de figuras y 25 leyendas de tablas en el HTML: una tabla de escenarios, tres tablas de nota técnica y 21 tablas de apéndice. Los identificadores principales R0–R4 y RT1–RT3 están presentes. Las repeticiones por nutriente o dominio responden a las instancias que contiene este ejemplo; no se comparan sus cantidades ni sus cifras con ENGIH.
+- **Confirmado:** el informe contiene la cautela de que la ingesta es aparente, no usual, y que las estimaciones sirven para comparar escenarios sobre los mismos datos, no para estimar prevalencia de inadecuación. La explicación remite a las fuentes IOM citadas.
+- **Confirmado:** la nota técnica declara que 33 de 1.928 hogares con energía aparente estimada, fuera del rango de 500–6.000 kcal por EMA y día, se excluyen de todas las estimaciones pero permanecen en el diseño de encuesta. El total general mostrado es 1.895; la resta 1.928 − 33 coincide con ese total. Esto es coherencia aritmética interna de lo impreso, no reproducción de los datos ni validación del filtro.
+- **Confirmado:** la tabla de escenarios y la nota técnica contienen varias marcas “Invented for the example”. Sin embargo, el título y el encabezado inicial del informe no identifican de forma prominente que el conjunto sea un ejemplo sintético. La procedencia se comunica parcialmente en tablas auxiliares, no mediante una advertencia general visible al inicio. Este hallazgo complementa la observación equivalente de readiness en §58; no demuestra que falte la procedencia en otros artefactos.
+- **No se interpreta como defecto:** “Expenditure quintile” aparece en este ejemplo inglés. D-011 regula la interpretación y etiqueta del campo ENGIH no resuelto; no debe extenderse automáticamente a la variable distinta del ejemplo sintético.
+
+### 59.2 Interpretación y presentación
+
+1. **R3.2 — comparación emparejada:** las leyendas explican que el panel izquierdo distingue el escenario de comparación (punto hueco) del escenario evaluado (punto lleno), y que el panel derecho muestra la diferencia emparejada en puntos porcentuales con su IC del 95 %. La cautela de ingesta aparente acompaña estas figuras. **Confirmado en el texto:** la naturaleza emparejada y la unidad de la diferencia se explican; no se verificaron estimaciones ni intervalos.
+2. **R3.3 — ausencia de eventos sobre UL:** el texto indica que no se observaron hogares por encima del UL para zinc en los escenarios y comunica el límite superior del IC del 95 % (0,19 %). La redacción evita presentar el cero observado como certeza de riesgo nulo. **Documentado, no verificado:** no se reprodujeron el estimador ni el intervalo.
+3. **R3.4 — cumplimiento fijado en 1:** el texto explicativo aclara que la columna “At compliance 1” representa los mismos niveles con todos los valores de cumplimiento fijados en 1 y que funciona como cota superior bajo los dos modelos descritos. El encabezado visible “At compliance 1 (%)” sigue siendo menos explícito que la explicación. Este es el hallazgo M3.3-14 ya registrado; no se reabre ni se propone una segunda solución en esta revisión.
+4. **RT2 — estándar de presentación:** el HTML conserva el encabezado “Value (%)”. Es el hallazgo RT2 ya documentado en §57, cuya solución editorial fue aprobada, pero cuya implementación no está autorizada en esta etapa. Su persistencia en el HTML no constituye un hallazgo nuevo ni motivo para repetir el análisis.
+5. **Nota técnica:** S1–S4 describen desviaciones y reglas de presentación, incluidos el tratamiento de estimaciones no proporcionales, el enfoque de probabilidad para hierro, la marca de revisión estadística y la presentación de proporciones con cero eventos. La presencia de estas explicaciones es **Confirmada**; no se verificó independientemente la adecuación estadística de cada regla.
+6. **Figuras:** el HTML contiene las figuras incrustadas, pero esta revisión textual no evaluó visualmente la legibilidad efectiva de píxeles, etiquetas, escalas o intervalos. Esa comprobación permanece **Pendiente** y no justifica un nuevo render.
+
+### 59.3 Clasificación y límites
+
+- **Confirmado:** idioma y título del artefacto; estructura de secciones; presencia de 21 leyendas de figuras y 25 de tablas; cautela de ingesta aparente; explicación de la exclusión energética y coherencia aritmética de los totales mostrados; presencia de disclosures de ejemplo inventado en tablas auxiliares; explicaciones de R3.2, R3.3, R3.4 y S1–S4.
+- **Documentado, no verificado:** valores, estimaciones, intervalos, denominadores efectivos, configuración y comportamiento numérico del ejemplo sintético. No se ejecutó el análisis que los produjo.
+- **Pendiente:** advertencia general y prominente de que el informe es un ejemplo sintético; revisión visual de las figuras incrustadas; completar la revisión detallada de la presentación de las tablas donde una cuestión concreta lo requiera.
+- **No determinable:** si la identificación del carácter sintético se hace suficientemente visible en una página de introducción o material externo no incluido en este HTML; calidad visual efectiva de las figuras sin inspección de sus imágenes.
+- **No realizado:** no se compararon cifras con ENGIH ni con readiness; no se validaron cálculos, estimadores, IC o diseño muestral; no se ejecutaron R, tests, Quarto ni el pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados.
+
+La revisión textual/estructural de results(3).html queda registrada como avance, no como aceptación del informe ni como cierre de M3.3. La siguiente fase debe completar la revisión visual/dirigida del HTML inglés de resultados y después consolidar conjuntamente los pendientes bilingües de readiness/results, sin repetir las observaciones ya resueltas ni iniciar implementaciones no autorizadas.
