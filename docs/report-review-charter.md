@@ -51,7 +51,9 @@ Se reconstruyó el recorrido de fuentes, tablas estándar, claves, transformacio
 
 ### M3.3 — Revisión crítica de los resultados renderizados (ACTIVE)
 
-Continuar la revisión de los HTML existentes de readiness y results en español e inglés. Ya se realizó una primera inspección estructural y se dispone de los artefactos previamente aportados por el mantenedor; no volver a pedirlos ni re-renderizarlos para duplicar esa ejecución. Si un archivo no está accesible en una sesión futura, solicitar solo el fragmento necesario para la pregunta concreta. No solicitar microdatos ni archivos individuales de hogares.
+**Alcance bilingüe aclarado el 2026-12-19:** revisar los informes ENGIH españoles y los ejemplos sintéticos ingleses. No exigir una pareja ENGIH inglesa inexistente. La simetría estructural, de recursos y de contenido metodológico entre idiomas sigue siendo criterio de publicación; véase D-014 y `docs/report-review-notes.md` §31.
+
+Completar la revisión de los HTML existentes: informes ENGIH en español y ejemplos sintéticos en inglés. No existen informes ingleses correspondientes al análisis ENGIH 2018, que se realizó únicamente en español. Los HTML ingleses permiten revisar estructura y presentación, pero no comparar cifras ni denominadores con ENGIH. Ya se realizó la inspección estructural y se dispone de los artefactos previamente aportados; no volver a pedirlos ni re-renderizarlos para duplicar esa ejecución. Si un archivo no está accesible en una sesión futura, solicitar solo el fragmento necesario para la pregunta concreta. No solicitar microdatos ni archivos individuales de hogares.
 
 Evaluar por separado:
 - corrección y coherencia de cantidades;
