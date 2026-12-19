@@ -281,3 +281,15 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **M3.3:** remains ACTIVE; M2.2 remains PAUSED under D-012. Local working-tree status and synchronization remain unverified.
 
 **Single next action:** continue M3.3 with the next finding resolvable from available sources; carry any D8 display refinement to the M3.5 editorial decision stage and do not change the estimator or decision rule.
+
+
+## 23. M3.3 — D9: distinguir porcentaje ponderado y recuento (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §34.
+- **Confirmed source path:** `inst/report/_readiness.R::energy_table()` obtains the reported proportion and interval from `estimate_households(..., statistic = "proportion")`; the survey design uses household weights (`R/design.R::as_hces_design()`). The displayed `n` comes from the median estimate. `energy_action_note()` reports 790 as a raw count of flagged households.
+- **Interpretation:** 8.7% is a survey-weighted estimate; 790 is an unweighted count. Thus 790/8,778 ≈ 9.0% is not expected to equal 8.7%. This explains the apparent discrepancy at the level of estimator construction; it does not independently reproduce the weighted estimate or validate its interval. The exact equality of the populations behind the median and proportion is not asserted.
+- **Editorial recommendation, not decision:** state explicitly which quantities are weighted estimates and which are raw counts, and clarify what `n` refers to. Carry this to M3.5; no report/template/code change now.
+- **Boundaries:** no R/tests/Quarto run; no re-estimation or rerender; no code, report, template, method, API, contract, adapter or data changed; no microdata accessed.
+- **M3.3:** remains ACTIVE; M2.2 remains PAUSED under D-012. Local working-tree status remains unverified.
+
+**Single next action:** continue M3.3 with the next finding resolvable from available sources; keep the D9 wording recommendation for M3.5.
