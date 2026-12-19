@@ -1811,3 +1811,24 @@ El mantenedor aprueba las siguientes denominaciones para corregir los encabezado
 **Clasificación:** problemas de claridad/rotulación: **Confirmados** (§§38–39); denominaciones sustitutas: **Aprobadas editorialmente por el mantenedor**; defecto de datos o cálculo: **No demostrado**.
 
 **Alcance:** estas aprobaciones afectan exclusivamente a la formulación editorial. No autorizan la edición de `inst/report/es/terms.csv`, `inst/report/en/terms.csv`, plantillas, código, adaptadores ni informes renderizados. La incorporación y la verificación bilingüe de las salidas pertenecen a una tarea de implementación posterior con autorización específica.
+
+## 45. M3.3-05 — propuesta editorial para distinguir porcentaje ponderado y recuentos de hogares (2026-12-19)
+
+La evidencia y la trazabilidad de D9 permanecen en §34; no se repiten. La propuesta se limita a hacer explícita la diferencia entre la estimación ponderada, los recuentos no ponderados y el origen de la columna `n`.
+
+**Propuesta de nota — español**
+
+> El porcentaje de hogares fuera del rango y su intervalo de confianza del 95 % son estimaciones ponderadas según el diseño de la encuesta. El recuento de 790 hogares es un conteo no ponderado. La columna `n` corresponde al recuento de hogares utilizado en la estimación de la mediana y no debe interpretarse como el denominador directo del porcentaje ponderado.
+
+**Proposed note — English**
+
+> The percentage of households outside the range and its 95% confidence interval are estimates weighted according to the survey design. The count of 790 households is an unweighted count. The `n` column corresponds to the household count used for the median estimate and should not be interpreted as the direct denominator of the weighted percentage.
+
+**Fundamento y límites**
+
+- **Confirmado (§34):** el porcentaje y su intervalo proceden de una estimación de proporción basada en el diseño ponderado; el recuento de 790 se obtiene mediante un conteo no ponderado; la columna `n` mostrada procede de la estimación de la mediana.
+- **No afirmado:** que el recuento de hogares usado para la mediana sea idéntico a la población válida de la estimación de proporción; tampoco se identifica `n` como denominador de esta última.
+- **Pendiente:** aprobación editorial del mantenedor y, si se aprueba, autorización independiente para incorporar la nota en los recursos/plantillas y verificar las salidas bilingües.
+- **No realizado:** no se reprodujeron el 8,7 % ni sus intervalos; no se ejecutó R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos.
+
+**Estado:** propuesta editorial bilingüe preparada; M3.3-05 permanece abierto hasta la decisión del mantenedor. No se ha declarado un error estadístico ni se ha modificado ningún artefacto del paquete.
