@@ -2472,9 +2472,9 @@ Las aprobaciones editoriales previas respaldan orientaciones de texto/presentaci
 | M3.3-10 — R4.1, IC/etiquetas próximos a cero | Results R4.1 | Posible recorte y dificultad visual documentados; no defecto de cálculo demostrado (§29). | **Conservar** | Mantener eje 0–100 % y no cambiar el constructor compartido; tabla como referencia completa de IC. | Cualquier ajuste de etiqueta debe ser selectivo y específico. No sacrificar referencia de escala. |
 | M3.3-11 — encabezado RT2 | Results RT2 | «Valor (%)» agrupa magnitudes heterogéneas (§32.1, §57). | **Revisar** | Encabezado «Valor» / “Value” y nota aprobada. | Conservar siete valores y referencias; no añadir columna ni alterar contrato. Autorización específica. |
 | M3.3-12 — estado/evidencia D10 | Readiness D10 | Mezcla de opciones, supuestos y pendientes confirmada (§52). | **Revisar** | Incorporar título y nota bilingües aprobados (§53). | No añadir columna ni presentar evidencia documental como validación externa. Autorización específica. |
-| M3.3-13 — “Composition rows” | Results, tabla de composición | Columna composition_id contiene identificadores como C08 (§30.3). | **Revisar** | Rótulo debe describir identificadores, no filas. | Confirmar término bilingüe; decisión editorial y autorización pendientes. |
-| M3.3-14 — “At compliance 1” | Results, escenarios | Encabezado poco claro; explicación existe en nota (§30.3). | **Revisar** | Hacer explícito que el cumplimiento está fijado al 100 %. | No cambiar valores ni función de cota superior. Aprobación y autorización de edición pendientes. |
-| M3.3-15 — frase energy_action | Readiness, nota energética | Redacción poco natural en ambos idiomas (§30.3). | **Revisar** | Integrar el nombre de la opción en frase idiomática y trazable. | No cambiar opción/semántica. Aprobación y autorización pendientes. |
+| M3.3-13 — “Composition rows” | Results, tabla de composición | Columna `composition_id` contiene identificadores como C08 (§§30.3, 38). | **Revisar — orientación aprobada** | Usar «Identificador de composición» / “Composition identifier”. | Decisión editorial aprobada en §44. Implementación pendiente; no autoriza editar recursos/plantillas ni re-renderizar. |
+| M3.3-14 — “At compliance 1” | Results, escenarios | `compliance = 1` representa cumplimiento completo del vehículo fortificable (§39). | **Revisar — orientación aprobada** | Usar «Por encima del UL con cumplimiento del 100 % (%)» / “Above UL at 100% compliance (%)”. | Decisión editorial aprobada en §44. No cambiar valores ni función de cota superior. Implementación pendiente y requiere autorización específica. |
+| M3.3-15 — frase energy_action | Readiness, nota energética | `energy_action` admite `keep` y `exclude`; el texto actual expone el identificador interno (§§30.3, 42). | **Revisar — orientación aprobada** | Usar la variante bilingüe aprobada en §42 según la configuración efectiva, sin exponer el identificador interno y remitiendo a D10. | Decisión editorial aprobada en §42. No convertir `exclude` en regla universal. Implementación pendiente y requiere autorización específica. |
 | M3.3-16 — resultados no proporcionales | Results R1.3/R3.2 | Criterio documentado; claridad para lectores no especializados pendiente (§30.3). | **Diferir** | No reescribir hasta definir qué explicación falta. | Riesgo de simplificar incorrectamente el criterio; error metodológico no demostrado. |
 | M3.3-17 — cautela de ingesta aparente | Results R0/R2 | Presencia de advertencia confirmada (§30.3). | **Conservar** | Mantener que es ingesta aparente, no habitual, y no prevalencia de inadecuación usual. | D-010 y D-014; conservar equivalencia semántica bilingüe. |
 | M3.3-18 — resultados pequeños | Readiness/results, cuando aplique | Formulación bilingüe aprobada (§49), no diagnóstico de resultados concretos. | **Conservar** | No inferir mala calidad/escasez por magnitud; describir limitaciones solo con evidencia específica. | No atribuir causas sin recuentos, IC u otra evidencia. |
@@ -2549,3 +2549,22 @@ El mantenedor acepta las cinco recomendaciones presentadas para M3.3-06 a M3.3-1
 **Clasificación:** decisiones de orientación editorial confirmadas. La causa de las medianas de 0 g continúa No determinable; las cifras no reproducidas siguen Documentadas, no verificadas. La aceptación no modifica la clasificación de evidencia de los hallazgos originales.
 
 Los ítems restantes de §62.2, así como los asuntos transversales no deliberados, conservan su estado preliminar.
+
+
+## 65. M3.5 — reconciliación de decisiones editoriales M3.3-11 a M3.3-15 (2026-12-19)
+
+La revisión de continuidad identificó que la matriz preliminar de §62.2 no reflejaba por completo decisiones editoriales ya aprobadas en secciones anteriores del mismo documento. Para evitar repetir deliberaciones o tratar decisiones aprobadas como pendientes, se reconcilian sus estados:
+
+| Ítem | Decisión vigente | Registro de autoridad |
+|---|---|---|
+| M3.3-11 — RT2 | «Valor» / “Value”; descripciones específicas por criterio y nota bilingüe sobre la naturaleza/unidad de los siete valores. | §57 |
+| M3.3-12 — D10 | Título «Decisiones, supuestos y fuentes pendientes de esta aplicación» / “Application decisions, assumptions and pending sources”, con nota introductoria bilingüe. | §53 |
+| M3.3-13 — composition_id | «Identificador de composición» / “Composition identifier”. | §44 |
+| M3.3-14 — above_ul_full | «Por encima del UL con cumplimiento del 100 % (%)» / “Above UL at 100% compliance (%)”. | §44 |
+| M3.3-15 — energy_action | Frase bilingüe que describe la acción efectiva `exclude` o `keep` y remite a D10, sin exponer el identificador interno. | §42 |
+
+**Diagnóstico documental:** las aprobaciones de §42, §44, §53 y §57 son decisiones editoriales explícitas del mantenedor. Las filas de M3.3-13 a M3.3-15 en la matriz §62.2 se encontraban desactualizadas al describir aprobación como pendiente; ahora se reflejan como orientaciones aprobadas. M3.3-11 y M3.3-12 ya estaban respaldados por §§57 y 53, respectivamente.
+
+**Límite común:** ninguna de estas aprobaciones autoriza por sí sola la implementación. No se han editado recursos lingüísticos, plantillas, código, adaptador ni informes; no se ha autorizado re-renderizar. M3.4 continúa siendo prerrequisito de cualquier implementación y cada cambio requerirá autorización específica. Se conservan los valores, cálculos, contratos y semántica de las opciones.
+
+**Clasificación:** decisiones editoriales previas **Confirmadas documentalmente**; implementación **Pendiente**; necesidad de una nueva aprobación de estas cinco orientaciones **No existe**, salvo que el mantenedor decida revisarlas expresamente.
