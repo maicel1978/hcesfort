@@ -812,3 +812,16 @@ Presentar la matriz §62 al mantenedor para deliberación y registrar sus decisi
 ### 34.1 Punto de reanudación y única próxima acción
 
 Reanudar en docs/report-review-notes.md §62.2, revisando con el mantenedor los ítems en orden. Comenzar por M3.3-01 a M3.3-05 (readiness D4–D9): confirmar o modificar la recomendación provisional de cada uno, sin asumir que la aprobación editorial histórica autoriza su implementación. Registrar únicamente las decisiones explícitas del mantenedor en una subsección de deliberación; mantener como pendientes los ítems aún no discutidos.
+
+## 35. M3.5 — aceptación de orientaciones editoriales D4–D9 (2026-12-19)
+
+- El mantenedor aceptó explícitamente como orientación editorial las cinco recomendaciones de §62.2 para M3.3-01 a M3.3-05: readiness D4, D5/D6, D7, D8 y D9.
+- El registro detallado y los límites de cada aceptación están en docs/report-review-notes.md §63.
+- **No es autorización de implementación:** no se aprobó texto final, ubicación exacta, edición de fuentes/recursos/plantillas/informes ni re-renderizado. M3.4 sigue siendo prerrequisito y cada cambio requerirá autorización específica.
+- No se modificaron ROADMAP ni DECISIONS: M3.5 sigue activa y no se creó una decisión metodológica o de arquitectura nueva.
+- Los demás ítems de §62 permanecen sin deliberar. No se cambiaron sus recomendaciones provisionales.
+- No se modificó código, método, cálculo, API, contrato, adaptador, plantilla, recurso ni informe. No se ejecutaron R, tests, Quarto o pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
+
+### 35.1 Única próxima acción
+
+Continuar la deliberación en §62.2 con los siguientes ítems en orden: M3.3-06 a M3.3-10 (quintil ENGIH, EMA/AFE, escala R1.4, identificador R3.2 y presentación R4.1). Registrar solo las decisiones explícitas y mantener separada la autorización de implementación.
