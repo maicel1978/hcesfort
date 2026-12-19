@@ -2529,3 +2529,23 @@ El mantenedor acepta las cinco recomendaciones provisionales de §62.2 como **or
 **Clasificación:** decisión de orientación editorial confirmada; contenido exacto y ejecución pendientes. Las cifras que no fueron reproducidas permanecen documentadas, no verificadas. No se modifica la clasificación de evidencia de los hallazgos subyacentes.
 
 Los demás ítems de §62.2 permanecen sin deliberar y conservan su estado preliminar.
+
+## 64. M3.5 — decisiones del mantenedor: quintil y presentación de resultados (2026-12-19)
+
+El mantenedor acepta las cinco recomendaciones presentadas para M3.3-06 a M3.3-10 como **orientación editorial**:
+
+| Ítem | Orientación aceptada | Límites |
+|---|---|---|
+| M3.3-06 — quintil ENGIH | **Revisar** la denominación por «Quintil suministrado por la encuesta» / “Survey-provided quintile”. | Conservar valores y clasificación de origen; no recalcular ni reinterpretar. Cualquier cambio específico corresponde al adaptador ENGIH, no al core. |
+| M3.3-07 — EMA/AFE, R1.3 | **Revisar** y desarrollar cada sigla en su primera aparición visible; después puede usarse la sigla. | No cambiar estimaciones, IC, método ni atribuir una causa a las medianas de 0 g. |
+| M3.3-08 — escala R1.4 | **Revisar** con ajuste local: eje desde cero y límite superior basado en el extremo superior de los IC representados más un margen visual razonable. | No truncar el eje por encima de cero ni modificar globalmente `fig_interval()`; no alterar datos o IC. |
+| M3.3-09 — identificador R3.2 | **Conservar** la numeración actual y los títulos específicos que distinguen nutrientes. | No renumerar por una repetición que no se ha demostrado ambigua. |
+| M3.3-10 — presentación R4.1 | **Conservar** la escala 0–100 % y el constructor compartido. | Si se justifica una mejora de etiquetas, deberá ser local y selectiva; no alterar valores, IC, marcas ni escala. |
+
+**Alcance de la aceptación:** se aprueban estas orientaciones editoriales, no el texto definitivo, los detalles finales de implementación ni la edición de archivos. No se autoriza modificar adaptador, fuentes, recursos, plantillas o informes, ni re-renderizar. M3.4 sigue siendo prerrequisito de implementación y cada cambio requerirá autorización específica.
+
+**Evidencia:** aceptación explícita del mantenedor en la deliberación de M3.5: «Estoy de acuerdo con todas tus propuestas», en respuesta a la explicación y recomendación de los cinco ítems.
+
+**Clasificación:** decisiones de orientación editorial confirmadas. La causa de las medianas de 0 g continúa No determinable; las cifras no reproducidas siguen Documentadas, no verificadas. La aceptación no modifica la clasificación de evidencia de los hallazgos originales.
+
+Los ítems restantes de §62.2, así como los asuntos transversales no deliberados, conservan su estado preliminar.
