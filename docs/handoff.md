@@ -452,3 +452,19 @@ Continue M3.3 by reconciling the already documented D9 weighted-estimate/count d
 ### 18.1 Single next action
 
 Obtain the maintainer's editorial decision on the bilingual M3.3-05 proposal in `docs/report-review-notes.md` §45. Do not implement it in package resources or rerender reports without separate explicit implementation authorization.
+
+## 19. M3.3 checkpoint — M3.3-05 editorial approval (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified remote HEAD before this checkpoint update:** `538fde3e6f2e66097040f0fe19a100277e3827c4`, containing the M3.3-05 approval in `docs/report-review-notes.md`.
+- **Maintainer decision:** the bilingual note in §45 is approved. M3.3-05 is editorially resolved; the status matrix (§40.1/§40.3) and decision record (§46) were reconciled.
+- **Meaning preserved:** 8.7% and its 95% CI are survey-design-weighted estimates; 790 is an unweighted count; the displayed `n` comes from the median estimate and is not asserted to be the direct denominator of the weighted proportion. Equality of valid populations is not asserted.
+- **Implementation boundary:** approval is editorial only. Adding the wording to language resources/templates or rendered reports and verifying outputs requires separate explicit implementation authorization.
+- **Not performed:** no package code, resources, templates, adapters, calculations, methods, API, contracts, data or rendered reports were changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. No priority or global task status changed; `ROADMAP.md` and `DECISIONS.md` were not changed.
+- **Local state:** local working-tree status and synchronization remain unverified.
+- **Branch safety:** `main` was not modified; no merge or publication was performed.
+
+### 19.1 Single next action
+
+Continue M3.3 with the already documented M3.3-08 presentation issue in R1.4: prepare a bounded editorial recommendation for making estimates of 0.3–2.1% legible on the 0–100% axis, without changing estimates or confidence intervals. Reuse existing evidence; do not repeat source tracing or implement any graph/template change without separate authorization.
