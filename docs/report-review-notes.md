@@ -1330,3 +1330,47 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 ### 29.3 Criterio de cierre parcial
 
 El análisis crítico del contenido español queda registrado y listo para deliberación. M3.3 **no está DONE** hasta que se revise la versión renderizada en inglés o el mantenedor decida explícitamente limitar la aceptación de esta etapa al español, y hasta que se clasifiquen los hallazgos que requieran decisión o evidencia adicional. No se autoriza por esta matriz ninguna modificación de informe, adaptador, core o método.
+
+## 30. M3.3 — Revisión de los HTML ingleses de ejemplo (2026-12-19)
+
+**Artefactos revisados:** HTML aportados por el mantenedor, identificados como `readiness(1).html` y `results(1).html`. Se contrastaron con las plantillas y recursos vigentes en `inst/report/en/` y con sus equivalentes españoles en `inst/report/es/`, rama `desarrollo-v0.1`, HEAD `8c4fb63961b66e4c6baeaac3ed667ea11cebfa6e`.
+
+### 30.1 Naturaleza de los HTML ingleses
+
+- Ambos HTML declaran `lang="en"` y corresponden a los informes readiness y results.
+- El contenido identifica explícitamente datos de `hces_example` como inventados para el ejemplo: factores de unidad y composición en readiness, y fuentes de niveles de fortificación en results.
+- Por tanto, **son informes ingleses de ejemplo sintético, no versiones inglesas de los informes ENGIH 2018**. Sus cifras, denominadores y número de tablas no deben compararse con los HTML españoles ENGIH como si fueran dos renderizaciones del mismo análisis.
+- El par inglés ENGIH renderizado sigue sin estar disponible en esta revisión. No se ha demostrado que no exista; su localización o generación queda pendiente de decisión/evidencia del mantenedor.
+
+### 30.2 Correspondencia estructural y de recursos lingüísticos
+
+- Los archivos `readiness.qmd` inglés y español conservan la misma secuencia de secciones y llamadas a exhibiciones.
+- Los archivos `results.qmd` también conservan la misma secuencia de secciones y llamadas a exhibiciones.
+- `terms.csv` contiene 259 códigos en cada idioma, sin códigos ausentes en uno u otro diccionario; `labels.csv` contiene 58 entradas en cada idioma.
+- Los HTML renderizados declaran correctamente el idioma. El `.qmd` inglés no declara `lang: en` explícitamente en el encabezado, a diferencia del español, pero el HTML inspeccionado sí declara `lang="en"`; no se clasifica como defecto de salida.
+- La correspondencia estructural y de claves no demuestra equivalencia completa de significado, calidad lingüística ni validez científica.
+
+### 30.3 Hallazgos editoriales y de interpretación
+
+| ID provisional | Hallazgo | Clasificación | Límite |
+|---|---|---|---|
+| M3.3-13 | El encabezado `Composition rows` corresponde a la columna `composition_id`, cuyos valores visibles son identificadores como `C08`; «Filas de composición» presenta la misma imprecisión. | Problema de rotulación confirmado en ambos idiomas. | La etiqueta no describe el contenido de la columna. No se ha cambiado. |
+| M3.3-14 | `At compliance 1 (%)` / «Con cumplimiento 1 (%)» expresa una configuración codificada como 1, pero no es una etiqueta clara para el lector. | Problema de claridad confirmado en ambos idiomas. | La intención de la columna se explica en una nota, pero el encabezado no comunica directamente el 100 %. No se ha cambiado. |
+| M3.3-15 | La nota energética produce `choice energy_action` en inglés y «elección `energy_action`» en español. | Redacción editorial mejorable en ambos idiomas. | El código se identifica, pero la frase no se integra naturalmente en el texto. No se ha cambiado. |
+| M3.3-16 | La nota de R1.3/R3.2 explica que ciertos resultados no son proporciones y se juzgan con número de hogares y grados de libertad. | Documentado; claridad para lectores no especializados pendiente de deliberación. | No se concluye que el criterio estadístico sea incorrecto. |
+| M3.3-17 | La advertencia de ingesta aparente, no habitual, y de que las cifras no son prevalencia de inadecuación aparece en el informe inglés junto a los resultados pertinentes. | Presencia confirmada; elemento que debe conservarse. | No constituye validación independiente del método que produce las cifras. |
+
+La etiqueta `Expenditure quintile` del ejemplo sintético no se clasifica aquí como una nueva infracción de D-011: D-011 regula la presentación de la variable ENGIH de semántica no demostrada. No se debe generalizar esa restricción a una variable del ejemplo cuyo significado puede ser definido por sus propios datos sintéticos. La etiqueta ENGIH del adaptador sigue siendo el asunto separado ya registrado en M3.3-06.
+
+### 30.4 Clasificación global y límites
+
+- **Confirmado:** los HTML ingleses suministrados son ejemplos sintéticos; las plantillas inglesas y españolas tienen correspondencia estructural y cobertura de claves; se identificaron problemas editoriales compartidos.
+- **Documentado, no verificado:** los HTML aportados corresponden exactamente a una ejecución de la revisión actual de la rama. No se ha verificado su commit de origen ni se ha repetido el render.
+- **Pendiente:** localizar o aportar los HTML ingleses ENGIH, o decidir explícitamente si la aceptación de M3.3 se limita a la revisión española más la revisión estructural/lingüística de los ejemplos ingleses.
+- **No determinable:** equivalencia numérica o metodológica bilingüe de los informes ENGIH, mientras no exista el par inglés de esos informes.
+- No se modificaron plantillas, recursos de idioma, informes renderizados, código, métodos, API, contratos ni datos. No se ejecutó R ni Quarto y no se accedió a microdatos.
+
+### 30.5 Siguiente paso único
+
+Solicitar al mantenedor una decisión sobre la disponibilidad de los HTML ENGIH en inglés o sobre el límite de aceptación de M3.3. Después, continuar con la resolución de la matriz §29 y los hallazgos ingleses §§30.3, sin modificar plantillas hasta contar con decisiones específicas.
+
