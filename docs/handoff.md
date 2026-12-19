@@ -688,3 +688,18 @@ Sincronizar el clon local con el HEAD remoto que se informe tras este checkpoint
 ### 26.1 Única próxima acción
 
 Continuar M3.3 con **M3.3-10 — R4.1**, revisando el problema ya señalado de etiquetas cercanas a 0 % recortadas y de intervalos de confianza poco legibles frente a la tabla. Reutilizar el hallazgo de la matriz §29; abrir únicamente el fragmento o constructor específico que haga falta para determinar la causa y la posible aclaración/alternativa editorial. No repetir R3.2, no reabrir M3.3-19 y no implementar cambios sin pasar por M3.5 y autorización específica.
+
+
+## 27. M3.3 progress — R4.1 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §56; the M3.3-10 row in the §29 matrix and its continuity checklist were reconciled.
+- **Confirmed in source:** `food_group_figure()` uses the shared `fig_interval(..., percent = TRUE)`; `fig_interval()` centers labels on their points, applies no horizontal label offset and fixes the percent axis at 0–100 %. It draws confidence intervals with `geom_linerange()`. The table retains the interval values.
+- **Mechanistic explanation:** a label attached to a point near zero can extend beyond the left panel boundary. The source structure supports this explanation, but the visual issue was not reproduced with a new render.
+- **Maintainer's editorial decision:** retain the 0–100 % scale; do not modify the shared `fig_interval()` helper now; use the table as the complete reference for confidence intervals and make that relationship explicit. Any future label adjustment must be specific and selective for R4.1.
+- **Not established:** an error in contributions, sums or confidence intervals. The review does not validate the numerical results independently.
+- **Boundaries respected:** no code, calculations, methods, API, contracts, adapter, resources, templates or rendered reports changed. No R, tests or Quarto render was run; no microdata was accessed or transferred.
+- **Branch:** the task-start baseline was `cbb9719232646aae9e3493c8defe30fdb50a5125`; the notes update was committed on `desarrollo-v0.1` and verified before this handoff update. `main` was not modified.
+- **M3.3-10 status:** analytically resolved for the structural cause and editorial constraints; implementation, if any, remains for M3.5 and is not authorized now.
+- **Single next action:** continue M3.3 with **M3.3-11 — RT2**, reviewing the heterogeneous units represented under the current «Valor (%)» heading. Reuse the evidence in §27 and the §29 matrix; preserve all values and references, and do not edit resources or templates during the review.
+
+No change to `ROADMAP.md` or `DECISIONS.md` is required: M3.3 remains the single ACTIVE task, M2.2 remains PAUSED under D-012, and no general design principle was introduced.
