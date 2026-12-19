@@ -649,3 +649,21 @@ The maintainer has approved the bilingual editorial proposals in `docs/report-re
 - `docs/report-review-notes.md` §53 records the approval and the next review item.
 - **Next single task:** M3.3-04 / D8 — trace the unrounded confidence-interval limits for “yes” marks whose displayed endpoint is 0.0; determine whether the issue is due to presentation rounding. Keep the review read-only and do not alter estimators, methods, calculations, resources or figures.
 - No code, adapter, report, template or resource was changed by recording this approval. `ROADMAP.md` and `DECISIONS.md` remain unchanged; M3.3 remains ACTIVE and M2.2 remains PAUSED under D-012.
+
+## 25. Checkpoint de relevo — reconciliación de M3.3 y selección de siguiente tarea (2026-12-19)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`. No se modificó `main`.
+- **Sincronización local comunicada por el mantenedor:** working tree limpio en `desarrollo-v0.1`; después de dos fast-forward pulls, `HEAD` local y `origin/desarrollo-v0.1` coincidían en `74c7b70634a02696c93186cc96b044e4da6c60c4`. Esta verificación corresponde al inicio de esta continuación, antes de los commits documentales descritos aquí.
+- **Autoridad recuperada:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, este handoff, `docs/report-review-charter.md` y `docs/report-review-notes.md`. M3.3 sigue como única tarea ACTIVE; M2.2 sigue PAUSED bajo D-012.
+- **Discrepancia crítica detectada:** los handoffs §§23–24 y §53.1 de las notas aún proponían D8 como siguiente tarea, aunque §43 ya documentaba su resolución editorial aprobada. No se debe repetir D8.
+- **Reconciliación realizada:** `docs/report-review-notes.md` §54 actualiza el estado operativo de la matriz §29, conserva los registros históricos y separa dos asuntos antes mezclados bajo M3.3-09: (a) identificador R3.2 común para instancias por nutriente, y (b) IC 95 % de folato no visibles en la figura. El segundo recibe el identificador M3.3-19 y mantiene los límites de seguridad de §§36–37.
+- **Decisiones ya aprobadas que no deben volver a deliberarse:** D7 y D10 (§53); D8 (§43); R1.3 (§48); escala específica de R1.4 (§47); etiqueta neutral del quintil según D-011; además de las decisiones bilingües recogidas en §§41–49. Las aprobaciones editoriales no autorizan implementación en recursos, plantillas, adaptador o informes.
+- **M3.3-19 / folato:** la causa visual sigue No determinable. No ejecutar `results.qmd`, `_inputs.R` ni `_chain.R`, no re-renderizar ni reprocesar la encuesta y no solicitar microdatos. Solo reconsiderar si existe una salida agregada ya disponible, segura y suficiente con las filas de folato y metadatos de la capa.
+- **Única próxima tarea:** M3.3-09 — revisar la claridad de las instancias R3.2 por nutriente en los artefactos ya existentes (títulos, notas y referencias), conservando el identificador común y sin reabrir el hallazgo M3.3-19. Si los artefactos necesarios no están accesibles, pedir únicamente el fragmento pertinente; no inferir ni volver a renderizar.
+- **Alcance de esta sesión:** solo se reconciliaron documentos canónicos. No se ejecutaron R, Quarto, tests ni pipeline; no se accedió a microdatos; no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos, plantillas ni informes renderizados.
+- **Commits documentales:** `b52fcb529819e2e5d93372bb7790c7f26bd04c00` y `6aea1a7d850a875819507061b1ce0a54fe6b52a4` actualizaron únicamente `docs/report-review-notes.md`; el commit de este handoff se registra tras su creación.
+- **Estado local tras los commits remotos:** el clon local queda detrás de `origin/desarrollo-v0.1`; antes de cualquier trabajo local, confirmar rama y working tree limpio, y avanzar solo mediante `git pull --ff-only origin desarrollo-v0.1`. No usar reset ni sobrescribir cambios.
+
+### 25.1 Única acción de continuidad
+
+Sincronizar el clon local con el HEAD remoto que se informe tras este checkpoint y abrir una nueva sección para M3.3-09, con la revisión limitada a la claridad de las instancias R3.2 en artefactos existentes. No comenzar implementación ni reabrir D8, D7 o D10.
