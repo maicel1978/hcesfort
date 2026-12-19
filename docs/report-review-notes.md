@@ -1310,7 +1310,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
 | M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
 | M3.3-12 | D10 mezcla decisiones aplicadas con supuestos y fuentes pendientes sin indicar estado. | Ambigüedad de presentación confirmada. | Corrección editorial. | Distinguir decisión vigente, supuesto provisional y documentación pendiente, sin cambiar el contenido de la decisión. |
-| M3.3-18 | Comentario general del mantenedor: comunicar resultados pequeños y limitaciones de disponibilidad sin atribuirlos automáticamente a mala calidad de datos. | Comentario documentado; precisión editorial pendiente para evitar explicaciones causales no demostradas. | Cautela interpretativa. | Mantener la distinción entre limitación de datos y diagnóstico de un resultado concreto; no generalizar causas ni reutilizar la decisión gráfica específica de R1.4. |
+| M3.3-18 | Comunicación de resultados pequeños: no inferir mala calidad ni escasez de datos por la magnitud de una estimación. Una disponibilidad limitada de información o una población analítica efectiva reducida puede afectar precisión o estabilidad cuando exista evidencia para el resultado concreto. | Comentario del mantenedor y formulación bilingüe aprobada editorialmente (§49); no demuestra una causa para ningún resultado específico. | Cautela interpretativa/editorial. | Aplicar solo cuando la limitación esté documentada para el resultado; acompañar con recuentos e intervalos pertinentes y no atribuir causas sin evidencia. |
 
 ### 29.1 Elementos que deben conservarse
 
@@ -1360,7 +1360,7 @@ El análisis crítico del contenido español queda registrado y listo para delib
 | M3.3-15 | La nota energética produce `choice energy_action` en inglés y «elección `energy_action`» en español. | Redacción editorial mejorable en ambos idiomas. | El código se identifica, pero la frase no se integra naturalmente en el texto. No se ha cambiado. |
 | M3.3-16 | La nota de R1.3/R3.2 explica que ciertos resultados no son proporciones y se juzgan con número de hogares y grados de libertad. | Documentado; claridad para lectores no especializados pendiente de deliberación. | No se concluye que el criterio estadístico sea incorrecto. |
 | M3.3-17 | La advertencia de ingesta aparente, no habitual, y de que las cifras no son prevalencia de inadecuación aparece en el informe inglés junto a los resultados pertinentes. | Presencia confirmada; elemento que debe conservarse. | No constituye validación independiente del método que produce las cifras. |
-| M3.3-18 | Comunicación de resultados pequeños: evitar atribuirlos automáticamente a mala calidad de los datos; explicar limitaciones de disponibilidad solo cuando exista fundamento, sin diagnosticar un resultado concreto. | Comentario del mantenedor registrado en §40.1; cautela general, no evidencia de una causa específica para R1.4. | Cautela interpretativa/editorial. | Mantener la cautela y vincularla a resultados concretos solo cuando exista evidencia específica. |
+| M3.3-18 | Comunicación de resultados pequeños: no inferir mala calidad ni escasez de datos por la magnitud de la estimación; describir limitaciones de disponibilidad o de población analítica efectiva solo con evidencia específica. | Formulación bilingüe aprobada editorialmente (§49); no constituye diagnóstico de resultados concretos. | Cautela interpretativa/editorial. | Aplicar solo cuando corresponda y documentar la limitación, con recuentos e intervalos pertinentes. |
 
 La etiqueta `Expenditure quintile` del ejemplo sintético no se clasifica aquí como una nueva infracción de D-011: D-011 regula la presentación de la variable ENGIH de semántica no demostrada. No se debe generalizar esa restricción a una variable del ejemplo cuyo significado puede ser definido por sus propios datos sintéticos. La etiqueta ENGIH del adaptador sigue siendo el asunto separado ya registrado en M3.3-06.
 
@@ -1677,7 +1677,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-05 | Comentario; requiere corregir la correspondencia del señalamiento | El mantenedor aclara que D9 es una figura de ingesta aparente de energía, D10 es el cuadro de decisiones y que el identificador `energy_action` aparece impreso en D9. Esta observación no resuelve ni sustituye la discrepancia aritmética/ponderada 790/8.778 frente a 8,7 % registrada en §29: la ponderación y la base del recuento siguen sin determinarse desde el HTML. Mantener separados ambos asuntos. |
 | M3.3-06 | Comentario sustantivo; posición del mantenedor expresada | El quintil es suministrado por la encuesta; HCESfort no tiene como objetivo calcularlo. Mantener D-011 y la denominación «Quintil suministrado por la encuesta» / “Survey-provided quintile”. El paquete puede recibir y utilizar la variable, pero no atribuirle una construcción o semántica no demostrada ni afirmar que la valida. |
 | M3.3-07 | Aprobado editorialmente; resolución registrada en §48 | Desarrollar EMA/AFE en el primer uso visible. Mantener los valores e IC sin cambios y no atribuir una causa a las medianas concretas de 0 g, que siguen siendo No determinable. La implementación en recursos/plantillas requiere autorización separada. |
-| M3.3-18 | Comentario; mantener abierto para precisión editorial | No atribuir automáticamente resultados pequeños a mala calidad de los datos ni afirmar una causa no demostrada. Explicar, cuando corresponda y con fundamento, que la escasez o limitación de datos disponibles puede afectar la estabilidad o interpretación de determinados resultados. No convertir esa explicación general en diagnóstico de un resultado concreto. |
+| M3.3-18 | Aprobado editorialmente; formulación bilingüe acordada en §49 | No inferir mala calidad ni escasez de datos por la magnitud de una estimación. Cuando exista evidencia específica de disponibilidad limitada o de población analítica efectiva reducida, describir que puede afectar la precisión o estabilidad del resultado; acompañar la cautela con recuentos e intervalos pertinentes. No atribuir una causa sin evidencia. La implementación en recursos, plantillas o informes requiere autorización separada. |
 | M3.3-09 | Comentario reconciliado; decisión editorial del mantenedor registrada | El mantenedor confirma que la observación del checklist se refiere a la repetición del identificador R3.2 para distintas instancias por nutriente y acepta conservar el identificador común, sin renumerar por ahora. La inspección estática de `exhibits.csv` y `_scenarios.R` confirma una única exhibición R3.2 que se invoca una vez por nutriente; el título bilingüe incluye `{instance}`. Revisar la claridad de cada instancia en títulos, notas y referencias, sin asumir que la repetición sea un defecto de numeración. Este asunto permanece separado del hallazgo de §29/§37 sobre IC 95 % de folato no visibles: no se elimina ni se cierra, y su causa visual sigue sin determinarse. |
 | M3.3-10 | Aceptado en principio | Conservar la mejora editorial de etiquetas, márgenes y legibilidad de R4.1. No implica autorización de modificar ahora la figura. |
 | M3.3-11 | Aceptado en principio | Conservar la mejora editorial de RT2: el encabezado y las unidades deben permitir distinguir la naturaleza de cada valor. La evidencia y las alternativas no aprobadas permanecen en §32.1. |
@@ -1696,7 +1696,7 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 - **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17.
 - **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44), M3.3-15 (§42) y M3.3-16 (§41). La incorporación de estas formulaciones a recursos lingüísticos, plantillas o informes renderizados queda fuera de esta fase y requiere autorización de implementación.
-- **Con comentarios que requieren precisión o resolución editorial:** M3.3-18.
+- **Aprobado editorialmente:** M3.3-18 (§49). La formulación general no diagnostica resultados concretos; su aplicación debe apoyarse en evidencia específica. La implementación en recursos, plantillas o informes requiere autorización separada.
 - **Aprobado editorialmente:** M3.3-05 (§46), además de M3.3-04, 13, 14, 15 y 16. La implementación en recursos/plantillas y la verificación de salidas requieren autorización separada.
 - **Aprobado editorialmente:** M3.3-07 (§48). La causa concreta de las medianas de 0 g sigue siendo No determinable; la implementación en recursos/plantillas no está autorizada.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; las formulaciones S1/S3 quedaron aprobadas y registradas en §41.
@@ -1909,3 +1909,35 @@ El mantenedor aprueba la resolución editorial propuesta para R1.3, con la caute
 ### 48.3 Límites
 
 Esta decisión no autoriza cambios en código, cálculos, métodos, contratos, API, adaptadores, recursos lingüísticos, plantillas ni informes. No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos ni se solicitaron o transfirieron datos individuales. No constituye validación científica externa ni reproducción independiente de los valores ENGIH.
+
+
+## 49. M3.3-18 — aprobación editorial sobre resultados pequeños y disponibilidad de datos (2026-12-19)
+
+El mantenedor aprueba la formulación bilingüe propuesta para comunicar resultados pequeños y limitaciones de disponibilidad, manteniendo separados el tamaño de la estimación, la calidad de los datos y la cantidad/calidad de información disponible para el análisis.
+
+### 49.1 Formulación aprobada
+
+**Español**
+
+> Una estimación de magnitud reducida no indica, por sí sola, problemas de calidad ni escasez de datos. Cuando la información disponible para un resultado concreto o su población analítica efectiva sea limitada, esto puede afectar la precisión o estabilidad de la estimación. La limitación debe describirse para el resultado correspondiente, junto con los recuentos y los intervalos de confianza pertinentes. No debe atribuirse una causa específica sin evidencia que la sustente.
+
+**English**
+
+> A small estimate does not, by itself, indicate poor data quality or limited data availability. When the information available for a particular result or its effective analytical population is limited, this may affect the estimate's precision or stability. The limitation should be described for the relevant result, alongside the applicable counts and confidence intervals. A specific cause should not be assigned without supporting evidence.
+
+### 49.2 Interpretación y límites
+
+- La magnitud de una estimación y el tamaño de la población analítica efectiva son conceptos distintos; ninguno permite inferir automáticamente el otro.
+- La disponibilidad de variables, la población analítica efectiva, la precisión y la calidad de los datos deben describirse por separado.
+- La formulación no debe añadirse indiscriminadamente a todos los resultados pequeños. Su aplicación requiere evidencia de una limitación concreta pertinente para el resultado.
+- Cuando corresponda, la descripción debe apoyarse en los recuentos y los intervalos de confianza pertinentes. No se atribuirá una causa específica sin evidencia.
+- La cautela general no demuestra que la disponibilidad limitada explique un resultado particular ni autoriza diagnósticos sobre R1.4 u otros resultados revisados.
+
+### 49.3 Clasificación y alcance
+
+- **Aprobado editorialmente:** formulación bilingüe de §49.1.
+- **Confirmado:** el comentario general del mantenedor y la necesidad de no confundir magnitud de estimación, disponibilidad de información y calidad de datos están documentados en §§29, 30.3 y 40.1.
+- **No determinable sin evidencia específica:** si una limitación de disponibilidad o de población analítica efectiva afectó un resultado concreto y en qué medida.
+- **Pendiente de autorización:** incorporación de la formulación a recursos lingüísticos, plantillas o informes renderizados, así como verificación de las salidas modificadas.
+
+Esta aprobación es editorial y documental. No autoriza cambios en código, métodos, cálculos, API, contratos, adaptadores, recursos lingüísticos, plantillas, datos ni informes renderizados. No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos ni se solicitaron o transfirieron datos individuales. No constituye validación científica externa ni reproducción independiente.
