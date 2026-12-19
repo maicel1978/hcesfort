@@ -639,4 +639,13 @@ Synchronize the local clone safely with the current remote `desarrollo-v0.1` che
 
 ### 23.1 Single next action
 
-The maintainer reviews the two bilingual proposals in `docs/report-review-notes.md` §52.2 and §52.3 and approves, revises or rejects them. Do not implement either proposal in resources, templates or rendered reports until the wording is explicitly approved and implementation is separately authorized. After recording that decision, select the next unresolved M3.3 item from the current matrix; do not repeat D7/D10 source tracing.
+The maintainer has approved the bilingual editorial proposals in `docs/report-review-notes.md` §52.2 (D7) and §52.3 (D10), as recorded in §53. This is approval of wording only; do not implement changes in adapter CSVs, language resources, templates or rendered reports until implementation is separately authorized. The next active review item is M3.3-04 / D8: inspect unrounded confidence-interval limits behind “yes” marks whose displayed endpoint rounds to 0.0, and assess whether the ambiguity is presentation-only. Do not modify estimators, methods, calculations, resources or figures.
+
+
+## 24. Editorial approval recorded — D7/D10 (2026-12-19)
+
+- The maintainer explicitly approved the bilingual editorial wording in `docs/report-review-notes.md` §52.2 (D7) and §52.3 (D10), without requested revisions.
+- The approval is limited to the wording. It does **not** authorize implementation in adapter CSVs, language resources, Quarto templates or rendered reports. A separate implementation authorization is required.
+- `docs/report-review-notes.md` §53 records the approval and the next review item.
+- **Next single task:** M3.3-04 / D8 — trace the unrounded confidence-interval limits for “yes” marks whose displayed endpoint is 0.0; determine whether the issue is due to presentation rounding. Keep the review read-only and do not alter estimators, methods, calculations, resources or figures.
+- No code, adapter, report, template or resource was changed by recording this approval. `ROADMAP.md` and `DECISIONS.md` remain unchanged; M3.3 remains ACTIVE and M2.2 remains PAUSED under D-012.
