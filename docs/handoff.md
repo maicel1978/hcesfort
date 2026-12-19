@@ -800,3 +800,15 @@ Iniciar M3.5 en modo deliberación: construir la matriz de decisión editorial, 
 ### 33.1 Única próxima acción
 
 Presentar la matriz §62 al mantenedor para deliberación y registrar sus decisiones explícitas; no implementar cambios ni iniciar M3.4 en paralelo. Completar M3.4 antes de implementar cualquier cambio aceptado.
+
+## 34. M3.5 — deliberación de la matriz iniciada (2026-12-19)
+
+- El mantenedor aceptó iniciar la deliberación de la matriz §62 y pidió que el avance quede documentado para poder recuperar la sección si se interrumpe.
+- La matriz §62 permanece **preliminar**. La aceptación de deliberar no equivale a aprobar sus recomendaciones ni autoriza cambios de archivos.
+- No se ha tomado todavía ninguna decisión nueva sobre los ítems de §62. No se modificó ROADMAP ni DECISIONS: la tarea activa sigue siendo M3.5 y no hay una decisión duradera nueva aprobada.
+- Se mantiene la separación entre orientación editorial previa, decisión actual del mantenedor y autorización específica de implementación. M3.4 sigue siendo prerrequisito de cualquier implementación.
+- El punto de partida remoto de esta deliberación es el checkpoint de §33; el HEAD y la diferencia remota deben volver a verificarse antes de la siguiente escritura documental. El estado local no está verificado.
+
+### 34.1 Punto de reanudación y única próxima acción
+
+Reanudar en docs/report-review-notes.md §62.2, revisando con el mantenedor los ítems en orden. Comenzar por M3.3-01 a M3.3-05 (readiness D4–D9): confirmar o modificar la recomendación provisional de cada uno, sin asumir que la aprobación editorial histórica autoriza su implementación. Registrar únicamente las decisiones explícitas del mantenedor en una subsección de deliberación; mantener como pendientes los ítems aún no discutidos.
