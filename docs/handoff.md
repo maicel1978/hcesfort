@@ -98,3 +98,14 @@ The working-tree/local synchronization remains unverified; check local Git statu
 ### Continuation instructions prepared outside the repository
 
 A concise instruction block for the private ChatGPT Project is prepared in the session response. It should be pasted into the Project's instruction settings by the maintainer; no ChatGPT Project settings were changed from this repository session.
+
+## 8. M3.3 progress — readiness D4 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §19.
+- **Confirmed reader-facing ambiguities:** the bases of «Registros (%)» and «Gramos (%)» are not explicitly defined; the last two stages show identical counts without explaining the distinction; the note reports 2,271 exclusions by the adapter inclusion rule without naming the rule or stating the pre-exclusion total.
+- **Limited arithmetic check:** 350,898/378,197 rounds to 92.8%, and 325,953/378,197 rounds to 86.2%. This supports the apparent denominator for the records column only; it does not validate source counts or gram-weight calculations.
+- **Not established:** computational error, bias, inappropriate household loss, or a need to change code/adapter/methods. The meaning of the final two stages and the weighted-gram denominator remain unverified.
+- **Boundaries respected:** no code, method, adapter, template, report, data or contract changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with readiness section 5 (D5, work queue), without repeating D4 or D1–D3.
+
+The remote working branch was at `f6777b95c1698ad3b6765f93ce2d85daab514a7c` immediately before this handoff update. Local working-tree status and synchronization remain unverified.
