@@ -1392,3 +1392,33 @@ Los HTML ingleses sintéticos disponibles permiten inspeccionar estructura y pre
 **Clasificación:** inexistencia de informes ENGIH ingleses disponibles para esta revisión: Confirmado por el mantenedor. Correspondencia estructural y cobertura de recursos inspeccionadas: Confirmado en el alcance ya descrito en §30. Equivalencia semántica completa y renderizado bilingüe de una misma ejecución: Pendiente de verificación futura.
 
 **Decisión de alcance para M3.3:** completar la revisión con los informes ENGIH españoles y la revisión estructural/editorial de los ejemplos sintéticos ingleses. No bloquear M3.3 por una pareja ENGIH inglesa inexistente. Mantener la simetría bilingüe como criterio de calidad de la versión publicable; no modificar plantillas ni recursos en esta etapa sin especificación y autorización concretas.
+
+
+## 32. M3.3 — trazabilidad de RT2 y límite de acceso al adaptador (2026-12-19)
+
+### 32.1 RT2 — origen del encabezado «Valor (%)»
+
+Se inspeccionó la ruta de construcción en el repositorio `hcesfort`:
+
+- `inst/report/exhibits.csv` registra RT2 como `standard_table`.
+- `inst/report/_scenarios.R`, función `standard_table()` (líneas 192 en el HEAD inspeccionado), toma `presentation_standard` y construye la tabla con `criterion`, `value`, `source` y `location`. El campo `value` se pasa sin transformación y no se incorpora una columna de unidad.
+- `inst/report/_inputs.R` obtiene `presentation_standard` de `hcesfort::ref_presentation_standard`.
+- `data-raw/presentation_standard.csv` contiene valores de distinta naturaleza: nivel de confianza (0.95), tamaños mínimos (30), anchuras absolutas (0.05 y 0.30), anchura relativa (1.3) y grados de libertad (8). La documentación `man/ref_presentation_standard.Rd` distingue expresamente escala de proporción, razón y umbral de grados de libertad.
+
+**Conclusión:** el problema de «Valor (%)» no es solo una preferencia tipográfica. La tabla RT2 presenta magnitudes heterogéneas bajo un encabezado porcentual y omite la unidad/naturaleza de cada valor. La ruta fuente confirma que la presentación actual hereda `value` y no añade esa distinción. El origen de los valores y sus escalas está documentado en el recurso de referencia; no se encontró evidencia para convertir todos los valores a porcentajes.
+
+**Recomendación no aprobada:** presentar `Valor` sin `%` y añadir una columna `Unidad`/`Interpretación`, o describir cada criterio con una forma de valor inequívoca. La alternativa concreta debe revisarse en ambos idiomas y no debe alterar los valores ni la fuente. No se modificó el constructor ni el recurso de referencia.
+
+**Clasificación:** problema de rotulación confirmado en el informe; causa de presentación confirmada en la ruta del constructor; significado/escala de los valores documentado en recurso y manual; solución final pendiente de decisión y revisión bilingüe.
+
+### 32.2 M3.3-01 y M3.3-02 — límite del repositorio disponible
+
+Los hallazgos D4 y D5/D6 requieren inspeccionar constructores y reglas del adaptador ENGIH. El documento `docs/design-adapter-engih.md` indica que la implementación del adaptador reside en el repositorio compañero `hcesfort.engih2018`; el árbol del repositorio `hcesfort` inspeccionado en este checkpoint no contiene sus fuentes R ejecutables. Por tanto, el código público del core no permite confirmar denominadores, etapas, cola ni reglas de inclusión específicas del adaptador.
+
+No se intentará inferir esos detalles desde los cuadros HTML ni sustituir la inspección del adaptador por una lectura del documento de diseño. La resolución de M3.3-01 y M3.3-02 queda pendiente de acceso autorizado a los archivos fuente pertinentes del adaptador, sin solicitar ni transferir microdatos. Si el repositorio compañero no está accesible en esta sesión, se pedirá al mantenedor solo el fragmento de código necesario o una vía de acceso; no se solicitarán datos individuales.
+
+**Clasificación:** ubicación de la implementación del adaptador en un repositorio compañero: Documentado; ausencia de sus fuentes ejecutables en el árbol de `hcesfort`: Confirmado; reglas exactas de D4/D5/D6: No determinable con el repositorio actual.
+
+### 32.3 Siguiente paso único
+
+Continuar la revisión de M3.3 con hallazgos resolubles desde las fuentes de `hcesfort`, sin abrir cambios de implementación. Mantener D4/D5/D6 pendientes hasta disponer de acceso autorizado al código del adaptador; llevar la recomendación de RT2 a la deliberación de cambios de M3.5, no aplicarla ahora.
