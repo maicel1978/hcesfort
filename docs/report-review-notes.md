@@ -2613,3 +2613,23 @@ Se contrastó la fila M3.3-17 de §62.2 con las fuentes vigentes de los informes
 **Clasificación:** contenido bilingüe en las fuentes y su conexión con los resultados de riesgo: **Confirmado** por inspección estática; presencia en los HTML revisados anteriormente: **Documentado** en §30.3, no vuelto a renderizar en esta tarea; equivalencia de una misma ejecución bilingüe: **Pendiente** del gate de publicación; necesidad de una corrección editorial adicional: **No identificada**.
 
 **Límites:** no se modificaron fuentes, recursos, plantillas, informes, métodos, cálculos, API, contratos ni adaptador. No se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
+
+
+## 68. M3.5 — disclosure de datos sintéticos en informes de demostración (2026-12-19)
+
+El mantenedor acepta la **alternativa C** para el disclosure de ejemplo sintético de la matriz §62.2: el aviso debe ser visible y específico de los informes de demostración basados en datos sintéticos, sin incorporarlo de forma fija a las plantillas genéricas ni aplicarlo automáticamente a informes de encuestas reales.
+
+**Texto editorial aceptado como propuesta de aviso:**
+
+- **English:** “**Synthetic demonstration data.** This report is an illustrative example based on synthetic data. It does not describe an actual survey or population.”
+- **Español:** “**Datos sintéticos de demostración.** Este informe es un ejemplo ilustrativo basado en datos sintéticos. No describe una encuesta ni una población reales.”
+
+**Ubicación propuesta:** inmediatamente debajo del título de cada informe de demostración. La formulación española representa la versión equivalente para un caso demostrativo; esta decisión no propone añadirla a los informes ENGIH existentes.
+
+**Fundamento y alcance:** la revisión de §§58–59 documentó que los HTML ingleses de demostración contienen algunas identificaciones parciales de elementos inventados para el ejemplo, pero carecen de una advertencia general prominente. Las fuentes Quarto genéricas no incluyen actualmente ese aviso. Una inserción estática en esas plantillas podría etiquetar falsamente futuras ejecuciones con datos reales. Por ello, la orientación aprobada limita el aviso a artefactos de demostración sintéticos identificados como tales.
+
+**Límites:** la aceptación es editorial y no autoriza modificar archivos .qmd, recursos, plantillas, código, adaptador o informes ni re-renderizar. M3.4 sigue siendo prerrequisito de implementación y cada cambio requiere autorización específica. No se define en esta decisión ningún mecanismo automático de detección/procedencia; cualquier automatización futura necesitaría una señal explícita y verificable que distinga los datos sintéticos de los reales. No se afirma que cada registro de los ejemplos actuales tenga procedencia individual demostrada.
+
+**Clasificación:** falta de aviso general prominente en los HTML ingleses revisados y ausencia del aviso en las fuentes Quarto inspeccionadas: **Confirmado** por la revisión documental previa (§§58–59 y fuentes citadas allí); orientación editorial y texto propuesto: **Confirmados** por aceptación explícita del mantenedor; identificación de procedencia de cada registro y mecanismo de selección del aviso: **No determinable** con la evidencia actual; implementación: **Pendiente** de M3.4 y autorización específica.
+
+**No realizado:** no se modificaron plantillas, recursos, informes, código, métodos, cálculos, API, contratos ni adaptador; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
