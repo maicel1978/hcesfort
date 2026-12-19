@@ -313,7 +313,7 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 
 ## 25. M3.3 progress — R3.2 folate figure source trace (2026-12-19)
 
-- **Remote branch HEAD:** at the start of source inspection, `a529b3a81a47d20242eae2a9fb7778df3032fec7`; after the documentation checkpoint and final verification, `65fa192fb3cc323f7ee5a0140000aa2a745463c1` on `desarrollo-v0.1`. These are branch commit SHAs, not file/blob SHAs. Local status and synchronization remain unverified.
+- **Remote branch HEAD before this handoff update:** `65fa192fb3cc323f7ee5a0140000aa2a745463c1` on `desarrollo-v0.1`; the current handoff update creates the next branch commit. The SHA is a branch commit, not a file/blob SHA. Local status and synchronization remain unverified.
 - **Review record:** `docs/report-review-notes.md` §36.
 - **Confirmed source path:** `_scenarios.R::compute_effects()` calls `estimate_difference()`; `effect_exhibit()` derives table and figure presentations from the same estimates; `effect_display()` preserves `ci_low`/`ci_high` for the figure and renames them only for the table; `fig_effect()` uses those columns in its interval layer. R3.2 is registered to `effect_figure` in `exhibits.csv`.
 - **Confirmed limitation:** no folate-specific branch was found in the inspected builder. Static source inspection does not identify why the folate intervals are not visible. The table's displayed limits alone do not prove what values reached the plotted layer.
