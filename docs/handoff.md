@@ -165,3 +165,14 @@ The remote working branch was at `a09f923d39c219a3842608a01ff2cbfa696f37c7` imme
 - **Single next action:** continue M3.3 with results section 2 (R2, apparent inadequate intake), without repeating R0/R1.
 
 The remote working branch was at `a4f1c5312bf2171783260ebc4c9a496921b5cfe3` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 14. M3.3 progress — results R2 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §25.
+- **Confirmed:** R2.1 values agree with R0 and the R2.1 table. R2.2 figures agree with the table values reviewed; region, zone and quintile counts each sum to 7,988 households.
+- **Reader-facing issues:** vitamin D labels near 100% are crowded at the right edge in R2.2; the descriptive role of the national reference line versus inferential comparisons between domains could be made explicit.
+- **Known item not reopened:** «quintil de gasto» repeats the D-011 terminology conflict.
+- **Not established:** error in estimates, confidence intervals or denominators. No code, methods, adapter, template, report or data changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with results section 3 (R3, fortification scenarios), without repeating R0–R2.
+
+The remote working branch was at `fea4d70d1e1aa9319d2028d552268fec0cb68184` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
