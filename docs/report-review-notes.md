@@ -907,3 +907,51 @@ En esta sesión se localizaron los HTML renderizados en español `readiness.html
 ### 18.4 Siguiente paso único
 
 Continuar M3.3 con la revisión dirigida de la sección 4 de `readiness.html` (D4, escalera de vinculación), sin repetir la revisión estructural ni volver a inspeccionar D1–D3 salvo que aparezca evidencia nueva.
+
+
+## 19. M3.3 — Lectura crítica de readiness: D4 (escalera de vinculación) (2026-12-19)
+
+**Alcance:** revisión dirigida del contenido visible de la sección 4 y el Cuadro D4 de `readiness.html` en español. Se inspeccionaron los encabezados, las cinco etapas, los recuentos y la nota al pie. No se abrió código fuente para reconstruir los cálculos ni se re-renderizó el informe. No se accedió a microdatos.
+
+### 19.1 Contenido observado
+
+El Cuadro D4 presenta estas etapas:
+
+| Paso | Registros | Hogares | Registros (%) | Gramos (%) |
+|---|---:|---:|---:|---:|
+| Registros incluidos | 378.197 | 8.786 | 100,0 | — |
+| Con cantidad y unidad | 378.197 | 8.786 | 100,0 | — |
+| Convertidos a gramos | 350.898 | 8.779 | 92,8 | 100,0 |
+| Emparejados con la composición | 325.953 | 8.778 | 86,2 | 98,6 |
+| Vinculados (emparejamiento validado, porción comestible) | 325.953 | 8.778 | 86,2 | 98,6 |
+
+La nota informa 2.271 registros excluidos por la regla de inclusión del adaptador y aclara que la tabla de adquisiciones no contiene gasto, por lo que no se presentan proporciones de gasto.
+
+### 19.2 Hallazgos de interpretación y presentación
+
+1. **Denominadores de las proporciones insuficientemente explicitados.** Los porcentajes de registros son compatibles con usar 378.197 registros incluidos como denominador: 350.898/378.197 = 92,8 % y 325.953/378.197 = 86,2 % (redondeados). Sin embargo, el encabezado no declara esa base. La columna «Gramos (%)» pasa de 100,0 en «Convertidos a gramos» a 98,6 en los pasos posteriores, pero el informe no explica junto al cuadro que el 100,0 corresponde a los gramos convertidos ni cómo se define/pesa ese total. El lector debe inferir que las dos columnas porcentuales usan bases distintas.
+
+2. **Dos etapas consecutivas con resultados idénticos.** «Emparejados con la composición» y «Vinculados (emparejamiento validado, porción comestible)» presentan exactamente los mismos recuentos de registros, hogares y porcentajes. Esto podría significar que todos los registros emparejados ya cumplen los requisitos de validación y porción comestible, pero el cuadro no lo explica. También puede hacer que las dos filas parezcan duplicadas. La igualdad observada no demuestra que las etapas sean conceptualmente idénticas ni que exista un error.
+
+3. **La exclusión del adaptador queda sin trazabilidad local.** La nota comunica 2.271 registros excluidos por la regla de inclusión, pero no identifica cuál es la regla ni cuál era el total de registros antes de aplicarla. El lector no puede reconstruir con seguridad el universo de partida solo a partir del cuadro. No se afirma que el recuento sea incorrecto.
+
+4. **Los recuentos de hogares son contribuyentes por etapa, no un denominador general.** La caída de 8.786 a 8.779 y luego a 8.778 es visible, pero no se explica qué significa que un hogar «contribuya» a cada etapa ni por qué desaparecen hogares. No debe interpretarse automáticamente como hogares excluidos por completo del análisis.
+
+### 19.3 Clasificación y límites
+
+- **Confirmado en el HTML:** los valores y rótulos transcritos arriba; las dos últimas etapas muestran los mismos recuentos; la nota menciona 2.271 exclusiones por la regla de inclusión del adaptador.
+- **Comprobación aritmética limitada:** 350.898/378.197 redondea a 92,8 % y 325.953/378.197 redondea a 86,2 %. Esto respalda la base aparente de la columna «Registros (%)», pero no valida la procedencia de los recuentos ni los cálculos de gramos.
+- **Problema confirmado de comunicación:** no se explicitan las bases de «Gramos (%)», el significado de la igualdad entre las dos etapas finales ni la regla que produce las 2.271 exclusiones.
+- **Documentado, no verificado:** que la regla de inclusión pertenece al adaptador; el HTML lo afirma, pero esta revisión no inspeccionó su implementación.
+- **No determinable en esta revisión:** si las dos últimas etapas son computacionalmente distintas, por qué no se pierde ningún registro entre ellas, cómo se construye el denominador ponderado de gramos y qué hogares explican las reducciones entre etapas.
+- **No demostrado:** error de cálculo, sesgo, pérdida indebida de hogares o necesidad de modificar el core/adaptador.
+
+### 19.4 Recomendación de revisión, no decisión de edición
+
+Si el mantenedor decide revisar la redacción, la explicación mínima debería definir por separado: (a) la base de los porcentajes de registros; (b) la base ponderada de los porcentajes de gramos; (c) qué condición adicional representa la etapa «Vinculados» frente a «Emparejados»; y (d) la regla de inclusión que explica los 2.271 registros excluidos. No se propone cambiar cifras ni fusionar filas sin contrastar primero la definición del constructor y la regla del adaptador.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 19.5 Siguiente paso único
+
+Continuar M3.3 con la sección 5 de `readiness.html` (D5, cola de trabajo), sin repetir D4 ni volver a D1–D3 salvo que aparezca evidencia nueva.
