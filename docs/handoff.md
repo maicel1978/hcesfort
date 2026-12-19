@@ -347,3 +347,19 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Remote state:** the working branch was verified at `8118a7b75e10f8af6f5f55b91553c2c219abcc37` before this documentary update. The notes update was committed on `desarrollo-v0.1`; local working-tree status and synchronization remain unverified.
 
 **Single next action:** continue M3.3 with the next supplemental bilingual-report finding resolvable from current core resources or documentation, without repeating completed inspections or entering the ENGIH data pipeline.
+
+
+## 28. M3.3 checkpoint — M3.3-14 «At compliance 1 (%)» delimitado (2026-12-19)
+
+- **Rama:** `desarrollo-v0.1`.
+- **HEAD remoto al iniciar la revisión:** `1a7a20ed0bad37eff6afe1a546d606a6e4cc1b3d`; coincidía exactamente con el checkpoint indicado por el mantenedor (cero commits ahead/behind).
+- **Registro de evidencia:** `docs/report-review-notes.md` §39, añadido en el commit `25e624ba48dd00ac80c6b37b898eced1305426dc`.
+- **Hallazgo:** los encabezados vigentes son «At compliance 1 (%)» / «Con cumplimiento 1 (%)». `compliance = 1` significa que el 100 % del vehículo fortificable está fortificado; no significa 1 % ni cumplimiento observado por los hogares.
+- **Ruta confirmada:** `inst/report/_upper.R::with_ul_bound()` copia los escenarios, fija todos los valores de `compliance` en 1, vuelve a aplicar los escenarios y calcula la proporción estimada por encima del UL, emparejada por nutriente y escenario. La columna `above_ul_full` se presenta como porcentaje y como punto hueco en la figura. `_upper.R::above_ul_estimates()` selecciona la comparación total cuando está disponible y, en su defecto, la parte añadida. La estimación usa el diseño de encuesta y el método de intervalo Korn–Graubard mediante `_results.R::est()`.
+- **Clasificación:** significado y ruta de construcción **Confirmados**; encabezado poco claro **Confirmado como problema editorial**; defecto de cálculo **No demostrado**; reproducción numérica de ENGIH **No realizada/no determinable en este alcance**; formulación sustituta **Pendiente de decisión del mantenedor**.
+- **Recomendación no aprobada:** «At 100% compliance (%)» / «Con cumplimiento del 100 % (%)» por concisión, o «At full fortification compliance (%)» / «Con cumplimiento completo de la fortificación (%)» si se prioriza mayor explicitud. La nota actual que explica la cota superior debe conservarse.
+- **Límites:** solo lectura estática de recursos y fuentes. No se ejecutó R, Quarto, tests ni pipeline ENGIH; no se accedió a microdatos; no se modificaron código, recursos lingüísticos, informes, plantillas, adaptadores, métodos, API, contratos ni datos. Solo se actualizaron este registro de evidencia y el handoff.
+- **Roadmap/decisiones:** M3.3 continúa como única tarea ACTIVE; M2.2 continúa PAUSED por D-012. No cambia estado, prioridad ni decisión aprobada; no se modificaron `ROADMAP.md` ni `DECISIONS.md`.
+- **Estado local:** no se verificaron sincronización ni limpieza del árbol local. No afirmar que está limpio o sincronizado.
+
+**Single next action:** reanudar M3.3 con M3.3-15, ya registrado en `docs/report-review-notes.md` §30.3. No se inició esa tarea en este checkpoint.
