@@ -2706,7 +2706,7 @@ No puede afirmarse que el intervalo sea un umbral científicamente validado, uni
 - **B — Presentar el rango como criterio científico validado.** No recomendada: la evidencia inspeccionada no permite sostener esa afirmación ni atribuir una fuente.
 - **C — Describir solo la operación del filtro, sin explicar su procedencia.** Es prudente en cuanto a las afirmaciones científicas, pero omite una información de trazabilidad disponible y deja al lector sin saber que el intervalo proviene de una elección anterior sin fuente publicada identificada.
 
-### 70.5 Propuesta de formulación bilingüe (opción A; no aprobada todavía)
+### 70.5 Formulación bilingüe aprobada como base editorial (opción A; 2026-12-19)
 
 **Español**
 
@@ -2716,18 +2716,22 @@ No puede afirmarse que el intervalo sea un umbral científicamente validado, uni
 
 > The range of 500–6,000 kcal per adult female equivalent per day was carried over from the choice used in the original ENGIH 2018 analysis. The available documentation does not identify a published source or independent validation for these cutoffs; they should therefore be understood as an application-specific analytical choice, not as universal or externally validated thresholds. In this application, households whose apparent energy intake falls outside the range are excluded from the corresponding estimates but remain in the survey design.
 
-La formulación debe adaptarse a la función de D9 y D10 y a la configuración efectiva de cada ejecución. No debe quedar redactada como si `exclude` fuera una regla obligatoria para todas las aplicaciones. La ubicación y división final del texto entre D9 y D10 siguen pendientes.
+La formulación debe adaptarse a la función de D9 y D10 y a la configuración efectiva de cada ejecución. No debe quedar redactada como si `exclude` fuera una regla obligatoria para todas las aplicaciones. La ubicación y división final del texto entre D9 y D10 siguen pendientes. La aprobación de esta formulación es editorial: no autoriza modificar fuentes, recursos, plantillas, código o informes ni re-renderizar. La redacción final deberá ajustarse a la configuración efectiva de cada ejecución y evitar atribuir `exclude` a aplicaciones que no lo hayan configurado.
 
 ### 70.6 Clasificación y límites
 
 - **Confirmado:** `inst/report/_inputs.R` declara que los valores 500 y 6.000 se usaron en el análisis original ENGIH 2018 sin fuente publicada identificada; la configuración de ejemplo usa `exclude`; `_chain.R` y `_results.R` muestran la ruta de clasificación, exclusión y registro de auditoría; los hogares excluidos permanecen en el diseño muestral.
 - **Documentado, no verificado:** los recuentos y porcentajes históricos mostrados en los HTML de §§22, 58 y 61; no se reprodujeron en esta revisión.
-- **Pendiente:** decisión del mantenedor sobre la orientación editorial y la formulación bilingüe; ubicación final entre D9/D10; completar M3.4 y obtener autorización específica antes de cualquier implementación.
+- **Pendiente:** ubicación final y división del texto entre D9/D10; completar M3.4 y obtener autorización específica antes de cualquier implementación.
 - **No determinable:** validez científica externa de los límites; existencia de publicaciones no incorporadas a los materiales inspeccionados; adecuación del rango para otras encuestas; denominadores efectivos de cada resultado concreto sin reproducir las estimaciones.
 - **No realizado:** no se cambiaron límites, filtros, población, denominadores, cálculos, código, métodos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
 
-**Estado:** análisis documental completado; recomendación editorial pendiente de decisión del mantenedor. La recomendación no autoriza implementación.
+**Estado:** análisis documental completado; orientación editorial y formulación bilingüe de la alternativa A aceptadas por el mantenedor el 2026-12-19. La aprobación no autoriza implementación.
 
-### 70.7 Única próxima acción
+### 70.7 Alcance de la aceptación
 
-Solicitar al mantenedor que decida si acepta la orientación editorial de la alternativa A y su formulación bilingüe como base para la futura edición, manteniendo explícitamente separadas esa aprobación editorial y la autorización de implementación posterior a M3.4.
+La aceptación comprende la orientación de transparencia de procedencia y el texto bilingüe de §70.5 como base para la futura edición. No fija todavía la ubicación exacta ni la distribución del contenido entre D9 y D10, no convierte los límites en una recomendación científica y no modifica la configuración de energía ni el comportamiento de exclusión. La opción `exclude` debe describirse solo cuando corresponda a la configuración efectiva de la aplicación.
+
+### 70.8 Única próxima acción
+
+Completar M3.4: enseñar y verificar el flujo seguro de edición local sobre copias, identificando fuentes `.qmd`, helpers, recursos y HTML generado, y distinguiendo edición directa de cambios que requieren re-renderizado. No implementar todavía los cambios editoriales aceptados; después de M3.4, definir su ubicación exacta y solicitar autorización específica.
