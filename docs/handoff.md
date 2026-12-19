@@ -199,3 +199,13 @@ The remote working branch was at `290841f49c93b0fe3e4e047b0a0ade0f6f0ed90e` imme
 - **Single next action:** complete the results appendix table review for structure, labels and consistency with the main exhibits; do not repeat numeric checks already recorded.
 
 The remote working branch was at `0cbf229ab761116aaf5cf27a0186b32573c2b007` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 17. M3.3 progress — Spanish results appendix and report review closure (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §28.
+- **Confirmed:** the results appendix contains 23 tables corresponding structurally to R0–R4 and RT1–RT3. Table row counts and headings were inventoried; selected arithmetic checks are recorded in §§24–28.
+- **No general table/figure mismatch established.** The R3.2/R3.4 paired differences can differ by 0.1 from subtraction of displayed marginal percentages rounded to one decimal; no discrepancy above 0.1 was found in the check. This is not treated as an error.
+- **Spanish report review status:** the main sections, technical note and table appendix of both `readiness.html` and `results.html` have been reviewed and recorded in `docs/report-review-notes.md` §§18–28. This is not a full statistical validation, report acceptance or bilingual completion; the rendered English HTML is still unavailable in the accessible Library.
+- **Single next action:** consolidate readiness/results findings into an M3.3 closure matrix, separating editorial corrections, items requiring adapter/core evidence, and matters requiring maintainer methodological decisions. Do not edit reports yet.
+
+The remote working branch was at `cf27ac93a7dde4724e1674c1c1072c03ce1ebae0` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
