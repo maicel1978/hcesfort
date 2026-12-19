@@ -853,3 +853,20 @@ Continuar la deliberación de M3.5 con el siguiente grupo aún no discutido de �
 ### 37.1 Única próxima acción
 
 Continuar M3.5 con el siguiente asunto no deliberado de la matriz §62.2: M3.3-16, sobre cómo explicar los resultados que no son proporciones y el criterio de número de hogares/grados de libertad. Antes de proponer una reformulación, revisar la decisión y el texto ya aprobado en §41 y delimitar qué parte sigue realmente pendiente. No reabrir los cinco ítems reconciliados ni autorizar implementación por inferencia.
+
+
+## 38. M3.5 — reconciliación de M3.3-16 (2026-12-19)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`. El baseline remoto comunicado al iniciar fue `c79b7dd8f57d1e0313e4c2b6166f0ef516ac856b`; la comparación inicial confirmó que la rama coincidía exactamente con ese commit.
+- **Autoridad recuperada:** se leyeron `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, este handoff, `docs/report-review-charter.md` y `docs/report-review-notes.md`. M3.5 continúa como única tarea ACTIVE; M3.4 sigue PENDING y es prerrequisito de implementación.
+- **Reconciliación M3.3-16:** §41 de `docs/report-review-notes.md` ya contenía las formulaciones bilingües aprobadas S1 (estimaciones no proporcionales) y S3 (estimaciones señaladas para revisión), su fundamento y sus límites. La clasificación preliminar «Diferir» de §62.2 estaba obsoleta. Tras la aceptación del mantenedor, §62.2 se actualizó a «Conservar — orientación editorial aprobada» y se añadió §66 para registrar la reconciliación.
+- **Criterio editorial preservado:** S1 y S3 permanecen separadas porque explican asuntos distintos. No se añaden umbrales ni garantías no demostradas y no se atribuye a NCHS un alcance más amplio que el de proporciones.
+- **Autorización:** se confirma la orientación editorial ya aprobada; no se autoriza implementación en recursos, plantillas, código, adaptador o informes, ni re-renderizado. M3.4 y autorización específica siguen siendo requisitos. No se reabren métodos, cálculos, API o contratos.
+- **Evidencia:** la existencia y aprobación editorial de S1/S3 están **Confirmadas documentalmente** en §41. Esta sesión no volvió a inspeccionar ni ejecutar el código; las afirmaciones técnicas subyacentes conservan la clasificación y los límites de §41.3. La implementación permanece **Pendiente**; la incidencia concreta en cada informe y la revisión humana individual siguen **No determinables**.
+- **Commit documental:** `6976a5f55ab8bb1488cccb2299de796eacbe2c6a` — `docs: reconcile M3.3-16 editorial approval` — actualizó únicamente `docs/report-review-notes.md` (fila de §62.2 y nuevo §66). Este handoff se registra en un commit separado.
+- **No realizado:** no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
+- **Estado local:** no verificado. Antes de cualquier trabajo local, inspeccionar `git status --short --branch` y sincronizar solo mediante fast-forward si corresponde.
+
+### 38.1 Única próxima acción
+
+Continuar M3.5 con **M3.3-17 — cautela sobre ingesta aparente**: recuperar el texto y la evidencia ya documentados, evaluar si la advertencia actual comunica correctamente que los resultados representan ingesta aparente y no ingesta habitual ni prevalencia de inadecuación usual, y determinar si hay alguna decisión editorial nueva. No reabrir M3.3-16 ni implementar cambios; M3.4 sigue siendo prerrequisito.
