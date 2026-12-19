@@ -1037,3 +1037,49 @@ Si se revisa esta sección, explicar el significado sustantivo de la proporción
 ### 21.5 Siguiente paso único
 
 Continuar M3.3 con la sección 7 de `readiness.html` (D9, plausibilidad de la energía), sin repetir D7/D8 ni D1–D6 salvo que aparezca evidencia nueva.
+
+## 22. M3.3 — Lectura crítica de readiness: D9–D10 (plausibilidad energética y decisiones) (2026-12-19)
+
+**Alcance:** revisión dirigida de la Figura D9, su texto explicativo y el Cuadro D10 de `readiness.html` en español. Se inspeccionó visualmente el histograma D9 y se extrajo el contenido tabular D10. Se contrastó una etiqueta de D10 con la decisión aprobada D-011. No se abrió código fuente para validar estimadores, umbrales o decisiones del adaptador. No se re-renderizó el informe ni se accedió a microdatos.
+
+### 22.1 Contenido observado
+
+- D9 presenta la distribución de ingesta aparente de energía por equivalente de mujer adulta. La mediana declarada es 2.249 kcal/día (IC 95 %: 2.205–2.304), equivalente al 98,2 % de la energía de referencia de 2.291 kcal/día. La razón 2.249/2.291 redondea a 98,2 %.
+- El histograma muestra límites discontinuos en 500 y 6.000 kcal/día y una línea continua en 2.291 kcal/día. El eje vertical indica porcentaje de hogares.
+- El texto indica n = 8.778 hogares, 524 hogares por encima de 6.000 kcal que no se representan y 790 hogares fuera del rango plausible que quedan fuera del informe de resultados mediante `energy_action = "exclude"`.
+- D10 contiene 14 decisiones/supuestos de la aplicación y una columna de evidencia. Entre ellos declara que no hay mínimos de cobertura de composición, registros usados o gramos vinculados (umbral 0); que no se desactivan dominios por celdas pequeñas; y que la exclusión energética usa 500–6.000 kcal por equivalente/día por elección del análisis original, sin fuente publicada.
+- En la fila «Dominios», D10 denomina la variable `QUINTIL` «quintil de gasto» y señala que su definición per cápita está pendiente de documentación de la ONE.
+
+### 22.2 Hallazgos de interpretación y coherencia
+
+1. **La figura explica la truncación superior, pero la relación entre n y hogares no representados puede aclararse.** El histograma termina en 6.000 kcal y la nota dice que 524 hogares por encima de ese límite no se representan. El informe no aclara si n = 8.778 describe el conjunto de hogares con AFE disponible antes de truncar la figura o solo los hogares efectivamente dibujados. No se afirma que la figura sea incorrecta.
+
+2. **La proporción de 8,7 % no se reconcilia explícitamente con el recuento de 790 hogares.** 790/8.778 equivale aproximadamente a 9,0 %, mientras que el texto presenta 8,7 % (IC 95 %: 8,1–9,5). Una estimación ponderada puede explicar la diferencia, pero el texto de D9 no indica si la proporción y el intervalo son ponderados mientras el recuento es no ponderado. Esto es una ambigüedad de presentación, no evidencia de un error.
+
+3. **La exclusión tiene una consecuencia analítica importante que conviene hacer explícita.** D9 y D10 dicen que los hogares fuera del rango plausible se excluyen de los resultados. El lector debe distinguir que la figura diagnóstica los describe/identifica, mientras que el informe de resultados trabaja con la población posterior a esa exclusión. El texto actual lo menciona, pero no cuantifica allí el tamaño de la población que queda para resultados ni explica que el filtro afecta sus denominadores.
+
+4. **La procedencia del rango energético queda documentada como elección, no como criterio validado.** D10 atribuye el rango 500–6.000 kcal a la elección del análisis original y dice que no tiene fuente publicada. Esto es trazabilidad útil, pero no debe leerse como umbral normativo o validado externamente. No se revisó aquí su justificación científica.
+
+5. **D10 mezcla decisiones, supuestos y asuntos pendientes sin una columna de estado.** Algunas filas describen opciones aplicadas; otras reconocen que falta documentación o una fuente publicada. El título «Decisiones tomadas con los datos» puede sugerir que todo está resuelto, aunque la propia tabla conserva incertidumbres. El cuadro es útil como registro de trazabilidad, pero su estado epistemológico no siempre se distingue.
+
+6. **Conflicto confirmado con D-011 en la etiqueta del quintil.** D10 llama «quintil de gasto» a `QUINTIL`, aunque admite que su definición per cápita está pendiente. D-011 de `DECISIONS.md` aprobó expresamente el rótulo neutral «Quintil suministrado por la encuesta» / “Survey-provided quintile” hasta disponer de documentación directa. La denominación actual de D10 —y la usada en D8— no está alineada con esa decisión aprobada. Esto es una inconsistencia documental/terminológica; no autoriza a reinterpretar ni recalcular la variable.
+
+### 22.3 Clasificación y límites
+
+- **Confirmado en el HTML:** los valores y notas de D9; los 524 hogares sobre 6.000 no representados; los 790 hogares fuera del rango excluidos; los contenidos de D10 descritos; la denominación «quintil de gasto».
+- **Comprobación aritmética limitada:** 2.249/2.291 ≈ 98,2 %; 790/8.778 ≈ 9,0 %, distinto del 8,7 % publicado.
+- **Ambigüedad de presentación:** base de n frente a hogares no dibujados; posible diferencia entre porcentaje ponderado y recuento no ponderado; efecto de la exclusión energética sobre la población de resultados; ausencia de estado explícito para decisiones aún pendientes.
+- **Conflicto documental confirmado:** la etiqueta «quintil de gasto» en D10/D8 contradice el rótulo neutral aprobado en D-011.
+- **Documentado, no verificado:** el rango 500–6.000 como elección del análisis original; la tabla indica que no tiene fuente publicada. La lógica computacional de `energy_action` no se auditó en esta revisión.
+- **No determinable:** si 8,7 % es ponderado, si n incluye los 524 hogares no representados, y la justificación científica independiente del rango energético.
+- **No demostrado:** error en el histograma, estimador, intervalo, exclusión o cálculo de la energía de referencia.
+
+### 22.4 Recomendación de revisión, no decisión de edición
+
+Si se revisan estos apartados, indicar explícitamente la base de n y si los porcentajes/IC están ponderados; distinguir recuentos no ponderados de estimaciones de encuesta; resumir el efecto de la exclusión sobre la población de resultados; identificar el rango energético como elección de esta aplicación pendiente de justificación externa; y separar en D10 decisiones aprobadas, supuestos operativos y asuntos con fuente pendiente. La etiqueta de quintil debe armonizarse con D-011 antes de aceptar el informe. No cambiar el rango ni la exclusión sin un proceso metodológico separado.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 22.5 Siguiente paso único
+
+Completar la revisión de `readiness.html` con su apéndice/inventario y luego pasar a la revisión sección por sección de `results.html`, sin repetir D1–D10.
