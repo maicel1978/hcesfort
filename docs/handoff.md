@@ -120,3 +120,15 @@ The remote working branch was at `f6777b95c1698ad3b6765f93ce2d85daab514a7c` imme
 - **Single next action:** continue M3.3 with readiness section 6 (stop rule and its cost; D7/D8), without repeating D5/D6 or D1–D4.
 
 The remote working branch was at `3299047697e9384e65d3c4c3710ba292f27876a0` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 10. M3.3 progress — readiness D7/D8 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §21.
+- **Confirmed:** D7 shows 1.4% unlinked grams (95% CI 1.3–1.5) and states that a 0% linkage threshold is met. The zero-threshold issue was already identified in earlier review; D7 confirms its continued display and is not a new calculation audit.
+- **Confirmed:** D8 region and quintile sample counts each sum to 8,892 households. The tables compare each domain with the rest of households; the report discloses that no multiple-comparison adjustment is applied.
+- **Reader-facing issues:** the meaning of «cost» is not explained; the 0% threshold yields a non-informative pass statement; rounded confidence limits of 0.0 for quintiles 2 and 5 appear inconsistent with «yes» flags, although unrounded intervals may exclude zero; the complement comparison could be explained more explicitly.
+- **Not established:** wrong estimator, incorrect significance flag, bias, or an error in the configured threshold. Unrounded intervals and the source of the threshold remain unavailable.
+- **Boundaries respected:** no code, method, adapter, template, report, data or contract changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with readiness section 7 (D9, energy plausibility), without repeating D7/D8 or D1–D6.
+
+The remote working branch was at `fe84941ee8192281fc4f5c17f968a72060392ca9` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
