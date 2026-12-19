@@ -1148,3 +1148,39 @@ Conservar la cautela metodológica de R0. Si se revisan las figuras, evitar el r
 ### 24.5 Siguiente paso único
 
 Continuar M3.3 con la sección 2 de `results.html` (R2, ingesta aparente inadecuada), sin repetir R0 ni R1.
+
+## 25. M3.3 — Lectura crítica de results: R2 (ingesta aparente inadecuada) (2026-12-19)
+
+**Alcance:** revisión de las figuras R2.1 y R2.2 y sus cuadros correspondientes en el apéndice de `results.html` en español. Se inspeccionaron las figuras por nutriente, región, zona y quintil, y se contrastaron con los valores de las tablas. No se rehicieron estimaciones ni se abrió código fuente. No se accedió a microdatos.
+
+### 25.1 Contenido observado
+
+- R2.1 presenta la proporción de hogares con ingesta aparente inadecuada sin fortificación: hierro 79,7 %, zinc 44,6 %, folato 73,1 %, vitamina A 77,7 %, vitamina B12 47,7 %, vitamina D 97,6 % y vitamina E 88,4 %. Los valores coinciden con R0 y con el Cuadro R2.1.
+- R2.2 presenta estimaciones por región, zona y quintil, con una línea discontinua para la estimación nacional. Los recuentos de hogares suman 7.988 en las tres particiones: región (1.750 + 1.790 + 2.437 + 2.011), zona (5.811 + 2.177) y quintil (1.880 + 1.756 + 1.621 + 1.525 + 1.206).
+- Los valores que aparecen en las figuras coinciden con los de los cuadros del apéndice en los puntos revisados. La nota define de nuevo la medida como ingesta aparente, no habitual, y advierte que no es una prevalencia de inadecuación.
+
+### 25.2 Hallazgos de interpretación y presentación
+
+1. **Etiquetas de vitamina D próximas al límite del panel.** En las figuras por región y zona, varios valores de vitamina D se sitúan entre 97 % y 98 %; sus etiquetas quedan muy próximas al límite derecho del eje 0–100 y algunas aparecen visualmente apretadas. El patrón ya se observó en R0 y es una cuestión de presentación, no de cálculo.
+
+2. **La denominación del quintil vuelve a contradecir D-011.** R2.2 y el cuadro por quintil usan «quintil de gasto». Es la misma inconsistencia terminológica registrada en readiness y R1; no se cuenta como un hallazgo independiente.
+
+3. **La lectura descriptiva frente a una comparación inferencial no se explicita.** La línea discontinua representa la estimación nacional y cada punto representa un dominio. Aunque se muestran IC 95 %, el texto no debe interpretarse como una prueba de diferencias entre dominios: no se presentan contrastes pareados ni una regla de significación para estas figuras. La leyenda de la línea nacional está presente, pero una frase que aclare el carácter descriptivo evitaría sobreinterpretación.
+
+### 25.3 Clasificación y límites
+
+- **Confirmado en el HTML:** valores nacionales R2.1; particiones y n de R2.2; coincidencia de los valores revisados entre figuras y tablas; presencia de la línea nacional discontinua.
+- **Comprobación aritmética limitada:** los n de región, zona y quintil suman 7.988 en cada partición.
+- **Problemas de presentación:** etiquetas de vitamina D apretadas en el extremo derecho; carácter descriptivo de las comparaciones entre dominios no declarado explícitamente.
+- **Conflicto documental repetido:** «quintil de gasto» contradice D-011; se trata del mismo hallazgo transversal ya registrado.
+- **No demostrado:** error en estimaciones, intervalos, denominadores o valores de las figuras. No se auditó la construcción de los IC ni el diseño muestral.
+
+### 25.4 Recomendación de revisión, no decisión de edición
+
+Si se revisan estas figuras, mejorar el espacio disponible para etiquetas cercanas a 100 % y aclarar que la línea nacional es una referencia descriptiva, no una prueba de diferencias entre dominios. Armonizar la etiqueta del quintil con D-011. Mantener la advertencia sobre ingesta aparente. No cambiar cifras ni métodos sin evidencia adicional.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 25.5 Siguiente paso único
+
+Continuar M3.3 con la sección 3 de `results.html` (R3, escenarios de fortificación), sin repetir R0–R2.
