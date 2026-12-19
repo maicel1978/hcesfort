@@ -1300,7 +1300,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 |---|---|---|---|---|
 | M3.3-01 | D4: las bases de «Registros (%)» y «Gramos (%)» son distintas; las dos etapas finales representan condiciones diferentes; la nota de 2.271 registros no distingue la exclusión por agotamiento de la exclusión posterior de valores atípicos. | Constructor, denominadores y reglas de las etapas confirmados en código (§50); cifras del HTML documentadas, no reproducidas. | Trazabilidad y aclaración editorial. | Propuesta bilingüe aprobada editorialmente (§50.5); su incorporación a recursos/plantillas/informes y la verificación de salidas requieren autorización de implementación separada. |
 | M3.3-02 | D5/D6: la última columna es acumulada; «unidades sin gramos» son códigos de unidad de registros sin gramos convertibles; la cola incluye alimentos con y sin contribución de gramos medible. | Semántica, fórmula acumulada y orden por defecto confirmados en el core (§51); los 731 elementos y los porcentajes del HTML están documentados, no reproducidos. | Trazabilidad de cola/constructor y aclaración editorial. | La recomendación es aclarar denominadores, acumulación, códigos de unidad y criterio de prioridad en una nota bilingüe; decidir su incorporación en M3.5. No reordenar ni eliminar filas por inferencia. |
-| M3.3-03 | D7/D10: el umbral de vinculación es 0 % y la regla se declara cumplida; D10 dice que no existe mínimo de cobertura y que esos umbrales no tienen fuente. | Confirmado en los informes; decisión de calidad no validada externamente. | Decisión metodológica del mantenedor. | Decidir si se conserva explícitamente «sin umbral mínimo» o si se propone un umbral defendible; no cambiarlo por inferencia del asesor. |
+| M3.3-03 | D7: `min_linked_share = 0` es el mínimo configurado de gramos vinculados, no un estándar de calidad; el 1,4 % de gramos no vinculados es una magnitud observada distinta. | Configuración y semántica confirmadas por inspección estática del adaptador y del core; cifras del HTML documentadas, no reproducidas. | Trazabilidad de configuración y aclaración editorial; no es un error computacional demostrado. | Mantener explícito que no se fijó un mínimo y que «cumplido» solo significa satisfacer la regla configurada; no inventar ni sustituir un umbral sin fuente y decisión del mantenedor. D10/status se trata separadamente en M3.3-12. |
 | M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
 | M3.3-05 | D9: distinguir el 8,7 % ponderado, el recuento no ponderado de 790 hogares y el origen de la columna n. | Distinción confirmada por la ruta del core y documentada en §34. | Aclaración editorial bilingüe aprobada en §46; incorporación a recursos/plantillas y verificación de salidas quedan pendientes de autorización de implementación. | No repetir la trazabilidad; implementar únicamente tras autorización específica. |
 | M3.3-06 | La etiqueta «quintil de gasto» aparece en readiness y results (D8, D10, DA1, R1, R2, R3), en contradicción con D-011. | Contradicción documental confirmada. | Corrección editorial ya decidida; implementación en recursos del adaptador. | Aplicar en una tarea separada la etiqueta aprobada «Quintil suministrado por la encuesta» / “Survey-provided quintile”, sin reinterpretar ni recalcular la variable. |
@@ -1309,7 +1309,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-09 | R3.2: la figura de folato no muestra visualmente los IC 95 % que sí aparecen en la tabla. | Discrepancia de presentación confirmada; causa técnica no identificada. | Constructor/render de figura. | Inspeccionar el builder y corregir la representación de IC solo después de reproducir la causa. |
 | M3.3-10 | R4.1: etiquetas cercanas a 0 % quedan recortadas y los IC no son legibles en la figura, aunque están tabulados. | Problema de presentación confirmado. | Constructor/render de figura. | Ajustar márgenes/etiquetas y decidir si la figura debe mostrar IC o remitir explícitamente a la tabla. |
 | M3.3-11 | RT2: «Valor (%)» contiene magnitudes con unidades incompatibles (confianza, conteos, proporciones, razones y grados de libertad). | Error de rotulación confirmado. | Corrección editorial. | Sustituir por «Valor» con unidad por fila o separar valor y unidad; conservar los valores y las referencias. |
-| M3.3-12 | D10 mezcla decisiones aplicadas con supuestos y fuentes pendientes sin indicar estado. | Ambigüedad de presentación confirmada. | Corrección editorial. | Distinguir decisión vigente, supuesto provisional y documentación pendiente, sin cambiar el contenido de la decisión. |
+| M3.3-12 | D10 reúne opciones aplicadas, supuestos sin fuente publicada y asuntos pendientes, pero no dispone de una columna de estado; la columna «Evidencia» mezcla tipos de respaldo no equivalentes. | Estructura y contenido de la tabla confirmados por inspección estática; la validación externa de cada decisión no se presume. | Trazabilidad y aclaración editorial bilingüe. | Aclarar en el título/nota que el cuadro documenta opciones, supuestos y evidencia disponible, no una validación uniforme; no añadir una columna ni cambiar el contrato de la tabla en esta revisión. |
 | M3.3-18 | Comunicación de resultados pequeños: no inferir mala calidad ni escasez de datos por la magnitud de una estimación. Una disponibilidad limitada de información o una población analítica efectiva reducida puede afectar precisión o estabilidad cuando exista evidencia para el resultado concreto. | Comentario del mantenedor y formulación bilingüe aprobada editorialmente (§49); no demuestra una causa para ningún resultado específico. | Cautela interpretativa/editorial. | Aplicar solo cuando la limitación esté documentada para el resultado; acompañar con recuentos e intervalos pertinentes y no atribuir causas sin evidencia. |
 
 ### 29.1 Elementos que deben conservarse
@@ -2073,3 +2073,73 @@ La ambigüedad de presentación identificada en §20 queda explicada por la ruta
 **Clasificación:** semántica, fórmula y orden de D5/D6 **Confirmados en código**; cifras concretas del HTML **Documentadas, no verificadas por reproducción**; defecto de cálculo **No demostrado**. La recomendación de redacción queda para deliberación en M3.5; no se aprueba ni implementa aquí.
 
 No se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes. No se ejecutaron R, tests o Quarto; no se accedió a microdatos.
+
+## 52. M3.3-03 / M3.3-12 — D7 y D10: umbral de vinculación y trazabilidad de decisiones (2026-12-19)
+
+### 52.1 Alcance y fuentes
+
+Revisión estática, de solo lectura, de D7 y D10, limitada a la configuración y a la semántica que puede establecerse desde los archivos del core y del adaptador. Se reutilizó la evidencia visual ya registrada sobre el 1,4 % de gramos no vinculados. No se reabrieron D8 ni D9, no se ejecutó el pipeline y no se inspeccionaron microdatos.
+
+- **Core:** `R/readiness-checks.R` define `min_linked_share` como la proporción mínima de gramos incluidos que deben estar vinculados a la tabla de composición; la regla se satisface cuando el valor observado es mayor o igual que el umbral. `inst/report/_readiness.R` prepara D7 y presenta el resultado de la regla.
+- **Adaptador ENGIH:** `inst/report/_inputs.R` configura `min_linked_share = 0`; el comentario asociado indica que no se fija un umbral sin una fuente que lo respalde.
+- **D10:** se revisaron `inst/report/es/decisions.csv`, `inst/report/en/decisions.csv`, `inst/report/_inputs.R` y `R/report.R` del adaptador, junto con `inst/report/_readiness.R` y las plantillas `readiness.qmd` del core.
+- **Versión del adaptador:** `maicel1978/hcesfort.engih2018`, rama `main`, commit `ff797b01ea3b91345afee4d718c45b67001ee4a8`, inspeccionado en modo de solo lectura.
+
+### 52.2 D7 — significado del umbral cero
+
+- **Confirmado en configuración:** `min_linked_share = 0`. No es un umbral observado ni un porcentaje de gramos sin vincular; es el mínimo exigido por la regla.
+- **Confirmado en el core:** el valor observado se compara con el umbral mediante `observed >= threshold`. Con un mínimo de cero, la regla no exige que exista una proporción positiva de gramos vinculados.
+- **Documentado en el HTML revisado:** D7 informa aproximadamente **1,4 % de gramos no vinculados** y presenta la regla configurada como cumplida. Esa cifra no se reprodujo ejecutando el pipeline.
+- **Interpretación:** «cumplido» significa únicamente que el valor observado satisface el umbral configurado para esa ejecución. No significa que todos los gramos estén vinculados, que la cobertura sea suficiente para cualquier propósito, que el crosswalk sea científicamente válido ni que exista una certificación externa de calidad.
+- El umbral cero es coherente con la decisión explícita de no establecer un mínimo sin fuente. No hay evidencia en esta revisión para recomendar un umbral alternativo. Elegirlo sería una decisión metodológica que requiere fundamento documental y aprobación del mantenedor.
+
+**Propuesta editorial bilingüe — pendiente de aprobación**
+
+Español:
+
+> «No se estableció un umbral mínimo de gramos vinculados. La regla se muestra como cumplida cuando la proporción observada alcanza el mínimo configurado (0 %); esto no constituye una evaluación de calidad ni garantiza que todos los gramos estén vinculados. En esta ejecución, aproximadamente el 1,4 % de los gramos incluidos permaneció sin vincular.»
+
+English:
+
+> “No minimum threshold for linked grams was set. The rule is shown as met when the observed proportion reaches the configured minimum (0%); this is not a quality assessment and does not guarantee that all grams are linked. In this run, approximately 1.4% of included grams remained unlinked.”
+
+La formulación debe conservar el carácter aproximado de la cifra observada y no presentar el cero como estándar recomendado. La incorporación a recursos, plantillas o informes requiere autorización separada.
+
+### 52.3 D10 — qué comunica y qué no comunica la tabla
+
+- **Confirmado en los recursos inspeccionados:** D10 contiene 14 filas y tres columnas (`decision`, `choice`, `evidence`). No hay una columna explícita de estado. El core entrega la tabla como datos tabulares; no añade una clasificación de estado.
+- Las filas reúnen situaciones distintas: opciones aplicadas con una fuente identificada; opciones aplicadas cuyo fundamento no tiene fuente publicada (por ejemplo, el rango energético configurado); cuestiones expresamente pendientes de consulta o documentación (por ejemplo, la fuente normativa para vitamina A o la definición per cápita del quintil); y decisiones conservadas por falta de información suficiente.
+- La columna «Evidencia» no constituye una escala homogénea: contiene referencias, anotaciones de auditoría, resultados de ejecución, remisiones a otras tablas e inventarios de fuentes.
+- Las expresiones «sin fuente publicada», «pendiente» y «hasta consultar la fuente» aportan señales de incertidumbre en algunas filas, pero no ofrecen una clasificación uniforme para las 14 decisiones.
+- El título actual («Decisiones tomadas con los datos» / “Decisions taken with the data”) puede inducir a pensar que todas las cuestiones están resueltas. El problema demostrado es de comunicación y trazabilidad, no un error computacional.
+- El asunto del quintil se mantiene bajo D-007/D-011 y el hallazgo M3.3-06: no se reinterpreta ni se reabre aquí.
+
+**Propuesta editorial bilingüe — pendiente de aprobación**
+
+Título:
+
+- Español: **«Decisiones, supuestos y fuentes pendientes de esta aplicación»**.
+- English: **“Application decisions, assumptions and pending sources.”**
+
+Nota introductoria:
+
+Español:
+
+> «Este cuadro documenta las opciones aplicadas en esta ejecución, los supuestos asociados y la evidencia disponible. Que una opción figure como aplicada no significa que su fundamento esté validado externamente. Las expresiones «sin fuente publicada», «pendiente de documentación» y «hasta consultar la fuente» identifican aspectos todavía no resueltos. La columna «Evidencia» señala las referencias disponibles, pero no representa una escala uniforme de validación.»
+
+English:
+
+> “This table documents the choices applied in this run, the associated assumptions and the available evidence. The fact that a choice is applied does not mean that its rationale has been externally validated. Phrases such as “no published source,” “documentation pending” and “until the source is checked” identify unresolved items. The “Evidence” column points to the available references but does not represent a uniform validation scale.”
+
+La recomendación es editorial: no propone añadir una columna de estado, alterar los 14 registros ni cambiar el contrato de la tabla. Una clasificación explícita por fila podría ser útil en otra fase, pero requeriría especificación y autorización separadas.
+
+### 52.4 Clasificación, límites y estado
+
+- **Confirmado:** configuración `min_linked_share = 0`; significado de la regla en el core; ausencia de un umbral mínimo de calidad documentado; estructura de D10 (14 filas, tres columnas y ausencia de campo de estado); heterogeneidad de la columna «Evidencia».
+- **Documentado, no verificado por reproducción:** el 1,4 % de gramos no vinculados y el estado mostrado en el HTML de D7.
+- **Problema de presentación/interpretación confirmado:** el término «cumplido» puede sobreinterpretarse si no se explica el umbral cero; el título y la tabla D10 pueden sugerir que todas las decisiones están cerradas.
+- **No demostrado:** error aritmético, defecto de implementación o fundamento para introducir un umbral distinto de cero.
+- **Pendiente:** aprobación o revisión por el mantenedor de las dos propuestas editoriales. No se autoriza su implementación en recursos, plantillas o informes renderizados.
+- **No realizado:** no se ejecutaron R, tests, Quarto ni el pipeline ENGIH; no se accedió a microdatos; no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes.
+
+M3.3-03 queda trazado en su componente de configuración/semántica. M3.3-12 queda trazado en su componente de presentación. Ninguno se declara aceptado editorialmente ni implementado por esta anotación.
