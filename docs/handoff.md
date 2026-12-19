@@ -485,3 +485,22 @@ Continue M3.3 with the already documented M3.3-08 presentation issue in R1.4: pr
 ### 20.1 Single next action
 
 Reconcile the duplicate M3.3-08 identifier in docs/report-review-notes.md §§29 and 40.1, preserving the distinct R1.4 scale decision and the separate maintainer comment. Do not implement the graph change or proceed with other matrix status changes until the identifier collision is resolved.
+
+
+
+## 21. M3.3 checkpoint — reconciliation of M3.3-08 / M3.3-18 (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified remote HEAD before this handoff update:** `e13bdcde72ad40e7cb53c303205e380cf4a05a96` (`docs: reconcile M3.3 review identifiers`). A branch-to-itself comparison confirmed this exact branch HEAD.
+- **Authority recovered:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, `docs/report-review-charter.md` and `docs/report-review-notes.md` were read from `desarrollo-v0.1`. M3.3 remains the only ACTIVE roadmap task; M2.2 remains PAUSED under D-012. No roadmap status or approved durable principle changed.
+- **Identifier reconciliation:** retain **M3.3-08** for the R1.4 graphical presentation issue in §29. Assign **M3.3-18** to the distinct general maintainer comment on communicating small results and data-availability limitations, previously duplicated as M3.3-08 in §40.1. Add M3.3-18 as a separate row in the §29 matrix, update §40.1 and §40.3, and clarify §47.3. The two matters are not merged: R1.4's approved expanded scale does not establish that its small estimates were caused by data scarcity or poor data quality.
+- **Documentation commit:** `e13bdcde72ad40e7cb53c303205e380cf4a05a96` — `docs: reconcile M3.3 review identifiers`; only `docs/report-review-notes.md` was changed in this commit.
+- **Verification:** the updated review-notes file was fetched from the branch; §29 contains separate rows M3.3-08 and M3.3-18; §40.1 uses M3.3-18 for the general comment; §40.3 classifies M3.3-18 as requiring editorial precision; §47.3 records the reconciliation. No remaining duplicate identifier assignment was found in these sections.
+- **Not performed:** no code, calculations, methods, API, contracts, adapters, templates, language resources, data or rendered reports were changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred.
+- **Roadmap/decisions:** `ROADMAP.md` and `DECISIONS.md` were not changed because task status, priority and durable methodological principles did not change.
+- **Local state:** the maintainer's local branch, working-tree changes and synchronization remain **not verified**. Do not assume the local clone is clean or synchronized.
+- **Branch safety:** `main` was not modified; no merge, force push or publication was performed.
+
+### 21.1 Single next action
+
+Before continuing in a new conversation, synchronize the maintainer's local clone safely with `origin/desarrollo-v0.1` at the latest checkpoint. First inspect `git status --short --branch`; fetch the remote; if the working tree is clean and the local branch is `desarrollo-v0.1`, update only by fast-forward (`git pull --ff-only origin desarrollo-v0.1`). If there are local modifications, commits ahead of origin, or a different branch, stop and inspect rather than overwrite or reset. Confirm local HEAD equals `origin/desarrollo-v0.1`. After synchronization, resume M3.3 with the next unresolved review item, starting from M3.3-07 (R1.3), reusing the existing evidence and not repeating completed source tracing.
