@@ -873,3 +873,37 @@ M3.2 queda **DONE con una limitación documental explícita**: el recorrido de f
 - La única tarea activa siguiente es **M3.3: revisión crítica, sección por sección, de los informes renderizados existentes en español e inglés**, conforme al charter.
 - Mantener intactos el núcleo, los métodos, el adaptador, las plantillas, los datos y los informes durante esta transición.
 - No se ejecutó R, tests ni Quarto; no se accedió a microdatos.
+
+
+## 18. M3.3 — Lectura crítica de readiness: D1–D3 (2026-12-19)
+
+**Alcance:** revisión dirigida del contenido visible de las secciones 1–3 del HTML renderizado `readiness.html` disponible para esta sesión. Se contrastaron D2 y D3 con el comportamiento ya documentado del core. No se repitió el inventario estructural de M3.1 ni la conciliación de denominadores de M3.2.
+
+### 18.1 Hallazgo: el cero de no respuesta no es una observación de respuesta del cuestionario
+
+En D2, la variable `households$food_module_response` aparece como **opcional**, **no presente**, y con finalidad «estado de cada hogar». En D3, la fila «No respuesta al módulo de alimentos» presenta **n = 0**.
+
+El comportamiento del core ya documentado en §11.5 y §17.2 se confirma en `R/vehicle-use.R`: cuando la columna `food_module_response` no existe, el estado `food_module_nonresponse` se inicializa como `FALSE` para todos los hogares. Por tanto, el cero mostrado en D3 significa que ningún hogar fue marcado por el core como no respondiente bajo esa entrada; **no demuestra que el cuestionario no tuviera hogares no respondientes ni que la respuesta del módulo se haya observado**.
+
+La combinación de D2 y D3 puede inducir al lector a interpretar el cero como un recuento empírico. La ausencia de la variable y el comportamiento por defecto no se explican junto a la tabla.
+
+### 18.2 Clasificación y límite
+
+- **Confirmado:** D2 muestra la variable ausente; D3 muestra cero; el core no activa el estado de no respuesta cuando la columna falta.
+- **Problema de presentación/interpretación:** el cero puede leerse como ausencia observada de no respuesta, aunque procede del comportamiento por defecto ante una variable no suministrada.
+- **No determinable (sin cambio):** la elegibilidad y respuesta real del módulo alimentario en R1. Se mantiene el cierre de M3.2 en §17.3; este hallazgo no lo reabre.
+- **No demostrado:** error computacional, sesgo o denominador alternativo correcto.
+
+La condición «opcional» describe el contrato general del core; no significa que la variable sea prescindible para identificar empíricamente la no respuesta del módulo en una aplicación concreta.
+
+### 18.3 Alcance de la revisión
+
+D1–D3 se revisaron como contenido visible. Los aspectos de D1 sobre habilitación y umbral cero ya están tratados en las notas previas y no se vuelven a investigar aquí. No se propone todavía una redacción sustitutiva ni se modifica el informe.
+
+En esta sesión se localizaron los HTML renderizados en español `readiness.html` y `results.html`. No se localizó un artefacto HTML renderizado en inglés en la Library accesible; por tanto, la revisión bilingüe de los resultados reales aún no puede darse por completada. Esto no contradice que las plantillas y etiquetas del paquete tengan versiones en ambos idiomas.
+
+**No se ejecutó R, tests ni Quarto; no se accedió a microdatos y no se modificó código, método, adaptador, plantilla ni informe.**
+
+### 18.4 Siguiente paso único
+
+Continuar M3.3 con la revisión dirigida de la sección 4 de `readiness.html` (D4, escalera de vinculación), sin repetir la revisión estructural ni volver a inspeccionar D1–D3 salvo que aparezca evidencia nueva.
