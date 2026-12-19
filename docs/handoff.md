@@ -187,3 +187,15 @@ The remote working branch was at `fea4d70d1e1aa9319d2028d552268fec0cb68184` imme
 - **Single next action:** continue M3.3 with results section 4 (R4, contribution by food group), without repeating R3.
 
 The remote working branch was at `290841f49c93b0fe3e4e047b0a0ade0f6f0ed90e` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 16. M3.3 progress — results R4 and technical note (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §27.
+- **Confirmed:** R4.1 proportions sum to 99.8–100.1% by nutrient, consistent with rounding; the technical note states that 790 implausible-energy households remain in the sample design but are excluded from all estimates; RT1–RT3 document requirements, presentation standards and iron sensitivity.
+- **Confirmed presentation issue:** RT2 labels its value column «Valor (%)» despite mixing confidence level, household counts, effective sample size, proportions, ratios and degrees of freedom. The header is misleading.
+- **Other presentation issues:** R4.1 labels near zero are clipped at panel edges and its 95% CIs are not visually legible although tabulated.
+- **Documented pending interpretation:** the vitamin A sugar level remains read as retinol pending consultation of NORDOM 602; the report shows a substantial alternative sensitivity if read as retinyl palmitate.
+- **Not established:** error in R4.1 contributions, intervals, nutrient requirements or sensitivity calculations. No code, methods, adapter, template, report or data changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** complete the results appendix table review for structure, labels and consistency with the main exhibits; do not repeat numeric checks already recorded.
+
+The remote working branch was at `0cbf229ab761116aaf5cf27a0186b32573c2b007` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
