@@ -262,3 +262,9 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Local state:** not verified.
 
 **Single next action:** continue M3.3 by examining the next finding that can be resolved from the available core/report sources, while preserving M3.3-01/-02 as adapter-source-dependent and carrying RT2's proposed presentation correction to the later maintainer decision stage.
+
+
+### Continuation addendum — R1.4 source trace (2026-12-19)
+
+- `docs/report-review-notes.md` §32.3 now records that `inst/report/_coverage.R::no_vehicle_by_domain()` requests a percentage figure and `inst/report/_figures.R::fig_interval()` explicitly fixes its axis to 0–100 when `percent=TRUE`.
+- This confirms the source of the scale, not that the scale is optimal. A narrower axis could exaggerate small differences and changing the shared helper could affect other figures. Keep the issue as a presentation decision; no code or template changed.
