@@ -132,3 +132,15 @@ The remote working branch was at `3299047697e9384e65d3c4c3710ba292f27876a0` imme
 - **Single next action:** continue M3.3 with readiness section 7 (D9, energy plausibility), without repeating D7/D8 or D1–D6.
 
 The remote working branch was at `fe84941ee8192281fc4f5c17f968a72060392ca9` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 11. M3.3 progress — readiness D9/D10 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §22.
+- **Confirmed:** D9 reports median apparent energy 2,249 kcal/day per adult-female equivalent (95% CI 2,205–2,304), 98.2% of the 2,291-kcal reference; 524 households above 6,000 kcal are not plotted; 790 households outside 500–6,000 kcal are excluded from results (`energy_action = "exclude"`). D10 states the range is an original-analysis choice without a published source.
+- **Reader-facing ambiguities:** whether n=8,778 includes the 524 households not plotted; whether 8.7% and its CI are weighted while 790 is an unweighted count (790/8,778 ≈ 9.0%); how exclusion affects results denominators; and which D10 items are decisions versus pending assumptions.
+- **Confirmed terminology conflict:** D10 and D8 use «quintil de gasto» although D-011 requires the neutral «Quintil suministrado por la encuesta» until direct documentation supports the expenditure interpretation.
+- **Not established:** error in D9's histogram/estimates, the energy threshold's scientific validity, or a computational defect in `energy_action`.
+- **Boundaries respected:** no code, method, adapter, template, report, data or contract changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** finish the readiness appendix/inventory review, then start the results report section by section. Do not repeat D1–D10.
+
+The remote working branch was at `025c3ac4e610ff879dab25bd371ae5236fe6642d` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
