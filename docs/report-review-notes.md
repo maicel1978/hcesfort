@@ -1298,8 +1298,8 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 
 | ID | Hallazgo consolidado | Estado de evidencia | Tipo | Siguiente paso antes de editar |
 |---|---|---|---|---|
-| M3.3-01 | D4: las bases de «Registros (%)» y «Gramos (%)» son distintas; las dos etapas finales representan condiciones diferentes; la nota de 2.271 registros no distingue la exclusión por agotamiento de la exclusión posterior de valores atípicos. | Constructor, denominadores y reglas de las etapas confirmados en código (§50); cifras del HTML documentadas, no reproducidas. | Trazabilidad y aclaración editorial. | Incorporar, tras aprobación, una nota bilingüe que defina las bases, las dos etapas finales y el alcance exacto de los 2.271 registros; no alterar cálculos ni datos. |
-| M3.3-02 | D5/D6: la última columna parece acumulada; «unidades sin gramos» y criterio de orden no están definidos; la cola mezcla filas con y sin gramos medibles. | Ambigüedad confirmada; fórmula y orden no verificados. | Trazabilidad de cola/constructor. | Inspeccionar la construcción de la cola, el significado de los códigos de unidad y la fórmula acumulada. |
+| M3.3-01 | D4: las bases de «Registros (%)» y «Gramos (%)» son distintas; las dos etapas finales representan condiciones diferentes; la nota de 2.271 registros no distingue la exclusión por agotamiento de la exclusión posterior de valores atípicos. | Constructor, denominadores y reglas de las etapas confirmados en código (§50); cifras del HTML documentadas, no reproducidas. | Trazabilidad y aclaración editorial. | Propuesta bilingüe aprobada editorialmente (§50.5); su incorporación a recursos/plantillas/informes y la verificación de salidas requieren autorización de implementación separada. |
+| M3.3-02 | D5/D6: la última columna es acumulada; «unidades sin gramos» son códigos de unidad de registros sin gramos convertibles; la cola incluye alimentos con y sin contribución de gramos medible. | Semántica, fórmula acumulada y orden por defecto confirmados en el core (§51); los 731 elementos y los porcentajes del HTML están documentados, no reproducidos. | Trazabilidad de cola/constructor y aclaración editorial. | La recomendación es aclarar denominadores, acumulación, códigos de unidad y criterio de prioridad en una nota bilingüe; decidir su incorporación en M3.5. No reordenar ni eliminar filas por inferencia. |
 | M3.3-03 | D7/D10: el umbral de vinculación es 0 % y la regla se declara cumplida; D10 dice que no existe mínimo de cobertura y que esos umbrales no tienen fuente. | Confirmado en los informes; decisión de calidad no validada externamente. | Decisión metodológica del mantenedor. | Decidir si se conserva explícitamente «sin umbral mínimo» o si se propone un umbral defendible; no cambiarlo por inferencia del asesor. |
 | M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
 | M3.3-05 | D9: distinguir el 8,7 % ponderado, el recuento no ponderado de 790 hogares y el origen de la columna n. | Distinción confirmada por la ruta del core y documentada en §34. | Aclaración editorial bilingüe aprobada en §46; incorporación a recursos/plantillas y verificación de salidas quedan pendientes de autorización de implementación. | No repetir la trazabilidad; implementar únicamente tras autorización específica. |
@@ -2004,7 +2004,7 @@ La configuración ENGIH `corrected` usa `sections = "both_exhaustion"`. La regla
 
 El valor 2.271 y los recuentos de las etapas se observan en el HTML existente, pero no se reprodujeron numéricamente. La inspección de código confirma qué expresión y regla los definen; no confirma que el valor mostrado sea el resultado correcto de una ejecución actual.
 
-### 50.5 Propuesta editorial bilingüe — pendiente de aprobación
+### 50.5 Propuesta editorial bilingüe — aprobada editorialmente por el mantenedor (2026-12-19)
 
 **Español**
 
@@ -2014,7 +2014,7 @@ El valor 2.271 y los recuentos de las etapas se observan en el HTML existente, p
 
 > “Records (%)” shows the unweighted proportion of records reaching each step, relative to the records included at the first step. “Grams (%)” shows the proportion of acquired grams per day, weighted by household survey weights, relative to the total convertible grams among included records; it therefore has a different denominator, and 100.0% corresponds to “Converted to grams.” “Matched” includes records with a composition match, whether or not it is validated and even when edible portion is missing; “Linked” requires a validated match and an available edible portion. The two steps have the same count in this run but represent different conditions. The 2,271 records mentioned in the note are Section 3A purchases excluded under the exhaustion rule because the food remained in household stocks at the end of the period; this count does not include subsequent outlier exclusions.
 
-Esta propuesta busca aclarar la interpretación sin cambiar estimaciones, denominadores, reglas, etiquetas de datos ni cálculos. Queda **pendiente de aprobación editorial final** del mantenedor. Su aprobación no autoriza modificar recursos lingüísticos, plantillas o informes renderizados.
+Esta propuesta busca aclarar la interpretación sin cambiar estimaciones, denominadores, reglas, etiquetas de datos ni cálculos. El mantenedor la **aprueba editorialmente el 2026-12-19**. La aprobación no autoriza modificar recursos lingüísticos, plantillas o informes renderizados; su implementación y la verificación de las salidas requieren autorización separada.
 
 ### 50.6 Clasificación y cierre de la inspección
 
@@ -2022,6 +2022,54 @@ Esta propuesta busca aclarar la interpretación sin cambiar estimaciones, denomi
 - **Documentado, no verificado:** los recuentos y porcentajes concretos del HTML, incluido 2.271; no se ejecutó el pipeline.
 - **No determinable sin ejecución:** el número de registros excluidos por valores atípicos en esa ejecución y la reproducción independiente de todos los recuentos y proporciones.
 - **No demostrado:** error de cálculo, pérdida indebida de registros, sesgo o necesidad de cambiar el core o el adaptador.
-- **Pendiente:** decisión editorial final sobre la propuesta de §50.5 y, si se aprueba, autorización independiente para implementar y verificar las salidas bilingües.
+- **Aprobado editorialmente:** propuesta bilingüe de §50.5, por decisión explícita del mantenedor el 2026-12-19.
+- **Pendiente:** autorización independiente para incorporar la formulación a recursos lingüísticos, plantillas o informes renderizados y verificar las salidas.
 
 M3.3-01 queda **resuelto en su componente de trazabilidad de código**. La ambigüedad de comunicación queda documentada con propuesta editorial pendiente; no se declara aceptado el informe ni se autoriza implementación.
+
+## 51. M3.3-02 — trazabilidad de la cola D5 y la curva D6 (2026-12-19)
+
+### 51.1 Alcance y fuentes inspeccionadas
+
+Se completó una inspección estática, de solo lectura y limitada al código de construcción de D5/D6. No se re-renderizaron los informes ni se ejecutó R. No se accedió a microdatos ni a resultados individuales.
+
+- **Plantilla/core:** `inst/report/es/readiness.qmd` y `inst/report/en/readiness.qmd` llaman D5 y, cuando la cola no está vacía, D6. `inst/report/_readiness.R` construye `queue <- unmatched_foods(content, households)`, prepara la tabla mediante `format_queue()` y la curva mediante `queue_curve()`.
+- **Core:** `R/unmatched.R::unmatched_foods()`; `R/unmatched-helpers.R::food_counts()`, `food_reasons()`, `add_food_shares()`, `measure_totals()`, `rank_foods()` y `add_cumulative()`; `R/record-measures.R::record_measures()`; `inst/report/_figures.R::fig_coverage_curve()`.
+- **Adaptador ENGIH:** `inst/report/_inputs.R::make_grams()` aplica `convert_units()`, `flag_outliers()` y `engih2018_exclude_outliers()`. En `R/report.R`, esta última función marca `include = FALSE` para los registros incluidos que fueron señalados como valores atípicos. La cola se calcula después sobre `content`, y `unmatched_foods()` filtra los registros con `include = TRUE`.
+
+La inspección del adaptador fue exclusivamente de código y documentación. No se consultaron los microdatos, archivos de datos ni registros de auditoría individuales.
+
+### 51.2 Semántica confirmada en el código
+
+1. **Qué entra en la cola.** Hay una fila por alimento con al menos un registro incluido que no está validado (`n_not_linked > 0`). `n_not_linked` cuenta esos registros no vinculados, no todos los registros del alimento. En la ejecución ENGIH, los registros excluidos por la regla de valores atípicos no entran en esta cola porque el adaptador ya ha marcado `include = FALSE` antes de construir `content`.
+
+2. **«Unidades sin gramos».** `units_no_grams` reúne los valores distintos de `unit` correspondientes a registros sin `qty_g_d`, ordenados y separados por «; ». Es una lista de códigos de unidad, no un recuento de unidades ni una medida de cantidad. Se muestra como ausente cuando no hay registros sin gramos. La presencia de estos códigos junto a registros no vinculados es compatible con que un alimento tenga varios registros y más de una condición de vinculación.
+
+3. **Razones.** Para registros sin gramos se recogen los estados de conversión (`grams_status`); para registros con gramos pero no validados se recoge el estado de emparejamiento cuando no es `matched`. La tabla presenta las razones distintas por alimento, no una frecuencia por razón.
+
+4. **«Gramos (%)».** `share_grams` es la suma de gramos diarios de los registros no vinculados que sí tienen gramos, ponderados por el peso del hogar, dividida por la suma de gramos diarios ponderados de todos los registros incluidos que tienen gramos. Es la contribución de cada alimento a los gramos incluidos, no el porcentaje de los gramos del propio alimento ni una proporción calculada sobre el número de registros. Si no hay gramos cuantificables para ese alimento, el valor es `NA` y se presenta como «—».
+
+5. **Orden de prioridad.** El informe utiliza el orden por defecto `order = "grams"`: gramos ponderados no vinculados en orden descendente; los empates se resuelven por número de registros no vinculados descendente y, después, por `food_code`. Las cantidades ausentes quedan al final. La función también permite órdenes por registros o gasto, pero el informe no selecciona esas alternativas.
+
+6. **Columna acumulada y D6.** `cum_share_grams` parte de la proporción de gramos ya vinculados/validados y añade, en el orden de la cola, la contribución de cada alimento. Las contribuciones `NA` se tratan como cero para la acumulación. La curva D6 incluye un punto inicial con cero alimentos resueltos y la proporción ya vinculada; después muestra la proporción acumulada al resolver cada alimento. La línea discontinua representa el umbral `choices$min_linked_share`. Si existe `expenditure_lcu`, el constructor también prepara las columnas y la curva de gasto; el HTML ENGIH revisado muestra la versión de gramos.
+
+### 51.3 Relación con lo observado en el HTML y límites
+
+- **Confirmado en el HTML ya revisado (§20.1):** D5 contiene 731 filas; aparecen filas con «—» en gramos (%) y aun así permanecen en la cola; la última columna alcanza 100,0 % al final; D6 se titula como proporción vinculada a medida que se resuelven los alimentos.
+- **Confirmado en código:** el carácter acumulado de la última columna; la definición de `units_no_grams`; el denominador de `share_grams`; el orden por defecto; la inclusión de alimentos sin gramos cuantificables; y la exclusión de registros marcados como valores atípicos antes de construir la cola.
+- **Documentado, no verificado:** los 731 alimentos y los porcentajes concretos observados en el HTML. No se reprodujeron ejecutando el pipeline.
+- **No determinable sin ejecución:** la reproducción numérica de los recuentos, porcentajes y curva D6 de esa ejecución.
+- **No demostrado:** error de cálculo, orden incorrecto o necesidad de eliminar alimentos sin gramos cuantificables.
+
+### 51.4 Recomendación editorial y estado
+
+La ambigüedad de presentación identificada en §20 queda explicada por la ruta del código. Para una eventual revisión editorial, conviene:
+
+- identificar expresamente la última columna como proporción acumulada y explicar que parte de los gramos ya vinculados;
+- definir «unidades sin gramos» como códigos de unidad de registros sin gramos convertibles;
+- aclarar que la cola incluye alimentos sin contribución de gramos medible, porque también pueden tener registros no vinculados por otras razones;
+- declarar el criterio de orden por defecto: gramos ponderados no vinculados, con desempates por registros y código del alimento.
+
+**Clasificación:** semántica, fórmula y orden de D5/D6 **Confirmados en código**; cifras concretas del HTML **Documentadas, no verificadas por reproducción**; defecto de cálculo **No demostrado**. La recomendación de redacción queda para deliberación en M3.5; no se aprueba ni implementa aquí.
+
+No se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos lingüísticos, plantillas ni informes. No se ejecutaron R, tests o Quarto; no se accedió a microdatos.
