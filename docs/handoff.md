@@ -620,3 +620,23 @@ The maintainer reviews and approves or revises the bilingual editorial proposal 
 ### 22.1 Single next action
 
 Synchronize the local clone safely with the current remote `desarrollo-v0.1` checkpoint, then continue M3.3 with M3.3-03 (D7/D10): trace the zero linkage threshold and the status/decision disclosures in D10, without repeating the D7/D8 or D9 arithmetic/source checks already recorded.
+
+## 23. M3.3 checkpoint — D7 threshold and D10 decision disclosures traced (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified local state before documentation updates:** the maintainer supplied Git output showing a clean working tree on `desarrollo-v0.1`; local HEAD and `origin/desarrollo-v0.1` both equalled `dc0abec2402ca6fd5c590d957396c7b807eec0c5`. Two successive fast-forward pulls brought the clone from `815655a` through `9f8013a` to `dc0abec`; the final fetch showed no commits pending. No local-only changes were reported.
+- **Authority recovered:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, `docs/report-review-charter.md` and `docs/report-review-notes.md` were read from `desarrollo-v0.1`. M3.3 remains the only ACTIVE roadmap task; M2.2 remains PAUSED under D-012. No roadmap status or durable decision changed.
+- **Evidence reused/inspected:** D7/D10 review is recorded in `docs/report-review-notes.md` §52. For D7, the core rule in `R/readiness-checks.R` compares the observed linked share with the configured minimum; the ENGIH adapter sets `min_linked_share = 0`. The reviewed HTML documents approximately 1.4% of included grams as unlinked, but this was not reproduced. For D10, the inspected adapter resources contain 14 rows and three columns (`decision`, `choice`, `evidence`), with no explicit status field; the evidence column contains heterogeneous forms of traceability.
+- **M3.3-03 / D7:** configuration and rule semantics are **Confirmed** by static inspection. The HTML percentage is **Documented, not verified by reproduction**. “Rule met” means only that the observed value satisfies the configured zero minimum; it is not a quality threshold, a completeness guarantee or external validation. No evidence supports inventing a positive threshold.
+- **M3.3-12 / D10:** table structure and the mixture of applied choices, provisional assumptions and pending sources are **Confirmed** by static inspection. The issue is one of presentation/traceability, not a demonstrated computational defect.
+- **Editorial proposals pending maintainer decision:** §52.2 proposes a bilingual note explaining the zero threshold and the observed unlinked share. §52.3 proposes a more accurate D10 title and introductory note clarifying that applied choices are not thereby externally validated and that “Evidence” is not a uniform validation scale. These proposals do not add a status column or alter table contents. They are not approved and are not authorized for implementation.
+- **Matrix reconciliation:** §29 now separates M3.3-03 (D7 threshold semantics) from M3.3-12 (D10 decision-status disclosure), avoiding duplicate treatment of D10 under the D7 item.
+- **Documentation commits:** `24a1aba41400a736d2cca8915fd9a1ba502b0976` — `docs: trace D7 threshold and D10 decision disclosures` — updated `docs/report-review-notes.md`; this handoff update is committed separately. Only these two canonical documentation files are in scope.
+- **Not performed:** no R, tests, Quarto render or ENGIH pipeline; no microdata or household-level data access; no code, calculations, methods, API, contracts, adapter, language resources, templates or rendered reports changed. No external scientific validation or numerical reproduction is claimed.
+- **Roadmap/decisions:** `ROADMAP.md` and `DECISIONS.md` were not changed. M3.3 remains ACTIVE; M2.2 remains PAUSED under D-012.
+- **Local state after documentation commits:** the local clone was verified synchronized at `dc0abec` before the remote documentation commits and is now behind those new commits. The maintainer must fast-forward it safely before local work; do not reset or overwrite.
+- **Branch safety:** only `desarrollo-v0.1` was updated; `main` was not modified. No merge or publication occurred.
+
+### 23.1 Single next action
+
+The maintainer reviews the two bilingual proposals in `docs/report-review-notes.md` §52.2 and §52.3 and approves, revises or rejects them. Do not implement either proposal in resources, templates or rendered reports until the wording is explicitly approved and implementation is separately authorized. After recording that decision, select the next unresolved M3.3 item from the current matrix; do not repeat D7/D10 source tracing.
