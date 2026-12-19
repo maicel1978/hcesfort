@@ -2413,3 +2413,33 @@ La lectura conjunta de §§29–31 y §§58–60 permite separar la terminación
 ### 60.5 Límites y acciones no realizadas
 
 No se compararon cifras con ENGIH ni con readiness; no se validaron numéricamente los datos sintéticos, estimadores, intervalos o diseño muestral; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos. No se modificaron HTML, código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados. No se implementó ninguna decisión editorial previamente aprobada. La revisión editorial no constituye aceptación del informe ni validación científica externa.
+
+
+
+## 61. M3.3 — inspección visual de readiness inglés D6/D9 (2026-12-19)
+
+### 61.1 Artefacto y alcance
+
+Se inspeccionó visualmente el HTML existente `readiness(3).html`, Library file ID `file_000000000d3881fdba6d4d0c080ee22d`, versión 1, idioma inglés, título “Data readiness report”. La inspección se limitó a las figuras D6 y D9, que §58 había identificado como pendientes de evaluación visual. Se extrajeron y visualizaron las imágenes PNG incrustadas en el HTML; no se re-renderizó el informe.
+
+### 61.2 Figura D6 — curva acumulada de vinculación
+
+- **Confirmado visualmente:** las dos series (gramos y gasto) se distinguen mediante colores y marcadores diferentes; la leyenda identifica ambas medidas. Los ejes, las etiquetas y la línea horizontal discontinua del 90 % son legibles. La curva muestra la concentración de los valores cerca del 100 %, sin que ello impida distinguir su progresión.
+- **Interpretación limitada:** la proximidad al techo de la escala reduce el espacio visual entre puntos, pero la figura conserva la referencia del 90 % y permite leer el comportamiento general. No se identifica un defecto de recorte, solapamiento o ilegibilidad que requiera una incidencia nueva.
+- **No se infiere:** la inspección visual no valida los porcentajes, el orden de resolución, el umbral configurado ni la adecuación del criterio de priorización; esos aspectos tienen evidencia y límites propios en §§9–10 y §51.
+
+### 61.3 Figura D9 — plausibilidad energética
+
+- **Confirmado visualmente:** el histograma, los límites discontinuos del rango 500–6.000 kcal y la línea vertical continua de referencia energética son distinguibles. Los ejes y las unidades se leen correctamente; no se observan recortes ni solapamientos relevantes.
+- **Confirmado en la presentación:** el pie que acompaña la figura informa que nueve hogares por encima de 6.000 kcal no se muestran y que los 33 hogares fuera del rango plausible se excluyen del informe de resultados según la decisión registrada en D10.
+- **Límite:** la legibilidad de la figura no demuestra que el rango esté científicamente justificado, que la exclusión sea adecuada ni que los valores/estimaciones se hayan reproducido. La trazabilidad del rango y el efecto de la exclusión siguen siendo asuntos editoriales documentados en §58 y destinados a la deliberación de M3.5; no se altera la decisión ni el filtro.
+
+### 61.4 Clasificación y cierre de la inspección
+
+- **Confirmado:** la inspección visual de D6 y D9 en el HTML inglés de readiness está completada; ambas figuras son legibles en el artefacto revisado y no se detectó un defecto visual nuevo que justifique abrir otra incidencia.
+- **Documentado, no verificado:** los valores, porcentajes, intervalos, configuración y resultados que acompañan las figuras; no se reprodujeron.
+- **Pendiente:** decisión del mantenedor sobre el cierre global de M3.3 con las limitaciones ya documentadas y el traslado de las deliberaciones/implementaciones editoriales a M3.5. M3.3-19 (IC de folato de R3.2) conserva su condición acotada: solo reconsiderar si aparece una salida agregada segura ya existente; no ejecutar el pipeline ni solicitar microdatos.
+- **No determinable:** validez externa de los límites energéticos y efecto de cualquier exclusión sobre los resultados reales, dentro de esta inspección visual.
+- **No realizado:** no se compararon cifras con ENGIH ni con results; no se validaron cálculos, estimadores, IC o diseño muestral; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron HTML, código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados.
+
+**Conclusión:** queda completada la inspección visual de los dos informes ingleses en el alcance de M3.3: results (§60) y readiness (esta sección). Esto permite someter al mantenedor una decisión explícita de cierre de M3.3 con limitaciones, pero no equivale por sí solo a aceptar los informes ni a autorizar la implementación de cambios editoriales.
