@@ -1433,3 +1433,25 @@ Se inspeccionó `inst/report/_coverage.R::no_vehicle_by_domain()` y la función 
 **Recomendación no aprobada:** valorar una ampliación visual acotada o una alternativa de presentación que mantenga explícito el rango completo de referencia y no oculte el cero. No cambiar automáticamente el helper compartido, porque afectaría otras figuras porcentuales; primero determinar si la excepción debe ser específica de R1.4 y revisar ambas lenguas.
 
 **Clasificación:** origen técnico de la escala 0–100 %: Confirmado; adecuación de la escala al propósito del gráfico: juicio editorial pendiente; cambio del helper compartido: no autorizado ni recomendado sin análisis de impacto.
+
+
+## 33. M3.3 — trazabilidad de D8: redondeo de los intervalos (2026-12-19)
+
+Se completó la inspección de la ruta de presentación de D8 en el core, sobre el HEAD remoto `242c82429a60b4c44c9d414aeebcdbb2deaed2fb`:
+
+- `inst/report/_readiness.R::unlinked_table()` transforma `estimate`, `ci_low`, `ci_high`, `rest_estimate`, `difference` y los límites de su intervalo mediante `pct()`; la marca `differs` se conserva por separado a partir de `e$differs`.
+- `inst/report/_tables.R` define `pct <- function(x, digits = 1) round(100 * x, digits)`. Por tanto, los porcentajes y los extremos de los intervalos se muestran redondeados a una decimal.
+- `R/estimate-unlinked-helpers.R::unlinked_cell()` deriva `differs` comparando los límites numéricos del intervalo con cero antes de la transformación de presentación. La documentación de `estimate_unlinked()` describe la marca como exclusión de cero.
+- El HTML ENGIH español ya revisado en §21 muestra «sí» para quintiles 2 y 5 junto a extremos impresos como 0,0. El HTML no expone los valores internos sin redondear.
+
+**Conclusión:** queda confirmado el mecanismo capaz de producir la apariencia observada: el intervalo se evalúa con valores numéricos y sus extremos se presentan redondeados a una decimal. Esto explica por qué un extremo pequeño, distinto de cero, puede mostrarse como 0,0 mientras la marca indica exclusión de cero. No demuestra que los límites internos concretos de quintiles 2 y 5 excluyan cero, porque esos valores no están disponibles en el HTML inspeccionado.
+
+**Clasificación:** regla de redondeo a una decimal: Confirmado; cálculo de `differs` antes del redondeo de presentación: Confirmado; explicación del patrón visual mediante redondeo: Confirmada como mecanismo posible y coherente con la evidencia; valores internos concretos de los dos intervalos: No determinable con el HTML disponible; error estadístico: No demostrado.
+
+**Implicación editorial:** mantener M3.3-04 como ambigüedad de presentación. Puede considerarse mostrar mayor precisión en los extremos o añadir una nota que explique la evaluación con valores no redondeados. No se recomienda cambiar el estimador, el intervalo ni la regla de decisión sin evidencia adicional y decisión metodológica expresa.
+
+**Límites:** no se re-renderizaron informes; no se ejecutaron R ni tests; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos; no se accedió a microdatos.
+
+### 33.1 Siguiente paso único
+
+Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D8 salvo que aparezcan valores de precisión completa o evidencia nueva. Mantener la posible mejora de presentación de D8 para la deliberación editorial de M3.5.
