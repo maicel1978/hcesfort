@@ -2594,3 +2594,22 @@ El mantenedor aceptó la recomendación de reconciliar la matriz, sin reabrir el
 **No realizado:** no se modificaron recursos, plantillas, código, cálculos, métodos, API, contratos, adaptador ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificó `main`.
 
 **Siguiente paso:** continuar M3.5 con el siguiente ítem que permanezca realmente sin deliberar en §62.2, M3.3-17. No reabrir S1/S3 ni interpretar esta reconciliación como permiso de implementación.
+
+
+## 67. M3.5 — verificación documental de la cautela sobre ingesta aparente (M3.3-17, 2026-12-19)
+
+Se contrastó la fila M3.3-17 de §62.2 con las fuentes vigentes de los informes en la rama `desarrollo-v0.1`.
+
+**Evidencia de fuente:**
+
+- `inst/report/en/terms.csv:228` contiene la nota `usual_intake`: identifica explícitamente el resultado como *apparent intake, not usual intake*, describe la proporción de hogares cuyas adquisiciones quedan por debajo del requerimiento, aclara que el punto de corte y el enfoque probabilístico se definen sobre ingesta habitual y concluye que la cifra sirve para comparar escenarios sobre los mismos datos, no como prevalencia de inadecuación.
+- `inst/report/es/terms.csv:228` contiene la formulación equivalente: «Ingesta aparente, no ingesta habitual», explica el punto de corte y el enfoque probabilístico definidos sobre ingesta habitual y aclara que la cifra permite comparar escenarios sobre los mismos datos, no estimar una prevalencia de inadecuación.
+- `inst/report/_results.R:153–164` incorpora esa nota mediante `method_note()`; la función se utiliza en los resultados de riesgo pertinentes. Las fuentes Quarto identifican la sección de resultados de riesgo en `inst/report/en/results.qmd:71–75` y `inst/report/es/results.qmd:73–77`.
+
+**Evaluación:** el texto vigente comunica los tres límites relevantes: ingesta aparente (no habitual), uso comparativo de los resultados y ausencia de interpretación como prevalencia de inadecuación. La referencia a que los métodos de punto de corte/enfoque probabilístico se definen sobre ingesta habitual aporta el fundamento interpretativo. Las formulaciones inglesa y española mantienen equivalencia semántica suficiente; no se identifica una ambigüedad material que justifique reescritura en esta revisión.
+
+**Recomendación y estado:** **Conservar**, conforme a la decisión ya reflejada en M3.3-17 de §62.2. No se requiere una nueva decisión editorial ni se propone cambiar los textos. Esto no demuestra por sí solo que un HTML renderizado concreto corresponda al HEAD actual: la presencia en los HTML inspeccionados previamente consta en §30.3, mientras que esta comprobación confirma las fuentes actuales. La comprobación de un mismo análisis renderizado en ambos idiomas permanece sujeta al gate de publicación D-014.
+
+**Clasificación:** contenido bilingüe en las fuentes y su conexión con los resultados de riesgo: **Confirmado** por inspección estática; presencia en los HTML revisados anteriormente: **Documentado** en §30.3, no vuelto a renderizar en esta tarea; equivalencia de una misma ejecución bilingüe: **Pendiente** del gate de publicación; necesidad de una corrección editorial adicional: **No identificada**.
+
+**Límites:** no se modificaron fuentes, recursos, plantillas, informes, métodos, cálculos, API, contratos ni adaptador. No se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
