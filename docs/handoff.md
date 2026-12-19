@@ -504,3 +504,35 @@ Reconcile the duplicate M3.3-08 identifier in docs/report-review-notes.md §§29
 ### 21.1 Single next action
 
 Before continuing in a new conversation, synchronize the maintainer's local clone safely with `origin/desarrollo-v0.1` at the latest checkpoint. First inspect `git status --short --branch`; fetch the remote; if the working tree is clean and the local branch is `desarrollo-v0.1`, update only by fast-forward (`git pull --ff-only origin desarrollo-v0.1`). If there are local modifications, commits ahead of origin, or a different branch, stop and inspect rather than overwrite or reset. Confirm local HEAD equals `origin/desarrollo-v0.1`. After synchronization, resume M3.3 with the next unresolved review item, starting from M3.3-07 (R1.3), reusing the existing evidence and not repeating completed source tracing.
+
+### 21.2 Continuation update — M3.3-07 editorial resolution (2026-12-19)
+
+This addendum supersedes the M3.3-07 next-action reference in §21.1.
+
+- **Verified local state before documentation updates:** the maintainer confirmed a clean local working tree on `desarrollo-v0.1`, with local HEAD and `origin/desarrollo-v0.1` both at `05d94c3cbbdf3ca4e260c9a9aff98b05abaf450c`; `git pull --ff-only` reported `Already up to date`.
+- **Evidence reused:** `docs/report-review-notes.md` §35 (R1.3 construction, estimand, acquired-without-grams mechanism, rounding, and bilingual EMA/AFE terminology), §40.1/§40.3 (maintainer response matrix), and the consolidated findings in §29. No source inspection was repeated and no ENGIH data pipeline was run.
+- **Maintainer decision:** M3.3-07 is approved editorially. Expand the first visible use in each report as «equivalente de mujer adulta (EMA)» / “adult female equivalent (AFE)”. Preserve all estimates, confidence intervals, counts and estimation methods. Do not attribute a cause to the 0 g medians for sweet biscuits and pastries.
+- **Evidence classification:** the survey-design median among households classified as acquirers, the rounding to whole grams, and the documented possibility that acquired households contribute zero when grams are not convertible are Confirmed as features of the traced route. The cause of the specific 0 g medians, and the relative contribution of rounding versus calculated zeros, remain **Not determinable**. The editorial expansion is approved; its implementation remains unauthorized.
+- **Documentation commit:** `6319c4fcc312afb12e338042bc62b23587f7e956` — `docs: resolve M3.3-07 editorial review`; updated `docs/report-review-notes.md` only. The update reconciles the §29 matrix, §35.4–§35.6, §40.1/§40.3 and adds the decision record in §48. It also corrects the erroneous §35.6 reference to §36.1, which belongs to R3.2 rather than R1.3.
+- **Matrix reconciliation:** the previous checkpoint stated that M3.3-18 had been added to §29, but the branch version recovered at this checkpoint did not contain that row. §29 now includes M3.3-18 separately from M3.3-08 (R1.4); the two findings remain distinct.
+- **Not performed:** no package code, calculations, methods, API, contracts, adapters, language resources, templates, data or rendered reports were changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed, requested or transferred. No external scientific validation is claimed.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. `ROADMAP.md` and `DECISIONS.md` were not changed because no task priority/status or durable methodological principle changed.
+- **Local state after documentation commits:** the local clone is now behind the remote documentation commits and must be fast-forwarded by the maintainer before further local work. Do not assume it is currently synchronized.
+- **Branch safety:** only `desarrollo-v0.1` was updated; `main` was not modified. No merge or publication occurred.
+
+### 21.3 Single next action
+
+After safely synchronizing the local clone, continue M3.3 with a bounded editorial proposal for M3.3-18 (communicating small results and data-availability limitations), reusing the existing evidence in §§29 and 40.1. Keep it separate from R1.4's figure-specific scale decision and from R1.3's unresolved cause of the 0 g medians. Do not edit package resources or reports without separate explicit authorization.
+
+### 21.4 Local synchronization required
+
+After the remote documentation update, inspect and fast-forward the local clone safely:
+
+```bash
+git status --short --branch
+git fetch origin
+git rev-parse HEAD
+git rev-parse origin/desarrollo-v0.1
+```
+
+If the working tree is clean and the branch is `desarrollo-v0.1`, run `git pull --ff-only origin desarrollo-v0.1`, then confirm `git status --short --branch` and that both commit IDs match. If there are local changes, commits ahead of origin, or another branch is checked out, stop and inspect rather than reset or overwrite.
