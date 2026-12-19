@@ -2671,3 +2671,63 @@ La futura formulación española deberá conservar estos mismos matices; el text
 - **No determinable:** efecto numérico que tendría habilitar `meal_share` en una ejecución concreta; no se evaluó ni se solicitó tal cambio.
 - **No realizado:** no se modificaron código, cálculos, métodos, API, contratos, adaptador, fuentes Quarto, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
 
+
+
+
+## 70. M3.5 — D9/D10, trazabilidad del rango y exclusión energética (2026-12-19)
+
+### 70.1 Objetivo y alcance
+
+Se recuperó la evidencia de §§58.2 y 61.3 y se contrastó con las fuentes actuales de configuración y flujo del informe en la rama `desarrollo-v0.1`. El objetivo es separar la procedencia documentada del rango 500–6.000 kcal por AFE/día, la justificación científica que no está trazada y el efecto operativo de la exclusión.
+
+No se evaluaron nuevos límites ni se reprodujeron estimaciones. No se modificaron filtros, población, denominadores, cálculos, código, informes, plantillas, recursos o adaptadores.
+
+### 70.2 Evidencia documental y técnica
+
+1. **Procedencia declarada del rango.** En `inst/report/_inputs.R:107–112`, los comentarios que preceden a `energy_lower = 500` y `energy_upper = 6000` dicen que el análisis original ENGIH 2018 utilizó esos valores «without a published source» y solicitan justificar los valores propios en `decisions.csv`. El mismo archivo advierte al inicio que los valores suministrados son ejemplos de `hces_example`, no recomendaciones. Por tanto, la procedencia que puede sostenerse es la continuidad con una elección del análisis original ENGIH 2018; no una referencia científica publicada ni una recomendación universal de HCESfort.
+
+2. **Naturaleza configurable.** `inst/report/_inputs.R` define los dos límites dentro de `choices`; `inst/report/_chain.R::check_choices()` exige que las opciones estén declaradas y valida `energy_action` como `keep` o `exclude`. La configuración de ejemplo selecciona `exclude`. Esto confirma que el rango y la acción son elecciones de la aplicación, no una regla universal inmutable del core.
+
+3. **Efecto operativo de la exclusión.** En `inst/report/_chain.R`, cuando hay una variable energética, `flag_energy_plausibility()` clasifica los hogares según los límites configurados. Si `energy_action == "exclude"`, sus identificadores se incorporan a `excluded`. La función `drop_excluded()` retira esos hogares de los datos que recibe y registra la acción en el audit log como `energy_outside_plausible_range`. En `inst/report/_results.R`, esta función se aplica, entre otros recorridos, a la cobertura de vehículos y a los datos usados para riesgo. El comentario del helper indica que los hogares excluidos permanecen en el diseño de encuesta y quedan fuera de los dominios de estimación correspondientes.
+
+4. **Comunicación en D9/D10.** Las fuentes bilingües `inst/report/en/terms.csv` y `inst/report/es/terms.csv` describen el rango como «plausible» y la acción aplicada a los hogares fuera de él. §58.2 ya había identificado que el HTML no trazaba la justificación del rango ni explicaba suficientemente su efecto sobre población/denominadores. §61.3 confirmó visualmente la legibilidad de D9 y la nota de exclusión, pero advirtió expresamente que la legibilidad no valida la justificación científica ni el filtro.
+
+5. **Límite sobre denominadores.** La exclusión modifica la población disponible para las estimaciones a las que se aplica. No debe afirmarse que todos los resultados, nutrientes, dominios o tablas comparten automáticamente un único denominador posterior al filtro: la disponibilidad de valores y los requisitos de cada estimación pueden producir bases distintas. Esta revisión no reconstruye ni recalcula esos denominadores.
+
+### 70.3 Qué explicación está respaldada
+
+Puede afirmarse que el intervalo 500–6.000 kcal por AFE/día fue heredado de la elección utilizada en el análisis original ENGIH 2018, que el material de configuración declara no disponer de una fuente publicada y que, en la configuración de ejemplo, se excluyen los hogares que quedan fuera del rango de las estimaciones correspondientes, aunque permanecen en el diseño muestral.
+
+No puede afirmarse que el intervalo sea un umbral científicamente validado, universalmente aceptado o respaldado por una referencia externa concreta. Tampoco puede concluirse que no exista ninguna publicación pertinente en el mundo: lo que falta es una fuente identificada y trazable en los materiales disponibles del proyecto. No se encontró una derivación independiente ni una validación externa del rango en las fuentes inspeccionadas.
+
+### 70.4 Alternativas editoriales para deliberación
+
+- **A — Transparencia de procedencia y límite epistemológico (recomendada).** Explicar que el rango se heredó del análisis original ENGIH 2018, que la documentación disponible no identifica una fuente publicada ni una validación independiente y que debe entenderse como una elección analítica específica de la aplicación, no como umbral universal. Añadir que la configuración `exclude` deja fuera de las estimaciones correspondientes a los hogares fuera del rango, aunque permanecen en el diseño muestral. Esta opción comunica lo que sí se sabe sin legitimar científicamente lo que no está demostrado.
+- **B — Presentar el rango como criterio científico validado.** No recomendada: la evidencia inspeccionada no permite sostener esa afirmación ni atribuir una fuente.
+- **C — Describir solo la operación del filtro, sin explicar su procedencia.** Es prudente en cuanto a las afirmaciones científicas, pero omite una información de trazabilidad disponible y deja al lector sin saber que el intervalo proviene de una elección anterior sin fuente publicada identificada.
+
+### 70.5 Propuesta de formulación bilingüe (opción A; no aprobada todavía)
+
+**Español**
+
+> El rango de 500–6.000 kcal por equivalente de mujer adulta y día se heredó de la elección utilizada en el análisis original ENGIH 2018. La documentación disponible no identifica una fuente publicada ni una validación independiente de estos límites; por tanto, deben interpretarse como una elección analítica específica de esta aplicación, no como umbrales universales o validados externamente. En esta aplicación, los hogares cuya ingesta aparente de energía queda fuera del rango se excluyen de las estimaciones correspondientes, pero permanecen en el diseño muestral.
+
+**English**
+
+> The range of 500–6,000 kcal per adult female equivalent per day was carried over from the choice used in the original ENGIH 2018 analysis. The available documentation does not identify a published source or independent validation for these cutoffs; they should therefore be understood as an application-specific analytical choice, not as universal or externally validated thresholds. In this application, households whose apparent energy intake falls outside the range are excluded from the corresponding estimates but remain in the survey design.
+
+La formulación debe adaptarse a la función de D9 y D10 y a la configuración efectiva de cada ejecución. No debe quedar redactada como si `exclude` fuera una regla obligatoria para todas las aplicaciones. La ubicación y división final del texto entre D9 y D10 siguen pendientes.
+
+### 70.6 Clasificación y límites
+
+- **Confirmado:** `inst/report/_inputs.R` declara que los valores 500 y 6.000 se usaron en el análisis original ENGIH 2018 sin fuente publicada identificada; la configuración de ejemplo usa `exclude`; `_chain.R` y `_results.R` muestran la ruta de clasificación, exclusión y registro de auditoría; los hogares excluidos permanecen en el diseño muestral.
+- **Documentado, no verificado:** los recuentos y porcentajes históricos mostrados en los HTML de §§22, 58 y 61; no se reprodujeron en esta revisión.
+- **Pendiente:** decisión del mantenedor sobre la orientación editorial y la formulación bilingüe; ubicación final entre D9/D10; completar M3.4 y obtener autorización específica antes de cualquier implementación.
+- **No determinable:** validez científica externa de los límites; existencia de publicaciones no incorporadas a los materiales inspeccionados; adecuación del rango para otras encuestas; denominadores efectivos de cada resultado concreto sin reproducir las estimaciones.
+- **No realizado:** no se cambiaron límites, filtros, población, denominadores, cálculos, código, métodos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+
+**Estado:** análisis documental completado; recomendación editorial pendiente de decisión del mantenedor. La recomendación no autoriza implementación.
+
+### 70.7 Única próxima acción
+
+Solicitar al mantenedor que decida si acepta la orientación editorial de la alternativa A y su formulación bilingüe como base para la futura edición, manteniendo explícitamente separadas esa aprobación editorial y la autorización de implementación posterior a M3.4.
