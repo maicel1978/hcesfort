@@ -383,3 +383,18 @@ Previously supported evidence in §§32–39 remains valid and is not to be repe
 ### Single next action
 
 Reconcile the exact checklist/report passages underlying M3.3-09 and M3.3-16 using already available artifacts, without reopening the bounded technical investigation in §37 or closing unanswered M3.3-07; then specify the bilingual editorial wording for already accepted M3.3-15.
+
+
+## 15. M3.3-16 — aprobación editorial S1/S3 y checkpoint documental (2026-12-19)
+
+- **Decisión del mantenedor:** acepta las formulaciones bilingües afinadas de S1 y S3 como descripciones generales de las reglas de presentación de las plantillas HCESfort.
+- **Registro canónico:** `docs/report-review-notes.md` §41 contiene los textos aprobados, fundamento, clasificación de evidencia y límites. La fila M3.3-16 de §40.1 y su estado en §40.3 se reconciliaron con esta decisión.
+- **Cambio realizado:** actualización documental de `docs/report-review-notes.md` en `desarrollo-v0.1`; commit `ece4b02c299f43c8911700cc4d3f23700c2d586d`.
+- **No realizado:** no se modificaron `inst/report/*/terms.csv`, plantillas, código, cálculos, métodos, API, contratos, adaptadores ni informes renderizados. No se ejecutó R, Quarto ni tests; no se accedió a microdatos.
+- **Validación:** se comprobó la existencia de la rama remota `desarrollo-v0.1` y se leyó el contenido de los documentos desde esa referencia. La búsqueda de commits no permitió identificar de forma fiable el HEAD actual de la rama; por tanto, no se declara un SHA de HEAD verificado. Estado local y sincronización local no comprobados.
+- **Alcance de aceptación:** S1/S3 quedan resueltos editorialmente. La incorporación de las formulaciones a los recursos lingüísticos y la verificación posterior de las salidas son una tarea de implementación separada y requieren autorización específica.
+- **Estado global:** M3.3 continúa ACTIVE; no se modifica ROADMAP porque no cambia la prioridad ni el estado global de la tarea.
+
+### 15.1 Siguiente acción única
+
+Continuar la revisión crítica de M3.3 desde la siguiente observación pendiente según `docs/report-review-notes.md` y la secuencia vigente, sin reabrir S1/S3 ni empezar su implementación de recursos lingüísticos en esta fase.
