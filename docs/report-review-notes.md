@@ -2365,3 +2365,51 @@ La siguiente revisión dentro de M3.3 es el HTML inglés de resultados del ejemp
 - **No realizado:** no se compararon cifras con ENGIH ni con readiness; no se validaron cálculos, estimadores, IC o diseño muestral; no se ejecutaron R, tests, Quarto ni el pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados.
 
 La revisión textual/estructural de results(3).html queda registrada como avance, no como aceptación del informe ni como cierre de M3.3. La siguiente fase debe completar la revisión visual/dirigida del HTML inglés de resultados y después consolidar conjuntamente los pendientes bilingües de readiness/results, sin repetir las observaciones ya resueltas ni iniciar implementaciones no autorizadas.
+
+## 60. M3.3 — revisión visual del informe inglés de resultados y consolidación de pendientes bilingües (2026-12-19)
+
+### 60.1 Alcance y evidencia inspeccionada
+
+Se completó la inspección visual del HTML existente `results(3).html`, Library file ID `file_000000001a0481fd89288a64c3e06737`, versión 1, idioma inglés, título “Fortification of staple foods: results”. Se inspeccionaron las 21 imágenes PNG incrustadas, incluidos títulos, etiquetas, escalas y representación visible de intervalos. Se revisaron de forma dirigida las tablas R0, R1.2, R2.1 y R3.3 porque sus leyendas o figuras planteaban dudas concretas. La inspección fue del artefacto HTML aportado; no se volvió a renderizar.
+
+### 60.2 Hallazgos visuales nuevos
+
+1. **R0, R1.2 y R2.1 — intervalos anunciados, pero no distinguibles en las figuras.** Las leyendas de las tres figuras indican IC del 95 %, pero en las imágenes incrustadas no se distinguen barras/segmentos de intervalo. Las tablas correspondientes sí contienen IC no degenerados: por ejemplo, R0 presenta 79.4 % [77.6, 81.2] para hierro; R1.2 presenta 96.6 % [95.5, 97.5] y 99.9 % [99.6, 100.0]; R2.1 conserva los IC de los cuatro nutrientes. **Confirmado en la presentación del HTML:** la información de incertidumbre está tabulada, pero no es visible en esas figuras. **Tipo:** discrepancia editorial/visual entre leyenda, figura y tabla. **No demostrado:** que los IC estén ausentes de los cálculos o que exista un defecto del estimador. La causa de que no se vean en las imágenes no se determinó. **Pendiente para M3.5:** decidir si se deben mostrar los intervalos en las figuras o ajustar la leyenda/función de cada figura; no cambiar métodos ni cálculos por esta observación.
+
+2. **R3.3 — etiquetas de estimaciones cero recortadas en el borde del panel.** En los paneles correspondientes a hierro, folato y vitamina A, varias etiquetas `0.0†` situadas junto al valor cero quedan parcialmente fuera del área visible. La tabla R3.3 conserva los valores `0.0†` y sus IC `[0.00, 0.19]`. **Confirmado en la presentación del HTML:** el recorte de etiquetas es visible; la tabla permite recuperar el valor y el intervalo. **Tipo:** problema editorial de colocación/recorte de etiquetas. **No demostrado:** error numérico, error del IC o ausencia de observaciones fuera del límite. **Pendiente para M3.5:** decidir un ajuste selectivo de etiquetas sin alterar valores, intervalos ni escala.
+
+Las demás figuras inspeccionadas no dieron lugar a un hallazgo visual nuevo que justifique abrir otra incidencia en esta revisión. La inspección no reabre M3.3-10/R4.1, M3.3-14/R3.4, RT2 ni M3.3-19/R3.2 folato; se conservan sus estados y límites previos.
+
+### 60.3 Revisión dirigida de tablas
+
+- **R0:** se contrastó la figura con la tabla; los IC están presentes en la tabla y no se distinguen en la figura.
+- **R1.2:** se confirmó la misma diferencia entre la leyenda de la figura y la disponibilidad tabular de IC.
+- **R2.1:** se confirmó la misma diferencia para los cuatro nutrientes.
+- **R3.3:** la tabla conserva los valores cero marcados con `†` y los límites superiores de IC; la dificultad detectada es de legibilidad de las etiquetas de la figura.
+- No se detectó una duda tabular adicional que justifique ampliar la inspección de las otras tablas. No se validaron numéricamente los resultados sintéticos ni se compararon con ENGIH o con readiness.
+
+### 60.4 Consolidación bilingüe: qué queda en M3.3 y qué debe pasar a M3.5
+
+La lectura conjunta de §§29–31 y §§58–60 permite separar la terminación de la revisión de la decisión/implementación editorial:
+
+| Asunto | Estado tras esta revisión | Destino recomendado |
+|---|---|---|
+| Revisión textual/estructural de readiness inglés (§58) y results inglés (§59) | Confirmada como realizada; no repetir. | Cerrable como inspección documental. |
+| Revisión visual de results inglés (21 figuras) y tablas R0, R1.2, R2.1 y R3.3 | Confirmada como realizada; dos hallazgos visuales nuevos en §60.2. | Cerrable como inspección visual; deliberación/posible edición en M3.5. |
+| Revisión visual de readiness inglés D6 y D9 | Sigue pendiente; §58 solo confirmó presencia, no legibilidad visual efectiva. | Permanece en M3.3; no declarar completa la revisión visual bilingüe de ambos informes. |
+| Identificación prominente del carácter sintético en readiness y results ingleses | Hallazgo compartido confirmado en §§58–59; la identificación parcial en tablas auxiliares no sustituye una advertencia general visible. | M3.5: decidir formulación, ubicación y alcance bilingüe. |
+| Readiness D2: variables opcionales relacionadas con AFE | Ambigüedad editorial confirmada; no demuestra contradicción de cálculo. | M3.5: decidir aclaración sin cambiar requisitos ni cálculos. |
+| Readiness D9/D10: origen del rango energético y efecto de la exclusión | Falta trazabilidad/explicación suficiente en el HTML; no se cuestiona el rango ni se propone cambiarlo. | M3.5: decidir documentación de fuente, carácter de elección analítica y efecto sobre población/denominadores. |
+| Readiness D1/D3: significado de “supported” y control de dominios pequeños | Presentación observada; explicación para el lector pendiente. | M3.5: deliberación editorial; no inferir defecto del control. |
+| Readiness “Area” / results “Area” frente a «Zona» | Equivalencia semántica no resuelta por la inspección HTML. | M3.5: contrastar con glosario/convención aprobada antes de cambiar recursos. |
+| Results R0, R1.2 y R2.1: IC no visibles pese a anunciarse en la leyenda | Discrepancia visual confirmada; IC disponibles en tablas. | M3.5: decisión editorial específica por figura. |
+| Results R3.3: etiquetas cero recortadas | Problema visual confirmado; tabla conserva valores e IC. | M3.5: decisión editorial selectiva. |
+| Hallazgos M3.3-01 a M3.3-18 de la matriz §29 y decisiones §§41–57 | Se mantienen con sus estados históricos; las aprobaciones editoriales no equivalen a autorización de implementación. | M3.5: consolidar especificaciones y obtener autorización específica antes de editar recursos/plantillas/informes. No reabrir hallazgos resueltos. |
+| M3.3-19, IC de folato en R3.2 | Sigue pendiente de evidencia agregada segura ya existente; no ejecutar pipeline ni solicitar microdatos. | Mantener como pendiente acotado; solo reconsiderar si aparece la salida agregada prevista en §29. |
+| Renderizado inglés/español de una misma ejecución | No disponible en esta revisión; D-014 lo mantiene como comprobación de publicación. | Verificación futura de publicación; no exigir una pareja ENGIH inglesa inexistente para cerrar M3.3. |
+
+**Conclusión de estado:** la revisión visual de results inglés puede darse por completada. No puede afirmarse todavía que toda la revisión visual de los dos informes ingleses esté completa, porque readiness D6/D9 permanece sin inspección de píxeles. Por tanto, M3.3 no se declara cerrado en este checkpoint. Tras completar esa comprobación pendiente, el mantenedor podrá decidir si cierra M3.3 con las limitaciones documentadas y transfiere a M3.5 las decisiones/implementaciones editoriales listadas arriba.
+
+### 60.5 Límites y acciones no realizadas
+
+No se compararon cifras con ENGIH ni con readiness; no se validaron numéricamente los datos sintéticos, estimadores, intervalos o diseño muestral; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos. No se modificaron HTML, código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados. No se implementó ninguna decisión editorial previamente aprobada. La revisión editorial no constituye aceptación del informe ni validación científica externa.
