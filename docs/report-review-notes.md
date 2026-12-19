@@ -1298,7 +1298,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 
 | ID | Hallazgo consolidado | Estado de evidencia | Tipo | Siguiente paso antes de editar |
 |---|---|---|---|---|
-| M3.3-01 | D4: bases de «Registros (%)» y «Gramos (%)», significado de las dos etapas finales y regla de exclusión de 2.271 registros no quedan definidos junto al cuadro. | Ambigüedad de presentación confirmada; semántica de etapas y regla no verificada. | Trazabilidad de adaptador/constructor. | Inspeccionar el constructor de D4 y la regla de inclusión del adaptador; documentar denominadores exactos sin inferirlos del HTML. |
+| M3.3-01 | D4: las bases de «Registros (%)» y «Gramos (%)» son distintas; las dos etapas finales representan condiciones diferentes; la nota de 2.271 registros no distingue la exclusión por agotamiento de la exclusión posterior de valores atípicos. | Constructor, denominadores y reglas de las etapas confirmados en código (§50); cifras del HTML documentadas, no reproducidas. | Trazabilidad y aclaración editorial. | Incorporar, tras aprobación, una nota bilingüe que defina las bases, las dos etapas finales y el alcance exacto de los 2.271 registros; no alterar cálculos ni datos. |
 | M3.3-02 | D5/D6: la última columna parece acumulada; «unidades sin gramos» y criterio de orden no están definidos; la cola mezcla filas con y sin gramos medibles. | Ambigüedad confirmada; fórmula y orden no verificados. | Trazabilidad de cola/constructor. | Inspeccionar la construcción de la cola, el significado de los códigos de unidad y la fórmula acumulada. |
 | M3.3-03 | D7/D10: el umbral de vinculación es 0 % y la regla se declara cumplida; D10 dice que no existe mínimo de cobertura y que esos umbrales no tienen fuente. | Confirmado en los informes; decisión de calidad no validada externamente. | Decisión metodológica del mantenedor. | Decidir si se conserva explícitamente «sin umbral mínimo» o si se propone un umbral defendible; no cambiarlo por inferencia del asesor. |
 | M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
@@ -1670,7 +1670,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 
 | ID | Estado de deliberación | Respuesta/comentario del mantenedor y tratamiento documental |
 |---|---|---|
-| M3.3-01 | Aceptado en principio | Aclarar qué significa «composición» y usar una denominación comprensible y verificable. La trazabilidad de denominadores, etapas y exclusiones de D4 continúa pendiente del código del adaptador, conforme a §32.2. |
+| M3.3-01 | Aceptado en principio; trazabilidad de código completada en §50 | Aclarar qué significa «composición» y usar una denominación comprensible y verificable. §50 define las bases, las etapas y la regla que produce el recuento de 2.271. La propuesta editorial bilingüe queda pendiente de aprobación final; no se autoriza su implementación. |
 | M3.3-02 | Aceptado en principio | Mejorar la interpretación de D5/D6 antes de decidir si se requiere interactividad. No convertir la interactividad en requisito aprobado. La fórmula, el orden y la semántica de la cola siguen pendientes de la fuente del adaptador (§32.2). |
 | M3.3-03 | Aceptado en principio | Explicar la ausencia de un umbral mínimo de vinculación. Un resultado de 0 % no debe presentarse como garantía de calidad de los datos ni como validación externa. No introducir un umbral nuevo. |
 | M3.3-04 | Aprobado editorialmente; formulación bilingüe acordada en §43 | Mantener los límites del IC a una decimal y añadir una nota que explique que la marca «Sí/No» se determina con límites no redondeados. No inferir los valores internos concretos de los intervalos ENGIH ni cambiar el estimador, el intervalo o la regla de decisión. |
@@ -1694,7 +1694,7 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 ### 40.3 Estado y límites
 
-- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17.
+- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17. Para M3.3-01, la trazabilidad de D4 está completada en §50; la formulación editorial propuesta aún requiere decisión final y no autoriza implementación.
 - **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44), M3.3-15 (§42) y M3.3-16 (§41). La incorporación de estas formulaciones a recursos lingüísticos, plantillas o informes renderizados queda fuera de esta fase y requiere autorización de implementación.
 - **Aprobado editorialmente:** M3.3-18 (§49). La formulación general no diagnostica resultados concretos; su aplicación debe apoyarse en evidencia específica. La implementación en recursos, plantillas o informes requiere autorización separada.
 - **Aprobado editorialmente:** M3.3-05 (§46), además de M3.3-04, 13, 14, 15 y 16. La implementación en recursos/plantillas y la verificación de salidas requieren autorización separada.
@@ -1941,3 +1941,87 @@ El mantenedor aprueba la formulación bilingüe propuesta para comunicar resulta
 - **Pendiente de autorización:** incorporación de la formulación a recursos lingüísticos, plantillas o informes renderizados, así como verificación de las salidas modificadas.
 
 Esta aprobación es editorial y documental. No autoriza cambios en código, métodos, cálculos, API, contratos, adaptadores, recursos lingüísticos, plantillas, datos ni informes renderizados. No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos ni se solicitaron o transfirieron datos individuales. No constituye validación científica externa ni reproducción independiente.
+
+
+## 50. M3.3-01 — trazabilidad de la escalera D4 y de las exclusiones (2026-12-19)
+
+### 50.1 Alcance y fuentes inspeccionadas
+
+Se completó una inspección estática y de solo lectura del constructor de D4 en el core y de las funciones del adaptador ENGIH que preparan la tabla de adquisiciones y aplican sus reglas de inclusión. La limitación de acceso al repositorio compañero descrita en §32.2 era válida en el checkpoint en que se registró; en esta sesión se obtuvo acceso de lectura al repositorio privado `maicel1978/hcesfort.engih2018`.
+
+- **Core:** `maicel1978/hcesfort`, rama `desarrollo-v0.1`, HEAD `815655a2e8fe5c1e8615a24a72354546c3c6d3e2`.
+  - `inst/report/_readiness.R::ladder_table()`: presenta las columnas y genera la nota de registros no incluidos.
+  - `inst/report/_chain.R`: construye `grams` mediante `make_grams(acquisitions, unit_factors)`, después `content` y `ladder`; no reasigna el objeto original `acquisitions`.
+  - `R/linkage-ladder.R::linkage_ladder()`: define las etapas y sus proporciones.
+  - `R/record-measures.R::record_measures()`: define los indicadores por registro y los gramos ponderados.
+  - `R/units.R::convert_units()` y `R/composition.R::link_composition()`: definen gramos diarios y estados de vinculación.
+- **Adaptador:** `maicel1978/hcesfort.engih2018`, repositorio privado, rama `main` de solo lectura, HEAD `ff797b01ea3b91345afee4d718c45b67001ee4a8`.
+  - `inst/report/_inputs.R::make_grams()`: aplica conversión y regla de valores atípicos.
+  - `R/options.R::engih2018_options()`: define la configuración `corrected`.
+  - `R/acquisitions.R::build_acquisitions()` y `R/sections.R::include_by_section()`: asignan la inclusión inicial de los registros.
+  - `R/survey.R::engih2018_survey()`: prepara adquisiciones y elimina los alimentos clasificados como no alimentos antes de construir los informes.
+  - `R/report.R::engih2018_exclude_outliers()`: excluye los registros marcados como valores atípicos y los registra en la auditoría.
+
+La inspección se limitó a código y documentación. No se descargaron ni abrieron microdatos, archivos individuales, hojas de encuesta ni resultados de auditoría que contengan datos individuales. No se ejecutaron R, Quarto, tests ni el pipeline ENGIH; no se modificó el repositorio del adaptador.
+
+### 50.2 Bases exactas de las columnas porcentuales
+
+**«Registros (%)»**
+
+- Es una proporción **no ponderada**.
+- El denominador es el número de registros incluidos en la primera etapa: `sum(m$included)` en `R/linkage-ladder.R`.
+- Para cada etapa, el numerador es el número de registros que satisface la condición de esa etapa.
+- En el HTML revisado, el denominador visible de la primera etapa es 378.197 registros. La comprobación aritmética ya registrada en §19.3 (350.898/378.197 = 92,8 %; 325.953/378.197 = 86,2 %) es coherente con esta definición, pero no reproduce el pipeline.
+
+**«Gramos (%)»**
+
+- Es una proporción de gramos diarios adquiridos, **ponderados por el peso del hogar**.
+- El denominador es la suma de `grams_w` de todos los registros incluidos que tienen gramos convertibles (`with_grams`), no el número de registros ni la suma de gramos sin ponderar.
+- En el core, `grams_w = qty_g_d * weight`; `qty_g_d` procede de gramos convertidos, multiplicados por `household_share` y divididos por `period_days`. En la configuración ENGIH `corrected`, la participación del hogar procede de la encuesta y los días se determinan a partir de los días con registro.
+- Por ello, la primera etapa con valor definido para esta columna es «Convertidos a gramos», que representa el 100,0 % de los gramos convertibles incluidos. Las dos primeras etapas no tienen porcentaje de gramos porque todavía no se conoce la cantidad en gramos.
+
+**«Hogares»** presenta el número de hogares distintos con al menos un registro en cada etapa. Es un recuento de contribuyentes por etapa, no el denominador de las columnas porcentuales.
+
+### 50.3 Significado de las dos etapas finales
+
+La ruta del core establece cinco condiciones anidadas:
+
+1. `records`: registros con `include = TRUE` después de las reglas de inclusión que llegan a la escalera.
+2. `with_quantity`: registros incluidos con cantidad y unidad no ausentes.
+3. `with_grams`: registros incluidos con gramos diarios convertibles.
+4. `matched`: registros incluidos, con gramos y con estado de coincidencia de composición `matched`, `not_validated` o `missing_edible_portion`. Por tanto, la etapa admite coincidencias no validadas o sin porción comestible disponible.
+5. `validated`: registros incluidos cuyo `composition_status` es `linked`; requiere gramos, coincidencia validada y porción comestible disponible.
+
+En el HTML, «Emparejados con la composición» y «Vinculados (emparejamiento validado, porción comestible)» muestran los mismos 325.953 registros, 8.778 hogares y porcentajes. Como `validated` es una condición más restrictiva dentro de `matched`, la igualdad de recuentos indica que, en esta ejecución, no hubo pérdida de registros entre ambas etapas. No significa que las etapas sean conceptualmente equivalentes ni que deban fusionarse.
+
+### 50.4 Alcance exacto de los 2.271 registros
+
+El constructor `ladder_table()` genera la nota mediante `sum(!acquisitions$include)`. En `_chain.R`, `acquisitions` es el objeto original preparado por el adaptador; `make_grams()` produce un objeto separado (`grams`) y aplica después la regla de valores atípicos. El objeto `acquisitions` usado por la nota no se reasigna con ese resultado.
+
+La configuración ENGIH `corrected` usa `sections = "both_exhaustion"`. La regla `include_by_section()` excluye de la tabla analítica las compras de la sección 3A que corresponden a alimentos que el hogar aún tenía en existencias al final del período, según la regla de agotamiento y el stock final de la sección 2. Por tanto, el recuento que genera la nota de 2.271 se refiere a registros excluidos por esa regla de sección, entre las adquisiciones que permanecen en la tabla después del filtrado de no alimentos.
+
+**No equivale al total de registros excluidos antes de la escalera:** no incluye las exclusiones posteriores por valores atípicos, que se aplican sobre el objeto `grams` y tienen su propio registro de auditoría. Tampoco es el total de registros de las hojas originales antes de la depuración del adaptador.
+
+El valor 2.271 y los recuentos de las etapas se observan en el HTML existente, pero no se reprodujeron numéricamente. La inspección de código confirma qué expresión y regla los definen; no confirma que el valor mostrado sea el resultado correcto de una ejecución actual.
+
+### 50.5 Propuesta editorial bilingüe — pendiente de aprobación
+
+**Español**
+
+> «Registros (%)» muestra la proporción no ponderada de registros que alcanza cada etapa, respecto de los registros incluidos en la primera etapa. «Gramos (%)» muestra la proporción de gramos diarios adquiridos, ponderados por el peso del hogar, respecto del total de gramos convertibles de los registros incluidos; por eso su denominador es distinto y el 100,0 % corresponde a «Convertidos a gramos». «Emparejados» incluye registros con una coincidencia de composición, esté o no validada y aunque falte la porción comestible; «Vinculados» requiere una coincidencia validada y porción comestible disponible. En esta ejecución, ambas etapas presentan el mismo recuento, pero representan condiciones distintas. Los 2.271 registros mencionados en la nota corresponden a compras de la sección 3A excluidas por la regla de agotamiento porque el alimento permanecía en existencias del hogar al final del período; este recuento no incluye las exclusiones posteriores por valores atípicos.
+
+**English**
+
+> “Records (%)” shows the unweighted proportion of records reaching each step, relative to the records included at the first step. “Grams (%)” shows the proportion of acquired grams per day, weighted by household survey weights, relative to the total convertible grams among included records; it therefore has a different denominator, and 100.0% corresponds to “Converted to grams.” “Matched” includes records with a composition match, whether or not it is validated and even when edible portion is missing; “Linked” requires a validated match and an available edible portion. The two steps have the same count in this run but represent different conditions. The 2,271 records mentioned in the note are Section 3A purchases excluded under the exhaustion rule because the food remained in household stocks at the end of the period; this count does not include subsequent outlier exclusions.
+
+Esta propuesta busca aclarar la interpretación sin cambiar estimaciones, denominadores, reglas, etiquetas de datos ni cálculos. Queda **pendiente de aprobación editorial final** del mantenedor. Su aprobación no autoriza modificar recursos lingüísticos, plantillas o informes renderizados.
+
+### 50.6 Clasificación y cierre de la inspección
+
+- **Confirmado:** el constructor de D4; la fórmula de `share_records`; la base ponderada de `share_grams`; la definición de los cinco pasos; el significado de `n_households`; la configuración ENGIH `corrected`; la regla de agotamiento; y que la nota de 2.271 cuenta exclusiones de `acquisitions$include` anteriores a la exclusión de valores atípicos.
+- **Documentado, no verificado:** los recuentos y porcentajes concretos del HTML, incluido 2.271; no se ejecutó el pipeline.
+- **No determinable sin ejecución:** el número de registros excluidos por valores atípicos en esa ejecución y la reproducción independiente de todos los recuentos y proporciones.
+- **No demostrado:** error de cálculo, pérdida indebida de registros, sesgo o necesidad de cambiar el core o el adaptador.
+- **Pendiente:** decisión editorial final sobre la propuesta de §50.5 y, si se aprueba, autorización independiente para implementar y verificar las salidas bilingües.
+
+M3.3-01 queda **resuelto en su componente de trazabilidad de código**. La ambigüedad de comunicación queda documentada con propuesta editorial pendiente; no se declara aceptado el informe ni se autoriza implementación.
