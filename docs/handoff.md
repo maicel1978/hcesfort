@@ -576,3 +576,27 @@ git rev-parse origin/desarrollo-v0.1
 ```
 
 Expected remote HEAD: `cb4cd9ead828fa017935a5be42aecc6a2e39b3c4`. If local changes, commits ahead of origin or a different branch are present, stop and inspect; do not reset or overwrite.
+
+
+## 21.8 M3.3 checkpoint — D4 source tracing completed; editorial wording pending (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Local state at session start:** the maintainer supplied `git status --short --branch`, `git rev-parse HEAD` and `git rev-parse origin/desarrollo-v0.1`. The working tree was clean on `desarrollo-v0.1`; local HEAD and `origin/desarrollo-v0.1` both equalled `815655a2e8fe5c1e8615a24a72354546c3c6d3e2`.
+- **Remote verification:** a comparison of that SHA with `desarrollo-v0.1` returned `identical` before this work. The report-review evidence update was committed as `8e84a7c3c9241824992fe7d1e8a1ea1c3ad943cf` (`docs: trace M3.3-01 readiness linkage ladder`); it changed `docs/report-review-notes.md` only.
+- **Authority recovered:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, `docs/report-review-charter.md` and `docs/report-review-notes.md` were read from `desarrollo-v0.1`. M3.3 remains the only ACTIVE roadmap task; M2.2 remains PAUSED under D-012.
+- **Adapter access:** the private companion repository `maicel1978/hcesfort.engih2018` was available through the authorized GitHub connection. Its `main` branch was inspected read-only at `ff797b01ea3b91345afee4d718c45b67001ee4a8`. No adapter file was changed. The earlier access limitation in `docs/report-review-notes.md` §32.2 was true at its original checkpoint and is superseded for this session by the source inspection recorded in §50.
+- **M3.3-01 / D4:** source tracing of the core constructor and adapter inclusion rules is complete; see `docs/report-review-notes.md` §50. Confirmed:
+  - `Records (%)` is an unweighted share over the included records at the first ladder step.
+  - `Grams (%)` is a household-weighted share of acquired grams per day over included records with convertible grams; its denominator differs from the record denominator.
+  - `Matched` and `Linked/validated` are different nested conditions. The former allows non-validated matches or missing edible portions; the latter requires a validated match and available edible portion. Equal counts in the reviewed HTML do not make the conditions equivalent.
+  - The note's `2,271` is generated from `sum(!acquisitions$include)` before `make_grams()` applies outlier exclusions to a separate `grams` object. Under ENGIH `corrected` (`sections = "both_exhaustion"`), it counts Section 3A stored purchases excluded by the exhaustion rule. It is not the total of all exclusions that affect the ladder.
+- **Evidence qualification:** the code paths and definitions are **Confirmed** by static inspection. The HTML counts, including 2,271, are **Documented, not verified**; no R/Quarto/pipeline execution was performed. The outlier-exclusion count for this rendered run is **Not determinable** from the inspected sources alone. No calculation error or need for a method/core/adapter change was established.
+- **Editorial state:** a bilingual clarification is proposed in §50.5. It is **not yet finally approved** by the maintainer. M3.3-01 is complete for source tracing, while its editorial clarification remains pending. No implementation is authorized.
+- **Not performed:** no microdata, household-level files or audit outputs containing individual data were accessed, requested or transferred. No R, tests, Quarto or ENGIH pipeline were run. No code, methods, calculations, APIs, contracts, adapter files, templates, language resources or rendered reports were changed.
+- **Files changed in the core repository:** `docs/report-review-notes.md` (the M3.3-01 matrix and maintainer-response entries, plus §50). `ROADMAP.md` and `DECISIONS.md` were not changed because the active task and durable principles did not change.
+- **Branch safety:** only `desarrollo-v0.1` of the core repository was updated. The core `main` branch was not modified; the private adapter repository was read only. No merge or publication occurred.
+- **Local state after remote documentation updates:** the local clone is now behind the remote documentation commit(s). Before further local work, inspect `git status --short --branch`; if clean on `desarrollo-v0.1`, fetch and fast-forward only with `git pull --ff-only origin desarrollo-v0.1`, then confirm local HEAD equals `origin/desarrollo-v0.1`.
+
+### 21.8.1 Single next action
+
+The maintainer reviews and approves or revises the bilingual editorial proposal in `docs/report-review-notes.md` §50.5. Until that decision, do not implement the wording. Once D4's editorial wording is resolved, continue M3.3 with the next unresolved matrix item, M3.3-02 (D5/D6), reusing the newly available read-only adapter source access and without requesting or accessing microdata.
