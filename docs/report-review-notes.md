@@ -1680,7 +1680,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-12 | Aceptado en principio | Conservar la distinción explícita entre decisiones aplicadas, supuestos provisionales y documentación pendiente en D10. |
 | M3.3-13 | Aceptado en principio | Hallazgo ya confirmado y trazado en §38. No repetir la inspección de los recursos; la formulación sustitutiva sigue pendiente. |
 | M3.3-14 | Aceptado en principio | Hallazgo ya delimitado en §39. No repetir la trazabilidad. La elección del encabezado bilingüe sigue pendiente de resolución editorial del mantenedor. |
-| M3.3-15 | Aceptado en principio; propuesta bilingüe documentada, implementación pendiente | La mejora de la frase que expone `choice energy_action` / «elección `energy_action`» está aceptada en principio. La inspección del core confirma que `energy_action` es una opción de configuración con alternativas `keep` y `exclude`, no una regla universal. Propuesta genérica: ES «Los hogares cuya ingesta aparente de energía quedó fuera del intervalo de plausibilidad establecido [se excluyeron de / se mantuvieron en] los resultados, según la decisión adoptada para este análisis»; EN “Households whose apparent energy intake fell outside the established plausibility range [were excluded from / were retained in] the results, according to the decision adopted for this analysis.” La alternativa debe corresponder a la configuración efectiva. No trasladar cifras ni límites específicos de ENGIH al core. La observación del mantenedor sobre el identificador impreso en D9 no equivale a una auditoría del HTML ENGIH ni del adaptador privado. |
+| M3.3-15 | Aprobado editorialmente; incorporación a recursos lingüísticos pendiente y separada | El mantenedor aprueba la formulación bilingüe general registrada en §42. La nota debe expresar la acción efectivamente seleccionada (`exclude` o `keep`) sin exponer el identificador interno `energy_action`, y remitir a la decisión documentada en D10. La alternativa debe corresponder a la configuración efectiva de cada ejecución. No trasladar cifras ni límites específicos de ENGIH al core. Esta aprobación no autoriza editar `terms.csv`, plantillas ni informes renderizados. |
 | M3.3-16 | Aprobado por el mantenedor; formulación bilingüe acordada; incorporación documental autorizada | Se sustituye la afirmación absoluta de `sentence,s1` («se muestra siempre» / “is always shown”) y se precisa `sentence,s3`. El mantenedor acepta las formulaciones generales de S1 y S3 registradas en §41, que distinguen el alcance de la norma NCHS para proporciones de las reglas generales y opciones configurables de las plantillas HCESfort. La aprobación es editorial/documental; no autoriza cambios en recursos lingüísticos, plantillas, código ni informes renderizados. |
 | M3.3-17 | Aceptado en principio | Conservar la advertencia de que las cifras representan ingesta aparente, no ingesta habitual, y no equivalen a prevalencia de inadecuación. La presencia ya documentada en §29.1 y §30.3 no requiere nueva verificación. |
 
@@ -1690,16 +1690,16 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 ### 40.3 Estado y límites
 
-- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15, 16 y 17. M3.3-16 mantiene aceptación en principio; la discrepancia entre descripciones sigue pendiente de reconciliación.
+- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14 y 17. M3.3-15 queda aprobado editorialmente según §42; la incorporación a recursos lingüísticos requiere autorización específica. M3.3-16 queda resuelto editorialmente para S1/S3 según §41.
 - **Con comentarios que requieren precisión o resolución editorial:** M3.3-04, 05 y 08.
 - **Sin respuesta:** M3.3-07.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; la propuesta bilingüe permanece pendiente de cotejo normativo y aprobación.
 - Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
 - No se modificaron código, cálculos, métodos, API, contratos, adaptadores, plantillas, recursos lingüísticos ni informes; no se ejecutaron R, Quarto, tests ni pipelines; no se accedió a microdatos.
 
-### 40.4 Siguiente paso único
+### 40.4 Siguiente paso único — sustituido por los checkpoints §§41–42
 
-Preparar una revisión editorial transversal de títulos, identificadores y referencias de figuras/tablas, empezando por la claridad de las instancias R3.2, y cotejar la propuesta S1 de M3.3-16 con la norma citada antes de solicitar aprobación final. Mantener abierto M3.3-07 y no reabrir la investigación de folato sin nueva evidencia agregada segura.
+La revisión de R3.2 y el cotejo normativo de S1/S3 se completaron y quedaron registrados en §§41 y 42. M3.3-15 también recibió aprobación editorial en §42. No ejecutar de nuevo esas tareas. Mantener abierto M3.3-07 y no reabrir la investigación de folato sin nueva evidencia agregada segura. La siguiente acción de continuidad se define en el checkpoint más reciente de `docs/handoff.md`.
 
 
 ## 41. M3.3-16 — aprobación editorial de las formulaciones S1 y S3 (2026-12-19)
@@ -1737,3 +1737,36 @@ El mantenedor aceptó las formulaciones bilingües revisadas para describir las 
 ### 41.4 Estado y siguiente paso
 
 M3.3-16 queda **resuelto en su componente editorial** para S1 y S3. La incorporación de estos textos a los recursos lingüísticos y la verificación de los informes renderizados son trabajo de implementación separado, no incluido en esta autorización documental. La revisión global M3.3 continúa ACTIVE; este cierre no acepta los informes ni altera la próxima prioridad de la hoja de ruta.
+
+
+## 42. M3.3-15 — aprobación editorial de la nota energética (2026-12-19)
+
+El mantenedor aprobó la formulación bilingüe general para reemplazar la exposición del identificador interno `energy_action` en la nota energética. La redacción debe describir la acción aplicada a los hogares cuya ingesta aparente de energía queda fuera del rango plausible especificado y remitir a la decisión registrada en el Cuadro D10. La plantilla debe utilizar la variante que corresponda a la configuración efectiva de la ejecución.
+
+**ES — variante `exclude`**
+
+> Los hogares cuya ingesta aparente de energía quedó fuera del rango plausible especificado se excluyeron del informe de resultados, según la decisión registrada en el Cuadro D10.
+
+**ES — variante `keep`**
+
+> Los hogares cuya ingesta aparente de energía quedó fuera del rango plausible especificado se mantuvieron en el informe de resultados, según la decisión registrada en el Cuadro D10.
+
+**EN — variant `exclude`**
+
+> Households whose apparent energy intake fell outside the specified plausible range were excluded from the results report, as recorded in Table D10.
+
+**EN — variant `keep`**
+
+> Households whose apparent energy intake fell outside the specified plausible range were retained in the results report, as recorded in Table D10.
+
+### 42.1 Fundamento y clasificación
+
+- **Confirmado:** `choices$energy_action` admite `keep` y `exclude`; la validación está en `inst/report/_chain.R`. `inst/report/_readiness.R::energy_action_note()` selecciona la nota según esa opción y `inst/report/_results.R::population_sentence()` selecciona la descripción de la población de resultados.
+- **Confirmado:** el ejemplo de `inst/report/_inputs.R` usa `exclude`, pero la configuración es una elección por ejecución y no una regla universal de HCESfort.
+- **Aprobado editorialmente:** las variantes ES/EN anteriores eliminan el nombre interno de la opción y describen la acción correspondiente, con referencia a D10.
+- **Pendiente:** incorporar las variantes a los recursos lingüísticos y verificar su correspondencia con la configuración efectiva. Esto requiere una autorización de implementación separada.
+- **No realizado:** no se modificaron `terms.csv`, plantillas, código, adaptadores ni informes renderizados; no se ejecutó R, Quarto ni tests; no se accedió a microdatos.
+
+### 42.2 Alcance
+
+M3.3-15 queda cerrado en su componente editorial. La aprobación no constituye autorización para implementar el cambio en recursos lingüísticos ni para re-renderizar informes. M3.3 permanece ACTIVE; no cambia la hoja de ruta ni las decisiones del proyecto.
