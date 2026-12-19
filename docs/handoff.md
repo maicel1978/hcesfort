@@ -1,12 +1,12 @@
-# Current handoff — M3.3 critical report review
+# Current handoff — M3.5 editorial decisions and controlled changes
 
 - **Updated:** 2026-12-19
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Previous verified remote HEAD at task start:** `82c4cdba305908571716c7697dd8e4f68932388b`.
+- **Latest checkpoint:** M3.4 completed; M3.5 remains the only ACTIVE task in `ROADMAP.md`.
 - **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
-- **Operational roadmap:** `ROADMAP.md`; M3.3 is the only ACTIVE task. M2.2 remains PAUSED under D-012.
+- **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
 
 ## 1. M3.2 completed — findings and boundary
@@ -974,3 +974,18 @@ Iniciar M3.4 sobre copias controladas: identificar fuentes, helpers, recursos y 
 ### 44.1 Única próxima acción
 
 Completar M3.4 sobre una copia local controlada, después de verificar rama y estado local. Mantener M3.5 abierta; no implementar cambios editoriales hasta completar M3.4 y obtener autorización específica.
+
+
+## 45. Checkpoint — M3.4 completed; return to M3.5 (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Remote HEAD before this checkpoint:** `83f2f08c6741c134d7d9f370c03e61bddb1ffb08`.
+- **Local verification:** the maintainer ran `git status --short --branch`; output was `## desarrollo-v0.1...origin/desarrollo-v0.1`, confirming a clean working tree and no reported ahead/behind commits.
+- **M3.4 outcome:** completed as a bounded practical prerequisite. The maintainer located report components and distinguished source/configuration/generated output; identified the QMD-to-R component relationships; prepared an external safe copy; made a one-line comment-only edit in the copy; inspected the unified diff; restored the original file from the source copy; and verified `diff -qr` returned no differences.
+- **Learning boundary:** no further generic editing exercises are required. M3.4 was intended to establish safe supervision of changes, not to teach R or Markdown. The practical objectives are met.
+- **Scope and safety:** only the external practice copy at `/c/trabajo/practica-hcesfort-m34` was modified and restored. No tracked repository files, active templates, calculations, methods, API, contracts, adapters, real reports, or microdata were changed or used. No R tests, Quarto render, or ENGIH pipeline were run.
+- **Roadmap status:** M3.5 remains the single ACTIVE task. M3.4 is complete as its prerequisite; no ROADMAP status change is needed. M2.2 remains PAUSED under D-012.
+- **M3.5 continuation:** reconcile §62.2 of `docs/report-review-notes.md` against the subsequent decision records (§§63–70), preserving distinctions between accepted editorial orientation, final wording/location, implementation authorization, and verification. Then deliberate only unresolved items; do not repeat accepted decisions or begin implementation without item-specific authorization.
+- **Known unresolved editorial topics:** synthetic-data disclosure and its placement; visibility/legend consistency for 95% confidence intervals in R0/R1.2/R2.1; local label clipping in R3.3; explanation of D1/D3 “supported” and small domains; and “Area”/«Zona» semantic equivalence (defer absent evidence). R1 eligibility/response remains not determinable; do not reopen without new evidence.
+- **Next single action:** produce a reconciled M3.5 decision matrix from existing records, starting with items whose later sections already establish a decision, without modifying reports, resources, templates, code, calculations, adapters, or methods.
+- **Evidence classification:** M3.4 practical completion — **Confirmed** by the maintainer’s command outputs in this conversation. The historical report figures and numerical results remain **Documented, not verified** where previously classified; R1 eligibility/response remains **Not determinable**.
