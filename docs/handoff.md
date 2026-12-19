@@ -837,3 +837,19 @@ Continuar la deliberación en §62.2 con los siguientes ítems en orden: M3.3-06
 ### 36.1 Única próxima acción
 
 Continuar la deliberación de M3.5 con el siguiente grupo aún no discutido de §62.2: M3.3-11 a M3.3-15 (RT2, D10, “Composition rows”, “At compliance 1” y frase energy_action). Explicar problema, alternativas y recomendación antes de solicitar decisiones. Mantener la autorización de implementación separada.
+
+
+## 37. M3.5 — reconciliación de decisiones RT2/D10/Composition/UL/energy_action (2026-12-19)
+
+- **Rama:** `desarrollo-v0.1`.
+- **HEAD remoto verificado al inicio:** `5f45e1654fd255007507be406285ac147149c39c`; la comparación de la rama consigo misma desde ese baseline devolvió `identical` (0 ahead, 0 behind). La comparación se hizo contra el checkpoint remoto anterior, no contra el clon local.
+- **Autoridad recuperada:** se leyeron `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, este handoff, `docs/report-review-charter.md` y `docs/report-review-notes.md`. ROADMAP confirma M3.5 como única tarea ACTIVE; M3.4 sigue PENDING y es prerrequisito de implementación; M3.6 PENDING; M2.2 PAUSED bajo D-012.
+- **Reconciliación:** M3.3-11 a M3.3-15 ya tenían decisiones editoriales explícitas en §§57, 53, 44 y 42 de `docs/report-review-notes.md`. Se corrigieron las filas obsoletas de §62.2 para que no presenten M3.3-13 a M3.3-15 como pendientes de aprobación. El registro consolidado está en §65.
+- **Decisiones vigentes:** RT2 usa «Valor»/“Value”, descripciones específicas y nota de unidades; D10 conserva el título y la nota aprobados; `composition_id` usa «Identificador de composición»/“Composition identifier”; `above_ul_full` usa la etiqueta aprobada que explicita el 100 % y el resultado por encima del UL; la nota energética describe la acción efectiva `exclude`/`keep` y remite a D10.
+- **No es autorización de implementación:** no se modificaron recursos, plantillas, código, adaptador ni informes; no se re-renderizó. M3.4 sigue siendo prerrequisito y cada cambio requiere autorización específica.
+- **No realizado:** no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificó `main`.
+- **Estado local:** no verificado. No afirmar que el clon local esté limpio o sincronizado.
+
+### 37.1 Única próxima acción
+
+Continuar M3.5 con el siguiente asunto no deliberado de la matriz §62.2: M3.3-16, sobre cómo explicar los resultados que no son proporciones y el criterio de número de hogares/grados de libertad. Antes de proponer una reformulación, revisar la decisión y el texto ya aprobado en §41 y delimitar qué parte sigue realmente pendiente. No reabrir los cinco ítems reconciliados ni autorizar implementación por inferencia.
