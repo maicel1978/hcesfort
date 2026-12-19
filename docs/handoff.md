@@ -220,3 +220,19 @@ The remote working branch was at `cf27ac93a7dde4724e1674c1c1072c03ce1ebae0` imme
 - **Single next action:** ask the maintainer to decide whether the English rendered HTML can be supplied/located or whether M3.3 acceptance should be explicitly limited to Spanish; then resolve the grouped findings in the matrix in the order evidence/decisions require.
 
 The remote working branch was at `2fee41737942153d373f3a97d2bb434c09bcc12b` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 19. M3.3 progress — English synthetic reports reviewed (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §30.
+- **Remote branch baseline before this handoff update:** `026f8597a9e24d66c28e5d182213b985f330f613` (`docs: record English synthetic report review`).
+- **Artifact distinction:** the supplied `readiness(1).html` and `results(1).html` are English reports built around `hces_example` and explicitly invented example inputs. They are not English renderings of the Spanish ENGIH reports. Do not compare their values or table counts as bilingual versions of one analysis.
+- **Confirmed structural parity:** English and Spanish readiness/results Quarto sources have matching section/exhibit sequences. The language dictionaries have 259 matching term codes and 58 matching label entries. Both supplied English HTMLs declare `lang="en"`.
+- **New editorial findings:** `Composition rows` labels a `composition_id` column containing identifiers; `At compliance 1 (%)` does not communicate 100% compliance clearly; the `choice energy_action` phrase is awkward in both languages. See M3.3-13–15 in notes §30.3. The apparent-intake/not-usual-intake caveat is present in English and should be preserved.
+- **Important qualification:** the synthetic example's `Expenditure quintile` label is not treated as a new D-011 violation. D-011 governs the unresolved ENGIH field; do not generalize it to a distinct synthetic variable without evidence.
+- **Classification:** English template structure and dictionary coverage **Confirmed**; the supplied English HTMLs are synthetic examples **Confirmed**; availability of an English ENGIH rendered pair **Pending**; bilingual numerical/methodological equivalence for ENGIH **Not determinable**.
+- **Boundaries respected:** no template, language resource, report, code, method, API, contract or data changed. No R/tests/Quarto render ran and no microdata was accessed. Local working-tree status remains unverified.
+- **M3.3 status:** remains ACTIVE. M2.2 remains PAUSED under D-012.
+- **Single next action:** obtain the maintainer's decision on whether English ENGIH HTMLs can be located/supplied or whether M3.3 acceptance should be explicitly limited to the completed Spanish ENGIH review plus the English synthetic-template review. Then resolve the §29 matrix and §30 editorial findings in priority order, without editing templates until specific changes are approved.
+
+The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f613` immediately before this handoff update. The local working tree and local synchronization remain unverified.
+
