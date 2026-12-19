@@ -319,4 +319,19 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Confirmed limitation:** no folate-specific branch was found in the inspected builder. Static source inspection does not identify why the folate intervals are not visible. The table's displayed limits alone do not prove what values reached the plotted layer.
 - **Not determinable:** whether the cause is data, filtering, aesthetic/geom mapping, scale or rendering. No estimation defect has been demonstrated.
 - **Boundaries:** no R/tests/Quarto run, no rerender, no microdata access or transfer, and no code, report, template, method, API, contract, adapter or data changes.
-- **Single next action:** prepare a minimal local RStudio diagnostic for R3.2 folate that inspects the data passed to `fig_effect()` and the interval layer's mappings/data; request only aggregated, anonymized output.
+- **Superseded next action:** the proposed RStudio diagnostic is not appropriate for these report folders and is withdrawn. The safe boundary and current status are recorded in §26 below and in `docs/report-review-notes.md` §37.
+
+
+## 26. M3.3 checkpoint — R3.2 folate investigation safely bounded (2026-12-19)
+
+- **Remote branch:** `desarrollo-v0.1`.
+- **Verified remote HEAD before this checkpoint:** `1899bf956187f7a48323f6298aa6314781ba62cb`, confirmed by `git ls-remote origin refs/heads/desarrollo-v0.1` supplied by the maintainer and by fetching the operational documents at that exact commit.
+- **Comparison:** this HEAD is 64 commits ahead of the previous task-start baseline `82c4cdba305908571716c7697dd8e4f68932388b`, with no commits behind. The intervening changes touch six documentation files; the current roadmap and decision register were recovered from the verified HEAD.
+- **Review record:** `docs/report-review-notes.md` §37. The obsolete RStudio diagnostic instruction in §36.1 has been replaced with the safe execution boundary.
+- **R3.2 finding:** static inspection confirms that the intended figure path retains `ci_low`/`ci_high` and that the interval geometry supports horizontal ranges. It does not identify why folate intervals are absent visually. The report's `_inputs.R` calls `engih2018_survey(engih2018_data_dir(), options)`; `_chain.R` performs top-level processing. Do not source these files or render `results.qmd` for this investigation.
+- **Classification:** source path and geom compatibility **Confirmed**; visual observation in the supplied HTML **Documented, not independently reverified in this checkpoint**; exact plotted values and cause **Not determinable**; estimation/CI defect **Not demonstrated**.
+- **Boundaries:** no R, tests, Quarto render or `source()`; no microdata accessed or transferred; no package code, report, template, adapter, method, API, contract or data changed. Only the two canonical documentation files were updated.
+- **Roadmap/decisions:** no status or priority changed; M3.3 remains the only ACTIVE task and M2.2 remains PAUSED under D-012. No new durable methodological/design decision was made.
+- **Local state:** the maintainer's prompt shows the current directory on branch `desarrollo-v0.1`, but local working-tree cleanliness and synchronization were not checked. Do not claim the local tree is clean or synchronized.
+
+**Single next action:** resume M3.3 with the next finding in the existing review matrix that can be resolved from documents or core sources without running the ENGIH data pipeline; keep M3.3-09 pending/not determinable unless already-available aggregated layer data emerge.
