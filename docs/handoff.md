@@ -786,3 +786,17 @@ Solicitar al mantenedor su decisión explícita sobre el cierre de M3.3 con las 
 ### 32.1 Única próxima acción
 
 Iniciar M3.5 en modo deliberación: construir la matriz de decisión editorial, con cada ítem clasificado como conservar, revisar o diferir, su evidencia, impacto, dependencias y autorización requerida. No implementar cambios; M3.4 debe preceder a cualquier implementación.
+
+## 33. M3.5 — primera matriz editorial consolidada (2026-12-19)
+
+- **Rama:** desarrollo-v0.1; punto de partida remoto verificado: HEAD 55591d9549c3bf6ae2fb71bbe325e7fbc228e667. La comparación con el checkpoint devolvió identical; no había commits posteriores al recuperar la sesión.
+- **Documentación recuperada:** START-HERE.md, AGENTS.md, ROADMAP.md, DECISIONS.md, este handoff, docs/report-review-charter.md y docs/report-review-notes.md. ROADMAP confirma M3.5 como única tarea activa; M3.4 sigue siendo prerrequisito de implementación; M2.2 sigue pausada bajo D-012.
+- **Trabajo realizado:** se añadió docs/report-review-notes.md §62, matriz preliminar que clasifica los hallazgos de §§29–31 y 58–61 como Conservar, Revisar o Diferir, con evidencia, impacto, dependencias y autorización requerida.
+- **Distinción crítica:** las aprobaciones editoriales anteriores respaldan orientaciones de texto/presentación, pero no equivalen a autorización para editar recursos, plantillas o informes. M3.4 debe completarse antes de implementar cualquier cambio aceptado; cada cambio necesita autorización específica.
+- **Limitaciones:** no se verificaron nuevamente cifras ni cálculos. La causa de IC no visibles en R0/R1.2/R2.1 sigue no determinable; “Area”/«Zona» requiere evidencia semántica; la trazabilidad del rango energético no debe completarse con una fuente supuesta. D-007/D-011, D-010, D-013 y D-014 siguen vigentes.
+- **Deuda documental:** el encabezado de docs/report-review-charter.md todavía declara M3.3 ACTIVE, aunque ROADMAP y este handoff sitúan M3.5 como ACTIVE y M3.3 cerrada con limitaciones. No se corrigió en esta entrega para mantener el cambio acotado a la matriz.
+- **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto o pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó. Estado local no verificado.
+
+### 33.1 Única próxima acción
+
+Presentar la matriz §62 al mantenedor para deliberación y registrar sus decisiones explícitas; no implementar cambios ni iniciar M3.4 en paralelo. Completar M3.4 antes de implementar cualquier cambio aceptado.
