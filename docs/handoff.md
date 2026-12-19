@@ -371,7 +371,7 @@ The maintainer approved the proposed documentation update after the checklist-to
 
 ### Consolidated status
 
-- **Accepted in principle:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15 and 17. M3.3-15 is accepted in principle; only its bilingual editorial wording remains to be specified. Do not reopen its pertinence.
+- **Accepted in principle:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15, 16 and 17. M3.3-16 remains accepted in principle; only its description mismatch remains to be reconciled. M3.3-15 is accepted in principle; only its bilingual editorial wording remains to be specified. Do not reopen its pertinence.
 - **Comment requiring precision/editorial resolution:** M3.3-04, 05 and 08. Preserve the existing evidence limits; in particular, do not treat the maintainer's D9/D10/`energy_action` clarification as resolving the separate weighted-estimate versus raw-count discrepancy in §29.
 - **No response:** M3.3-07 remains open.
 - **Description mismatches requiring reconciliation:** M3.3-09 and M3.3-16. For M3.3-09, keep the checklist's repeated-identifier/readability concern separate from the canonical folate confidence-interval finding investigated in §37. For M3.3-16, do not merge the checklist's statement about interval presentation/suppression with the distinct description in §30.3 concerning non-proportion results, household counts and degrees of freedom.
