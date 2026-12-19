@@ -536,3 +536,43 @@ git rev-parse origin/desarrollo-v0.1
 ```
 
 If the working tree is clean and the branch is `desarrollo-v0.1`, run `git pull --ff-only origin desarrollo-v0.1`, then confirm `git status --short --branch` and that both commit IDs match. If there are local changes, commits ahead of origin, or another branch is checked out, stop and inspect rather than reset or overwrite.
+
+
+## 21.5 Continuation update — M3.3-18 editorial resolution (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified remote HEAD before this handoff update:** `cb4cd9ead828fa017935a5be42aecc6a2e39b3c4`, containing the M3.3-18 editorial approval in `docs/report-review-notes.md` §49.
+- **Evidence reused:** the M3.3-18 entries in §§29, 30.3 and 40.1. No new source tracing or result-specific diagnosis was performed.
+- **Maintainer decision:** M3.3-18 is approved editorially. The bilingual wording in §49.1 distinguishes a small estimate from poor data quality or limited data availability. It states conditionally that limited information for a particular result or a reduced effective analytical population may affect precision or stability, and requires result-specific evidence, relevant counts and confidence intervals. It prohibits assigning a specific cause without supporting evidence.
+- **Interpretive boundary:** estimate magnitude, effective analytical population, variable availability, precision and data quality are distinct concepts. The wording must not be applied indiscriminately to all small estimates or treated as evidence that a specific reviewed result was affected.
+- **Documentation commit:** `cb4cd9ead828fa017935a5be42aecc6a2e39b3c4` — `docs: approve M3.3-18 editorial wording`; updated `docs/report-review-notes.md` only. The §29 matrix, bilingual observation row in §30.3, maintainer response in §40.1, status in §40.3 and decision record in §49 were reconciled.
+- **Not authorized/performed:** no package code, calculations, methods, API, contracts, adapters, language resources, templates, data or rendered reports were changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed, requested or transferred. Implementation and output verification require separate explicit authorization.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. `ROADMAP.md` and `DECISIONS.md` were not changed because no priority, task status or durable methodological principle changed.
+- **Local state:** the local clone's working-tree status and synchronization after this remote documentation commit remain unverified. Do not assume it is clean or synchronized.
+- **Branch safety:** only `desarrollo-v0.1` was updated; `main` was not modified. No merge or publication was performed.
+
+### 21.6 Single next action
+
+Recover the current M3.3 matrix and handoff after safely synchronizing the local clone. Then select the next unresolved M3.3 finding strictly from the current matrix, reusing existing evidence and avoiding repeated inspections. Do not start implementation of any approved editorial wording in package resources, templates or rendered reports without separate explicit authorization.
+
+### 21.7 Local synchronization required
+
+First inspect and fetch:
+
+```bash
+git status --short --branch
+git fetch origin
+git rev-parse HEAD
+git rev-parse origin/desarrollo-v0.1
+```
+
+If the working tree is clean and the checked-out branch is `desarrollo-v0.1`, update only by fast-forward:
+
+```bash
+git pull --ff-only origin desarrollo-v0.1
+git status --short --branch
+git rev-parse HEAD
+git rev-parse origin/desarrollo-v0.1
+```
+
+Expected remote HEAD: `cb4cd9ead828fa017935a5be42aecc6a2e39b3c4`. If local changes, commits ahead of origin or a different branch are present, stop and inspect; do not reset or overwrite.
