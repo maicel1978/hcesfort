@@ -919,3 +919,24 @@ Continuar M3.5 con el siguiente ítem aún pendiente de deliberación en la matr
 ### 41.1 Única próxima acción
 
 Continuar M3.5 con **D9/D10 — rango y exclusión energética** de §62.2. Recuperar primero la evidencia ya documentada en §§58.2 y 61.3 y las fuentes existentes que sustentan el rango 500–6.000 kcal por AFE/día y la exclusión. Determinar qué explicación editorial está respaldada y qué queda sin trazabilidad; no cambiar límites, filtros, población, denominadores ni cálculos, y no inventar una fuente. Mantener M3.4 como prerrequisito de implementación.
+
+
+
+## 42. Checkpoint — M3.5, análisis documental D9/D10 (2026-12-19)
+
+- **Rama/HEAD de partida:** `desarrollo-v0.1`, HEAD remoto verificado antes de este checkpoint: `b856142dee7b8b629886c4e130d1bf0a5553b9fe`. El estado local no está verificado.
+- **Tarea única:** M3.5, D9/D10 — rango y exclusión energética.
+- **Documentos operativos recuperados:** `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, `docs/handoff.md`, `docs/report-review-charter.md` y `docs/report-review-notes.md`.
+- **Verificación remota:** la comparación de `b856142` con `desarrollo-v0.1` devolvió estado idéntico, cero commits por delante/detrás y ningún archivo cambiado desde el checkpoint indicado.
+- **Evidencia contrastada:** §§58.2 y 61.3; `inst/report/_inputs.R:107–116`; `inst/report/_chain.R` (validación de opciones, clasificación de energía y exclusión); `inst/report/_results.R` (aplicación de `drop_excluded()` a los recorridos de resultados); recursos bilingües de términos. El detalle y la clasificación se registran en `docs/report-review-notes.md` §70.
+- **Hallazgo central:** el comentario de configuración dice que el análisis original ENGIH 2018 utilizó 500 y 6.000 kcal por AFE/día sin fuente publicada identificada. El rango es configurable y no constituye un umbral universal recomendado por HCESfort. La configuración de ejemplo usa `energy_action = "exclude"`; los hogares fuera del rango se excluyen de las estimaciones correspondientes y quedan en el diseño muestral, con registro de auditoría.
+- **Límite científico:** no se identificó derivación independiente ni validación externa. No se afirma que no exista literatura pertinente fuera de los materiales inspeccionados. La validez externa y la adecuación para otras encuestas son no determinables.
+- **Recomendación sometida a deliberación:** alternativa A — explicar la procedencia ENGIH 2018, la falta de fuente publicada/validación identificada, el carácter de elección específica de la aplicación y el efecto de `exclude` sobre las estimaciones, sin cambiar el filtro. Las alternativas B (presentarla como validada) y C (describir solo la operación sin procedencia) se consideran menos defendibles. Propuesta bilingüe en §70.5.
+- **Estado de decisión:** pendiente de respuesta del mantenedor. No se ha aprobado el texto ni su ubicación. Aprobación editorial y autorización de implementación siguen separadas.
+- **M3.4:** continúa siendo prerrequisito de implementación; cualquier edición posterior requiere autorización específica.
+- **No realizado:** no se cambiaron límites, filtros, población, denominadores, cálculos, código, métodos, API, contratos, adaptador, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+- **Commit de evidencia:** se añadió §70 a `docs/report-review-notes.md` mediante un cambio documental acotado. Este checkpoint debe quedar vinculado al commit documental resultante tras verificar el HEAD actualizado.
+
+### 42.1 Única próxima acción
+
+Obtener la decisión editorial del mantenedor sobre la alternativa A y la propuesta bilingüe de §70.5. No iniciar implementación ni modificar ROADMAP mientras esa decisión no cambie el estado de M3.5.
