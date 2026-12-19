@@ -1678,8 +1678,8 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-10 | Aceptado en principio | Conservar la mejora editorial de etiquetas, márgenes y legibilidad de R4.1. No implica autorización de modificar ahora la figura. |
 | M3.3-11 | Aceptado en principio | Conservar la mejora editorial de RT2: el encabezado y las unidades deben permitir distinguir la naturaleza de cada valor. La evidencia y las alternativas no aprobadas permanecen en §32.1. |
 | M3.3-12 | Aceptado en principio | Conservar la distinción explícita entre decisiones aplicadas, supuestos provisionales y documentación pendiente en D10. |
-| M3.3-13 | Aceptado en principio | Hallazgo ya confirmado y trazado en §38. No repetir la inspección de los recursos; la formulación sustitutiva sigue pendiente. |
-| M3.3-14 | Aceptado en principio | Hallazgo ya delimitado en §39. No repetir la trazabilidad. La elección del encabezado bilingüe sigue pendiente de resolución editorial del mantenedor. |
+| M3.3-13 | Aprobado editorialmente; formulación bilingüe acordada en §44 | Para `composition_id`, usar «Identificador de composición» / “Composition identifier”. El contenido son identificadores como C08, no filas de composición. No repetir la inspección de recursos. |
+| M3.3-14 | Aprobado editorialmente; formulación bilingüe acordada en §44 | Para `above_ul_full`, usar «Por encima del UL con cumplimiento del 100 % (%)» / “Above UL at 100% compliance (%)”. La etiqueta identifica el resultado y el escenario contrafactual de cumplimiento completo. No repetir la trazabilidad. |
 | M3.3-15 | Aprobado editorialmente; incorporación a recursos lingüísticos pendiente y separada | El mantenedor aprueba la formulación bilingüe general registrada en §42. La nota debe expresar la acción efectivamente seleccionada (`exclude` o `keep`) sin exponer el identificador interno `energy_action`, y remitir a la decisión documentada en D10. La alternativa debe corresponder a la configuración efectiva de cada ejecución. No trasladar cifras ni límites específicos de ENGIH al core. Esta aprobación no autoriza editar `terms.csv`, plantillas ni informes renderizados. |
 | M3.3-16 | Aprobado por el mantenedor; formulación bilingüe acordada; incorporación documental autorizada | Se sustituye la afirmación absoluta de `sentence,s1` («se muestra siempre» / “is always shown”) y se precisa `sentence,s3`. El mantenedor acepta las formulaciones generales de S1 y S3 registradas en §41, que distinguen el alcance de la norma NCHS para proporciones de las reglas generales y opciones configurables de las plantillas HCESfort. La aprobación es editorial/documental; no autoriza cambios en recursos lingüísticos, plantillas, código ni informes renderizados. |
 | M3.3-17 | Aceptado en principio | Conservar la advertencia de que las cifras representan ingesta aparente, no ingesta habitual, y no equivalen a prevalencia de inadecuación. La presencia ya documentada en §29.1 y §30.3 no requiere nueva verificación. |
@@ -1690,7 +1690,8 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 ### 40.3 Estado y límites
 
-- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14 y 17. M3.3-15 queda aprobado editorialmente según §42; la incorporación a recursos lingüísticos requiere autorización específica. M3.3-16 queda resuelto editorialmente para S1/S3 según §41.
+- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17.
+- **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44); la incorporación a recursos/plantillas/informes sigue fuera de esta fase y requiere autorización de implementación. M3.3-15 queda aprobado editorialmente según §42; la incorporación a recursos lingüísticos requiere autorización específica. M3.3-16 queda resuelto editorialmente para S1/S3 según §41.
 - **Aprobado editorialmente:** M3.3-04 (formulación de nota en §43); incorporación a recursos/plantillas e informes queda fuera de esta fase y requerirá autorización de implementación. - **Con comentarios que requieren precisión o resolución editorial:** M3.3-05 y 08.
 - **Sin respuesta:** M3.3-07.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; la propuesta bilingüe permanece pendiente de cotejo normativo y aprobación.
@@ -1794,3 +1795,19 @@ El mantenedor acepta resolver la ambigüedad de presentación mediante una nota 
 **Alcance y límites:** esta es una resolución editorial/documental. No autoriza ni implica modificar `terms.csv`, plantillas, código, recursos lingüísticos, adaptadores o informes renderizados. No se ejecutó R, Quarto, tests ni pipeline ENGIH; no se accedió a microdatos ni se reprodujeron estimaciones. La nota acordada queda especificada para una futura tarea de implementación, que requerirá autorización expresa y verificación bilingüe de los artefactos afectados.
 
 **Estado:** M3.3-04 queda **resuelto editorialmente**. La implementación permanece pendiente y fuera del alcance actual.
+
+
+## 44. M3.3-13 y M3.3-14 — decisiones editoriales bilingües (2026-12-19)
+
+El mantenedor aprueba las siguientes denominaciones para corregir los encabezados ambiguos ya documentados en §§38–39:
+
+| ID | Campo | Español | English |
+|---|---|---|---|
+| M3.3-13 | `composition_id` | Identificador de composición | Composition identifier |
+| M3.3-14 | `above_ul_full` | Por encima del UL con cumplimiento del 100 % (%) | Above UL at 100% compliance (%) |
+
+**Fundamento:** en M3.3-13, los valores como `C08` identifican composiciones y no filas. En M3.3-14, el valor `compliance = 1` representa el escenario contrafactual con cumplimiento del 100 % del vehículo fortificable; el encabezado debe comunicar tanto el resultado por encima del UL como ese escenario.
+
+**Clasificación:** problemas de claridad/rotulación: **Confirmados** (§§38–39); denominaciones sustitutas: **Aprobadas editorialmente por el mantenedor**; defecto de datos o cálculo: **No demostrado**.
+
+**Alcance:** estas aprobaciones afectan exclusivamente a la formulación editorial. No autorizan la edición de `inst/report/es/terms.csv`, `inst/report/en/terms.csv`, plantillas, código, adaptadores ni informes renderizados. La incorporación y la verificación bilingüe de las salidas pertenecen a una tarea de implementación posterior con autorización específica.
