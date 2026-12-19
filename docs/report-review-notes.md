@@ -1111,3 +1111,40 @@ Completar la revisión de `readiness.html` con su apéndice/inventario y luego p
 ### 23.4 Siguiente paso único
 
 Iniciar M3.3 sobre `results.html` en español, empezando por su primera sección y sin trasladar automáticamente los hallazgos de readiness: cada resultado debe revisarse en su propio contexto.
+
+## 24. M3.3 — Lectura crítica de results: hallazgos principales y R1 (cobertura de vehículos) (2026-12-19)
+
+**Alcance:** primera revisión del HTML `results.html` en español: figura R0 («Hallazgos principales») y figuras/cuadros R1.1–R1.4 («Cobertura de los vehículos»). Se inspeccionaron las figuras rasterizadas y las tablas correspondientes del apéndice. No se rehicieron estimaciones ni se abrió código fuente. No se accedió a microdatos.
+
+### 24.1 Hallazgos principales (R0)
+
+- R0 compara la línea de base sin fortificación con los escenarios aplicables por nutriente. El texto identifica expresamente el resultado como **ingesta aparente, no ingesta habitual**, y advierte que no debe leerse como prevalencia de inadecuación; esta cautela metodológica es importante y debe conservarse.
+- La figura usa paneles por nutriente y muestra valores puntuales. El valor de vitamina D está muy próximo al límite derecho del panel (97,6 %), por lo que su etiqueta queda visualmente apretada junto al borde.
+- El tamaño indicado es n = 7.988 hogares, consistente con la exclusión energética descrita en readiness y con el denominador documentado en §17. No se reabre aquí la diferencia de ocho hogares ya conciliada documentalmente en M3.2.
+
+### 24.2 Cobertura de vehículos (R1.1–R1.4)
+
+- R1.1 presenta hogares que adquieren cada vehículo y hogares que lo adquieren en forma fortificable. Las dos columnas tienen valores idénticos para los nueve vehículos; por eso las dos series se superponen visualmente y aparece un punto por vehículo. La nota indica además que el 100 % de los gramos de cada vehículo es fortificable. La superposición no es, por sí sola, un dato ausente.
+- R1.2 resume la adquisición de trigo en cualquier forma (94,7 %) y de cualquier vehículo (99,1 %); las definiciones de ambos grupos aparecen en el texto.
+- R1.3 presenta medianas de gramos por EMA y día entre hogares que adquieren cada vehículo. Galletas dulces y repostería muestran mediana 0 g, con IC 95 % [0, 1], pese a tener n = 1.682 y n = 829, respectivamente. Esto puede deberse al redondeo a gramos enteros o a la distribución de cantidades, pero el informe no lo explica. No se demuestra un error.
+- El eje de R1.3 usa la abreviatura «EMA»; la leyenda del gráfico la utiliza sin desarrollarla, aunque el título del cuadro sí escribe «equivalente de mujer adulta». Conviene mantener la denominación desarrollada o definir la abreviatura.
+- R1.4 presenta proporciones muy pequeñas de hogares que no adquieren ningún vehículo (0,3–2,1 %), pero los tres gráficos usan un eje horizontal de 0 a 100 %. La escala comprime los puntos y los IC, haciendo difícil apreciar las diferencias; los valores impresos ayudan, pero no compensan completamente la escala.
+- Los recuentos de R1.4 suman 7.996 hogares en región (1.754 + 1.790 + 2.440 + 2.012), zona (5.818 + 2.178) y quintil (1.882 + 1.756 + 1.623 + 1.525 + 1.210).
+
+### 24.3 Clasificación y límites
+
+- **Confirmado en el HTML:** los valores de R0/R1, las columnas idénticas de R1.1, las medianas 0 de R1.3 con sus IC y los recuentos de R1.4.
+- **Fortaleza de comunicación:** R0 aclara que la ingesta es aparente y no habitual, y que las cifras sirven para comparar escenarios sobre los mismos datos, no para estimar prevalencia de inadecuación.
+- **Problemas de presentación:** etiqueta de vitamina D próxima al borde en R0; mediana 0 sin explicación en dos vehículos; abreviatura EMA sin desarrollo en el eje; escala 0–100 poco informativa en R1.4.
+- **Confirmado como repetición del conflicto D-011:** R1.4 usa «quintil de gasto», la misma etiqueta no alineada ya identificada en readiness §§22–23. No se registra como un defecto nuevo.
+- **No demostrado:** error en los cálculos de cobertura, medianas o intervalos; pérdida de la segunda serie de R1.1; ni error de denominador. La diferencia n = 7.996 frente a n = 7.988 está ya documentada en M3.2 y no se reabre.
+
+### 24.4 Recomendación de revisión, no decisión de edición
+
+Conservar la cautela metodológica de R0. Si se revisan las figuras, evitar el recorte de etiquetas cerca de los límites, explicar el redondeo/interpretación de medianas 0, desarrollar EMA en el eje y usar una escala que permita leer las proporciones pequeñas de R1.4. La etiqueta del quintil debe armonizarse con D-011. No modificar cifras ni métodos sin evidencia adicional.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 24.5 Siguiente paso único
+
+Continuar M3.3 con la sección 2 de `results.html` (R2, ingesta aparente inadecuada), sin repetir R0 ni R1.
