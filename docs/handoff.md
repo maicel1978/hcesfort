@@ -989,3 +989,16 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 - **Known unresolved editorial topics:** synthetic-data disclosure and its placement; visibility/legend consistency for 95% confidence intervals in R0/R1.2/R2.1; local label clipping in R3.3; explanation of D1/D3 “supported” and small domains; and “Area”/«Zona» semantic equivalence (defer absent evidence). R1 eligibility/response remains not determinable; do not reopen without new evidence.
 - **Next single action:** produce a reconciled M3.5 decision matrix from existing records, starting with items whose later sections already establish a decision, without modifying reports, resources, templates, code, calculations, adapters, or methods.
 - **Evidence classification:** M3.4 practical completion — **Confirmed** by the maintainer’s command outputs in this conversation. The historical report figures and numerical results remain **Documented, not verified** where previously classified; R1 eligibility/response remains **Not determinable**.
+
+
+## 46. Checkpoint — reconciled M3.5 decision matrix (2026-12-19)
+
+- **Branch:** `desarrollo-v0.1`.
+- **HEAD before this checkpoint:** `6222c174f9a32cf3f0e42ee510ce330a98535486`.
+- **M3.4:** completed and recorded in §45. The maintainer's last local status check was clean and synchronized at HEAD `83f2f08c6741c134d7d9f370c03e61bddb1ffb08`; subsequent documentation commits were made on the remote branch, so the local checkout must be fast-forwarded before further local work.
+- **M3.5 documentation:** §62.2 of `docs/report-review-notes.md` was reconciled with §§68–70. The synthetic-data disclosure, D2 optional AFE inputs, and D9/D10 energy-range guidance now show their accepted editorial orientations and remaining limits. New reconciliation record: §72.
+- **Commit:** `6222c174f9a32cf3f0e42ee510ce330a98535486` — `docs: reconcile M3.5 editorial decision matrix`.
+- **No implementation:** no source files, resources, templates, reports, code, methods, calculations, API, contracts, adapters, or data were changed. No R, tests, Quarto render, or ENGIH pipeline was run; no microdata was accessed or transferred; `main` was not modified.
+- **Decision-state discipline:** accepted editorial orientations are not implementation authorization. D2 Spanish wording/location and D9/D10 final placement remain pending. Synthetic disclosure applies only to identified synthetic demonstration reports; no automatic provenance-detection mechanism was introduced.
+- **Next single action:** continue M3.5 by reviewing the still-undeliberated D1/D3 “supported” and small-domain explanations against the existing evidence in the review notes; propose only wording supported by evidence, and ask for a maintainer decision before any implementation.
+
