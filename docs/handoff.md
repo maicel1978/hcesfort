@@ -363,3 +363,23 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Estado local:** no se verificaron sincronización ni limpieza del árbol local. No afirmar que está limpio o sincronizado.
 
 **Single next action:** reanudar M3.3 con M3.3-15, ya registrado en `docs/report-review-notes.md` §30.3. No se inició esa tarea en este checkpoint.
+
+
+## 29. M3.3 checkpoint — maintainer checklist consolidated (2026-12-19)
+
+The maintainer approved the proposed documentation update after the checklist-to-canonical-record comparison. The detailed response matrix and editorial principles are recorded in `docs/report-review-notes.md` §40. This checkpoint updates continuity only; it does not authorize code, method, calculation, API, contract, adapter, template, language-resource or rendered-report changes.
+
+### Consolidated status
+
+- **Accepted in principle:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15 and 17. M3.3-15 is accepted in principle; only its bilingual editorial wording remains to be specified. Do not reopen its pertinence.
+- **Comment requiring precision/editorial resolution:** M3.3-04, 05 and 08. Preserve the existing evidence limits; in particular, do not treat the maintainer's D9/D10/`energy_action` clarification as resolving the separate weighted-estimate versus raw-count discrepancy in §29.
+- **No response:** M3.3-07 remains open.
+- **Description mismatches requiring reconciliation:** M3.3-09 and M3.3-16. For M3.3-09, keep the checklist's repeated-identifier/readability concern separate from the canonical folate confidence-interval finding investigated in §37. For M3.3-16, do not merge the checklist's statement about interval presentation/suppression with the distinct description in §30.3 concerning non-proportion results, household counts and degrees of freedom.
+
+### Evidence and scope boundaries
+
+Previously supported evidence in §§32–39 remains valid and is not to be repeated without new evidence. M3.3-13 and M3.3-14 remain delimited as documented; M3.3-17's apparent-intake caution remains in force. No claim of external scientific validation is made. No code, methods, calculations, APIs, contracts, adapters, templates, language resources or reports were changed; no R, Quarto, tests or pipelines were run; no ENGIH microdata were accessed or transferred.
+
+### Single next action
+
+Reconcile the exact checklist/report passages underlying M3.3-09 and M3.3-16 using already available artifacts, without reopening the bounded technical investigation in §37 or closing unanswered M3.3-07; then specify the bilingual editorial wording for already accepted M3.3-15.
