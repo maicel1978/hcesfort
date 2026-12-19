@@ -955,3 +955,43 @@ Si el mantenedor decide revisar la redacción, la explicación mínima debería 
 ### 19.5 Siguiente paso único
 
 Continuar M3.3 con la sección 5 de `readiness.html` (D5, cola de trabajo), sin repetir D4 ni volver a D1–D3 salvo que aparezca evidencia nueva.
+
+## 20. M3.3 — Lectura crítica de readiness: D5 y D6 (cola de trabajo) (2026-12-19)
+
+**Alcance:** revisión dirigida de la tabla D5 y el rótulo/caption de la figura D6 en la sección 5 de `readiness.html` en español. Se inspeccionaron los encabezados, primeras filas, última fila y la continuidad de los valores acumulados; no se revisaron individualmente los 731 elementos. No se abrió código fuente ni se re-renderizó el informe. No se accedió a microdatos.
+
+### 20.1 Contenido observado
+
+- D5 contiene 731 filas numeradas y presenta: orden, código del alimento, motivo por el que no se vincula, unidades sin gramos, registros no vinculados, gramos (%) y gramos vinculados al resolverlo (%).
+- En las primeras filas, la contribución de gramos es 0,2 %, 0,1 % y 0,1 %; el último campo pasa de 98,8 % a 98,9 % y 99,0 %, respectivamente.
+- En la última fila visible (orden 731), el alimento S3A:97 tiene 56 unidades sin gramos, un registro no vinculado, «—» en gramos (%) y 100,0 % en gramos vinculados al resolverlo (%).
+- D6 se titula «Proporción vinculada a medida que se resuelven los alimentos de la cola, %».
+- D1 ya informa que quedan 731 alimentos por vincular y que representan 1,4 % de los gramos incluidos; esta revisión no vuelve a auditar ese agregado.
+
+### 20.2 Hallazgos de interpretación y presentación
+
+1. **La naturaleza acumulada de la última columna no queda explícita en D5.** La progresión 98,8 → 98,9 → 99,0 y el 100,0 de la última fila, junto con el título de D6, son compatibles con una proporción acumulada de gramos vinculados tras resolver cada alimento en el orden de la cola. El encabezado «Gramos vinculados al resolverlo (%)» no dice «acumulado» ni define la base. El lector puede confundirla con la contribución individual del alimento.
+
+2. **«Unidades sin gramos» requiere definición.** La columna muestra listas de valores separados por punto y coma (por ejemplo, «24; 31» o «56»), pero D5 no explica si son códigos de unidad, valores/categorías originales u otra representación. Tampoco explica por qué un alimento puede tener unidades sin gramos y, simultáneamente, registros no vinculados.
+
+3. **La cola mezcla alimentos con y sin contribución de gramos.** Algunas filas muestran «—» en «Gramos (%)» y aun así permanecen en la lista por unidades sin gramos o registros no vinculados. Por tanto, no todos los 731 elementos aportan una proporción de gramos cuantificable. La cifra agregada de 1,4 % debe entenderse como contribución conjunta de los gramos observables no vinculados, no como una contribución positiva de cada fila; esa distinción no se explica junto a D5.
+
+4. **La tabla es una lista operativa extensa, no un resumen de decisión.** Sus 731 filas pueden servir como cola detallada, pero la sección no ofrece una síntesis breve que indique cuántos elementos tienen gramos cuantificables, cuántos carecen de gramos y qué criterio ordena la prioridad. El orden numérico por sí solo no informa al lector del criterio de priorización.
+
+### 20.3 Clasificación y límites
+
+- **Confirmado en el HTML:** D5 contiene 731 filas; las columnas y ejemplos descritos arriba; existen filas con «—» en gramos (%); D6 se presenta como proporción vinculada a medida que se resuelven los alimentos de la cola.
+- **Inferencia apoyada por la secuencia visible, no verificada en código:** la última columna de D5 parece ser acumulada, ya que crece de forma secuencial y llega a 100,0 % al final. No se confirma la fórmula ni el denominador.
+- **Problema de comunicación:** el carácter acumulado, el significado de «unidades sin gramos» y el criterio de orden/prioridad no se explican con claridad suficiente.
+- **Documentado, no verificado:** que los 731 alimentos representan conjuntamente 1,4 % de los gramos incluidos; la cifra está declarada en D1, pero no se recalculó ni se reconstruyó desde los microdatos.
+- **No demostrado:** error de cálculo, sesgo, que cada uno de los 731 alimentos aporte gramos positivos, ni que la cola esté ordenada por un criterio incorrecto.
+
+### 20.4 Recomendación de revisión, no decisión de edición
+
+Si se revisa esta sección, aclarar en una nota breve la base y el carácter acumulado de la última columna, definir qué representa «unidades sin gramos» y declarar el criterio de ordenación. Considerar un resumen compacto de la cola (elementos con/sin gramos y contribución agregada), manteniendo el detalle completo como tabla de trabajo o anexo. No cambiar el orden, eliminar filas ni redefinir la cola sin revisar primero su constructor y la regla del adaptador.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 20.5 Siguiente paso único
+
+Continuar M3.3 con la sección 6 de `readiness.html` (regla de parada y su costo; D7/D8), sin repetir D5/D6 ni D1–D4 salvo que aparezca evidencia nueva.
