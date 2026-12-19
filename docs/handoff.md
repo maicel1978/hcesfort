@@ -703,3 +703,17 @@ Continuar M3.3 con **M3.3-10 — R4.1**, revisando el problema ya señalado de e
 - **Single next action:** continue M3.3 with **M3.3-11 — RT2**, reviewing the heterogeneous units represented under the current «Valor (%)» heading. Reuse the evidence in §27 and the §29 matrix; preserve all values and references, and do not edit resources or templates during the review.
 
 No change to `ROADMAP.md` or `DECISIONS.md` is required: M3.3 remains the single ACTIVE task, M2.2 remains PAUSED under D-012, and no general design principle was introduced.
+
+
+## 28. M3.3 progress — RT2 editorial decision (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §57; the M3.3-11 row in the §29 matrix was updated to reflect the approved editorial resolution.
+- **Confirmed:** RT2 currently uses «Valor (%)» / “Value (%)” for seven heterogeneous values: 0.95 (confidence level), 30 and 30 (sample-size counts), 0.05 and 0.30 (absolute widths on the proportion scale), 1.30 (relative-width ratio), and 8 (degrees of freedom). The source resource, manual and standard-table constructor support this classification.
+- **Maintainer's approved editorial decision:** use «Valor» / “Value”; clarify the nature/unit in each criterion description; add a concise bilingual explanatory note. Preserve all seven values, criteria, sources and references. Do not add a column or change the presentation contract.
+- **Implementation boundary:** this is approval of the editorial solution, not authorization to edit the bilingual terms resources, templates, constructor or rendered reports. Such implementation and its verification require separate authorization. The NCHS reference remains.
+- **Changes in this checkpoint:** documentation only — `docs/report-review-notes.md` updated first, then this handoff. No code, data, methods, API, contracts, adapter, resources, templates or reports were changed. No R, tests or Quarto render was run; no microdata was accessed or transferred.
+- **Branch:** `desarrollo-v0.1`; `main` remains untouched.
+- **M3.3-11 status:** editorially resolved; implementation pending separate authorization.
+- **Single next action:** continue the remaining M3.3 review using the current matrix and charter, without reopening RT2 or implementing its approved wording now.
+
+No change to `ROADMAP.md` or `DECISIONS.md` is required: M3.3 remains the single ACTIVE task, M2.2 remains PAUSED under D-012, and this is an exhibit-specific editorial decision rather than a new general design principle.
