@@ -1455,3 +1455,24 @@ Se completó la inspección de la ruta de presentación de D8 en el core, sobre 
 ### 33.1 Siguiente paso único
 
 Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D8 salvo que aparezcan valores de precisión completa o evidencia nueva. Mantener la posible mejora de presentación de D8 para la deliberación editorial de M3.5.
+
+
+## 34. M3.3 — trazabilidad de D9: porcentaje ponderado y recuento de hogares (2026-12-19)
+
+Se inspeccionó la ruta de construcción de D9 en el core, sin re-renderizar el informe ni acceder a microdatos:
+
+- `inst/report/_readiness.R::energy_table()` calcula la mediana de energía y la proporción de hogares fuera del rango mediante dos llamadas separadas a `estimate_households()`. La columna `n` que se muestra en la tabla procede de la estimación de la mediana (`m$n`), mientras que el porcentaje y su IC proceden de la estimación de proporción (`o$estimate` y sus límites).
+- `R/design.R::as_hces_design()` construye el diseño de encuesta con `weights = "weight"`, estratos y UPM. `R/estimate.R::estimate_households()` estima proporciones sobre ese diseño mediante `survey::svyciprop()` (o el método de proporciones configurado), y `estimate_cell()` calcula `n` como recuento no ponderado de hogares dentro de la celda con valor disponible.
+- `inst/report/_readiness.R::energy_action_note()` obtiene el recuento mostrado de hogares fuera del rango mediante `sum(flagged$energy_outside %in% TRUE)`, también un recuento no ponderado.
+
+**Conclusión acotada:** el 8,7 % de D9 es una estimación de proporción basada en el diseño ponderado; los 790 hogares son un recuento no ponderado. Por tanto, `790 / 8.778 ≈ 9,0 %` no tiene por qué coincidir con el 8,7 % ponderado. La diferencia aritmética observada no demuestra un error. El `n` de la tabla se toma de la estimación de la mediana y no se debe describir sin más como el denominador directo de la proporción ponderada.
+
+**Clasificación:** uso de pesos en la estimación de proporción: Confirmado por la ruta del core; recuento de 790 como conteo no ponderado: Confirmado por el constructor de la nota; diferencia entre 9,0 % crudo y 8,7 % ponderado: explicable por la distinción de estimandos, no indicio suficiente de error; reproducción numérica independiente del 8,7 % y sus IC: Pendiente/no realizada; igualdad exacta de las poblaciones válidas de la mediana y de la proporción: no se afirma aquí.
+
+**Implicación editorial:** D9 debería identificar explícitamente que el porcentaje/IC son estimaciones ponderadas y que 790 es un recuento de hogares. También conviene aclarar a qué estimación corresponde el `n` mostrado. Esto es una recomendación de comunicación, no una decisión de edición ni una validación independiente del estimador.
+
+**Límites:** no se ejecutó R, tests ni Quarto; no se rehicieron estimaciones; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos; no se accedió a microdatos.
+
+### 34.1 Siguiente paso único
+
+Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D9 salvo que aparezca evidencia nueva. Mantener la recomendación de aclaración de ponderación y recuentos para la deliberación editorial de M3.5.
