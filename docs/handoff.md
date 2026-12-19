@@ -751,3 +751,22 @@ En la siguiente sección, completar la revisión M3.3 del HTML inglés results(3
 ### 30.1 Única próxima acción
 
 Completar la inspección visual de las figuras D6 y D9 en el HTML inglés de readiness ya existente, sin re-renderizar; después, con esa evidencia, solicitar al mantenedor la decisión explícita sobre el cierre de M3.3 y el traspaso de los pendientes editoriales a M3.5.
+
+
+
+## 31. M3.3 checkpoint — inspección visual de readiness inglés y decisión de cierre pendiente (2026-12-19)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto al recuperar la sección:** `3fe56ceba44e46ebdaabd50815bc06bc142402cb`; coincidía con el checkpoint previo. La actualización de evidencia se registró en `docs/report-review-notes.md` §61, mediante el commit documental inmediatamente anterior a este handoff.
+- **Autoridad recuperada:** se leyeron `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, este handoff, `docs/report-review-charter.md` y `docs/report-review-notes.md` desde `desarrollo-v0.1`. M3.3 continúa como única tarea ACTIVE; M2.2 permanece PAUSED bajo D-012. D-014 sigue rigiendo la paridad estructural, de recursos y semántica.
+- **Readiness inglés:** inspección visual completada sobre D6 y D9 del HTML existente `readiness(3).html` (Library file ID `file_000000000d3881fdba6d4d0c080ee22d`). D6 presenta series, marcadores, leyenda y referencia del 90 % legibles; D9 presenta histograma, límites 500–6.000 kcal y línea de referencia distinguibles. No se detectó un defecto visual nuevo. Detalle y límites en `docs/report-review-notes.md` §61.
+- **Estado de revisión visual inglesa:** results inglés (21 imágenes y tablas dirigidas) completado en §60; readiness inglés D6/D9 completado en §61. No se re-renderizó ninguno de los informes.
+- **Recomendación al mantenedor:** la revisión de M3.3 puede considerarse completa en el alcance acordado (informes ENGIH españoles y ejemplos sintéticos ingleses), con las limitaciones expresas en §§31, 58–61. Se recomienda decidir explícitamente si se cierra M3.3 con M3.3-19 como pendiente acotado/condicionado a salida agregada segura, y se transfieren a M3.5 las decisiones e implementaciones editoriales enumeradas en §60.4. Esta recomendación no cambia el estado de ROADMAP por sí sola.
+- **No confundir cierre de revisión con aceptación o validación:** las figuras legibles no verifican cifras, estimadores, intervalos, diseño muestral ni justificación del rango energético. D-014 mantiene como comprobación de publicación futura el renderizado bilingüe de una misma ejecución; no se exige una versión ENGIH inglesa inexistente para cerrar esta revisión histórica.
+- **No realizado:** no se compararon cifras con ENGIH ni entre readiness/results; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron código, cálculos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados. Solo se actualizaron los dos documentos canónicos de evidencia/continuidad.
+- **ROADMAP/DECISIONS:** no se modificaron; la decisión de cerrar M3.3 corresponde al mantenedor. `main` no se modificó; no hubo merge ni publicación.
+- **Estado local:** no verificado en esta sesión. No afirmar que el clon local esté limpio o sincronizado. Antes de cualquier operación local, inspeccionar `git status --short --branch` y avanzar solo mediante fast-forward si corresponde.
+
+### 31.1 Única próxima acción
+
+Solicitar al mantenedor su decisión explícita sobre el cierre de M3.3 con las limitaciones registradas y el traslado de los pendientes editoriales a M3.5. No iniciar M3.5 ni modificar `ROADMAP.md` hasta recibir esa decisión.
