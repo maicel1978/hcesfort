@@ -1302,7 +1302,7 @@ Esta matriz consolida los hallazgos ya descritos en §§18–28. No crea hallazg
 | M3.3-02 | D5/D6: la última columna parece acumulada; «unidades sin gramos» y criterio de orden no están definidos; la cola mezcla filas con y sin gramos medibles. | Ambigüedad confirmada; fórmula y orden no verificados. | Trazabilidad de cola/constructor. | Inspeccionar la construcción de la cola, el significado de los códigos de unidad y la fórmula acumulada. |
 | M3.3-03 | D7/D10: el umbral de vinculación es 0 % y la regla se declara cumplida; D10 dice que no existe mínimo de cobertura y que esos umbrales no tienen fuente. | Confirmado en los informes; decisión de calidad no validada externamente. | Decisión metodológica del mantenedor. | Decidir si se conserva explícitamente «sin umbral mínimo» o si se propone un umbral defendible; no cambiarlo por inferencia del asesor. |
 | M3.3-04 | D8: algunas marcas «sí» acompañan IC redondeados cuyo extremo aparece como 0,0. | Ambigüedad confirmada; posible efecto de redondeo, no error demostrado. | Precisión estadística/presentación. | Recuperar los límites sin redondear y decidir si mostrar más decimales o una nota. |
-| M3.3-05 | D9/D10: 790/8.778 ≈ 9,0 %, mientras se informa 8,7 %; podría ser estimación ponderada frente a recuento no ponderado. No se aclara si n incluye los 524 hogares no dibujados. | Diferencia aritmética confirmada; ponderación y base de n no determinables desde el HTML. | Denominador/estimador y decisión sobre plausibilidad energética. | Verificar peso, estimador y población de la figura; revisar la procedencia del rango 500–6.000, que D10 atribuye al análisis original sin fuente publicada. |
+| M3.3-05 | D9: distinguir el 8,7 % ponderado, el recuento no ponderado de 790 hogares y el origen de la columna n. | Distinción confirmada por la ruta del core y documentada en §34. | Aclaración editorial bilingüe aprobada en §46; incorporación a recursos/plantillas y verificación de salidas quedan pendientes de autorización de implementación. | No repetir la trazabilidad; implementar únicamente tras autorización específica. |
 | M3.3-06 | La etiqueta «quintil de gasto» aparece en readiness y results (D8, D10, DA1, R1, R2, R3), en contradicción con D-011. | Contradicción documental confirmada. | Corrección editorial ya decidida; implementación en recursos del adaptador. | Aplicar en una tarea separada la etiqueta aprobada «Quintil suministrado por la encuesta» / “Survey-provided quintile”, sin reinterpretar ni recalcular la variable. |
 | M3.3-07 | R1.3: las medianas de galletas dulces y repostería se muestran como 0 g, con IC [0, 1], pese a n positivos; EMA no se desarrolla en el eje. | Valores confirmados; causa del 0 no determinable desde el HTML. | Trazabilidad de estimador y presentación. | Verificar redondeo, población condicionante y cantidades antes de explicar o cambiar los valores; desarrollar EMA en la presentación. |
 | M3.3-08 | R1.4: eje 0–100 % para estimaciones 0,3–2,1 %. | Presentación confirmada como poco informativa. | Corrección editorial/gráfica. | Considerar escala más estrecha, preservando límites e IC correctos. |
@@ -1692,7 +1692,8 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 
 - **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17.
 - **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44), M3.3-15 (§42) y M3.3-16 (§41). La incorporación de estas formulaciones a recursos lingüísticos, plantillas o informes renderizados queda fuera de esta fase y requiere autorización de implementación.
-- **Con comentarios que requieren precisión o resolución editorial:** M3.3-05 y 08.
+- **Con comentarios que requieren precisión o resolución editorial:** M3.3-08.
+- **Aprobado editorialmente:** M3.3-05 (§46), además de M3.3-04, 13, 14, 15 y 16. La implementación en recursos/plantillas y la verificación de salidas requieren autorización separada.
 - **Sin respuesta:** M3.3-07.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; las formulaciones S1/S3 quedaron aprobadas y registradas en §41.
 - Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
@@ -1831,4 +1832,13 @@ La evidencia y la trazabilidad de D9 permanecen en §34; no se repiten. La propu
 - **Pendiente:** aprobación editorial del mantenedor y, si se aprueba, autorización independiente para incorporar la nota en los recursos/plantillas y verificar las salidas bilingües.
 - **No realizado:** no se reprodujeron el 8,7 % ni sus intervalos; no se ejecutó R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos.
 
-**Estado:** propuesta editorial bilingüe preparada; M3.3-05 permanece abierto hasta la decisión del mantenedor. No se ha declarado un error estadístico ni se ha modificado ningún artefacto del paquete.
+**Estado:** propuesta editorial bilingüe aprobada por el mantenedor; la decisión se registra en §46. No se ha declarado un error estadístico ni se ha modificado ningún artefacto del paquete.
+
+
+## 46. M3.3-05 — aprobación editorial de la aclaración ponderada/no ponderada (2026-12-19)
+
+El mantenedor aprueba la nota bilingüe propuesta en §45 para distinguir la estimación ponderada del porcentaje y su IC 95 %, el recuento no ponderado de 790 hogares y el origen de la columna `n` en la estimación de la mediana.
+
+**Decisión:** M3.3-05 queda **resuelto editorialmente**. La aprobación no demuestra igualdad entre las poblaciones válidas de las estimaciones de mediana y proporción, ni convierte `n` en denominador directo del porcentaje ponderado. No se identifica un error estadístico.
+
+**Alcance:** la incorporación a recursos lingüísticos, plantillas o informes renderizados y la verificación posterior requieren una tarea de implementación separada y autorización expresa. No se modificaron esos artefactos ni se ejecutaron R, Quarto, tests o pipeline ENGIH; no se accedió a microdatos.
