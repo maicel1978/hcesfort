@@ -1534,3 +1534,26 @@ Los recursos vigentes presentan una correspondencia conceptual coherente, pero n
 ### 35.6 Siguiente paso único
 
 Continuar M3.3 trazando M3.3-09 (R3.2: visibilidad de los intervalos de confianza en la figura de folato) a través del constructor de figura y sus datos, sin re-renderizar. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
+
+
+## 36. M3.3 — trazabilidad de R3.2: constructor de diferencias y figura de folato (2026-12-19)
+
+Se inspeccionó la ruta de construcción en el HEAD remoto de `desarrollo-v0.1`, sin ejecutar R ni re-renderizar:
+
+1. `inst/report/_scenarios.R::compute_effects()` llama a `estimate_difference()` para cada comparador y conserva sus columnas `estimate`, `ci_low` y `ci_high`. Añade las estimaciones marginales `from` y `to` para el panel de niveles.
+2. `effect_exhibit()` filtra por nutriente y construye una salida para tabla y otra para figura a partir de los mismos resultados.
+3. `effect_display()` llama a `display()` con `extra = c("from", "to")`. Para la figura conserva los nombres `ci_low` y `ci_high`; para la tabla los renombra como `difference_ci_low` y `difference_ci_high`. La distinción depende del argumento lógico `figure`, que se transmite desde `shown(TRUE/FALSE)`.
+4. `inst/report/_figures.R::fig_effect()` filtra las filas sin `from`, `to` o `difference`, y añade una capa de intervalo usando `ci_low` y `ci_high` en el panel de diferencias.
+5. `inst/report/exhibits.csv` registra R3.2 con builder `effect_figure`, cuerpo `figure` y repetición por nutriente.
+
+**Conclusiones confirmadas:** la ruta prevista conserva los límites del intervalo para la figura; el constructor no contiene una rama específica para folato; tabla y figura parten de los mismos resultados estimados, aunque reciben presentaciones con nombres de columnas distintos. El código estático inspeccionado no explica por sí solo la diferencia visual observada en folato.
+
+**Pendiente:** comprobar los datos que llegan realmente a la capa de intervalos de la figura R3.2 de folato, incluidos `ci_low` y `ci_high`, y el estado de la capa tras la construcción. No se puede inferir desde la tabla renderizada que esos valores hayan llegado intactos a la figura. La comprobación debe ser dirigida y no requiere compartir microdatos: basta con salida agregada de las filas de folato y metadatos de la capa.
+
+**No determinable:** causa concreta de la ausencia visual; no se ha establecido si se debe a valores, filtrado, mapeo/geom, escala o renderizado. No se ha demostrado un error en el estimador ni en los intervalos.
+
+**Límites:** no se ejecutó R ni tests; no se re-renderizaron informes; no se accedió a microdatos; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos.
+
+### 36.1 Siguiente paso único
+
+Preparar una comprobación local mínima en RStudio que inspeccione, para R3.2 folato, los datos de entrada de `fig_effect()` y los mapeos/datos de la capa de intervalos. Solicitar al mantenedor únicamente la salida agregada y anonimizada necesaria; no solicitar ni transferir microdatos.
