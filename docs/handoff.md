@@ -870,3 +870,18 @@ Continuar M3.5 con el siguiente asunto no deliberado de la matriz §62.2: M3.3-1
 ### 38.1 Única próxima acción
 
 Continuar M3.5 con **M3.3-17 — cautela sobre ingesta aparente**: recuperar el texto y la evidencia ya documentados, evaluar si la advertencia actual comunica correctamente que los resultados representan ingesta aparente y no ingesta habitual ni prevalencia de inadecuación usual, y determinar si hay alguna decisión editorial nueva. No reabrir M3.3-16 ni implementar cambios; M3.4 sigue siendo prerrequisito.
+
+
+## 39. Checkpoint — M3.3-17, cautela sobre ingesta aparente (2026-12-19)
+
+- **Rama/HEAD de partida:** `desarrollo-v0.1`, `1e3da1fb55e54f70ca41cb3ec68d0e2f46110ca4`.
+- **Tarea:** M3.5, revisión editorial M3.3-17.
+- **Resultado:** se verificaron las fuentes actuales en inglés y español. Ambas expresan que se trata de ingesta aparente, no habitual; explican que los métodos de punto de corte/enfoque probabilístico se definen sobre ingesta habitual; y niegan que la cifra represente prevalencia de inadecuación. `method_note()` conecta la nota con los resultados de riesgo. Se recomienda conservar el texto vigente; no se identificó una corrección editorial necesaria.
+- **Evidencia registrada:** `docs/report-review-notes.md` §67; fuentes `inst/report/en/terms.csv:228`, `inst/report/es/terms.csv:228` e `inst/report/_results.R:153–164`. Los HTML inspeccionados anteriormente ya registraban presencia de la advertencia en §30.3; no se re-renderizaron.
+- **Commit:** `d3546815399cb62f0bf9ab326927e98b21b65c06` — `docs: verify apparent-intake caveat` — actualizó únicamente `docs/report-review-notes.md`.
+- **No realizado:** no se modificaron fuentes de informes, recursos, plantillas, código, cálculos, métodos, API, contratos, adaptador ni informes renderizados; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
+- **Estado local:** no verificado.
+
+### 39.1 Única próxima acción
+
+Continuar M3.5 con el siguiente ítem de §62.2 que aún requiera deliberación, sin reabrir M3.3-17. Mantener M3.4 como prerrequisito de cualquier implementación y conservar la separación entre aprobación editorial y autorización específica de cambios.
