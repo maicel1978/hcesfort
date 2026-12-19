@@ -293,3 +293,19 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **M3.3:** remains ACTIVE; M2.2 remains PAUSED under D-012. Local working-tree status remains unverified.
 
 **Single next action:** continue M3.3 with the next finding resolvable from available sources; keep the D9 wording recommendation for M3.5.
+
+
+## 24. M3.3 — R1.3 quantity and AFE trace (2026-12-19)
+
+- **Remote branch HEAD at start of this checkpoint:** 3994a86bb27928686027a22166c0f70ba787310e on desarrollo-v0.1. This is a branch HEAD, not a file/blob SHA.
+- **Review record:** docs/report-review-notes.md §35.
+- **Confirmed construction:** convert_units() derives grams/day from converted acquired quantities, household share and recall period; vehicle_coverage() allocates the purchased-basis grams to each vehicle using vehicle_fraction, sums by household and vehicle, and divides by household AFE. No edible-portion or yield adjustment is applied to this vehicle quantity.
+- **Confirmed estimand:** R1.3 estimates the survey-design median of qty_vehicle_g_d among rows with acquired == TRUE, using survey::svyquantile() and a Woodruff interval.
+- **Important qualification:** acquired is based on included record presence (n_records > 0), not on successful gram conversion. Missing gram records contribute zero in the quantity sum. A household can therefore be classified as acquiring a vehicle while its computed quantity is zero or understated. This is a possible exact-zero mechanism distinct from display rounding.
+- **Confirmed presentation path:** precision() calls flag_presentation(); this classifies presentation status and does not round the median. Separately, quantity_vehicle() passes scale = round through shown_pair() to display(), which rounds the estimate and both interval limits to whole grams.
+- **Not determinable:** the exact source of the ENGIH 0 g medians (exact calculated zero, zero caused by missing gram conversions, or positive values rounded to zero), and the frequency of missing-gram records. No microdata were requested or accessed.
+- **Bilingual terminology:** Spanish median_g uses EMA and English uses AFE; R1.3 titles spell out «equivalente de mujer adulta» / «adult female equivalent», while the short table/figure labels use the acronyms without an explicit parenthetical expansion identified in the inspected term resources. Explicit first-use expansion is a recommendation only.
+- **Boundaries:** no R/tests/Quarto run; no report rerender; no code, report, template, method, API, contract, adapter or data changed. M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. Roadmap status and decisions did not change.
+- **Local state:** not verified in this session; no claim of local synchronization or clean working tree.
+
+**Single next action:** continue M3.3 with the next unresolved finding in docs/report-review-notes.md §29 that can be resolved from available source evidence, without repeating D8, D9 or R1.3; carry R1.3 wording/display recommendations to the later decision stage.
