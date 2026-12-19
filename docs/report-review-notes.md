@@ -1454,7 +1454,7 @@ Se completó la inspección de la ruta de presentación de D8 en el core, sobre 
 
 ### 33.1 Siguiente paso único
 
-Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D8 salvo que aparezcan valores de precisión completa o evidencia nueva. Mantener la posible mejora de presentación de D8 para la deliberación editorial de M3.5.
+Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D8 salvo que aparezcan valores de precisión completa o evidencia nueva. La resolución editorial de M3.3-04 se acordó posteriormente y está registrada en §43; no reabrir la trazabilidad de D8 sin evidencia nueva.
 
 
 ## 34. M3.3 — trazabilidad de D9: porcentaje ponderado y recuento de hogares (2026-12-19)
@@ -1669,7 +1669,7 @@ Este apartado registra el contraste del checklist cumplimentado por el mantenedo
 | M3.3-01 | Aceptado en principio | Aclarar qué significa «composición» y usar una denominación comprensible y verificable. La trazabilidad de denominadores, etapas y exclusiones de D4 continúa pendiente del código del adaptador, conforme a §32.2. |
 | M3.3-02 | Aceptado en principio | Mejorar la interpretación de D5/D6 antes de decidir si se requiere interactividad. No convertir la interactividad en requisito aprobado. La fórmula, el orden y la semántica de la cola siguen pendientes de la fuente del adaptador (§32.2). |
 | M3.3-03 | Aceptado en principio | Explicar la ausencia de un umbral mínimo de vinculación. Un resultado de 0 % no debe presentarse como garantía de calidad de los datos ni como validación externa. No introducir un umbral nuevo. |
-| M3.3-04 | Comentario; mantener abierto para resolución editorial | Distinguir entre el cálculo de la marca con valores no redondeados y la presentación de los límites redondeados. Un extremo exactamente igual a cero no excluye el cero; un extremo pequeño, distinto de cero, puede mostrarse como 0,0 tras redondeo. §33 confirma el mecanismo de redondeo y el cálculo previo de la marca, pero no los valores internos concretos de los intervalos ENGIH. No repetir esa verificación sin evidencia nueva. |
+| M3.3-04 | Aprobado editorialmente; formulación bilingüe acordada en §43 | Mantener los límites del IC a una decimal y añadir una nota que explique que la marca «Sí/No» se determina con límites no redondeados. No inferir los valores internos concretos de los intervalos ENGIH ni cambiar el estimador, el intervalo o la regla de decisión. |
 | M3.3-05 | Comentario; requiere corregir la correspondencia del señalamiento | El mantenedor aclara que D9 es una figura de ingesta aparente de energía, D10 es el cuadro de decisiones y que el identificador `energy_action` aparece impreso en D9. Esta observación no resuelve ni sustituye la discrepancia aritmética/ponderada 790/8.778 frente a 8,7 % registrada en §29: la ponderación y la base del recuento siguen sin determinarse desde el HTML. Mantener separados ambos asuntos. |
 | M3.3-06 | Comentario sustantivo; posición del mantenedor expresada | El quintil es suministrado por la encuesta; HCESfort no tiene como objetivo calcularlo. Mantener D-011 y la denominación «Quintil suministrado por la encuesta» / “Survey-provided quintile”. El paquete puede recibir y utilizar la variable, pero no atribuirle una construcción o semántica no demostrada ni afirmar que la valida. |
 | M3.3-07 | Sin respuesta | Permanece abierto. No inferir aceptación, rechazo ni una explicación de los valores de R1.3. |
@@ -1691,7 +1691,7 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 ### 40.3 Estado y límites
 
 - **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14 y 17. M3.3-15 queda aprobado editorialmente según §42; la incorporación a recursos lingüísticos requiere autorización específica. M3.3-16 queda resuelto editorialmente para S1/S3 según §41.
-- **Con comentarios que requieren precisión o resolución editorial:** M3.3-04, 05 y 08.
+- **Aprobado editorialmente:** M3.3-04 (formulación de nota en §43); incorporación a recursos/plantillas e informes queda fuera de esta fase y requerirá autorización de implementación. - **Con comentarios que requieren precisión o resolución editorial:** M3.3-05 y 08.
 - **Sin respuesta:** M3.3-07.
 - **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; la propuesta bilingüe permanece pendiente de cotejo normativo y aprobación.
 - Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
@@ -1770,3 +1770,27 @@ El mantenedor aprobó la formulación bilingüe general para reemplazar la expos
 ### 42.2 Alcance
 
 M3.3-15 queda cerrado en su componente editorial. La aprobación no constituye autorización para implementar el cambio en recursos lingüísticos ni para re-renderizar informes. M3.3 permanece ACTIVE; no cambia la hoja de ruta ni las decisiones del proyecto.
+
+
+## 43. M3.3-04 — resolución editorial de los intervalos redondeados de D8 (2026-12-19)
+
+El mantenedor acepta resolver la ambigüedad de presentación mediante una nota explicativa bilingüe, sin aumentar por ahora la precisión numérica de los límites ni modificar el criterio estadístico.
+
+**Texto acordado:**
+
+- **Español:** «La marca “Sí/No” se determina a partir de los límites del intervalo de confianza del 95 % sin redondear; los límites mostrados se redondean a una cifra decimal. Por ello, un extremo mostrado como 0,0 puede ser distinto de cero antes del redondeo».
+- **English:** “The Yes/No indicator is determined from the unrounded 95% confidence interval limits; the displayed limits are rounded to one decimal place. Therefore, a displayed endpoint of 0.0 may differ from zero before rounding.”
+
+**Fundamento y evidencia:** §33 confirma que `inst/report/_readiness.R::unlinked_table()` transforma los límites para presentación mediante `pct()`, definida en `inst/report/_tables.R` como `round(100 * x, 1)`, mientras que `differs` se conserva desde `R/estimate-unlinked-helpers.R::unlinked_cell()` y se calcula antes del redondeo. La nota evita que un extremo impreso como 0,0 se interprete como necesariamente idéntico a cero.
+
+**Clasificación:**
+- Regla de redondeo a una decimal y cálculo previo de la marca: **Confirmado** (§33).
+- Explicación del patrón visual como posible efecto del redondeo: **Confirmada como mecanismo coherente**.
+- Límites internos concretos de los intervalos ENGIH: **No determinable** con el HTML disponible.
+- Error estadístico o de estimación: **No demostrado**.
+
+**Decisión editorial:** conservar el formato actual de una decimal y añadir la nota anterior. No se aumenta el número de decimales porque no se dispone de los límites internos concretos y no hay evidencia de que una precisión adicional elegida arbitrariamente resuelva la ambigüedad. No se cambia el estimador, los intervalos, la regla de decisión ni la interpretación estadística.
+
+**Alcance y límites:** esta es una resolución editorial/documental. No autoriza ni implica modificar `terms.csv`, plantillas, código, recursos lingüísticos, adaptadores o informes renderizados. No se ejecutó R, Quarto, tests ni pipeline ENGIH; no se accedió a microdatos ni se reprodujeron estimaciones. La nota acordada queda especificada para una futura tarea de implementación, que requerirá autorización expresa y verificación bilingüe de los artefactos afectados.
+
+**Estado:** M3.3-04 queda **resuelto editorialmente**. La implementación permanece pendiente y fuera del alcance actual.
