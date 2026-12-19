@@ -1184,3 +1184,44 @@ Si se revisan estas figuras, mejorar el espacio disponible para etiquetas cercan
 ### 25.5 Siguiente paso único
 
 Continuar M3.3 con la sección 3 de `results.html` (R3, escenarios de fortificación), sin repetir R0–R2.
+
+## 26. M3.3 — Lectura crítica de results: R3 (escenarios de fortificación) (2026-12-19)
+
+**Alcance:** revisión de la estructura y las tablas R3.1–R3.4, y de las figuras R3.2, R3.3 y R3.4 del HTML `results.html` en español. Se inspeccionaron las cinco figuras R3.2, la figura R3.3 y una figura representativa R3.4; se contrastaron encabezados y valores tabulares disponibles. No se rehicieron estimaciones ni se abrió código fuente. No se accedió a microdatos.
+
+### 26.1 Contenido observado
+
+- R3.1 contiene 105 filas y documenta seis escenarios, sus vehículos, nutrientes, compuestos/formas, niveles, cumplimiento y fuentes.
+- R3.2 presenta, por nutriente, la línea de base sin fortificación y los escenarios aplicables, junto con la diferencia pareada en puntos porcentuales. El Cuadro R3.2 contiene IC 95 % de las diferencias.
+- R3.3 presenta hogares por encima del nivel máximo por escenario para hierro, zinc, folato y vitamina A; la figura muestra IC 95 % y sus barras son visibles.
+- R3.4 presenta efectos por quintil y escenario para hierro, zinc, folato, vitamina A y vitamina B12. El panel de diferencias incluye intervalos y referencia de cero.
+- R3.4 vuelve a usar «quintil de gasto», igual que R1/R2 y readiness; esta etiqueta no está alineada con D-011.
+
+### 26.2 Hallazgos de interpretación y presentación
+
+1. **Los IC de R3.2 no se representan de forma uniforme entre nutrientes.** En las figuras de zinc, vitamina A y vitamina B12 se distinguen barras horizontales de IC en el panel de diferencias. En la figura de folato, el panel derecho muestra los puntos sin barras visibles, aunque el Cuadro R3.2 sí contiene IC 95 % (por ejemplo, para el escenario 3: [-64,0; -61,1]). En hierro los intervalos son estrechos y pueden quedar ocultos por el marcador; en folato la anchura tabulada debería ser visualmente apreciable. Se confirma una discrepancia de presentación en la figura de folato, no un error en el cálculo del intervalo.
+
+2. **La tabla R3.1 es extensa pero tiene función de trazabilidad.** Sus 105 filas detallan las combinaciones escenario–vehículo–nutriente. La extensión no demuestra redundancia; cualquier resumen debería complementar, no sustituir, el detalle de fuentes y niveles.
+
+3. **Los escenarios acumulativos se explican en el texto.** El informe aclara que un escenario enumera todos los vehículos que fortifica y por eso repite los vehículos del anterior. También aclara que solo los gramos fortificables reciben fortificante y que producción propia/elaboración casera no reciben nada. Esta explicación debe conservarse.
+
+4. **La etiqueta del quintil repite el conflicto transversal con D-011.** R3.4 denomina el dominio «quintil de gasto»; no es una nueva cuestión metodológica, sino la persistencia del mismo desacuerdo de rotulación documentado en readiness y R1/R2.
+
+5. **La lectura de R3.4 es visualmente densa.** El gráfico apila cinco escenarios por cinco quintiles y coloca las etiquetas de escenario giradas en el borde derecho. La estructura permite comparar, pero exige esfuerzo de lectura. No se demuestra que el gráfico sea incorrecto; una versión complementaria por escenario o una tabla resumen podría facilitar la interpretación sin eliminar el detalle.
+
+### 26.3 Clasificación y límites
+
+- **Confirmado en el HTML:** estructura y número de filas de R3.1; seis escenarios; presencia de IC en Cuadro R3.2; figura R3.3 con barras de IC; R3.4 por quintil y escenario.
+- **Discrepancia de presentación confirmada:** los IC de la figura R3.2 de folato no se ven, aunque están en la tabla. No se ha identificado la causa técnica.
+- **Problemas de legibilidad:** densidad de R3.4 y rotulación repetida «quintil de gasto».
+- **No demostrado:** error de estimación, de diferencia pareada, de IC o de cumplimiento de los escenarios. No se verificaron las 105 filas de R3.1 una por una.
+
+### 26.4 Recomendación de revisión, no decisión de edición
+
+Revisar el constructor/render de la figura R3.2 de folato para comprobar por qué no se muestran los IC que sí están tabulados. Conservar la nota sobre escenarios acumulativos. Considerar un resumen de R3.1/R3.4 como complemento, no sustituto, de las tablas detalladas. Armonizar la etiqueta de quintil con D-011. No alterar escenarios, fuentes, niveles ni resultados sin revisión metodológica específica.
+
+**Límite de trabajo:** no se modificó el informe, su plantilla, el adaptador, el core ni los métodos. No se ejecutó R, tests ni Quarto y no se accedió a microdatos.
+
+### 26.5 Siguiente paso único
+
+Continuar M3.3 con la sección 4 de `results.html` (R4, aporte de cada grupo de alimentos), sin repetir R3.
