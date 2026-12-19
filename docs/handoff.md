@@ -902,3 +902,20 @@ Continuar M3.5 con el siguiente ítem de §62.2 que aún requiera deliberación,
 ### 40.1 Única próxima acción
 
 Continuar M3.5 con el siguiente ítem aún pendiente de deliberación en la matriz §62.2: **D2 — variables opcionales y AFE**. Antes de proponer cambios, recuperar §§58.2 y la evidencia de fuentes ya inspeccionada para determinar si la ambigüedad de “Needed by” afecta la comprensión del usuario, sin alterar requisitos, cálculos ni comportamiento. Mantener M3.4 como prerrequisito de implementación.
+
+
+## 41. Checkpoint — M3.5, D2 variables opcionales y AFE (2026-12-19)
+
+- **Rama/HEAD de partida:** `desarrollo-v0.1`; HEAD remoto verificado antes de la actualización documental: `e1a8afb049c5ae7162f285d6702d3471a9808ac2`. Estado local no verificado.
+- **Tarea:** M3.5, deliberación editorial de D2 — variables opcionales y AFE.
+- **Decisión del mantenedor:** acepta revisar D2 mediante una nota explicativa bilingüe, manteniendo la estructura y los cálculos actuales. La aceptación no autoriza implementación.
+- **Evidencia contrastada:** `R/readiness-map.R` agrupa las tres variables bajo `adult_equivalents`; `R/afe.R` y `R/afe-energy.R` documentan el uso condicional de edad mensual y peso individual; `inst/report/_inputs.R` muestra los pesos de referencia suministrados por el helper (55 kg mujeres, 65 kg hombres) y que `make_afe()` no pasa `meal_share`; los recursos de términos bilingües solo expresan la categoría general. Detalle y propuesta editorial en `docs/report-review-notes.md` §69.
+- **Conclusión:** la etiqueta “Needed by” no comunica las condiciones particulares de uso, pero la inspección del flujo no demuestra contradicción de cálculo. Se propone explicar la media de requerimientos del primer año cuando falta edad mensual, el peso de referencia por sexo cuando falta peso individual y que la proporción de comidas en el hogar solo se aplica si se activa explícitamente; el helper actual no la activa.
+- **Matriz:** fila D2 de §62.2 reconciliada a «Revisar — orientación editorial aprobada».
+- **Autorización:** no se modifican `make_afe()`, `adult_equivalents()`, requisitos, comportamiento, contratos ni informes. M3.4 sigue siendo prerrequisito y cualquier implementación requerirá autorización específica.
+- **Commit:** `80980fa8a71605939126fcaeee92dacd74d6ab32` — `docs: approve D2 optional AFE inputs guidance` — actualizó únicamente `docs/report-review-notes.md` (§62.2 y §69).
+- **No realizado:** no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
+
+### 41.1 Única próxima acción
+
+Continuar M3.5 con **D9/D10 — rango y exclusión energética** de §62.2. Recuperar primero la evidencia ya documentada en §§58.2 y 61.3 y las fuentes existentes que sustentan el rango 500–6.000 kcal por AFE/día y la exclusión. Determinar qué explicación editorial está respaldada y qué queda sin trazabilidad; no cambiar límites, filtros, población, denominadores ni cálculos, y no inventar una fuente. Mantener M3.4 como prerrequisito de implementación.
