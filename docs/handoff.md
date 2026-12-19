@@ -236,3 +236,17 @@ The remote working branch was at `2fee41737942153d373f3a97d2bb434c09bcc12b` imme
 
 The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f613` immediately before this handoff update. The local working tree and local synchronization remain unverified.
 
+
+
+## 20. M3.3 — decisión sobre alcance bilingüe y simetría (2026-12-19)
+
+- **Decisión del mantenedor:** no existen informes ingleses correspondientes al análisis ENGIH 2018 disponible; el análisis dominicano se realizó únicamente en español.
+- **Consecuencia para M3.3:** la revisión histórica se limita a los informes ENGIH españoles y a la revisión estructural/editorial de los ejemplos sintéticos ingleses. No se bloquea el cierre por ausencia de una renderización ENGIH inglesa.
+- **Requisito de publicación:** se mantiene la simetría entre plantillas es y en: mismas secciones, exhibiciones y capacidades; cobertura coherente de recursos de idioma; equivalencia de conceptos, cautelas y decisiones; y correspondencia de resultados cuando ambos informes se generen con los mismos datos y configuración.
+- **Límite de evidencia:** los ejemplos sintéticos ingleses no prueban equivalencia numérica o metodológica con ENGIH. La renderización comparada de un mismo análisis en ambos idiomas queda pendiente para la fase de publicación, cuando exista esa ejecución.
+- **Review record:** docs/report-review-notes.md §31.
+- **M3.3:** continúa ACTIVE; la ausencia de HTML ENGIH ingleses deja de ser un bloqueo. La matriz de §29 y los hallazgos editoriales de §30.3 siguen pendientes de resolución/priorización.
+- **Boundaries:** no se modificaron plantillas, recursos, informes, código, métodos, API, contratos ni datos; no se ejecutaron R/tests/Quarto ni se accedió a microdatos.
+- **Branch:** desarrollo-v0.1; baseline remoto verificado antes de esta actualización: b452bc6768dda94852270e029fb047a636e6e6c1. Estado local no verificado.
+
+**Siguiente acción única:** continuar la resolución priorizada de la matriz de hallazgos M3.3 (§29), distinguiendo cuestiones documentales/editoriales de las que requieren evidencia del core/adaptador o decisión metodológica del mantenedor.
