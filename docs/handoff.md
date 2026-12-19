@@ -436,3 +436,19 @@ The next conversation must first recover `START-HERE.md`, `AGENTS.md`, `ROADMAP.
 ### 17.1 Single next action
 
 Continue M3.3 by reconciling the already documented D9 weighted-estimate/count distinction for M3.3-05 (§34) into a concise bilingual editorial proposal. Do not repeat the source trace or conflate the 8.7% weighted estimate with the unweighted count of 790 households. Do not edit package files.
+
+## 18. M3.3 checkpoint — M3.3-05 D9 weighted estimate/count distinction (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified remote HEAD at session recovery:** `535b8b5ba77766191a3826dc25e83a54f07d175d`. The branch currently points to this commit before the documentation updates in this checkpoint.
+- **Evidence reused:** `docs/report-review-notes.md` §34. No source trace was repeated.
+- **Finding:** the 8.7% and its confidence interval are survey-design-weighted estimates; 790 is an unweighted household count; the displayed `n` comes from the median estimate and is not established as the direct denominator of the weighted proportion. The exact equality of valid populations for the median and proportion estimates is not asserted.
+- **Documentation change:** added §45 to `docs/report-review-notes.md` with a concise bilingual editorial proposal that distinguishes these quantities and avoids claiming an unverified denominator relationship. The proposal is pending maintainer approval; M3.3-05 remains open.
+- **Not performed:** no code, language resources, templates, adapters, calculations, methods, API, contracts, data or rendered reports were changed. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. No task status or priority changed and no durable methodological decision was made; `ROADMAP.md` and `DECISIONS.md` were not changed.
+- **Local state:** local working-tree status and synchronization remain unverified.
+- **Branch safety:** `main` was not modified; no merge or publication was performed.
+
+### 18.1 Single next action
+
+Obtain the maintainer's editorial decision on the bilingual M3.3-05 proposal in `docs/report-review-notes.md` §45. Do not implement it in package resources or rerender reports without separate explicit implementation authorization.
