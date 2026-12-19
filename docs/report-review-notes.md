@@ -2443,3 +2443,69 @@ Se inspeccionó visualmente el HTML existente `readiness(3).html`, Library file 
 - **No realizado:** no se compararon cifras con ENGIH ni con results; no se validaron cálculos, estimadores, IC o diseño muestral; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; no se modificaron HTML, código, datos, métodos, API, contratos, adaptador, recursos, plantillas o informes renderizados.
 
 **Conclusión:** queda completada la inspección visual de los dos informes ingleses en el alcance de M3.3: results (§60) y readiness (esta sección). Esto permite someter al mantenedor una decisión explícita de cierre de M3.3 con limitaciones, pero no equivale por sí solo a aceptar los informes ni a autorizar la implementación de cambios editoriales.
+
+## 62. M3.5 — matriz preliminar de decisiones editoriales (2026-12-19)
+
+### 62.1 Alcance y regla de lectura
+
+Esta matriz convierte los hallazgos de §§29–31 y 58–61 en recomendaciones para deliberación. No añade hallazgos técnicos ni autoriza cambios.
+
+- **Conservar:** mantener contenido/presentación actual.
+- **Revisar:** existe una mejora editorial respaldada que debe someterse a decisión.
+- **Diferir:** no cambiar ahora por falta de evidencia, dependencia o porque corresponde a una fase posterior.
+
+Las aprobaciones editoriales previas respaldan orientaciones de texto/presentación, pero no autorizan por sí solas a editar recursos, plantillas o informes. M3.4 debe completarse antes de cualquier implementación y cada cambio requiere autorización específica. No se autorizan cambios de métodos, cálculos, API, contratos, adaptador o core.
+
+### 62.2 Matriz de decisiones
+
+| ID/tema | Artefacto | Evidencia | Recomendación | Impacto/justificación | Dependencias y autorización |
+|---|---|---|---|---|---|
+| M3.3-01 — bases y etapas | Readiness D4 | Denominadores/reglas confirmados en código; cifras HTML no reproducidas (§50). | **Revisar** | Distinguir bases de «Registros (%)» y «Gramos (%)» y las dos exclusiones. | Texto aprobado (§50.5); autorización específica para recursos/plantillas y verificación. No cambiar filtros ni recuentos. |
+| M3.3-02 — cola acumulada | Readiness D5/D6 | Semántica, fórmula y orden confirmados en core; cifras no reproducidas (§51). | **Revisar** | Aclarar acumulación, denominadores, códigos de unidad y prioridad. | No reordenar/eliminar filas. Autorización específica de edición/verificación. |
+| M3.3-03 — mínimo configurado | Readiness D7 | min_linked_share = 0 es configuración, no estándar de calidad (§52). | **Revisar** | Incorporar aclaración aprobada (§53). | No proponer otro umbral. Autorización específica de implementación. |
+| M3.3-04 — marcas e IC redondeados | Readiness D8 | Regla de redondeo y marca previa confirmadas; límites internos no determinables (§33). | **Revisar** | Explicar que la marca usa límites sin redondear. | No inferir límites ni cambiar estimador/IC. Texto aprobado (§43); autorización específica. |
+| M3.3-05 — porcentaje ponderado y n | Readiness D9 | Diferencia entre 8,7 % ponderado y 790 hogares no ponderados documentada (§34). | **Revisar** | Incorporar aclaración aprobada (§46). | No recalcular ni confundir n con porcentaje. Autorización específica. |
+| M3.3-06 — quintil ENGIH | Readiness/results D8, D10, DA1, R1–R3 | Contradicción con D-011 confirmada (§40.1). | **Revisar** | Etiqueta neutral «Quintil suministrado por la encuesta» / “Survey-provided quintile”. | D-007/D-011: no reinterpretar ni recalcular. Solo adaptador ENGIH. Decisión terminológica aprobada; autorización de edición/verificación pendiente. |
+| M3.3-07 — EMA/AFE | Results R1.3 | Ruta confirmada; causa de medianas 0 g no determinable (§§35, 48). | **Revisar** | Expandir EMA/AFE en primer uso visible, según texto aprobado. | No cambiar estimaciones, IC ni método. Autorización específica. |
+| M3.3-08 — escala poco informativa | Results R1.4 | Eje 0–100 % para estimaciones 0,3–2,1 % confirmado (§47). | **Revisar** | Ajuste local aprobado: eje desde cero y máximo basado en extremo superior del IC más margen. | Solo R1.4 o casos equivalentes demostrados; no modificar globalmente fig_interval(). Autorización específica. |
+| M3.3-09 — identificador repetido | Results R3.2 y apéndice | Repetición por nutriente confirmada; sin ambigüedad adicional (§55). | **Conservar** | Mantener identificador R3.2 y títulos específicos de figuras; título genérico aprobado solo para tablas de apéndice. | No reabrir como error de numeración. Cualquier edición requiere autorización específica. |
+| M3.3-10 — R4.1, IC/etiquetas próximos a cero | Results R4.1 | Posible recorte y dificultad visual documentados; no defecto de cálculo demostrado (§29). | **Conservar** | Mantener eje 0–100 % y no cambiar el constructor compartido; tabla como referencia completa de IC. | Cualquier ajuste de etiqueta debe ser selectivo y específico. No sacrificar referencia de escala. |
+| M3.3-11 — encabezado RT2 | Results RT2 | «Valor (%)» agrupa magnitudes heterogéneas (§32.1, §57). | **Revisar** | Encabezado «Valor» / “Value” y nota aprobada. | Conservar siete valores y referencias; no añadir columna ni alterar contrato. Autorización específica. |
+| M3.3-12 — estado/evidencia D10 | Readiness D10 | Mezcla de opciones, supuestos y pendientes confirmada (§52). | **Revisar** | Incorporar título y nota bilingües aprobados (§53). | No añadir columna ni presentar evidencia documental como validación externa. Autorización específica. |
+| M3.3-13 — “Composition rows” | Results, tabla de composición | Columna composition_id contiene identificadores como C08 (§30.3). | **Revisar** | Rótulo debe describir identificadores, no filas. | Confirmar término bilingüe; decisión editorial y autorización pendientes. |
+| M3.3-14 — “At compliance 1” | Results, escenarios | Encabezado poco claro; explicación existe en nota (§30.3). | **Revisar** | Hacer explícito que el cumplimiento está fijado al 100 %. | No cambiar valores ni función de cota superior. Aprobación y autorización de edición pendientes. |
+| M3.3-15 — frase energy_action | Readiness, nota energética | Redacción poco natural en ambos idiomas (§30.3). | **Revisar** | Integrar el nombre de la opción en frase idiomática y trazable. | No cambiar opción/semántica. Aprobación y autorización pendientes. |
+| M3.3-16 — resultados no proporcionales | Results R1.3/R3.2 | Criterio documentado; claridad para lectores no especializados pendiente (§30.3). | **Diferir** | No reescribir hasta definir qué explicación falta. | Riesgo de simplificar incorrectamente el criterio; error metodológico no demostrado. |
+| M3.3-17 — cautela de ingesta aparente | Results R0/R2 | Presencia de advertencia confirmada (§30.3). | **Conservar** | Mantener que es ingesta aparente, no habitual, y no prevalencia de inadecuación usual. | D-010 y D-014; conservar equivalencia semántica bilingüe. |
+| M3.3-18 — resultados pequeños | Readiness/results, cuando aplique | Formulación bilingüe aprobada (§49), no diagnóstico de resultados concretos. | **Conservar** | No inferir mala calidad/escasez por magnitud; describir limitaciones solo con evidencia específica. | No atribuir causas sin recuentos, IC u otra evidencia. |
+| M3.3-19 — IC folato R3.2 | Results R3.2 | Discrepancia documentada; valores de capa y causa no determinables (§§36–37, 40.1). | **Diferir** | Esperar salida agregada preexistente y segura. | No ejecutar pipeline ni solicitar/transferir microdatos. |
+| Disclosure de ejemplo sintético | Readiness/results inglés | Identificación parcial en tablas auxiliares; falta advertencia prominente en encabezado (§§58–59). | **Revisar** | Añadir aviso visible de que los datos son sintéticos/de demostración. | Confirmar alcance; no afirmar procedencia de cada registro sin evidencia. Decisión de texto/ubicación y autorización pendientes. |
+| D2 — variables opcionales y AFE | Readiness D2/D3/D9 | “Needed by” ambiguo; no se demuestra contradicción de cálculo (§58.2). | **Revisar** | Explicar si son refinamientos, vías alternativas o requisitos de subcomponentes. | Contrastar flujo real; D-013. No cambiar requisitos ni cálculos. |
+| D9/D10 — rango y exclusión energética | Readiness D9/D10; results | Rango 500–6.000 y exclusión documentados; justificación no trazada suficientemente (§§58.2, 61.3). | **Revisar** | Documentar fuente disponible, elección analítica y efecto en población/denominadores. | No cambiar límites/filtro ni inventar fuente. Cualquier cambio metodológico requiere aprobación separada. |
+| D1/D3 — “supported” y dominios pequeños | Readiness D1/D3 | Veredicto/control presentes; explicación al lector pendiente (§58.2). | **Revisar** | Explicar alcance de “supported” e interpretación del control. | No atribuir garantías no demostradas; cambio del criterio requiere aprobación metodológica. |
+| “Area” / «Zona» | Readiness/results, ambos idiomas | Correspondencia observada; equivalencia semántica no resuelta (§§58, 60.4). | **Diferir** | Esperar glosario o confirmación del mantenedor. | D-014 requiere equivalencia semántica, no traducción literal. |
+| IC no visibles R0/R1.2/R2.1 | Results, tres figuras | Leyendas anuncian IC 95 %; figuras no los distinguen; tablas sí conservan IC (§60.2–60.3). | **Revisar** | Decidir por figura entre mostrar IC o ajustar leyenda para describir lo visible. | Causa no determinada. No cambiar cálculos ni constructor global. Autorización tras M3.4. |
+| Etiquetas cero recortadas R3.3 | Results R3.3 | Recorte visible; tabla conserva valores e IC (§60.2–60.3). | **Revisar** | Considerar colocación local más legible. | No alterar valores, IC, marcas ni escala. Autorización tras M3.4. |
+| D6/D9, legibilidad visual | Readiness inglés | Inspección completada; ambas figuras legibles, sin defecto visual nuevo (§61). | **Conservar** | No abrir corrección innecesaria. | La legibilidad no valida cifras ni justificación del rango. |
+| Paridad de una misma ejecución | Readiness/results bilingües | No hay render ENGIH inglés equivalente; D-014 establece gate de publicación (§31 y D-014). | **Diferir** | Mantener como verificación de publicación, no como re-render inmediato ni bloqueo de M3.3. | No comparar ejemplo sintético con ENGIH español. Decisión de publicación del mantenedor. |
+
+### 62.3 Dependencias y salvaguardas transversales
+
+1. M3.4 debe preceder a toda implementación: trabajar sobre copias, localizar la fuente, revisar diff y determinar si requiere re-render.
+2. Aprobación editorial previa no equivale a permiso de escritura; cada cambio requiere autorización específica.
+3. D-007/D-011: no atribuir semántica al quintil ENGIH; etiqueta neutral solo en el adaptador.
+4. D-010: core genérico y survey-agnostic; cambios ENGIH permanecen en el adaptador.
+5. D-013: distinguir inputs esenciales, de dominio y complementarios; no convertir ausencias parciales en bloqueo global ni alterar cálculos por inferencia.
+6. D-014: conservar equivalencia semántica/estructural bilingüe; el render de una misma ejecución es gate de publicación.
+7. D-012: M2.2 permanece pausada mientras siga abierta la consolidación de informes.
+8. D-009: trabajar solo en desarrollo-v0.1; main permanece de solo lectura.
+
+### 62.4 Clasificación y límites
+
+- **Confirmado:** la matriz recoge los hallazgos de §§29–31 y 58–61 y separa recomendación de autorización.
+- **Documentado, no verificado:** cifras y cálculos no reproducidos; esta matriz no añade validación numérica/científica.
+- **Pendiente:** deliberación del mantenedor ítem por ítem; completar M3.4 antes de implementar cualquier cambio aceptado.
+- **No determinable:** causa de IC no visibles en R0/R1.2/R2.1 y equivalencia semántica de “Area”/«Zona» sin glosario/evidencia.
+- **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptador, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto o pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
+
+**Estado:** matriz preliminar para deliberación del mantenedor; no es aceptación de los informes ni orden de implementación.
