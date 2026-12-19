@@ -1476,3 +1476,61 @@ Se inspeccionó la ruta de construcción de D9 en el core, sin re-renderizar el 
 ### 34.1 Siguiente paso único
 
 Continuar M3.3 con el siguiente hallazgo resoluble desde las fuentes disponibles, sin reabrir D9 salvo que aparezca evidencia nueva. Mantener la recomendación de aclaración de ponderación y recuentos para la deliberación editorial de M3.5.
+
+
+## 35. M3.3 — trazabilidad de R1.3: cantidad por vehículo y EMA (2026-12-19)
+
+Se inspeccionó la ruta de construcción en el core sobre la rama remota desarrollo-v0.1, HEAD inicial de esta revisión 3994a86bb27928686027a22166c0f70ba787310e. No se accedió a microdatos ni se re-renderizó el informe.
+
+### 35.1 Construcción e interpretación de qty_vehicle_g_d
+
+La variable que alimenta R1.3 se construye en varias etapas:
+
+1. **Conversión a gramos y día:** inst/report/_chain.R prepara grams mediante make_grams(). R/units.R::convert_units() calcula qty_g = quantity * g_per_unit y qty_g_d = qty_g * household_share / period_days; si no existe household_share, usa 1. Los factores de masa, volumen (con densidad) y conteo (con peso por pieza) convierten la cantidad registrada a gramos. No se aplica aquí la porción comestible.
+2. **Asignación al vehículo:** inst/report/_results.R construye use con vehicle_coverage(). En R/vehicle-use.R::use_rows(), cada registro se une con su vehículo y se multiplica por la fracción vehicle_fraction. La fracción se aplica a la cantidad adquirida, no a la porción comestible. Se suman los gramos por hogar y vehículo.
+3. **Normalización por EMA:** la suma de gramos diarios del vehículo se divide por el AFE del hogar. qty_vehicle_g_d queda definida solo para hogares con use_status == "estimated" y filas de nivel "vehicle"; las filas combinadas no reciben esa cantidad. El contrato de vehicle_coverage() describe la variable como gramos de vehículo por equivalente de mujer adulta y día.
+4. **Estimación de R1.3:** inst/report/_coverage.R::quantity_vehicle() llama a estimate_households(..., statistic = "median", domain = "acquired"). R/estimate.R usa survey::svyquantile() para la mediana 0,5 y el intervalo Woodruff. Por tanto, R1.3 es la mediana, sobre el diseño de encuesta, de la cantidad diaria por EMA entre los hogares clasificados como adquirentes de cada vehículo; no es la media ni una cantidad por persona.
+
+La cantidad se define sobre base adquirida: la documentación de R/vehicle-use.R especifica que no se aplica porción comestible ni factor de rendimiento. Esto debe tenerse presente al interpretar «g» en R1.3.
+
+### 35.2 Por qué «adquirido» no garantiza gramos observados
+
+El código distingue adquisición de cantidad convertible:
+
+- acquired se asigna como n_records > 0 para los estados conocidos. Es decir, la presencia de al menos un registro incluido del alimento/vehículo determina la adquisición.
+- En el cálculo de gramos, use_rows() transforma cada cantidad diaria ausente en una contribución cero mediante ifelse(has, qty_g_d * fraction, 0), y luego suma las contribuciones por hogar y vehículo.
+- En consecuencia, un hogar puede estar clasificado como adquirente aunque todos los registros de ese vehículo carezcan de gramos convertidos. En ese caso, su cantidad calculada puede ser cero; con registros parcialmente convertidos, los registros sin gramos también pueden reducir la suma. El contrato y el log reconocen expresamente el caso acquired_without_grams y advierten que la cantidad subestima el uso.
+
+**Conclusión:** el cero de R1.3 no puede interpretarse automáticamente como consumo realmente nulo. El mecanismo permite que la condición acquired coexista con cantidad calculada cero cuando faltan gramos convertibles. También está confirmado que la presentación redondea a gramos enteros, por lo que una cantidad positiva suficientemente pequeña puede mostrarse como 0 g. Un cero exacto en la cantidad calculada también es posible. Sin microdatos no se puede determinar cuál de estas situaciones explica las medianas concretas de galletas dulces y repostería ni su contribución relativa.
+
+### 35.3 Separación entre precisión y presentación
+
+- inst/report/_results.R::precision() llama a flag_presentation(e, presentation_standard). Esta operación clasifica la estimación según el estándar de presentación; no es el redondeo de la mediana.
+- quantity_vehicle() pasa explícitamente scale = round a coverage_exhibit().
+- coverage_exhibit() llama a shown_pair(), que genera tabla y datos de figura mediante display().
+- inst/report/_tables.R::display() aplica scale por separado a estimate, ci_low y ci_high. En R1.3, scale = round redondea a gramos enteros tanto la mediana como los límites del intervalo.
+
+**Conclusión:** quedan confirmados dos mecanismos distintos: la evaluación de precisión/estado de presentación, y el redondeo posterior de los valores que se imprimen o grafican. El redondeo a gramos enteros puede producir una mediana presentada como 0 g; no demuestra que los valores internos concretos fueran positivos ni que todos los ceros observados tengan ese origen.
+
+### 35.4 EMA/AFE: expansión y consistencia bilingüe
+
+Los recursos vigentes presentan una correspondencia conceptual coherente, pero no desarrollan el acrónimo en el rótulo corto:
+
+- Español, inst/report/es/terms.csv: median_g = «Mediana de g por EMA y día»; título R1.3 = «mediana en g por equivalente de mujer adulta por día».
+- Inglés, inst/report/en/terms.csv: median_g = «Median g per AFE per day»; título R1.3 = «median g per adult female equivalent per day».
+- Otras frases de ambos recursos escriben el término completo («equivalente de mujer adulta» / «adult female equivalent»), pero no introducen explícitamente la sigla entre paréntesis como EMA/AFE en el rótulo de R1.3.
+
+**Conclusión:** el concepto y la unidad son estructuralmente paralelos en ambos idiomas; la abreviatura aparece en el rótulo de la tabla/figura sin una expansión parentética explícita identificada en los recursos inspeccionados. El título de R1.3 sí escribe el término completo, por lo que el contexto permite inferir la sigla, pero no sustituye una definición explícita en el primer uso.
+
+**Recomendación no aprobada:** considerar que la primera mención visible en cada informe escriba «equivalente de mujer adulta (EMA)» / «adult female equivalent (AFE)» y que los usos posteriores mantengan la abreviatura. Revisar el contexto de primera aparición en el informe completo antes de decidir. No se modificaron recursos ni plantillas.
+
+### 35.5 Clasificación y límites
+
+- **Confirmado:** fórmula y unidad conceptual de qty_vehicle_g_d; mediana de hogares adquirentes mediante svyquantile(); separación entre clasificación de precisión y redondeo de presentación; redondeo a gramos enteros de estimación e intervalos; posibilidad de que hogares adquirentes con registros sin gramos contribuyan cantidad cero; correspondencia bilingüe de los términos completos y abreviados.
+- **No determinable:** origen de las medianas concretas de 0 g en los vehículos del informe ENGIH; proporción de hogares adquirentes con todos o algunos registros sin gramos; si los valores internos concretos son cero o positivos pequeños.
+- **Recomendación pendiente:** expansión explícita de EMA/AFE en el primer uso visible y posible aclaración de la interpretación de la cantidad adquirida.
+- **Límites:** no se solicitaron ni consultaron microdatos; no se ejecutaron R, tests ni Quarto; no se re-renderizaron informes; no se modificaron código, informes, plantillas, métodos, API, contratos, adaptadores ni datos.
+
+### 35.6 Siguiente paso único
+
+Continuar M3.3 con el siguiente hallazgo de la matriz §29 que pueda resolverse con fuentes disponibles, sin repetir D8, D9 ni R1.3. Mantener las recomendaciones editoriales de R1.3 para deliberación posterior, sin aplicar cambios en esta fase.
