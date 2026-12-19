@@ -1602,3 +1602,57 @@ Se verificó el recurso lingüístico vigente en el HEAD remoto de `desarrollo-v
 ### 38.1 Siguiente paso único
 
 Continuar M3.3 con el siguiente hallazgo complementario de la revisión bilingüe que pueda verificarse mediante recursos o fuentes del core, sin repetir archivos ya inspeccionados ni activar el flujo ENGIH. Mantener M3.3-13 como hallazgo confirmado y su corrección como pendiente de deliberación editorial.
+
+
+## 39. M3.3 — trazabilidad de M3.3-14: columna «At compliance 1 (%)» (2026-12-19)
+
+Se investigó el encabezado en los recursos lingüísticos y su ruta de construcción en el core y en el informe de resultados, desde el HEAD remoto `1a7a20ed0bad37eff6afe1a546d606a6e4cc1b3d` de `desarrollo-v0.1`.
+
+### 39.1 Qué representa el valor 1
+
+- `inst/report/en/terms.csv` define `header,above_ul_full,At compliance 1 (%)`; `inst/report/es/terms.csv` define `header,above_ul_full,Con cumplimiento 1 (%)`.
+- Las notas `ul_compliance_1` de ambos idiomas explican que se conservan los mismos niveles del escenario, pero se fija todo cumplimiento en 1; la columna representa la cota superior de la proporción por encima del nivel máximo (UL) bajo cualquiera de los dos modelos.
+- `R/scenario.R::apply_scenario()` documenta `compliance` como la fracción del vehículo fortificable que está fortificada. Por tanto, 1 es una proporción completa (100 %), no un cumplimiento observado del 1 % ni una proporción de hogares.
+- `R/above-ul.R::above_ul()` documenta por qué el escenario con todos los cumplimientos en 1 sirve como cota superior de la proporción por encima del UL bajo los modelos `average_content` y `all_or_nothing`. También advierte que los dos modelos no están ordenados entre sí cuando el cumplimiento es inferior a 1.
+
+### 39.2 Cómo se construye y utiliza la columna
+
+La ruta de presentación queda trazada estáticamente:
+
+1. `inst/report/_results.R` construye `s` con `apply_scenario(..., compliance_model = compliance_model)`. La elección del informe consultado en `inst/report/_inputs.R` es `average_content`.
+2. `inst/report/_upper.R::above_ul_estimates()` llama a `above_ul()`, conserva los nutrientes y escenarios pertinentes y utiliza `above_ul_total` cuando está disponible; si no, utiliza `above_ul_added`.
+3. `inst/report/_upper.R::with_ul_bound()` solo añade la columna si existe algún escenario con `compliance < 1`. Copia la tabla de escenarios, fija `full$compliance <- 1`, vuelve a aplicar los escenarios y calcula de nuevo la proporción por encima del UL. Empareja la estimación de referencia y la de cumplimiento completo por nutriente y escenario.
+4. La columna resultante se llama `above_ul_full`, se expresa como porcentaje y se añade a la tabla; la figura la muestra como punto hueco. Los valores ocultos por el estándar de presentación permanecen ausentes.
+5. `inst/report/_results.R::est()` utiliza `estimate_households()` sobre el diseño de encuesta y el método de intervalo Korn–Graubard. Por tanto, no es un recuento crudo ni una variable observada directamente: es una estimación de la proporción de hogares por encima del UL bajo un escenario contrafactual de cumplimiento completo.
+
+La columna no representa la proporción de hogares que cumplen una norma, ni afirma que la encuesta haya observado cumplimiento del 100 %. Representa qué proporción estimada quedaría por encima del UL si, manteniendo los niveles y demás configuración de cada escenario, todo el vehículo fortificable tuviera cumplimiento completo.
+
+### 39.3 Diagnóstico: encabezado, método y cálculo
+
+- **Imprecisión del encabezado — Confirmado.** «At compliance 1» / «Con cumplimiento 1» deja el 1 como código numérico sin expresar que equivale al 100 %. Además, el lector puede no distinguir que el porcentaje entre paréntesis corresponde a la proporción estimada por encima del UL, no al cumplimiento.
+- **Ambigüedad metodológica — acotada; no se identifica una contradicción en la definición documentada.** La nota explicativa y la documentación de `apply_scenario()`/`above_ul()` especifican la interpretación y la razón de la cota superior. El encabezado aislado no comunica esa interpretación con claridad. La afirmación de cota superior está documentada y es coherente con la ruta de construcción; esta revisión estática no constituye validación científica independiente de los resultados ENGIH.
+- **Problema de cálculo — no demostrado.** La ruta inspeccionada recalcula el escenario con todos los cumplimientos fijados en 1 y empareja por nutriente y escenario. No se encontró en esta ruta una discrepancia que indique que la columna se calcule con otra configuración. No se reprodujeron los valores numéricos concretos del informe ni se inspeccionaron microdatos.
+
+### 39.4 Alternativas editoriales para deliberación
+
+No se selecciona ni aplica una etiqueta en esta revisión. Alternativas razonables:
+
+- **“At 100% compliance (%)” / «Con cumplimiento del 100 % (%)».** Cambio mínimo; hace explícito que 1 equivale a 100 %. Mantiene la referencia al concepto de cumplimiento.
+- **“At full fortification compliance (%)” / «Con cumplimiento completo de la fortificación (%)».** Más explícita para lectores que puedan interpretar «compliance» como cumplimiento normativo general; es más larga.
+- **“Above UL at 100% compliance (%)” / «Por encima del UL con cumplimiento del 100 % (%)».** La más informativa fuera del contexto inmediato de la tabla, aunque puede resultar redundante si el resto de los encabezados ya identifica la medida.
+
+Mi recomendación técnica es la primera si se prioriza concisión y la segunda si se prioriza la interpretación inequívoca. La elección es editorial y corresponde al mantenedor. La nota actual debe conservarse, porque explica el carácter de cota superior y la relación con ambos modelos.
+
+### 39.5 Clasificación y límites
+
+- **Confirmado:** significado de `compliance = 1` como 100 % del vehículo fortificable; carácter contrafactual de la columna; cálculo separado con todos los cumplimientos fijados en 1; emparejamiento por nutriente y escenario; expresión porcentual y presentación como punto hueco; uso de estimación sobre diseño de encuesta.
+- **Documentado, no verificado:** el HTML renderizado conserva exactamente la tabla y los valores de la ejecución que originó el artefacto; no se volvió a abrir ni renderizar el HTML en esta comprobación.
+- **Pendiente:** decisión editorial sobre el encabezado bilingüe. No se modificaron `terms.csv` ni los informes.
+- **No determinable en esta revisión:** reproducción numérica de las estimaciones concretas ENGIH y validación independiente de la afirmación metodológica con datos externos. No eran necesarias para resolver la ambigüedad del encabezado.
+- **No demostrado:** error de cálculo o de estimación.
+
+**Límites:** se inspeccionaron únicamente recursos lingüísticos y fuentes del core/informe. No se ejecutó R, Quarto, tests ni el pipeline ENGIH; no se accedió a microdatos; no se modificaron código, recursos lingüísticos, informes, plantillas, adaptadores, métodos, API, contratos ni datos.
+
+### 39.6 Siguiente paso único
+
+M3.3-14 queda delimitado y cerrado como hallazgo editorial confirmado, con decisión de etiqueta pendiente del mantenedor. Continuar, cuando se reanude la revisión, con M3.3-15, ya registrado en §30.3; no aplicar cambios de etiqueta hasta la deliberación editorial correspondiente.
