@@ -1691,10 +1691,10 @@ El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin d
 ### 40.3 Estado y límites
 
 - **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12 y 17.
-- **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44); la incorporación a recursos/plantillas/informes sigue fuera de esta fase y requiere autorización de implementación. M3.3-15 queda aprobado editorialmente según §42; la incorporación a recursos lingüísticos requiere autorización específica. M3.3-16 queda resuelto editorialmente para S1/S3 según §41.
-- **Aprobado editorialmente:** M3.3-04 (formulación de nota en §43); incorporación a recursos/plantillas e informes queda fuera de esta fase y requerirá autorización de implementación. - **Con comentarios que requieren precisión o resolución editorial:** M3.3-05 y 08.
+- **Aprobados editorialmente:** M3.3-04 (§43), M3.3-13 y M3.3-14 (§44), M3.3-15 (§42) y M3.3-16 (§41). La incorporación de estas formulaciones a recursos lingüísticos, plantillas o informes renderizados queda fuera de esta fase y requiere autorización de implementación.
+- **Con comentarios que requieren precisión o resolución editorial:** M3.3-05 y 08.
 - **Sin respuesta:** M3.3-07.
-- **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; la propuesta bilingüe permanece pendiente de cotejo normativo y aprobación.
+- **Correspondencia reconciliada:** M3.3-09: la repetición de R3.2 por nutriente es coherente con la ruta de exhibición inspeccionada y se conserva por decisión del mantenedor; queda pendiente la revisión de claridad de cada instancia. El hallazgo anterior sobre IC de folato permanece separado y no resuelto. M3.3-16: se identificó la contradicción entre `sentence,s1` y `sentence,s3`; las formulaciones S1/S3 quedaron aprobadas y registradas en §41.
 - Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
 - No se modificaron código, cálculos, métodos, API, contratos, adaptadores, plantillas, recursos lingüísticos ni informes; no se ejecutaron R, Quarto, tests ni pipelines; no se accedió a microdatos.
 
