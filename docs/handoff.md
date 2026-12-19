@@ -940,3 +940,20 @@ Continuar M3.5 con **D9/D10 — rango y exclusión energética** de §62.2. Recu
 ### 42.1 Única próxima acción
 
 Obtener la decisión editorial del mantenedor sobre la alternativa A y la propuesta bilingüe de §70.5. No iniciar implementación ni modificar ROADMAP mientras esa decisión no cambie el estado de M3.5.
+
+
+## 43. Checkpoint — aceptación editorial D9/D10 y transferencia a M3.4 (2026-12-19)
+
+- **Rama/HEAD de partida:** `desarrollo-v0.1`; HEAD remoto verificado antes de este registro: `3b33b8b92befe6d704557914554db5af9b4dd77d`. El estado local continúa sin verificar.
+- **Tarea:** M3.5, D9/D10 — rango y exclusión energética.
+- **Decisión del mantenedor:** acepta la alternativa A y la formulación bilingüe de §70.5 de `docs/report-review-notes.md` como base editorial. La aceptación se registra en §§70.5, 70.7 y 70.8.
+- **Alcance exacto:** transparencia sobre la procedencia heredada del rango 500–6.000 kcal por AFE/día, ausencia de fuente publicada/validación independiente identificada en los materiales inspeccionados, carácter específico de la aplicación y explicación condicional de la exclusión. La opción `exclude` solo se describirá cuando corresponda a la configuración efectiva.
+- **Pendiente:** ubicación y división final del texto entre D9/D10. La aprobación editorial no autoriza cambios en código, fuentes, recursos, plantillas, informes ni re-renderizado.
+- **Prerrequisito:** M3.4 sigue pendiente y debe completarse antes de implementar cualquier cambio aceptado. La próxima tarea única es M3.4, el flujo seguro de edición local sobre copias.
+- **No realizado:** no se cambiaron límites, filtros, población, denominadores, cálculos, código, métodos, API, contratos, adaptador, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+- **Commit de decisión:** `3b33b8b92befe6d704557914554db5af9b4dd77d` — `docs: approve D9 D10 energy editorial guidance` — actualizó únicamente `docs/report-review-notes.md`.
+- **Estado local:** no verificado. Antes de cualquier trabajo local, inspeccionar `git status --short --branch` y sincronizar solo mediante fast-forward si corresponde.
+
+### 43.1 Única próxima acción
+
+Iniciar M3.4 sobre copias controladas: identificar fuentes, helpers, recursos y salidas generadas; practicar la edición segura sin tocar plantillas activas y documentar cuándo es necesario re-renderizar. No implementar D9/D10 todavía.
