@@ -250,3 +250,15 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Branch:** desarrollo-v0.1; baseline remoto verificado antes de esta actualización: b452bc6768dda94852270e029fb047a636e6e6c1. Estado local no verificado.
 
 **Siguiente acción única:** continuar la resolución priorizada de la matriz de hallazgos M3.3 (§29), distinguiendo cuestiones documentales/editoriales de las que requieren evidencia del core/adaptador o decisión metodológica del mantenedor.
+
+
+## 21. M3.3 — alcance bilingüe alineado y trazabilidad RT2 (2026-12-19)
+
+- **Remote baseline at session start:** `3c096b82359bbd9c18762012b83463554f2ab792` on `desarrollo-v0.1`.
+- **Operational documents aligned:** `DECISIONS.md` D-014 records bilingual parity as an approved principle; `ROADMAP.md` M3.3 and `docs/report-review-charter.md` now distinguish Spanish ENGIH reports from English synthetic examples. The absence of an English ENGIH rendering is no longer a blocker. No roadmap status changed: M3.3 remains ACTIVE and M2.2 PAUSED.
+- **Source trace:** `docs/report-review-notes.md` §32 traces RT2 through `inst/report/exhibits.csv`, `inst/report/_scenarios.R::standard_table()`, `inst/report/_inputs.R`, `data-raw/presentation_standard.csv` and `man/ref_presentation_standard.Rd`. It confirms that heterogeneous threshold values are passed into a four-column table without a unit field, explaining the misleading `Valor (%)` heading. A possible display correction is documented as a recommendation only; no code/resource/template was changed.
+- **Adapter boundary:** `docs/design-adapter-engih.md` locates executable adapter implementation in companion repository `hcesfort.engih2018`. Its sources are absent from the inspected `hcesfort` tree. D4/D5/D6 constructor and denominator semantics cannot be verified from the core repository or HTML alone; keep M3.3-01/-02 pending until authorized source access. No microdata requested or accessed.
+- **Files changed:** `DECISIONS.md`, `docs/report-review-charter.md`, `ROADMAP.md`, `docs/report-review-notes.md` and this handoff only. No R/tests/Quarto run; no package code, reports, templates, adapters, methods, APIs, contracts or data changed.
+- **Local state:** not verified.
+
+**Single next action:** continue M3.3 by examining the next finding that can be resolved from the available core/report sources, while preserving M3.3-01/-02 as adapter-source-dependent and carrying RT2's proposed presentation correction to the later maintainer decision stage.
