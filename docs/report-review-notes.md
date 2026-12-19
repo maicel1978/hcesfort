@@ -2480,7 +2480,7 @@ Las aprobaciones editoriales previas respaldan orientaciones de texto/presentaci
 | M3.3-18 — resultados pequeños | Readiness/results, cuando aplique | Formulación bilingüe aprobada (§49), no diagnóstico de resultados concretos. | **Conservar** | No inferir mala calidad/escasez por magnitud; describir limitaciones solo con evidencia específica. | No atribuir causas sin recuentos, IC u otra evidencia. |
 | M3.3-19 — IC folato R3.2 | Results R3.2 | Discrepancia documentada; valores de capa y causa no determinables (§§36–37, 40.1). | **Diferir** | Esperar salida agregada preexistente y segura. | No ejecutar pipeline ni solicitar/transferir microdatos. |
 | Disclosure de ejemplo sintético | Readiness/results inglés | Identificación parcial en tablas auxiliares; falta advertencia prominente en encabezado (§§58–59). | **Revisar** | Añadir aviso visible de que los datos son sintéticos/de demostración. | Confirmar alcance; no afirmar procedencia de cada registro sin evidencia. Decisión de texto/ubicación y autorización pendientes. |
-| D2 — variables opcionales y AFE | Readiness D2/D3/D9 | “Needed by” ambiguo; no se demuestra contradicción de cálculo (§58.2). | **Revisar** | Explicar si son refinamientos, vías alternativas o requisitos de subcomponentes. | Contrastar flujo real; D-013. No cambiar requisitos ni cálculos. |
+| D2 — variables opcionales y AFE | Readiness D2/D3/D9 | “Needed by” ambiguo; el flujo inspeccionado documenta alternativas/condiciones y no demuestra contradicción de cálculo (§58.2, §69). | **Revisar — orientación editorial aprobada** | Añadir nota bilingüe breve que explique el uso condicional de `age_months`, `weight_kg` y `meals_home_share`, sin alterar la columna ni el cálculo. | Conservar requisitos y comportamiento; distinguir alternativas de configuración actual. No modificar `make_afe()`, `adult_equivalents()` ni contratos. M3.4 y autorización específica siguen siendo prerrequisitos de implementación. |
 | D9/D10 — rango y exclusión energética | Readiness D9/D10; results | Rango 500–6.000 y exclusión documentados; justificación no trazada suficientemente (§§58.2, 61.3). | **Revisar** | Documentar fuente disponible, elección analítica y efecto en población/denominadores. | No cambiar límites/filtro ni inventar fuente. Cualquier cambio metodológico requiere aprobación separada. |
 | D1/D3 — “supported” y dominios pequeños | Readiness D1/D3 | Veredicto/control presentes; explicación al lector pendiente (§58.2). | **Revisar** | Explicar alcance de “supported” e interpretación del control. | No atribuir garantías no demostradas; cambio del criterio requiere aprobación metodológica. |
 | “Area” / «Zona» | Readiness/results, ambos idiomas | Correspondencia observada; equivalencia semántica no resuelta (§§58, 60.4). | **Diferir** | Esperar glosario o confirmación del mantenedor. | D-014 requiere equivalencia semántica, no traducción literal. |
@@ -2633,3 +2633,41 @@ El mantenedor acepta la **alternativa C** para el disclosure de ejemplo sintéti
 **Clasificación:** falta de aviso general prominente en los HTML ingleses revisados y ausencia del aviso en las fuentes Quarto inspeccionadas: **Confirmado** por la revisión documental previa (§§58–59 y fuentes citadas allí); orientación editorial y texto propuesto: **Confirmados** por aceptación explícita del mantenedor; identificación de procedencia de cada registro y mecanismo de selección del aviso: **No determinable** con la evidencia actual; implementación: **Pendiente** de M3.4 y autorización específica.
 
 **No realizado:** no se modificaron plantillas, recursos, informes, código, métodos, cálculos, API, contratos ni adaptador; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
+
+
+## 69. M3.5 — D2, variables opcionales y AFE (2026-12-19)
+
+El mantenedor acepta la recomendación de **revisar D2 mediante una nota explicativa bilingüe**, conservando la estructura del inventario y los cálculos actuales. La aceptación es una orientación editorial; no autoriza todavía modificar fuentes, recursos, plantillas o informes.
+
+### 69.1 Evidencia de flujo inspeccionada
+
+Se contrastó la ambigüedad descrita en §58.2 con las fuentes actuales de la rama `desarrollo-v0.1`:
+
+- `R/readiness-map.R`: `readiness_needs()` asigna `age_months`, `meals_home_share` y `weight_kg` a la categoría `adult_equivalents`; `needed_by()` devuelve esa categoría. La etiqueta de la columna es, por tanto, una categoría general del inventario y no especifica por sí sola la condición de uso de cada variable.
+- `R/afe.R`: `adult_equivalents()` documenta el uso de edad en meses para el cálculo mensual de lactantes; permite usar una media anual cuando no se dispone de la edad mensual; utiliza el peso individual cuando está disponible y, en caso contrario, el peso por sexo suministrado en el argumento `weight_kg`. El argumento `meal_share` controla expresamente si se aplica `meals_home_share`.
+- `R/afe-energy.R`: confirma que, si no se puede usar la edad mensual, el requerimiento del lactante se obtiene como media de los requerimientos mensuales del primer año por sexo; para adultos, el peso individual no ausente sustituye al peso de referencia por sexo.
+- `inst/report/_inputs.R`: el helper `make_afe()` suministra pesos de referencia de 55 kg para mujeres y 65 kg para hombres, usa `infant_food_share = 1`, `pregnancy_kcal = 0` y `lactation_kcal = 0`; no pasa `meal_share`. Por tanto, el helper actual no activa la aplicación de `meals_home_share`.
+- `inst/report/en/terms.csv` y `inst/report/es/terms.csv`: traducen la categoría `adult_equivalents` como “adult female equivalents” / «equivalentes de mujer adulta», sin detallar las condiciones anteriores.
+
+### 69.2 Decisión editorial
+
+La orientación aceptada es incorporar una nota breve que comunique que estas entradas son opcionales y que su ausencia no impide automáticamente estimar AFE; su función es condicional y varía por variable. La nota debe explicar que:
+
+1. Si no está disponible la edad en meses de un lactante, el flujo puede usar la media de los requerimientos energéticos mensuales del primer año, por sexo.
+2. Si no está disponible el peso individual de un adulto, se usa el peso de referencia por sexo suministrado en los inputs del informe.
+3. La proporción de comidas consumidas en el hogar solo se aplica cuando se activa explícitamente `meal_share`; el helper actual `make_afe()` no pasa esa opción y no aplica actualmente esa proporción.
+
+**Propuesta inglesa aceptada como orientación, pendiente de edición final:**
+
+> **Optional inputs for adult female equivalents (AFE).** These variables may refine or condition the AFE calculation, but their absence does not automatically prevent AFE estimates. When infant age in months is unavailable, the calculation uses the mean monthly energy requirement for the first year of life. When individual adult weight is unavailable, sex-specific reference weights supplied in the report inputs are used. The share of meals consumed at home is applied only when explicitly enabled; it is not enabled by the current report helper.
+
+La futura formulación española deberá conservar estos mismos matices; el texto final bilingüe y su ubicación exacta quedan pendientes de la fase de edición segura.
+
+### 69.3 Límites y clasificación
+
+- **Confirmado:** la categoría “Needed by” agrupa las variables bajo AFE, pero no expresa las condiciones individuales de uso; las alternativas de edad mensual y peso individual están documentadas en el flujo; el helper actual suministra pesos de referencia y no activa `meal_share`.
+- **Documentado, no verificado:** esta revisión de fuentes no ejecutó el helper ni reprodujo numéricamente las estimaciones D3/D9; no valida cifras, estimadores, denominadores ni el comportamiento integral del informe.
+- **Pendiente:** redactar y ubicar la nota final equivalente en ambos idiomas durante una implementación autorizada, después de M3.4.
+- **No determinable:** efecto numérico que tendría habilitar `meal_share` en una ejecución concreta; no se evaluó ni se solicitó tal cambio.
+- **No realizado:** no se modificaron código, cálculos, métodos, API, contratos, adaptador, fuentes Quarto, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se accedió ni transfirió microdatos; `main` no se modificó.
+
