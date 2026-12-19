@@ -335,3 +335,15 @@ The remote working branch was verified at `026f8597a9e24d66c28e5d182213b985f330f
 - **Local state:** the maintainer's prompt shows the current directory on branch `desarrollo-v0.1`, but local working-tree cleanliness and synchronization were not checked. Do not claim the local tree is clean or synchronized.
 
 **Single next action:** resume M3.3 with the next finding in the existing review matrix that can be resolved from documents or core sources without running the ENGIH data pipeline; keep M3.3-09 pending/not determinable unless already-available aggregated layer data emerge.
+
+
+## 27. M3.3 progress — bilingual composition header M3.3-13 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §38; supplemental finding first recorded in §30.3.
+- **Confirmed:** the current Spanish and English `terms.csv` resources still label `composition_id` as «Filas de composición» / “Composition rows”, while the column contains composition identifiers such as `C08`. This is a confirmed semantic/editorial label mismatch, not evidence of a data or calculation defect.
+- **Pending:** choose a more accurate bilingual label. No replacement was selected or applied.
+- **Boundaries:** only the two language-resource files were read. No resource, code, report, template, method, API, contract, adapter or data was changed. No R, Quarto or tests; no microdata access.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. No status, priority or durable design decision changed; ROADMAP.md and DECISIONS.md were not changed.
+- **Remote state:** the working branch was verified at `8118a7b75e10f8af6f5f55b91553c2c219abcc37` before this documentary update. The notes update was committed on `desarrollo-v0.1`; local working-tree status and synchronization remain unverified.
+
+**Single next action:** continue M3.3 with the next supplemental bilingual-report finding resolvable from current core resources or documentation, without repeating completed inspections or entering the ENGIH data pipeline.
