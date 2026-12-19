@@ -144,3 +144,13 @@ The remote working branch was at `fe84941ee8192281fc4f5c17f968a72060392ca9` imme
 - **Single next action:** finish the readiness appendix/inventory review, then start the results report section by section. Do not repeat D1–D10.
 
 The remote working branch was at `025c3ac4e610ff879dab25bd371ae5236fe6642d` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 12. M3.3 progress — readiness appendix and transition to results (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §23.
+- **Confirmed:** DA1 is a 36-row full inventory; D2 is a narrower selection and the report explicitly says optional present/complete variables appear only in DA1. They are not exact duplicates.
+- **Confirmed recurring terminology issue:** DA1 repeats «quintil de gasto» for `households$quintile`, conflicting with D-011's neutral label. This is the same finding as §22, not a separate defect.
+- **Readiness review status:** sections 1–8 and appendix DA1 of the available Spanish `readiness.html` have now been reviewed and recorded in §§18–23. This is not report acceptance, calculation validation, or bilingual completion; the rendered English HTML is still unavailable in the accessible Library.
+- **Single next action:** start M3.3 review of the Spanish `results.html` from its first section. Assess its own content independently; do not automatically transfer readiness findings.
+
+The remote working branch was at `a09f923d39c219a3842608a01ff2cbfa696f37c7` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
