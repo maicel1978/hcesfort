@@ -128,3 +128,13 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Recovery and bias:** seek the greatest defensible recovery of usable records/households without introducing selection bias. Where recovery is partial, quantify what is included and excluded and assess whether the retained subset differs in ways that may affect results. Do not equate a larger recovered sample with unbiased recovery.
 - **Status and evidence boundary:** approved by the maintainer in the continuity discussion on 2026-12-18. This is a governing design principle, **not a finding that every current core function, adapter or report already implements it**. M3.2 must establish actual behavior from code and evidence. Do not change core functions or methods merely to force conformance during the current reconstruction.
 - **Scope constraint:** first identify what the existing implementation already supports and what the current workflow exposes. Do not design or implement new mechanisms until the current behavior and any genuine gap are understood and separately approved.
+
+
+## D-014 — Bilingual parity of report architecture and content
+
+- **Date:** 2026-12-19
+- **Type:** approved design principle.
+- **Decision/principle:** the English and Spanish report versions must provide equivalent structure and capabilities for publication: matching sections, tables, figures and report components; equivalent coverage and coherent mapping of language resources; and semantically equivalent methodological explanations, caveats and decision disclosures. When the same analysis is rendered in both languages, both reports must represent the same data, configuration and results. Natural, idiomatic wording is required; literal word-for-word translation is not.
+- **Evidence:** maintainer instruction in the 2026-12-19 HCESfort continuity discussion, recorded in `docs/report-review-notes.md` §31.
+- **Boundary:** the existing English synthetic-example reports are not English renderings of ENGIH 2018 and cannot establish numerical equivalence with the Spanish ENGIH reports. A same-analysis bilingual rendering check remains a publication-stage verification item. This principle does not authorize unreviewed changes to templates, methods, APIs, contracts or adapters.
+- **Status:** approved by maintainer.
