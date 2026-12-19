@@ -1656,3 +1656,47 @@ Mi recomendación técnica es la primera si se prioriza concisión y la segunda 
 ### 39.6 Siguiente paso único
 
 M3.3-14 queda delimitado y cerrado como hallazgo editorial confirmado, con decisión de etiqueta pendiente del mantenedor. Continuar, cuando se reanude la revisión, con M3.3-15, ya registrado en §30.3; no aplicar cambios de etiqueta hasta la deliberación editorial correspondiente.
+
+
+## 40. M3.3 — contraste del checklist del mantenedor y consolidación de respuestas (2026-12-19)
+
+Este apartado registra el contraste del checklist cumplimentado por el mantenedor con la matriz de §29 y los hallazgos bilingües de §30.3. Registra respuestas y comentarios; no autoriza por sí solo cambios en código, recursos, plantillas ni informes. «Aceptado en principio» no equivale a implementación ni a cierre técnico.
+
+### 40.1 Respuestas y comentarios conservados
+
+| ID | Estado de deliberación | Respuesta/comentario del mantenedor y tratamiento documental |
+|---|---|---|
+| M3.3-01 | Aceptado en principio | Aclarar qué significa «composición» y usar una denominación comprensible y verificable. La trazabilidad de denominadores, etapas y exclusiones de D4 continúa pendiente del código del adaptador, conforme a §32.2. |
+| M3.3-02 | Aceptado en principio | Mejorar la interpretación de D5/D6 antes de decidir si se requiere interactividad. No convertir la interactividad en requisito aprobado. La fórmula, el orden y la semántica de la cola siguen pendientes de la fuente del adaptador (§32.2). |
+| M3.3-03 | Aceptado en principio | Explicar la ausencia de un umbral mínimo de vinculación. Un resultado de 0 % no debe presentarse como garantía de calidad de los datos ni como validación externa. No introducir un umbral nuevo. |
+| M3.3-04 | Comentario; mantener abierto para resolución editorial | Distinguir entre el cálculo de la marca con valores no redondeados y la presentación de los límites redondeados. Un extremo exactamente igual a cero no excluye el cero; un extremo pequeño, distinto de cero, puede mostrarse como 0,0 tras redondeo. §33 confirma el mecanismo de redondeo y el cálculo previo de la marca, pero no los valores internos concretos de los intervalos ENGIH. No repetir esa verificación sin evidencia nueva. |
+| M3.3-05 | Comentario; requiere corregir la correspondencia del señalamiento | El mantenedor aclara que D9 es una figura de ingesta aparente de energía, D10 es el cuadro de decisiones y que el identificador `energy_action` aparece impreso en D9. Esta observación no resuelve ni sustituye la discrepancia aritmética/ponderada 790/8.778 frente a 8,7 % registrada en §29: la ponderación y la base del recuento siguen sin determinarse desde el HTML. Mantener separados ambos asuntos. |
+| M3.3-06 | Comentario sustantivo; posición del mantenedor expresada | El quintil es suministrado por la encuesta; HCESfort no tiene como objetivo calcularlo. Mantener D-011 y la denominación «Quintil suministrado por la encuesta» / “Survey-provided quintile”. El paquete puede recibir y utilizar la variable, pero no atribuirle una construcción o semántica no demostrada ni afirmar que la valida. |
+| M3.3-07 | Sin respuesta | Permanece abierto. No inferir aceptación, rechazo ni una explicación de los valores de R1.3. |
+| M3.3-08 | Comentario; mantener abierto para precisión editorial | No atribuir automáticamente resultados pequeños a mala calidad de los datos ni afirmar una causa no demostrada. Explicar, cuando corresponda y con fundamento, que la escasez o limitación de datos disponibles puede afectar la estabilidad o interpretación de determinados resultados. No convertir esa explicación general en diagnóstico de un resultado concreto. |
+| M3.3-09 | Comentario; discrepancia de correspondencia pendiente | El checklist del mantenedor se refiere a R3.2 como figura y a la repetición del identificador por nutriente, que debe revisarse desde la identificación y legibilidad de tablas/figuras. Esto no coincide con el hallazgo canónico de §29 sobre los IC 95 % de folato no visibles, investigado y acotado en §37. Mantener ambos asuntos separados: el hallazgo de folato no se elimina ni se cierra; la observación sobre identificadores queda pendiente de localizar y describir con precisión, sin asignarle por inferencia una resolución. |
+| M3.3-10 | Aceptado en principio | Conservar la mejora editorial de etiquetas, márgenes y legibilidad de R4.1. No implica autorización de modificar ahora la figura. |
+| M3.3-11 | Aceptado en principio | Conservar la mejora editorial de RT2: el encabezado y las unidades deben permitir distinguir la naturaleza de cada valor. La evidencia y las alternativas no aprobadas permanecen en §32.1. |
+| M3.3-12 | Aceptado en principio | Conservar la distinción explícita entre decisiones aplicadas, supuestos provisionales y documentación pendiente en D10. |
+| M3.3-13 | Aceptado en principio | Hallazgo ya confirmado y trazado en §38. No repetir la inspección de los recursos; la formulación sustitutiva sigue pendiente. |
+| M3.3-14 | Aceptado en principio | Hallazgo ya delimitado en §39. No repetir la trazabilidad. La elección del encabezado bilingüe sigue pendiente de resolución editorial del mantenedor. |
+| M3.3-15 | Aceptado en principio; pertinencia no pendiente | La mejora de la frase que actualmente expone `choice energy_action` / «elección `energy_action`» ya está aceptada en principio. Lo pendiente es concretar una redacción natural en ambos idiomas que explique la decisión energética aplicada sin presentar una configuración particular como regla universal. No volver a solicitar deliberación sobre la pertinencia del cambio. |
+| M3.3-16 | Aceptado en principio; discrepancia documental pendiente | La descripción del checklist se refiere a una afirmación absoluta sobre la publicación/presentación de intervalos y posibles supresiones. §30.3 describe, en cambio, una nota de R1.3/R3.2 sobre resultados que no son proporciones y cuya interpretación considera el número de hogares y los grados de libertad. No se dispone aquí de evidencia suficiente para establecer que sean el mismo pasaje o hallazgo. No fusionar, sustituir ni completar ninguna descripción por inferencia; reconciliar con el pasaje exacto antes de actualizar el registro sustantivo. |
+| M3.3-17 | Aceptado en principio | Conservar la advertencia de que las cifras representan ingesta aparente, no ingesta habitual, y no equivalen a prevalencia de inadecuación. La presencia ya documentada en §29.1 y §30.3 no requiere nueva verificación. |
+
+### 40.2 Criterio editorial transversal
+
+El mantenedor prioriza que figuras, tablas y gráficos sean interpretables sin depender excesivamente del texto circundante; que títulos, encabezados, identificadores y referencias correspondan con los resultados que presentan; y que la terminología sea comprensible y consistente. Las notas deben aclarar lo necesario sin convertir el informe en un manual técnico. La presentación debe facilitar la lectura y evitar sobrecargar o desorientar al usuario. Este criterio orienta la revisión editorial; no constituye por sí solo una especificación de cambios ni autoriza modificaciones.
+
+### 40.3 Estado y límites
+
+- **Aceptados en principio:** M3.3-01, 02, 03, 06, 10, 11, 12, 13, 14, 15 y 17.
+- **Con comentarios que requieren precisión o resolución editorial:** M3.3-04, 05 y 08.
+- **Sin respuesta:** M3.3-07.
+- **Discrepancias de correspondencia pendientes:** M3.3-09 y M3.3-16. En M3.3-09, la observación del checklist sobre identificadores repetidos se mantiene separada del hallazgo canónico de IC de folato. En M3.3-16, no se ha reconciliado la descripción del checklist con §30.3.
+- Las clasificaciones anteriores de evidencia de §§32–39 se conservan. No se repiten verificaciones respaldadas ni se convierte la aceptación editorial en validación científica.
+- No se modificaron código, cálculos, métodos, API, contratos, adaptadores, plantillas, recursos lingüísticos ni informes; no se ejecutaron R, Quarto, tests ni pipelines; no se accedió a microdatos.
+
+### 40.4 Siguiente paso único
+
+Reconciliar documentalmente las descripciones de M3.3-09 y M3.3-16 mediante identificación de los pasajes exactos del checklist y de los informes ya disponibles, sin reabrir las verificaciones técnicas ya acotadas en §37 ni cerrar M3.3-07. Después, concretar la redacción editorial de M3.3-15 sin volver a deliberar sobre su pertinencia.
