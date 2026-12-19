@@ -176,3 +176,14 @@ The remote working branch was at `a4f1c5312bf2171783260ebc4c9a496921b5cfe3` imme
 - **Single next action:** continue M3.3 with results section 3 (R3, fortification scenarios), without repeating R0–R2.
 
 The remote working branch was at `fea4d70d1e1aa9319d2028d552268fec0cb68184` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 15. M3.3 progress — results R3 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §26.
+- **Confirmed:** R3.1 documents six scenarios in 105 rows; R3.2 gives paired differences and tabulated 95% CIs; R3.3 displays maximum-level exceedance with visible intervals; R3.4 compares scenarios by quintile.
+- **Confirmed presentation discrepancy:** the R3.2 folate figure does not visibly show the difference CIs that are present in its table; other nutrient figures show them. The cause is not known. Iron intervals may be too narrow to distinguish at the displayed scale.
+- **Known item not reopened:** R3.4 repeats the D-011 quintile-label conflict.
+- **Not established:** error in estimates, paired differences, intervals, compliance or scenario inputs. No code, methods, adapter, template, report or data changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with results section 4 (R4, contribution by food group), without repeating R3.
+
+The remote working branch was at `290841f49c93b0fe3e4e047b0a0ade0f6f0ed90e` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
