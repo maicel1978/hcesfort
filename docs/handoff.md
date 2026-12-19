@@ -154,3 +154,14 @@ The remote working branch was at `025c3ac4e610ff879dab25bd371ae5236fe6642d` imme
 - **Single next action:** start M3.3 review of the Spanish `results.html` from its first section. Assess its own content independently; do not automatically transfer readiness findings.
 
 The remote working branch was at `a09f923d39c219a3842608a01ff2cbfa696f37c7` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
+
+## 13. M3.3 progress — results R0/R1 (2026-12-19)
+
+- **Review record:** `docs/report-review-notes.md` §24.
+- **Confirmed strengths:** R0 clearly distinguishes apparent intake from usual intake and explicitly says the figures are for comparing scenarios, not estimating prevalence of inadequacy. R1.1's two series are identical for all nine vehicles, explaining why the points overlap.
+- **Reader-facing issues:** R0's vitamin D value label is crowded near the panel boundary; R1.3 shows medians of 0 g for sweet biscuits and pastry without explaining rounding/interpretation, and uses EMA on the axis without expansion; R1.4 uses a 0–100% axis for values only 0.3–2.1%, obscuring detail.
+- **Known item not reopened:** n=7,996 in R1 versus n=7,988 in R0 is the already documented eight-household difference from M3.2. The «quintil de gasto» label repeats the D-011 terminology conflict.
+- **Not established:** calculation/denominator error, missing R1.1 series, or incorrect medians. No code, methods, adapter, template, report or data changed; no R/tests/Quarto run; no microdata accessed.
+- **Single next action:** continue M3.3 with results section 2 (R2, apparent inadequate intake), without repeating R0/R1.
+
+The remote working branch was at `a4f1c5312bf2171783260ebc4c9a496921b5cfe3` immediately before this handoff update. Local working-tree status and local synchronization remain unverified.
