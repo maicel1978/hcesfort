@@ -419,3 +419,20 @@ Continue M3.3 with a maintainer-facing editorial decision on M3.3-13 (the biling
 ### Handoff protocol for the next conversation
 
 The next conversation must first recover `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md`, this handoff, `docs/report-review-charter.md` and `docs/report-review-notes.md`; verify the current remote HEAD and inspect intervening commits if it differs from this checkpoint. Verify local Git status before any local update. Treat this §16 as the latest continuity checkpoint and supersede older “single next action” entries above. Continue only the one action stated above. Do not assume this handoff grants implementation authority.
+
+
+## 17. M3.3 checkpoint — M3.3-04 editorial resolution (2026-12-19)
+
+- **Repository/branch:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **Verified remote HEAD before this documentation update:** `ab1aaf4d6626f61a213c015d7656b0cb89409969`. A branch-to-itself comparison resolved the branch ref to this exact SHA; comparison from checkpoint `5207eb37a71a350fa07d99ee938a600363c6b8ed` showed one intervening commit, which updated this handoff only.
+- **Current documentation commit:** `320d0cb538ab29918c1c23650b4fff291f1b94e4`, updating `docs/report-review-notes.md) with §43. The handoff update is being made as a separate sequential documentation commit.
+- **M3.3-04 decision:** the maintainer accepted a bilingual explanatory note for D8. Keep the displayed confidence-interval limits at one decimal and explain that the Yes/No indicator is computed from unrounded 95% CI limits. Exact internal ENGIH limits remain not determinable from the HTML; no statistical error is demonstrated. Exact wording and evidence are in `docs/report-review-notes.md` §43.
+- **Other editorial approvals:** M3.3-13 and M3.3-14 were approved in this conversation; their agreed labels are documented in the conversation but are not yet reconciled into the canonical review record. M3.3-15 and M3.3-16 remain as recorded in §§41–42. Do not treat any of these approvals as authorization to edit package resources.
+- **Scope:** only canonical documentation was updated. No package files were edited: no code, `terms.csv`, templates, adapters, calculations, methods, APIs, contracts or rendered reports. No R, Quarto, tests or ENGIH pipeline were run; no microdata were accessed or transferred.
+- **Roadmap/decisions:** M3.3 remains the only ACTIVE task; M2.2 remains PAUSED under D-012. No status, priority or durable methodological/design principle changed; `ROADMAP.md` and `DECISIONS.md` were not changed.
+- **Local state:** local working-tree status and synchronization remain unverified. No claim of local cleanliness or synchronization is made.
+- **Branch safety:** no change to `main`; no merge or publication.
+
+### 17.1 Single next action
+
+Continue M3.3 by reconciling the already documented D9 weighted-estimate/count distinction for M3.3-05 (§34) into a concise bilingual editorial proposal. Do not repeat the source trace or conflate the 8.7% weighted estimate with the unweighted count of 790 households. Do not edit package files.
