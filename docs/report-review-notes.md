@@ -1583,3 +1583,22 @@ Se completó una inspección estática adicional de las carpetas locales de info
 ### 37.1 Siguiente paso único
 
 Mantener M3.3-09 como pendiente/no determinable y continuar con el siguiente hallazgo de M3.3 que pueda resolverse mediante evidencia documental o fuentes del core sin ejecutar el flujo ENGIH ni acceder a microdatos. Reabrir R3.2 solo si aparece una salida agregada ya disponible que permita inspeccionar las filas de folato y la capa sin reprocesar la encuesta.
+
+
+## 38. M3.3 — verificación documental de M3.3-13: encabezado composition_id (2026-12-19)
+
+Se verificó el recurso lingüístico vigente en el HEAD remoto de `desarrollo-v0.1` (`8118a7b75e10f8af6f5f55b91553c2c219abcc37`):
+
+- `inst/report/es/terms.csv` conserva `header,composition_id,Filas de composición`.
+- `inst/report/en/terms.csv` conserva `header,composition_id,Composition rows`.
+- El hallazgo de §30.3 identifica que la columna correspondiente muestra identificadores de composición (por ejemplo, `C08`), no filas de composición.
+
+**Conclusión:** queda confirmada la persistencia del encabezado impreciso en ambos recursos lingüísticos. La discrepancia es semántica/editorial: el rótulo describe incorrectamente el tipo de contenido de la columna. Esta comprobación no demuestra un defecto en los identificadores, en la composición ni en los cálculos.
+
+**Clasificación:** rótulos actuales en ambos idiomas: Confirmado; imprecisión del encabezado frente al contenido descrito en §30.3: Confirmado; defecto de datos o cálculo: No demostrado; formulación sustituta y decisión de edición: Pendiente.
+
+**Límites:** solo se consultaron los dos archivos `terms.csv` del core y el hallazgo previo de §30.3. No se modificaron recursos, código, informes, plantillas, métodos, API, contratos, adaptadores ni datos. No se ejecutó R, Quarto ni tests; no se accedió a microdatos.
+
+### 38.1 Siguiente paso único
+
+Continuar M3.3 con el siguiente hallazgo complementario de la revisión bilingüe que pueda verificarse mediante recursos o fuentes del core, sin repetir archivos ya inspeccionados ni activar el flujo ENGIH. Mantener M3.3-13 como hallazgo confirmado y su corrección como pendiente de deliberación editorial.
