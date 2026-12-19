@@ -825,3 +825,15 @@ Reanudar en docs/report-review-notes.md §62.2, revisando con el mantenedor los 
 ### 35.1 Única próxima acción
 
 Continuar la deliberación en §62.2 con los siguientes ítems en orden: M3.3-06 a M3.3-10 (quintil ENGIH, EMA/AFE, escala R1.4, identificador R3.2 y presentación R4.1). Registrar solo las decisiones explícitas y mantener separada la autorización de implementación.
+
+## 36. M3.5 — aceptación de orientaciones editoriales de quintil y results (2026-12-19)
+
+- El mantenedor aceptó las cinco propuestas M3.3-06 a M3.3-10 como orientación editorial. El registro detallado y sus límites están en docs/report-review-notes.md §64.
+- Decisiones: denominación neutral del quintil suministrado por la encuesta; expansión inicial de EMA/AFE; posible ajuste local de R1.4 con eje desde cero; conservar identificador R3.2; conservar escala 0–100 % y constructor compartido de R4.1.
+- **No es autorización de implementación:** no se aprobó texto final ni se autorizó editar adaptador, fuentes, recursos, plantillas o informes, ni re-renderizar. M3.4 sigue siendo prerrequisito y cada cambio requerirá autorización específica.
+- No se modifican ROADMAP ni DECISIONS: M3.5 continúa activa y no se ha aprobado una decisión metodológica, de API o de arquitectura.
+- No se modificó código, método, cálculo, API, contrato, adaptador, plantilla, recurso ni informe. No se ejecutaron R, tests, Quarto o pipeline ENGIH; no se accedió ni transfirió microdatos; main no se modificó.
+
+### 36.1 Única próxima acción
+
+Continuar la deliberación de M3.5 con el siguiente grupo aún no discutido de §62.2: M3.3-11 a M3.3-15 (RT2, D10, “Composition rows”, “At compliance 1” y frase energy_action). Explicar problema, alternativas y recomendación antes de solicitar decisiones. Mantener la autorización de implementación separada.
