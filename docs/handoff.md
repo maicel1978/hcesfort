@@ -1051,3 +1051,43 @@ El mantenedor debe sincronizar su copia local solo mediante fast-forward si est�
 ### 49.1 Única próxima acción
 
 Retomar la tarea activa M3.5: sincronizar localmente el nuevo checkpoint mediante fast-forward solo si el árbol está limpio (primero inspeccionar `git status --short --branch`), y después renderizar readiness en inglés y español con el mismo ejemplo sintético/configuración para verificar D1, D3 y la terminología actualizada. No repetir la suite completa, que ya pasó en esta máquina, salvo que cambie código/dependencias/entorno o aparezca una razón concreta. El diagnóstico Rtools de la segunda máquina queda como asunto de entorno pendiente y no debe desplazar la tarea activa sin decisión del mantenedor.
+
+
+## 50. Checkpoint — M3.5, preparación de render bilingüe y desvío de instalación (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto verificado:** `ec9bec45ba2eb20b85c1a70949ce5bec841a9cbd`. La comparación de ese SHA con `desarrollo-v0.1` devolvió `identical`, cero commits por delante/detrás y ningún archivo cambiado. La rama existe; no se modificó `main`.
+- **Tarea activa:** M3.5. La verificación local del render de readiness en inglés y español, con el mismo ejemplo sintético/configuración, sigue pendiente. No avanzar a otro ítem editorial hasta cerrar esta verificación.
+
+### 50.1 Preparación local confirmada por el mantenedor
+
+En RStudio, desde `D:/repos/hcesfort`:
+
+- `getwd()` devolvió `D:/repos/hcesfort`.
+- `devtools::load_all(".", quiet = TRUE)` terminó sin error.
+- `system.file("report", package = "hcesfort")` devolvió `D:/repos/hcesfort/inst/report`.
+- Quarto está disponible en `C:\\Program Files\\Quarto\\bin\\quarto.exe`, versión `1.7.32`.
+- Las dos plantillas temporales, creadas fuera del repositorio mediante `use_report_template()`, contienen los mismos 18 archivos, incluidos `readiness.qmd`, auxiliares R, CSV y CSS.
+- Los hashes de los archivos comunes coinciden entre idiomas: `_inputs.R` MD5 `19588f9d54e3debdeebc8010196c0d62`; `_chain.R` MD5 `0bf43c787eccd333fd3c26853d634d89`.
+
+### 50.2 Hallazgo sobre el proceso R independiente
+
+Antes de la instalación accidental, un proceso `Rscript.exe` independiente resolvía `hcesfort` desde `C:/Users/maicel/AppData/Local/R/win-library/4.6/hcesfort`, versión `0.0.0.9000`, mientras que la sesión interactiva con `devtools::load_all()` resolvía el checkout `D:/repos/hcesfort`. Por tanto, no era seguro asumir que Quarto cargaría el checkout.
+
+Se intentó `devtools::install(".", lib = tmp_lib, ...)`, pero la versión instalada de devtools rechazó `lib` como argumento no utilizado. Después se ejecutó `R CMD INSTALL` pasando `"--library"` y la ruta como argumentos separados. **Ese comando estaba mal formado**: R informó `unknown option '--library'` e `invalid package` para la ruta temporal. Aunque el código de salida fue 0, la salida muestra explícitamente que el paquete se instaló en la biblioteca habitual `C:/Users/maicel/AppData/Local/R/win-library/4.6`, no en `tmp_lib`.
+
+La comprobación posterior mostró que `tmp_lib` está vacío y que `find.package("hcesfort")` en la sesión interactiva sigue devolviendo `D:/repos/hcesfort` (por el contexto de `load_all()`). **No se ha vuelto a comprobar el proceso R independiente después de esa instalación**. La instalación habitual pudo haber sido reemplazada por el paquete del checkout, pero la identidad efectiva no se ha verificado. No borrar, reparar ni reinstalar nada sin comprobar primero el estado.
+
+### 50.3 Estado de ejecución y límites
+
+- **Confirmado:** las plantillas temporales EN/ES tienen el mismo inventario y los mismos hashes para `_inputs.R` y `_chain.R`; RStudio carga el checkout; Quarto 1.7.32 está disponible.
+- **Confirmado:** el intento de instalación temporal no alcanzó `tmp_lib`; la biblioteca temporal quedó vacía.
+- **Documentado por la salida, pendiente de verificación independiente:** `R CMD INSTALL` instaló `hcesfort 0.0.0.9000` en la biblioteca habitual. No se comparó el contenido instalado con el checkout.
+- **Pendiente:** verificar el proceso R independiente después de la instalación; establecer un mecanismo realmente aislado para que Quarto use el checkout; renderizar readiness EN/ES con los mismos inputs/configuración; revisar D1, D3, terminología, ubicación, legibilidad y equivalencia semántica.
+- **No realizado:** no se ejecutó `quarto render`; no se modificaron archivos versionados durante esta preparación; no se ejecutaron tests nuevos ni se repitió la suite completa; no se accedió ni transfirió microdatos; no se re-renderizaron informes ENGIH.
+- **Riesgo acotado:** la biblioteca habitual del usuario fue modificada por la instalación no aislada. No se conoce todavía si el contenido resultante difiere de lo que ya había instalado; no hacer limpieza ni rollback automático.
+
+### 50.4 Única próxima acción
+
+En una nueva sesión, recuperar de nuevo los documentos operativos y verificar el estado local con `git status --short --branch`, `git rev-parse HEAD` y `git rev-parse origin/desarrollo-v0.1`. No repetir instalaciones a ciegas. Primero ejecutar un `Rscript.exe` independiente para comprobar la ruta y versión resueltas después de la instalación accidental. Luego decidir si basta una comprobación de identidad del paquete instalado o si se requiere instalar desde el checkout en una biblioteca temporal usando la sintaxis correcta de un único argumento `--library=<ruta>`. Solo cuando Quarto use de forma demostrable el código del checkout, renderizar las dos copias temporales existentes o recrearlas si la sesión temporal terminó. Mantener el render fuera del repositorio y no tocar plantillas activas.
+
