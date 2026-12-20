@@ -1,9 +1,9 @@
 # Current handoff — M3.5 editorial decisions and controlled changes
 
-- **Updated:** 2026-12-19
+- **Updated:** 2026-12-20
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Latest checkpoint:** M3.4 completed; M3.5 remains the only ACTIVE task in `ROADMAP.md`.
+- **Latest checkpoint:** M3.5 D2 note implemented in both readiness QMD sources; bilingual render/visual verification pending. M3.5 remains the only ACTIVE task in `ROADMAP.md`.
 - **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
 - **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
@@ -1121,3 +1121,20 @@ En una nueva sesión, recuperar de nuevo los documentos operativos y verificar e
 ### 52.1 Única próxima acción
 
 En la siguiente sesión, recuperar los documentos operativos desde `desarrollo-v0.1`, verificar HEAD y continuar M3.5 con una propuesta bilingüe para D2: redactar la versión española equivalente a la nota inglesa aceptada en §69 y recomendar su ubicación en readiness, sin editar todavía ningún archivo.
+
+
+## 53. Checkpoint — implementación editorial D2 y traspaso a verificación (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto de partida:** `e194532d3eb857c10426ec9b0c37bd18f7f6fdac`; la comparación inicial confirmó que la rama estaba idéntica a ese checkpoint (0 commits por delante y 0 por detrás). Los cambios de este checkpoint se realizaron secuencialmente en la rama de trabajo. El estado local del mantenedor sigue sin verificarse.
+- **Autorización:** el mantenedor aceptó la nota bilingüe propuesta para D2 y autorizó continuar hasta completar el trabajo correspondiente y documentarlo.
+- **Archivos modificados:** `inst/report/en/readiness.qmd` y `inst/report/es/readiness.qmd`. Se añadió la nota AFE inmediatamente después de D2. Se separó el bloque de impresión D2 del bloque de `ready`/`knit_exit()` para que la nota se muestre antes de la salida temprana, incluso cuando el informe no está listo. El control de salida temprana conserva su condición y mensaje.
+- **Commits de archivos:** inglés `99168e64019ff033370a0cb910d6528cbd91cbce`; español `372f23f7fa9b56ca4b922c6a715f6e03901a68e6`. La secuencia de escritura fue serial; no hubo ediciones concurrentes.
+- **Evidencia temática:** `docs/report-review-notes.md` §75 registra el texto implementado, su alcance, exclusiones y clasificación.
+- **Documentación operativa:** `ROADMAP.md` mantiene M3.5 como única tarea ACTIVE y actualiza D2 a implementado con verificación pendiente; D9/D10 queda como siguiente asunto solo después del gate D2. Este handoff registra el checkpoint actual.
+- **Clasificación:** presencia y ubicación del texto en las dos fuentes, y separación del bloque de salida temprana — **Confirmado por inspección del contenido remoto**; fundamento de las alternativas AFE — **Documentado, no verificado en ejecución en esta sesión**, según §69; render bilingüe, visibilidad en escenario no-ready y revisión visual — **Pendiente**; efecto numérico de activar `meal_share` — **No determinable**.
+- **No realizado:** no se modificaron funciones AFE, código del core, cálculos, métodos, API, contratos, adaptadores, recursos lingüísticos, inventario D2, plantillas compartidas, datos o informes ENGIH; no se ejecutaron R, tests ni Quarto; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+
+### 53.1 Única próxima acción
+
+Verificar las dos fuentes readiness QMD tras sincronizar el checkout local y ejecutar, bajo control del mantenedor, el render sintético EN/ES con la misma configuración para comprobar la nota en los escenarios ready y not-ready; revisar equivalencia semántica y legibilidad, y que D3 siga apareciendo solo cuando corresponda. No reabrir D1/D3, no re-renderizar informes ENGIH y no comenzar D9/D10 hasta cerrar este gate.
