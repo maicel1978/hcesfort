@@ -1050,4 +1050,4 @@ El mantenedor debe sincronizar su copia local solo mediante fast-forward si est�
 
 ### 49.1 Única próxima acción
 
-Identificar y ejecutar el diagnóstico Rtools en la segunda máquina, con el mismo bloque de comandos ya utilizado, antes de decidir cualquier instalación o cambio de configuración. Después comparar ambos entornos y decidir si procede resolver el toolchain o documentar una limitación. Mantener separada esta tarea del render de verificación M3.5; no iniciar ambos frentes a la vez.
+Retomar la tarea activa M3.5: sincronizar localmente el nuevo checkpoint mediante fast-forward solo si el árbol está limpio (primero inspeccionar `git status --short --branch`), y después renderizar readiness en inglés y español con el mismo ejemplo sintético/configuración para verificar D1, D3 y la terminología actualizada. No repetir la suite completa, que ya pasó en esta máquina, salvo que cambie código/dependencias/entorno o aparezca una razón concreta. El diagnóstico Rtools de la segunda máquina queda como asunto de entorno pendiente y no debe desplazar la tarea activa sin decisión del mantenedor.
