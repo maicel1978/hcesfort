@@ -13,7 +13,7 @@
       Contribution of each food group | enabled | enabled | enabled | enabled
       The data support these sections of the results report: Coverage of the vehicles, Quantity among acquirers, Risk of inadequate apparent intake, Fortification scenarios and Contribution of each food group.
       Each of them can also be reported by region, area and expenditure quintile.
-      Every section is supported nationally and by every domain.
+      Every section is enabled nationally and in every domain.
       Left to do: link 44 foods, which hold 3.4% of the included grams and 2.4% of the included expenditure.
 
 ---
@@ -349,7 +349,7 @@
       Aporte de cada grupo de alimentos | habilitada | habilitada | habilitada | habilitada
       Los datos permiten estas secciones del informe de resultados: Cobertura de los vehículos, Cantidad entre quienes adquieren, Riesgo de ingesta aparente inadecuada, Escenarios de fortificación y Aporte de cada grupo de alimentos.
       Cada una puede informarse también por región, área y quintil de gasto.
-      Todas las secciones se permiten a nivel nacional y en todos los dominios.
+      Todas las secciones están habilitadas a nivel nacional y en todos los dominios.
       Falta por hacer: vincular 44 alimentos, que representan el 3.4% de los gramos incluidos y el 2.4% del gasto incluido.
 
 ---
