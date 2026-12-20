@@ -137,7 +137,7 @@ sentence,,limit,límite del intervalo
 sentence,,supported,Los datos permiten estas secciones del informe de resultados: {sections}.
 sentence,,supported_none,Los datos no permiten ninguna sección del informe de resultados.
 sentence,,supported_domains,Cada una puede informarse también por {domains}.
-sentence,,unsupported,No se permite: {items}.
+sentence,,unsupported,No habilitadas: {items}.
 sentence,,unsupported_none,Todas las secciones se permiten a nivel nacional y en todos los dominios.
 sentence,,left,Falta por hacer: {items}.
 sentence,,left_inputs,Falta por hacer: aportar los insumos esenciales {inputs}.

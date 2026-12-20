@@ -2811,3 +2811,32 @@ Se actualizan en §62.2 las filas de disclosure sintético, D2 y D9/D10 para que
 **Clasificación:** decisiones editoriales de §§68–70 — **Confirmadas** por los registros de aceptación; ubicación final de D2 y D9/D10 — **Pendiente**; procedencia individual de cada registro sintético y mecanismo automático para mostrar el aviso — **No determinable**; resultados numéricos históricos — **Documentados, no verificados**.
 
 **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptadores, fuentes Quarto, recursos, plantillas o informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+
+
+## 73. M3.5 — D1/D3, explicación del veredicto y dominios pequeños (2026-12-20)
+
+### 73.1 Decisión y alcance
+
+El mantenedor acepta la orientación editorial bilingüe propuesta para explicar el veredicto D1 y el control de dominios pequeños mostrado en D3. También acepta sustituir «No se permite» por «No habilitadas» en español. La implementación se limita a las fuentes de los informes de preparación y sus recursos lingüísticos; no cambia el comportamiento del core.
+
+### 73.2 Evidencia técnica contrastada
+
+- `R/readiness-verdict.R`: cada sección se habilita según sus insumos requeridos y los controles aplicables. Los controles que no tienen un resultado evaluable (`met = NA`) no se consideran fallidos por esta lógica; la redacción evita afirmar que todos los controles necesariamente se han demostrado cumplidos.
+- `R/readiness-checks.R` y `R/readiness-domains.R`: `domain_cells` calcula la proporción de valores/categorías del dominio con menos de `min_n` hogares cuyo estado de ingesta es `estimated`; se cumple cuando la proporción es menor o igual que `max_small_cells`.
+- `R/readiness-verdict.R::small_cells()` y `disable_small_cells()`: si el control no se cumple, se deshabilitan las filas del dominio afectado. Esto no deshabilita por sí solo la fila nacional ni las de otros dominios.
+- `inst/report/_verdict.R`: las frases de resumen distinguen secciones habilitadas nacionalmente, dominios donde también pueden informarse y limitaciones por dominio.
+
+### 73.3 Cambios implementados
+
+- `inst/report/en/readiness.qmd` y `inst/report/es/readiness.qmd`: se añadió una explicación inmediatamente después de D1 sobre el significado operativo de que los datos permitan/habiliten una sección y la ausencia de garantía de calidad global, precisión o validez de cada estimación.
+- En las mismas fuentes, después de D3, se añadió la explicación bilingüe del control de dominios pequeños, su umbral y su efecto limitado al dominio afectado.
+- `inst/report/en/terms.csv`: `Not supported: {items}.` pasó a `Not enabled: {items}.`.
+- `inst/report/es/terms.csv`: `No se permite: {items}.` pasó a `No habilitadas: {items}.`.
+
+### 73.4 Verificación y límites
+
+- **Confirmado:** las fuentes actuales del core sustentan el significado operativo descrito y el alcance local del control de dominios pequeños; los textos se incorporaron a las dos fuentes Quarto y a los dos recursos lingüísticos.
+- **Pendiente:** renderizar y revisar las versiones inglesa y española con la misma configuración y datos sintéticos, comprobando ubicación, legibilidad, equivalencia semántica y frases D1. No re-renderizar informes ENGIH solo para duplicar una ejecución histórica.
+- **No realizado:** no se modificaron métodos, cálculos, código del core, API, contratos, adaptadores, configuración, denominadores o filtros; no se ejecutaron R, tests ni Quarto; no se accedió ni transfirió microdatos; no se modificó `main`.
+
+**Estado:** orientación editorial aceptada e implementada en fuentes; verificación de renderizado pendiente. M3.5 continúa ACTIVE.

@@ -42,6 +42,8 @@ knitr::opts_chunk$set(results = "asis")
 show_exhibit("D1")
 ```
 
+A section is enabled when its required inputs are available and it does not fail any applicable readiness check. This status indicates that the section can be computed with the supplied data and configured thresholds; it is not an overall assessment of survey quality and does not, by itself, guarantee the precision or validity of every estimate.
+
 ## 2. Variables
 
 ```{r variables}
@@ -59,6 +61,8 @@ if (!ready) {
 show_exhibit("D3")
 show_exhibit("D3.1")
 ```
+
+The small-domain check evaluates the proportion of domain categories with fewer than the configured minimum number of households with estimated intake. The check is met when that proportion does not exceed the specified limit. Therefore, passing the check does not mean that every category meets the minimum. If the check is not met, results are disabled for the affected domain, without automatically disabling national results or results for other domains.
 
 ## 4. Linkage ladder
 

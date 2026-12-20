@@ -1013,3 +1013,20 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 - **Única próxima acción:** continuar M3.5 con D1/D3 — explicación de “supported” y pequeños dominios — usando evidencia existente en `docs/report-review-notes.md` §§58–72. No implementar ni modificar informes, recursos, plantillas o código sin autorización específica.
 - **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptadores, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
 - **Clasificación:** contradicción de estados documentales — **Confirmada**; finalización práctica de M3.4 — **Confirmada** por §45 y la verificación del mantenedor allí registrada; estado local actual — **No verificado**.
+
+
+## 48. Checkpoint — implementación editorial D1/D3 (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto de partida:** `ebb895a447881fe18a1c59e7895b4f5e16e15acf`, verificado mediante metadatos de la rama. El estado local del mantenedor no está verificado.
+- **Tarea:** M3.5, D1/D3 — explicación de «supported» y dominios pequeños.
+- **Decisión del mantenedor:** acepta la explicación bilingüe propuesta y la sustitución de «No se permite» por «No habilitadas» en español. Para mantener la equivalencia semántica, el inglés cambia de “Not supported” a “Not enabled”.
+- **Evidencia contrastada:** `R/readiness-verdict.R`, `R/readiness-checks.R`, `R/readiness-domains.R` e `inst/report/_verdict.R`. El significado operativo y los límites se registran en `docs/report-review-notes.md` §73.
+- **Cambios:** notas bilingües bajo D1 y D3 en `inst/report/{en,es}/readiness.qmd`; frases de estado actualizadas en `inst/report/{en,es}/terms.csv`; §73 añadido a las notas de revisión; estado M3.5 y próxima acción reconciliados en `ROADMAP.md`.
+- **Límites:** no se cambió código del core, método, cálculo, API, contrato, adaptador, configuración, denominador ni filtro. No se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+- **Verificación pendiente:** renderizar y revisar ambas versiones con los mismos datos sintéticos y configuración. No re-renderizar ENGIH únicamente para duplicar la ejecución histórica. El estado local sigue sin verificar.
+- **HEAD remoto final:** se registrará tras la creación y verificación del commit.
+
+### 48.1 Única próxima acción
+
+El mantenedor debe sincronizar su copia local solo mediante fast-forward si está limpia y detrás; después, renderizar los informes de preparación en inglés y español con el mismo ejemplo sintético/configuración y revisar D1, D3 y las frases de estado. No iniciar otro ítem editorial hasta cerrar esta verificación.
