@@ -1025,7 +1025,7 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 - **Cambios:** notas bilingües bajo D1 y D3 en `inst/report/{en,es}/readiness.qmd`; frases de estado actualizadas en `inst/report/{en,es}/terms.csv`, incluidos los mensajes de secciones no habilitadas y todas habilitadas; §73 añadido a las notas de revisión; estado M3.5 y próxima acción reconciliados en `ROADMAP.md`.
 - **Límites:** no se cambió código del core, método, cálculo, API, contrato, adaptador, configuración, denominador ni filtro. No se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
 - **Verificación pendiente:** renderizar y revisar ambas versiones con los mismos datos sintéticos y configuración. No re-renderizar ENGIH únicamente para duplicar la ejecución histórica. El estado local sigue sin verificar.
-- **Commits de implementación y ajuste terminológico:** `9d981dda3b2f7dbd6664d100f2f2f3e78116b0bb` y `2c4c88eacdf8cf0f369a7fee0e82da17fb32d859`. El HEAD de la rama se verificó tras ambos commits; se volverá a consultar al retomar el trabajo.
+- **Commits de implementación y ajuste terminológico:** `9d981dda3b2f7dbd6664d100f2f2f3e78116b0bb`, `2c4c88eacdf8cf0f369a7fee0e82da17fb32d859` y `07eed6c39794df6cc31f1e09cb6f3145b7845df6`. El HEAD remoto se verificó tras estos cambios; se volverá a consultar al retomar el trabajo.
 
 ### 48.1 Única próxima acción
 
