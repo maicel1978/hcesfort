@@ -1022,7 +1022,7 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 - **Tarea:** M3.5, D1/D3 — explicación de «supported» y dominios pequeños.
 - **Decisión del mantenedor:** acepta la explicación bilingüe propuesta y la sustitución de «No se permite» por «No habilitadas» en español. Para mantener la equivalencia semántica, el inglés cambia de “Not supported” a “Not enabled”.
 - **Evidencia contrastada:** `R/readiness-verdict.R`, `R/readiness-checks.R`, `R/readiness-domains.R` e `inst/report/_verdict.R`. El significado operativo y los límites se registran en `docs/report-review-notes.md` §73.
-- **Cambios:** notas bilingües bajo D1 y D3 en `inst/report/{en,es}/readiness.qmd`; frases de estado actualizadas en `inst/report/{en,es}/terms.csv`; §73 añadido a las notas de revisión; estado M3.5 y próxima acción reconciliados en `ROADMAP.md`.
+- **Cambios:** notas bilingües bajo D1 y D3 en `inst/report/{en,es}/readiness.qmd`; frases de estado actualizadas en `inst/report/{en,es}/terms.csv`, incluidos los mensajes de secciones no habilitadas y todas habilitadas; §73 añadido a las notas de revisión; estado M3.5 y próxima acción reconciliados en `ROADMAP.md`.
 - **Límites:** no se cambió código del core, método, cálculo, API, contrato, adaptador, configuración, denominador ni filtro. No se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
 - **Verificación pendiente:** renderizar y revisar ambas versiones con los mismos datos sintéticos y configuración. No re-renderizar ENGIH únicamente para duplicar la ejecución histórica. El estado local sigue sin verificar.
 - **HEAD remoto final:** se registrará tras la creación y verificación del commit.
