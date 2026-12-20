@@ -1030,3 +1030,24 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 ### 48.1 Única próxima acción
 
 El mantenedor debe sincronizar su copia local solo mediante fast-forward si está limpia y detrás; después, renderizar los informes de preparación en inglés y español con el mismo ejemplo sintético/configuración y revisar D1, D3 y las frases de estado. No iniciar otro ítem editorial hasta cerrar esta verificación.
+
+
+
+## 49. Checkpoint — suite completa y diagnóstico inicial de entorno (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto verificado:** `fc8cfb7caea524b35a2c6710e34261c09b001719` — `test: align readiness expectations with report terminology`; padre `ca2945bd8714b32943d1f87c8338d99476d467bf`. La rama sigue sin protección; aplicar D-009.
+- **Sincronización local:** el mantenedor confirmó `git pull --ff-only origin desarrollo-v0.1` y HEAD local `fc8cfb7caea524b35a2c6710e34261c09b001719`. En esa comprobación, `git status` mostró `?? prueba_mano/` y `?? tests/testthat/_snaps/report-snapshots.new.md`; posteriormente `file.exists("tests/testthat/_snaps/report-snapshots.new.md")` devolvió `FALSE`. No se ha repetido `git status` después de esa última comprobación. No borrar `prueba_mano/` ni asumir que el árbol está limpio.
+- **Cambio del commit:** solo se actualizaron expectativas obsoletas de terminología en `tests/testthat/test-report-readiness.R` y `tests/testthat/_snaps/report-snapshots.md`, alineándolas con los recursos vigentes. No se modificaron código de producción, cálculos, métodos, API, contratos, adaptadores ni informes.
+- **Pruebas específicas:** `devtools::test(filter = "report-(readiness|snapshots)")` — 218 PASS, 0 FAIL, 0 WARN, 0 SKIP.
+- **Suite completa:** el mantenedor ejecutó `devtools::test()` en R 4.6.0 (2026-04-24 ucrt): 3.826 PASS, 0 FAIL, 0 WARN, 0 SKIP; duración 545,4 s. Incluye report-readiness (138), report-snapshots (80), report-template (30) y report-results (653). Los mensajes `Quitting from ... [setup]` aparecieron durante pruebas de escenarios de error y no se contabilizaron como fallos/advertencias. Esta evidencia confirma la suite automatizada en esa máquina y ejecución; no demuestra validez científica externa ni equivale a `R CMD check`.
+- **Snapshot temporal:** la comprobación posterior a los tests indicó que `report-snapshots.new.md` ya no existe. No requiere limpieza. El directorio no versionado `prueba_mano/` queda fuera de esta tarea y sin cambios.
+- **Diagnóstico Rtools — una máquina todavía sin identificar:** R 4.6.0; `C:/rtools45` no existe; no se encuentran `make`, `gcc` ni `g++`; `RTOOLS45_HOME` está vacío; el `PATH` conserva dos entradas que apuntan a `c:\\rtools45`. Esto confirma que la instalación no está presente en esa ubicación y que hay referencias residuales en PATH; no determina si existe otra instalación en otra ruta. No se instaló ni modificó nada.
+- **Segunda máquina:** pendiente de ejecutar el mismo diagnóstico. El usuario indicó que trabaja en dos máquinas; no generalizar el resultado de una a la otra.
+- **R CMD check:** no se ha completado ni aportado su resultado. El problema de toolchain se mantiene separado de la suite de tests, que sí pasó.
+- **Estado M3.5:** continúa como única tarea ACTIVE. La verificación de render bilingüe de readiness con el mismo ejemplo sintético/configuración, especialmente D1, D3 y terminología, sigue pendiente según ROADMAP y §73 de `docs/report-review-notes.md`. El éxito de `devtools::test()` no sustituye ese render ni cierra M3.5.
+- **No realizado:** no se ejecutó `devtools::check()` completo; no se instaló Rtools; no se alteró PATH; no se re-renderizaron informes; no se modificaron métodos, cálculos, API, contratos o adaptadores; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+
+### 49.1 Única próxima acción
+
+Identificar y ejecutar el diagnóstico Rtools en la segunda máquina, con el mismo bloque de comandos ya utilizado, antes de decidir cualquier instalación o cambio de configuración. Después comparar ambos entornos y decidir si procede resolver el toolchain o documentar una limitación. Mantener separada esta tarea del render de verificación M3.5; no iniciar ambos frentes a la vez.
