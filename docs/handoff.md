@@ -1002,3 +1002,14 @@ Completar M3.4 sobre una copia local controlada, después de verificar rama y es
 - **Decision-state discipline:** accepted editorial orientations are not implementation authorization. D2 Spanish wording/location and D9/D10 final placement remain pending. Synthetic disclosure applies only to identified synthetic demonstration reports; no automatic provenance-detection mechanism was introduced.
 - **Next single action:** continue M3.5 by reviewing the still-undeliberated D1/D3 “supported” and small-domain explanations against the existing evidence in the review notes; propose only wording supported by evidence, and ask for a maintainer decision before any implementation.
 
+
+
+## 47. Checkpoint — reconciliación de estados M3.4/M3.5 (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto de partida:** `5e8705f93876f1e146dc294999a532eda5293154`, verificado mediante metadatos de la rama. El estado local del mantenedor no está verificado.
+- **Problema documental:** `ROADMAP.md` y la sección 6/7 de `docs/report-review-charter.md` mantenían M3.4 como pendiente y M3.3 como activa, mientras que `docs/handoff.md` §45 documentaba M3.4 completada y §46 identificaba M3.5 como activa. La cabecera del charter ya reflejaba parcialmente el estado más reciente, pero su cuerpo no.
+- **Reconciliación realizada:** M3.4 queda DONE como prerrequisito práctico satisfecho; M3.5 permanece como única tarea ACTIVE; M3.6 continúa PENDING; M2.2 permanece PAUSED bajo D-012. Se actualizaron el estado, la descripción de M3.4 y las instrucciones de continuidad en `ROADMAP.md` y `docs/report-review-charter.md`.
+- **Única próxima acción:** continuar M3.5 con D1/D3 — explicación de “supported” y pequeños dominios — usando evidencia existente en `docs/report-review-notes.md` §§58–72. No implementar ni modificar informes, recursos, plantillas o código sin autorización específica.
+- **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptadores, recursos, plantillas ni informes; no se ejecutaron R, tests, Quarto ni pipeline ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+- **Clasificación:** contradicción de estados documentales — **Confirmada**; finalización práctica de M3.4 — **Confirmada** por §45 y la verificación del mantenedor allí registrada; estado local actual — **No verificado**.
