@@ -2831,7 +2831,7 @@ El mantenedor acepta la orientación editorial bilingüe propuesta para explicar
 - `inst/report/en/readiness.qmd` y `inst/report/es/readiness.qmd`: se añadió una explicación inmediatamente después de D1 sobre el significado operativo de que los datos permitan/habiliten una sección y la ausencia de garantía de calidad global, precisión o validez de cada estimación.
 - En las mismas fuentes, después de D3, se añadió la explicación bilingüe del control de dominios pequeños, su umbral y su efecto limitado al dominio afectado.
 - `inst/report/en/terms.csv`: `Not supported: {items}.` pasó a `Not enabled: {items}.`.
-- `inst/report/es/terms.csv`: `No se permite: {items}.` pasó a `No habilitadas: {items}.`; el mensaje de estado completo también usa «habilitadas» para mantener la terminología coherente.
+- `inst/report/es/terms.csv`: `No se permite: {items}.` pasó a `No habilitadas: {items}.`.
 
 ### 73.4 Verificación y límites
 

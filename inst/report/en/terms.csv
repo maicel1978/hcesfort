@@ -138,7 +138,7 @@ sentence,,supported,The data support these sections of the results report: {sect
 sentence,,supported_none,The data support no section of the results report.
 sentence,,supported_domains,Each of them can also be reported by {domains}.
 sentence,,unsupported,Not enabled: {items}.
-sentence,,unsupported_none,Every section is enabled nationally and in every domain.
+sentence,,unsupported_none,Every section is supported nationally and by every domain.
 sentence,,left,Left to do: {items}.
 sentence,,left_inputs,Left to do: supply the essential inputs {inputs}.
 sentence,,left_foods,"link {n} foods, which hold {grams}% of the included grams"
