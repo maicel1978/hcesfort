@@ -1105,3 +1105,19 @@ En una nueva sesión, recuperar de nuevo los documentos operativos y verificar e
 - **Límites:** no se modificaron código del core, métodos, cálculos, API, contratos, adaptadores, configuración o datos; no se re-renderizaron informes ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
 - **Estado de M3.5:** sigue siendo la única tarea ACTIVE. M3.6 permanece PENDING y M2.2 PAUSED bajo D-012. El cierre de D1/D3 no completa M3.5 ni autoriza cambios adicionales.
 - **Única próxima acción:** continuar con D2, preparar la formulación española equivalente a la orientación inglesa aceptada en `docs/report-review-notes.md` §69 y proponer su ubicación en readiness. No cambiar funciones AFE, cálculos, contratos, recursos ni plantillas; presentar primero la propuesta al mantenedor.
+
+## 52. Checkpoint — cierre visual D1/D3 y traspaso a D2 (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto de partida:** `eaf85ca6be3f6ab37a879fe38077f75e17e05a5c`, verificado mediante metadatos de la rama. El commit actualiza la prioridad de M3.5 tras cerrar D1/D3. La rama aparece sin protección; se mantienen las salvaguardas manuales de D-009. El estado local del mantenedor no se ha verificado en este checkpoint.
+- **Tarea activa:** M3.5. El ítem D1/D3 queda cerrado; M3.5 continúa ACTIVE y M3.6 sigue PENDING. M2.2 permanece PAUSED bajo D-012.
+- **Evidencia temática:** `docs/report-review-notes.md` §74 registra la ejecución de los renders sintéticos EN/ES con el mismo ejemplo/configuración, códigos de salida 0, coincidencia de hashes de `_inputs.R` y `_chain.R`, revisión estructural/semántica de D1/D3/D3.1 y límites de la comprobación. El mantenedor confirmó visualmente: «todo luce bien». Esta última evidencia se atribuye al mantenedor; no se afirma inspección directa del navegador por esta sesión.
+- **Resultado:** gate D1/D3 cerrado. No se reabre su deliberación ni se repite el render para duplicar la ejecución. El cierre no equivale a aceptación global de los informes, reproducción de cifras ENGIH ni validación científica externa.
+- **Siguiente ítem según ROADMAP:** D2. Preparar la formulación española equivalente a la orientación inglesa ya aceptada en `docs/report-review-notes.md` §69 y proponer una ubicación concreta en readiness. Presentar la propuesta al mantenedor antes de editar. No cambiar `make_afe()`, `adult_equivalents()`, cálculos, contratos, código, fuentes Quarto o recursos lingüísticos sin autorización específica.
+- **Alcance excluido:** no reabrir D1/D3; no avanzar a M3.6 ni reanudar M2.2; no modificar métodos, cálculos, API, contratos, adaptadores, informes o datos; no solicitar ni transferir microdatos; no modificar `main`.
+- **Clasificación:** renders EN/ES y paridad revisada D1/D3/D3.1 — **Confirmado** según salida y HTML aportados; legibilidad/ubicación visual — **Confirmado por inspección del mantenedor**; equivalencia numérica con informes ENGIH reales y validez científica externa — **No determinable**; siguiente propuesta D2 — **Pendiente**.
+- **Sincronización local:** no verificada en este checkpoint. Antes de trabajo local, inspeccionar `git status --short --branch` y HEAD; no sobrescribir archivos locales ni sincronizar si el árbol no está limpio.
+
+### 52.1 Única próxima acción
+
+En la siguiente sesión, recuperar los documentos operativos desde `desarrollo-v0.1`, verificar HEAD y continuar M3.5 con una propuesta bilingüe para D2: redactar la versión española equivalente a la nota inglesa aceptada en §69 y recomendar su ubicación en readiness, sin editar todavía ningún archivo.
