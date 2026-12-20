@@ -2883,3 +2883,43 @@ El mantenedor abrió las dos versiones y comunicó: «todo luce bien». Por tant
 ### 74.5 Única próxima acción
 
 Continuar M3.5 con D2: preparar la formulación española equivalente a la orientación inglesa ya aceptada en §69 y proponer una ubicación concreta en readiness, sin cambiar `make_afe()`, `adult_equivalents()`, cálculos, contratos ni recursos; presentar la propuesta al mantenedor antes de editar.
+
+
+## 75. M3.5 — D2, nota bilingüe sobre variables opcionales y AFE (2026-12-20)
+
+### 75.1 Implementación editorial autorizada
+
+Tras la aceptación expresa del mantenedor, se incorporó la nota explicativa bilingüe inmediatamente después de D2 en:
+
+- `inst/report/en/readiness.qmd`
+- `inst/report/es/readiness.qmd`
+
+La nota conserva el inventario D2 y los cálculos existentes. Explica las condiciones de uso de edad mensual del lactante, peso individual del adulto y proporción de comidas en el hogar; aclara que el helper actual no activa `meal_share`; y delimita que la ausencia de una entrada opcional no invalida por sí sola resultados independientes.
+
+Para que la nota se muestre también cuando el informe no supera el veredicto de preparación, se separó la impresión de D2 del bloque que evalúa `ready` y ejecuta `knit_exit()`. La salida temprana permanece después de la nota y antes de D3. No se alteró su condición ni su mensaje.
+
+### 75.2 Correspondencia semántica y alcance
+
+- La versión inglesa y la española expresan los mismos cuatro puntos; la redacción española es idiomática y no una traducción literal.
+- La explicación sobre edad mensual conserva la alternativa de usar el requerimiento energético mensual medio del primer año de vida, por sexo.
+- La explicación sobre peso conserva el uso del peso de referencia específico por sexo suministrado en los inputs del informe cuando falta el peso individual.
+- La proporción de comidas en el hogar se describe como condicional a la activación explícita de `meal_share`; no se presenta como aplicada por el helper actual.
+- La nota no afirma que todas las variables sean obligatorias, que los faltantes se imputen, ni que se haya validado el efecto numérico de las alternativas.
+
+### 75.3 Archivos y exclusiones
+
+**Modificados:** únicamente las dos fuentes readiness QMD indicadas arriba.
+
+**No modificados:** `make_afe()`, `adult_equivalents()`, `R/afe.R`, `R/afe-energy.R`, `inst/report/_inputs.R`, `inst/report/_chain.R`, recursos `terms.csv`, inventario/exhibits, métodos, cálculos, API, contratos, adaptadores, datos, plantillas compartidas y los informes ENGIH.
+
+No se ejecutaron R, tests ni Quarto; no se generaron ni re-renderizaron informes. No se solicitaron, accedieron ni transfirieron microdatos. `main` no se modificó.
+
+### 75.4 Clasificación y verificación pendiente
+
+- **Confirmado:** las dos fuentes contienen la nota bilingüe después de D2; el bloque de salida temprana queda después de la nota y antes de D3; el cambio está limitado a las dos fuentes autorizadas.
+- **Documentado, no verificado:** el comportamiento de las alternativas de edad/peso y la ausencia de activación de `meal_share` se sustentan en la inspección de fuentes registrada en §69; esta edición no vuelve a ejecutar esos flujos.
+- **Pendiente:** renderizar readiness EN/ES con el mismo ejemplo sintético/configuración y revisar que la nota aparezca en ambos idiomas, también en el escenario no-ready, con ubicación, legibilidad y equivalencia semántica correctas. El mantenedor debe realizar la inspección visual. No repetir D1/D3 ni re-renderizar informes ENGIH.
+- **No determinable:** efecto numérico de activar `meal_share`; equivalencia numérica con informes ENGIH reales; validez científica externa de las estimaciones.
+- **No realizado:** no se cambiaron cálculos, métodos, API, contratos, adaptadores ni resultados; no se ejecutaron validaciones R/Quarto.
+
+**Estado:** D2 — nota editorial implementada en las fuentes bilingües; gate de render y revisión pendiente. M3.5 permanece ACTIVE.
