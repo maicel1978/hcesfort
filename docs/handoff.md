@@ -1091,3 +1091,17 @@ La comprobación posterior mostró que `tmp_lib` está vacío y que `find.packag
 
 En una nueva sesión, recuperar de nuevo los documentos operativos y verificar el estado local con `git status --short --branch`, `git rev-parse HEAD` y `git rev-parse origin/desarrollo-v0.1`. No repetir instalaciones a ciegas. Primero ejecutar un `Rscript.exe` independiente para comprobar la ruta y versión resueltas después de la instalación accidental. Luego decidir si basta una comprobación de identidad del paquete instalado o si se requiere instalar desde el checkout en una biblioteca temporal usando la sintaxis correcta de un único argumento `--library=<ruta>`. Solo cuando Quarto use de forma demostrable el código del checkout, renderizar las dos copias temporales existentes o recrearlas si la sesión temporal terminó. Mantener el render fuera del repositorio y no tocar plantillas activas.
 
+
+
+## 51. Checkpoint — cierre de verificación bilingüe D1/D3 y continuidad M3.5 (2026-12-20)
+
+- **Repositorio/rama:** `maicel1978/hcesfort`, `desarrollo-v0.1`.
+- **HEAD remoto antes de este checkpoint:** `8e45f104a50eaca5fcccb177d2789d5ecef8e845`; rama confirmada por metadatos de GitHub. Este checkpoint documental se añade después de registrar la evidencia temática en `docs/report-review-notes.md` §74. El estado local del mantenedor no se ha vuelto a verificar.
+- **Tarea activa:** M3.5. D1/D3 — explicación de «habilitadas»/“enabled” y control de dominios pequeños — queda verificado y cerrado como ítem de implementación editorial.
+- **Ejecución aportada por el mantenedor:** instalación aislada de HCESfort `0.0.0.9000`; Quarto `1.7.32`; hashes EN/ES coincidentes para `_inputs.R` y `_chain.R`; ambos renders de readiness terminaron con código 0 y el proceso R global también terminó con código 0.
+- **Revisión del contenido:** los HTML inglés y español aportados presentan estructura y valores coincidentes en D1/D3/D3.1; las explicaciones conservan el mismo alcance semántico y las advertencias correspondientes. Evidencia detallada en `docs/report-review-notes.md` §74.
+- **Inspección visual:** el mantenedor revisó ambas versiones y comunicó «todo luce bien». La ubicación y legibilidad quedan confirmadas por esa inspección del mantenedor; no se afirma una inspección independiente del navegador por esta sesión.
+- **Clasificación:** render EN/ES — **Confirmado**; paridad estructural/numérica y equivalencia semántica D1/D3/D3.1 — **Confirmado en los HTML inspeccionados**; presentación visual — **Confirmada por el mantenedor**; equivalencia numérica con informes ENGIH — **No aplicable/no demostrada por el ejemplo sintético**; validación científica externa — **No establecida**.
+- **Límites:** no se modificaron código del core, métodos, cálculos, API, contratos, adaptadores, configuración o datos; no se re-renderizaron informes ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+- **Estado de M3.5:** sigue siendo la única tarea ACTIVE. M3.6 permanece PENDING y M2.2 PAUSED bajo D-012. El cierre de D1/D3 no completa M3.5 ni autoriza cambios adicionales.
+- **Única próxima acción:** continuar con D2, preparar la formulación española equivalente a la orientación inglesa aceptada en `docs/report-review-notes.md` §69 y proponer su ubicación en readiness. No cambiar funciones AFE, cálculos, contratos, recursos ni plantillas; presentar primero la propuesta al mantenedor.
