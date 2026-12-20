@@ -1,6 +1,6 @@
 # M3 — Revisión y consolidación de los informes Quarto
 
-**Estado:** M3.0 DONE; M3.1 DONE; M3.2 DONE (limitación no determinable); M3.3 DONE WITH BOUNDED LIMITATIONS; M3.5 ACTIVE; M3.4 PENDING AS IMPLEMENTATION PREREQUISITE.  
+**Estado:** M3.0–M3.3 DONE (M3.2 y M3.3 con limitaciones documentadas); M3.4 DONE (prerrequisito práctico satisfecho); M3.5 ACTIVE; M3.6 PENDING.  
 **Fecha de apertura:** 2026-12-16.  
 **Repositorio:** `maicel1978/hcesfort`.  
 **Rama:** `desarrollo-v0.1`.  
@@ -49,7 +49,7 @@ Se reconstruyó el recorrido de fuentes, tablas estándar, claves, transformacio
 
 **Resultado de cierre:** el análisis original completa con cero las combinaciones hogar–vehículo ausentes dentro del marco derivado de `data_ema_hogar.csv`; el core actual conserva como desconocidos los hogares sin registros de alimentos (`no_food_records`, `acquired = NA`). Se confirma la diferencia computacional, pero no la regla de elegibilidad/respuesta del cuestionario para R1. Esa semántica queda **No determinable** con la evidencia disponible. No se modifica código, métodos, adaptador ni informes; el cierre no equivale a validar el denominador original ni a aceptar los informes.
 
-### M3.3 — Revisión crítica de los resultados renderizados (ACTIVE)
+### M3.3 — Revisión crítica de los resultados renderizados (DONE WITH BOUNDED LIMITATIONS)
 
 **Alcance bilingüe aclarado el 2026-12-19:** revisar los informes ENGIH españoles y los ejemplos sintéticos ingleses. No exigir una pareja ENGIH inglesa inexistente. La simetría estructural, de recursos y de contenido metodológico entre idiomas sigue siendo criterio de publicación; véase D-014 y `docs/report-review-notes.md` §31.
 
@@ -68,11 +68,11 @@ Evaluar por separado:
 
 Clasificar cada hallazgo como **Confirmado**, **Documentado, no verificado**, **Pendiente** o **No determinable**. Separar defectos metodológicos, numéricos, de configuración, editoriales y meramente estéticos.
 
-### M3.4 — Aprendizaje de edición y mantenimiento local
+### M3.4 — Aprendizaje de edición y mantenimiento local (DONE; 2026-12-19)
 
-El objetivo explícito es que el mantenedor pueda manejar los archivos en su PC y realizar ajustes razonados sin depender de una IA para cada cambio.
+El mantenedor completó el flujo práctico sobre una copia externa controlada: localizó componentes, distinguió fuentes/configuración/salidas generadas, identificó relaciones QMD–R, realizó una edición de comentario de una línea, inspeccionó el diff, restauró la fuente y verificó `diff -qr` sin diferencias. La práctica cumplió el objetivo de supervisión segura; no se requieren más ejercicios genéricos.
 
-Trabajar primero con copias locales. Enseñar cómo localizar la fuente de una sección, reconocer dependencias, distinguir HTML generado de `.qmd`/helpers, modificar CSS/recursos, hacer cambios pequeños, revisar el diff, renderizar solo el informe afectado y volver a una copia conocida como buena.
+No se modificaron archivos versionados, plantillas activas, cálculos, métodos, API, contratos, adaptadores, informes reales ni microdatos. No se ejecutaron R, tests, Quarto ni pipeline ENGIH. Evidencia y checkpoint: `docs/handoff.md` §45.
 
 Una edición manual del HTML generado normalmente no será persistente: los cambios destinados a mantenerse deben hacerse en las fuentes y luego renderizarse.
 
@@ -114,12 +114,10 @@ Documentar convenciones aprobadas y una guía de mantenimiento. Clasificar mater
 
 ## 6. Relación con el roadmap
 
-M3.3 es la única tarea activa mientras se desarrolla esta etapa. M3.2 quedó completada con la limitación documental descrita en §17 de `docs/report-review-notes.md`. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
+M3.5 es la única tarea activa. M3.0–M3.3 están completadas con los límites documentados; M3.4 está completada como prerrequisito práctico. M3.6 permanece pendiente. M2.2 — contratos, llaves, joins, unidades, faltantes y audit log — queda **PAUSADA**, no cancelada. Se reanuda cuando el mantenedor cierre la revisión de informes o decida expresamente otra secuencia.
 
 M3 no amplía por sí mismo el alcance aprobado de v0.1.0 en D-010. La tabla de erratas 12c.15 sigue siendo un entregable ENGIH separado del núcleo.
 
-## 7. Primera instrucción para la próxima sección
+## 7. Instrucción de continuidad
 
-Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. Leer este charter y continuar desde §§17.2–17.4 de [`docs/report-review-notes.md`](report-review-notes.md). M3.0, M3.1 y M3.2 están completadas; no reiniciar su deliberación, inventario ni conciliación de denominadores.
-
-La tarea activa es **M3.3**: revisar críticamente, sección por sección y en el orden de cada informe, los artefactos readiness/results existentes en español e inglés. Contrastar cuando corresponda los conceptos y términos compartidos entre ambos informes; para cada observación, separar lo confirmado de lo documentado/no verificado, lo pendiente y lo no determinable. No re-renderizar para duplicar la ejecución existente, no repetir la inspección estructural y no solicitar microdatos. Abrir archivos fuente, cuadros o figuras concretos solo cuando sea necesario para responder una observación precisa.
+Recuperar primero los documentos operativos del repositorio y verificar rama/HEAD. La tarea activa es **M3.5**, no M3.3 ni M3.4. Continuar con D1/D3 — explicación de “supported” y pequeños dominios — desde la evidencia ya registrada en `docs/report-review-notes.md` §§58–72. Formular únicamente una propuesta editorial respaldada; separar descripción del comportamiento, interpretación y recomendación. No reabrir revisiones cerradas, no repetir ejercicios de edición segura, no solicitar microdatos ni re-renderizar para duplicar ejecuciones. La implementación de cualquier cambio aceptado requiere autorización específica del mantenedor.
