@@ -2840,3 +2840,46 @@ El mantenedor acepta la orientación editorial bilingüe propuesta para explicar
 - **No realizado:** no se modificaron métodos, cálculos, código del core, API, contratos, adaptadores, configuración, denominadores o filtros; no se ejecutaron R, tests ni Quarto; no se accedió ni transfirió microdatos; no se modificó `main`.
 
 **Estado:** orientación editorial aceptada e implementada en fuentes; verificación de renderizado pendiente. M3.5 continúa ACTIVE.
+
+
+## 74. M3.5 — verificación del render bilingüe de readiness D1/D3 (2026-12-20)
+
+### 74.1 Ejecución y procedencia de los artefactos
+
+El mantenedor aportó la salida completa del proceso R que instaló HCESfort en una biblioteca temporal, resolvió las plantillas desde esa instalación y renderizó las dos versiones de `readiness` con el mismo ejemplo sintético y configuración.
+
+- HCESfort: `0.0.0.9000`; Quarto: `1.7.32`.
+- Los hashes de `_inputs.R` y `_chain.R` coincidieron entre EN/ES: `19588f9d54e3debdeebc801019c0d62` y `0bf43c787eccd333fd3c26853d634d89`, respectivamente.
+- Render inglés: código de salida 0.
+- Render español: código de salida 0.
+- Proceso R global: código de salida 0.
+- Artefactos aportados: `readiness.html` inglés y español, generados en el directorio temporal informado por el mantenedor; no se incorporaron al repositorio.
+
+### 74.2 Revisión estructural y semántica
+
+Se inspeccionaron ambos HTML aportados:
+
+- Ambos contienen ocho secciones de informe y once tablas.
+- D1 conserva seis filas y cinco columnas; D3 conserva dieciocho filas y seis columnas; D3.1 conserva dos filas y ocho columnas.
+- Los valores, umbrales, estados y estructura de D1/D3/D3.1 coinciden entre idiomas en los elementos revisados.
+- La explicación de D1 delimita «habilitada» a la disponibilidad de insumos y al resultado de los controles aplicables; no lo presenta como garantía de calidad global, precisión o validez de cada estimación.
+- La explicación de D3 define la proporción de categorías por debajo del mínimo y el límite de aceptación. El ejemplo de 16,7 % frente a un límite de 50 % es coherente con el estado mostrado. La consecuencia de un fallo queda limitada al dominio afectado.
+- Las advertencias de D3.1 sobre valores nutricionales ausentes y su efecto en la ingesta permanecen presentes en ambas versiones.
+
+### 74.3 Inspección visual del mantenedor
+
+El mantenedor abrió las dos versiones y comunicó: «todo luce bien». Por tanto, la ubicación, legibilidad y presentación visual de D1/D3 quedan **confirmadas por inspección del mantenedor**. Esta confirmación se registra como evidencia aportada por el mantenedor; no se afirma que esta sesión haya inspeccionado directamente el navegador o sus capturas.
+
+### 74.4 Clasificación y límites
+
+- **Confirmado:** los dos renders terminaron con código 0 según la salida aportada; los hashes de los insumos compartidos coinciden; la revisión de los HTML confirma paridad estructural y numérica de los elementos D1/D3/D3.1 inspeccionados y equivalencia semántica de las explicaciones; el mantenedor confirma que la presentación visual es satisfactoria.
+- **Documentado, no verificado:** los resultados ENGIH históricos y su validez científica; no forman parte de esta ejecución sintética.
+- **Pendiente:** continuar M3.5 con el siguiente asunto editorial genuinamente no resuelto. La nota D2 sobre variables opcionales/AFE todavía necesita formulación española equivalente y ubicación; la explicación D9/D10 del rango energético todavía necesita ubicación y división final. Las orientaciones ya aceptadas no se vuelven a deliberar.
+- **No determinable:** equivalencia numérica con los informes ENGIH reales; validez científica externa de los procedimientos o umbrales.
+- **No realizado:** no se modificaron código, métodos, cálculos, API, contratos, adaptadores, configuración o datos; no se re-renderizaron informes ENGIH; no se solicitaron ni transfirieron microdatos; `main` no se modificó.
+
+**Estado:** gate de verificación del cambio editorial D1/D3 — **CERRADO**. M3.5 continúa **ACTIVE**; este cierre no equivale a completar M3.5 ni a aceptar globalmente los informes.
+
+### 74.5 Única próxima acción
+
+Continuar M3.5 con D2: preparar la formulación española equivalente a la orientación inglesa ya aceptada en §69 y proponer una ubicación concreta en readiness, sin cambiar `make_afe()`, `adult_equivalents()`, cálculos, contratos ni recursos; presentar la propuesta al mantenedor antes de editar.
