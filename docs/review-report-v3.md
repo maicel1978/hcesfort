@@ -166,6 +166,10 @@ of the sources had not seen.
 
 ### RV17. The bioavailability note names the first nutrient for every row
 
+**Reverted on 2026-12-21, for debate**: `docs/debate-rv17.md` maps the 29
+call sites of `fill()`, four candidate fixes and the five consequences that
+are not visible from the call site. The text below is the finding.
+
 `_results.R::method_note()` built the per-nutrient text with
 
 ```r
@@ -260,3 +264,22 @@ fourth: an error stops the render, a data condition is printed.
 RV17 stays fixed. It is the one of the three that corrects a sentence that
 is false — every row of the note borrowing the first nutrient's
 bioavailability — and it has no alternative outside R.
+
+### RV21. RV17 came out too
+
+RV17 was the last patch standing, on the argument that it corrects a false
+sentence and has no alternative outside R. The maintainer asked for the
+opposite of a patch: a debate with several points of view, the solution of
+least risk, and the incidence of the change on the whole system measured
+first. So the branch carries no fix for it either, and `docs/debate-rv17.md`
+is the material: the 29 call sites of `fill()` classified by the mechanism
+that keeps each argument scalar, four candidates with their radius (local,
+class-level guard, both, prose), and the five consequences a reader of the
+diff would not see — the template is copied and never overwritten, so a fix
+reaches new projects only; the knit hides the warning, so `WARN 0` does not
+prove the sentence; the defect speaks two languages with different words.
+
+The template now changes four files and 39 lines, all of them things the
+reader sees: the figure with its title as alternative text (A1, A2), a
+section the verdict does not know (RV3), a missing `compliance` (RV4), the
+axis numbers (RV5) and a shadowed `any` (RV6).

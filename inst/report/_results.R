@@ -154,17 +154,10 @@ method_note <- function() {
   m <- unique(risk[c("nutrient", "method", "bioavailability")])
   m <- m[match(choices$nutrients, m$nutrient), ]
   name <- as.character(lab(m$nutrient, "nutrient"))
-  # One substitution per nutrient (RV17): `fill()` puts one string into the
-  # pattern, so a vector of names would keep the first name in every row and
-  # warn that the replacement is longer than one element.
-  b <- vapply(seq_along(name), function(i) {
-    if (is.na(m$bioavailability[[i]])) {
-      return("")
-    }
-    paste0(", ", fill(term("bioavailability", "note"),
-                      nutrient = lower_first(name[[i]])),
-           " ", pct(m$bioavailability[[i]], 0), "%")
-  }, character(1))
+  b <- ifelse(is.na(m$bioavailability), "", paste0(
+    ", ", fill(term("bioavailability", "note"), nutrient = lower_first(name)),
+    " ", pct(m$bioavailability, 0), "%"
+  ))
   c(fill(term("method", "note"),
          methods = paste0(name, ": ", term(m$method, "method"), b,
                           collapse = "; ")),
