@@ -657,3 +657,59 @@ anything.
 `.Rbuildignore` of `desarrollo-v0.1` appends `^.*\.Rproj$` and
 `^\.Rproj\.user$`, which the same file already lists at the top. Harmless,
 duplicated, and not worth a commit on its own.
+
+---
+
+## 15. What the first real run found (2026-12-21, maintainer's machine)
+
+The branch was ported to `desarrollo-v0.1` in a disposable worktree (§14.4):
+the merge conflicted in exactly the three predicted files, was resolved in
+favour of that branch, and became commit `58337c2` in a sandbox branch.
+
+`devtools::test(filter = "coverage-gaps")` on the merged tree:
+`FAIL 0 | WARN 2 | SKIP 0 | PASS 33` — the 33 expectations of the new file,
+all passing, and **two warnings**:
+
+```
+Warning (test-coverage-gaps.R:125:3): a household estimated in intake
+without use is a join error
+Unknown or uninitialised column: `afe`.
+→ hcesfort:::check_scenario_basis() → x$afe / use$afe at R/scenario-log.R:147
+```
+
+The warning is a defect of the **fixture**, not of the package. The test
+builds `intake` and `vehicle_use` without the `afe` column, and
+`check_scenario_use()` calls `check_scenario_basis()` before the branch under
+test; `x$afe` on a tibble without that column warns and returns `NULL`, the
+comparison then finds no difference, and the intended `hcesfort_error_join`
+is raised afterwards. The test passed for the right reason and complained on
+the way.
+
+Real intake and use tables always carry `afe` — `R/scenario-log.R` reads it
+to compare the two bases — so the fixture was lying about its own tables.
+The fix adds `afe = 1` to both data frames in
+`tests/testthat/test-coverage-gaps.R` (commit `36bbfb2`), which also
+matches the neighbouring test of the same file, which already had it.
+
+Two lessons for the runbook:
+
+1. `WARN 0` in the summary of §4 is part of the gate, not decoration: a
+   warning that comes from a fixture is a fixture that does not look like the
+   tables the package documents.
+2. A test that exercises a branch must build the tables that branch will
+   actually receive, not the smallest table that reaches it.
+
+The full suite on the merged tree then found two more defects, both in this
+branch and neither visible by reading:
+
+| Where | What | Fixed in |
+|---|---|---|
+| `test-report-exhibits.R` | expected "Coverage: " where `en/terms.csv` says "Coverage of the vehicles" (RV18) | the same commit |
+| `_results.R::method_note()` | `fill()` with a vector of names kept the first name in every row and warned (RV17) | the same commit |
+
+RV17 is a defect of the report, not of the test: the note of iron could read
+"vitamin A bioavailability 10%". It is recorded in
+`docs/review-report-v3.md` §8 with the nineteen other call sites of `fill()`.
+
+Still open after this run: the four renders and the counts of §7, `check()`
+and lint (§6), and the ten visual checks of §8.

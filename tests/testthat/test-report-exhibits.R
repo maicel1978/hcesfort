@@ -279,8 +279,10 @@ test_that("a section the verdict does not know stops the render", {
                class = "hcesfort_error_argument")
   expect_error(env$disabled_sentence("coverage", "not_a_domain"),
                class = "hcesfort_error_argument")
-  # The row it has still prints its sentence.
-  expect_match(env$disabled_sentence("coverage"), "^Coverage: ")
+  # The row it has still prints its sentence, with the label of the
+  # section in terms.csv.
+  expect_match(env$disabled_sentence("coverage"),
+               "^Coverage of the vehicles: ")
 })
 
 test_that("a scenarios table without compliance is every level at 100%", {
