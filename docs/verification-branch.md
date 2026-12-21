@@ -705,7 +705,7 @@ branch and neither visible by reading:
 | Where | What | Fixed in |
 |---|---|---|
 | `test-report-exhibits.R` | expected "Coverage: " where `en/terms.csv` says "Coverage of the vehicles" (RV18) | the same commit |
-| `_results.R::method_note()` | `fill()` with a vector of names kept the first name in every row and warned (RV17) | the same commit |
+| `_results.R::method_note()` | `fill()` with a vector of names kept the first name in every row and warned (RV17) | `cddc0a3` and `72c2c37`, after the debate of §1.5 |
 
 RV17 is a defect of the report, not of the test: the note of iron could read
 "vitamin A bioavailability 10%". It is recorded in
@@ -733,3 +733,43 @@ Consequence for the port: `inst/report/` changes **five** files —
 (RV5), `_coverage.R` (RV6) and `_results.R` (RV17) — and 60 lines.
 `_readiness.R` and `_tables.R` are not part of the change, and the two tests
 that pinned RV1 and RV2 are gone.
+
+## 16. The four renders, 2026-12-21 (second run, on the maintainer's machine)
+
+Run from RStudio in `D:/repos/hcesfort` — the real checkout — with every path
+absolute, so that nothing was written into `desarrollo-v0.1`:
+`devtools::install("D:/repos/hcesfort-prueba")` first, then
+`use_report_template()` into `D:/repos/hcesfort-prueba/verify/` and four
+`quarto::quarto_render()`. The installed copy was proved to be the branch by
+reading `_exhibits.R` and `_results.R` from `.libPaths()[1]` (the guard: 1 hit,
+the `vapply`: 1 hit), not through `system.file()`, which a live `load_all()`
+can shim to another tree.
+
+| Count | Expected | en results | es results | en readiness | es readiness |
+|---|---|---|---|---|---|
+| `<figcaption` | 0 | **0** | **0** | **0** | **0** |
+| `alt="` | = figures | **21** | **21** | **2** | **2** |
+| `<strong>Figure` + `<strong>Figura` | = figures | **21** | **21** | **2** | **2** |
+| `<table` | must not move | **25** | **25** | **11** | **11** |
+| `src="data:image/png` | = figures | **21** | **21** | **2** | **2** |
+
+Four `.html`, no error, and **the guard of `fill()` did not fire in any
+render**: the 28 call sites that the static reading of
+`docs/debate-rv17.md` §2 classified as scalar are scalar in practice, which
+is the half of that argument the source could not settle.
+
+The note of RV17, read from `en_results`:
+
+```
+Method: Iron: probability approach, iron bioavailability 10%; Zinc: EAR
+cut-point; Folate: EAR cut-point; ...
+```
+
+Iron carries its own name, and no occurrence of "vitamin A bioavailability"
+remains. The phrase repeats once per exhibit that carries the note (R0,
+R2.1, R2.2 and its by-domain instances) and once inside the guidance comment
+`<!-- NA insertion in last line -->`, which the reader does not see.
+
+Gates of this run: **render and counts, closed**. Still open: the full suite
+(`devtools::test("D:/repos/hcesfort-prueba")`), `check()` and lint, the ten
+visual checks of §8, and the `12c.14c` render with the microdata.
