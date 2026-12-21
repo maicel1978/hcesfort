@@ -106,11 +106,23 @@ format_n <- function(n) {
 }
 
 # A sentence pattern of terms.csv with each `{name}` replaced by the
-# argument of that name.
+# argument of that name. One value per placeholder: `gsub()` takes one
+# replacement and would use the first element of a longer vector without
+# saying so, which is how the bioavailability phrase of every nutrient came
+# out with the first nutrient's name (RV17). A pattern that repeats per
+# element is filled once per element, as no_content_note() does.
 fill <- function(pattern, ...) {
   values <- list(...)
   for (k in names(values)) {
-    pattern <- gsub(paste0("{", k, "}"), values[[k]], pattern, fixed = TRUE)
+    v <- values[[k]]
+    if (length(v) != 1L) {
+      template_abort(paste0(
+        "A sentence pattern replaces `{", k, "}` with one value, and it has ",
+        length(v), ". Collapse it, or fill the pattern once per element ",
+        "with vapply()."
+      ))
+    }
+    pattern <- gsub(paste0("{", k, "}"), v, pattern, fixed = TRUE)
   }
   pattern
 }

@@ -93,8 +93,18 @@ test_that("no code reaches the results report (K2)", {
     body <- strsplit(strip_comments(r$md), "\n")[[1]]
     body <- body[!grepl("^!\\[|^title:|^  lang:", body)]
     text <- paste(body, collapse = "\n")
-    expect_false(grepl("[A-Za-z_]+\\(\\)", text), info = lang)
-    expect_false(grepl("`", text, fixed = TRUE), info = lang)
+    # The tables are raw HTML of tinytable (`theme_html(portable = TRUE)`):
+    # its portability is an inline <script> and its CSS, and the fence
+    # markers are three backticks. None of that reaches the reader, so the
+    # two checks of prose run on the lines outside the fenced blocks; the
+    # column codes of the tables stay in `text`, for the check below (K2).
+    # An odd number of fences would flip every line after the last one and
+    # leave this test with nothing to check: fail instead of passing empty.
+    expect_identical(sum(grepl("^```", body)) %% 2, 0L)
+    inside <- cumsum(grepl("^```", body)) %% 2 == 1
+    prose <- paste(body[!inside & !grepl("^```", body)], collapse = "\n")
+    expect_false(grepl("[A-Za-z_]+\\(\\)", prose), info = lang)
+    expect_false(grepl("`", prose, fixed = TRUE), info = lang)
     codes <- unlist(lapply(c("labels.csv", "terms.csv"), function(f) {
       d <- utils::read.csv(system.file("report", lang, f,
                                        package = "hcesfort"))

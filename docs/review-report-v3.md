@@ -25,9 +25,11 @@ The template is in good shape: one registry, one printer, one verdict, every
 word in a CSV, and a test suite that checks the reports as a reviewer
 reads them rather than as a developer writes them. The review found **four
 defects that a valid input can reach** (RV1 to RV4), two consistency
-problems (RV5, RV6) and ten smaller observations (RV7 to RV16). The six
-first are fixed here, each with the test that guards it; the ten others
-are recorded with the reason for leaving them.
+problems (RV5, RV6) and ten smaller observations (RV7 to RV16). RV3 to RV6
+are fixed here, each with the test that guards it. **RV1 and RV2 were fixed
+and then reverted**: what both need is a state the reports do not have, not
+a patch, and it is specified in `docs/spec-not-assessable.md` (see RV20).
+The ten others are recorded with the reason for leaving them.
 
 Nothing found changes a number: the defects are about what the report
 *prints* or *stops on*, not about what it computes.
@@ -52,8 +54,8 @@ figure; **medium** = a valid input prints "NA", nothing, or the wrong type;
 
 | Id | Sev. | Where | Finding | Action |
 | --- | --- | --- | --- | --- |
-| RV1 | medium | `_results.R` `method_note()` | A nutrient of `choices$nutrients` without a row in `requirements` was named as `NA` in the method note ("NA: NA"). | Fixed |
-| RV2 | high | `_readiness.R` `show_unlinked_domains()` | `any(x == "Yes")` over a `differs` column that can be missing: `if (NA)` stops the render. Reachable whenever one side of the contrast has a zero weighted total (`unlinked_contrast()` returns `NA`): a value with no grams, or `measure = "expenditure"` with no expenditure in that value. | Fixed |
+| RV1 | medium | `_results.R` `method_note()` | A nutrient of `choices$nutrients` without a row in `requirements` was named as `NA` in the method note ("NA: NA"). | Reverted; specified |
+| RV2 | high | `_readiness.R` `show_unlinked_domains()` | `any(x == "Yes")` over a `differs` column that can be missing: `if (NA)` stops the render. Reachable whenever one side of the contrast has a zero weighted total (`unlinked_contrast()` returns `NA`): a value with no grams, or `measure = "expenditure"` with no expenditure in that value. | Reverted; specified |
 | RV3 | medium | `_exhibits.R` `disabled_sentence()` | A section or domain without a row in the verdict prints `character(0)`: the exhibit disappears with no sentence and no error. | Fixed |
 | RV4 | high | `_scenarios.R` `scenario_table()` | `compliance` is optional in the schema of `scenarios` ("added as 1 when absent"); absent, the column was `numeric(0)` and `data.frame()` stops the results render. | Fixed |
 | RV5 | medium | `_figures.R` `axis_numbers()` | `scales::label_number()`: `scales` is not in the DESCRIPTION, only inside ggplot2. Works by accident; breaks where ggplot2 is absent and check cannot see it. | Fixed |
@@ -72,11 +74,10 @@ figure; **medium** = a valid input prints "NA", nothing, or the wrong type;
 ## 4. Fixed here
 
 Each fix is the smallest change that removes the defect; each has a test.
+RV1 and RV2 are not in this table: their fixes were reverted, see RV20.
 
 | Id | Change | Test |
 | --- | --- | --- |
-| RV1 | `method_note()` takes `intersect(choices$nutrients, m$nutrient)`, and returns only the usual-intake note when no nutrient is assessed. | `test-report-results.R`: a knit with `requirements` without zinc; the note has two lines, none with "NA", and no "Zinc". |
-| RV2 | `any_differs()` in `_tables.R`, next to `verdict_text()`, compares with `%in%`; `show_unlinked_domains()` uses it. | `test-report-exhibits.R`: `TRUE`/`FALSE` differ; `FALSE`/`NA` and `NA`/`NA` do not, and do not stop. |
 | RV3 | `disabled_sentence()` aborts with the file to fix when the verdict has no single row for the section (and domain). | `test-report-exhibits.R`: an unknown section and an unknown domain raise `hcesfort_error_argument`; the row the fixture has still prints its sentence. |
 | RV4 | `compliance` is `rep(1, nrow(sc))` when the column is absent, as the schema says. | `test-report-exhibits.R`: the table of a scenario without `compliance` says 100%, and 50% when it is 0.5. |
 | RV5 | `axis_numbers()` returns a base `format()` with the thousands mark of `terms.csv`. | `test-report-exhibits.R` (V-D25) checks the labels of the axis; `test-report-template.R` (new) checks that no file of `inst/report/` calls a package the DESCRIPTION does not declare. |
@@ -146,7 +147,8 @@ template: add `scenarios$compliance <- NULL` after `_inputs.R` and render
 `results.qmd`; R3.1 is the table of the scenarios. To see RV2, pass a
 domain with one value whose households have no expenditure and
 `measure = "expenditure"`: the methods of `estimate_unlinked()` return a
-missing `differs` for that cell.
+missing `differs` for that cell and the render stops. That is the behaviour
+the branch leaves in place until the specification is implemented.
 
 The three things worth deciding as maintainer:
 
@@ -163,6 +165,10 @@ of `desarrollo-v0.1` with these commits, produced two failures that the review
 of the sources had not seen.
 
 ### RV17. The bioavailability note names the first nutrient for every row
+
+**Reverted for a debate and fixed after it** (RV21, `docs/debate-rv17.md`):
+two commits, the call site and a guard in `fill()`, each with its test. The
+text below is the finding.
 
 `_results.R::method_note()` built the per-nutrient text with
 
@@ -198,3 +204,88 @@ with "Coverage: "; the label of that section in `en/terms.csv` is "Coverage
 of the vehicles". The test was written from memory of the report, never run.
 Fixed in the same commit: a test that asserts a label must take it from
 `terms.csv`, or it tests the memory of its author.
+
+### RV19. K2 measured the script of `tinytable`, not the report
+
+`test-report-results.R` asserts that no code reaches the results report: no
+`name()`, no backtick, no internal code of `labels.csv`/`terms.csv`. It ran
+the check on the whole Markdown, and the Markdown contains the tables, and
+the tables are `tinytable::tt()` objects written by `emit_table()` as a
+`{=html}` block whose portability (`theme_html(portable = TRUE)`) is an
+inline `<script>` of JavaScript. The text of that script is
+
+```
+tinytable_watch_rules()  table.querySelector(`[data-row="…"]`)  rgb()  …
+```
+
+so both assertions failed in both languages, on text no reader can see.
+
+The honest part: **why the same assertions passed on the base commit is not
+established.** The same template, the same `tinytable` in the same library
+and the same knit helper were used, and the base produced no failure. The
+difference was not found; the plausible candidates are an order-dependent
+state of `tinytable` in the session, or a version of the package in the
+library that day. It is recorded here as unknown rather than explained away.
+
+The fix follows the evidence and the lowest-risk rule: **the test, not the
+template.** The two prose checks now run on the lines outside fenced blocks,
+and the column-code check keeps running on the whole text, tables included,
+because that is where a code would leak as a header. A guard was added so
+the change cannot go vacuous: an odd number of fences fails the test instead
+of flipping the mask and leaving it nothing to check.
+
+Nothing in the report changes: the tables are still raw HTML with their
+script, which Pandoc keeps out of the reader's view.
+
+### RV20. RV1 and RV2 did not need a patch: they needed a third state
+
+The maintainer asked the question the patches had skipped — what does this
+mean *in nutrition and in statistics* — and the answer sent both back.
+
+`NA` is not a finding. A nutrient without an EAR (calcium, vitamin K,
+potassium, fibre, choline, water have only an adequate intake) cannot be
+assessed by the probability approach: the honest output is "not assessable"
+with the reason, not `NA` and not silence. RV1's patch removed the `NA` and
+with it the nutrient, which is the same defect with better manners.
+
+RV2's patch was worse than the crash. `any(d$differs %in% "TRUE")` turns
+`NA` into `FALSE`, so a domain with a side that has no households is
+reported as "no domain differs" — a null result nobody measured, which is
+the one output a reviewer must never accept. Stopping the render is
+inelegant, but it does not lie.
+
+Both are therefore reverted, and `docs/spec-not-assessable.md` writes what
+they need: two reasons from a closed list (`no_requirement`,
+`one_side_empty`), two sentences, the completeness invariant (assessed plus
+not assessable equals the nutrients of the analysis, and anything else stops
+the render naming the item) and the four rules. The rule to remember is the
+fourth: an error stops the render, a data condition is printed.
+
+RV17 stays fixed. It is the one of the three that corrects a sentence that
+is false — every row of the note borrowing the first nutrient's
+bioavailability — and it has no alternative outside R.
+
+### RV21. RV17 came out, was debated, and came back as a class
+
+RV17 was the last patch standing, on the argument that it corrects a false
+sentence. The maintainer asked for the opposite of a patch: the incidence on
+the whole system measured first, several points of view, and the solution of
+least risk. So it came out of the branch and `docs/debate-rv17.md` was
+written instead: the 29 call sites of `fill()` classified by the mechanism
+that keeps each argument scalar (28 by construction, 1 wrong), four
+candidates with their radius, and five consequences a reader of the diff
+would not see — the template is copied and never overwritten, so a fix
+reaches new projects only; the knit hides the warning, so `WARN 0` does not
+prove the sentence; the defect speaks two languages with different words.
+
+The debate closed the same day, with the five readings recorded in §7 of
+that document: the site is fixed (it is a sentence a reader meets in the
+first exhibit of the results report), and so is the class, because `fill()`
+invited the error and the knit hid the warning. Two commits, two tests.
+
+The lesson worth keeping is the one about the tests: the published example
+**cannot** show this defect — its nutrients start with iron, the only one
+with a bioavailability factor — so a test that knits the shipped report would
+have passed before and after. The fixture has to be built to fail, and
+`template_function()` now makes that cheap: it pulls one function out of a
+script that cannot be sourced alone and tests it in milliseconds.

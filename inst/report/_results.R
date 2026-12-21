@@ -152,17 +152,11 @@ adds <- function(x) {
 # note that the shares are of apparent, not usual, intake (P183).
 method_note <- function() {
   m <- unique(risk[c("nutrient", "method", "bioavailability")])
-  # Only the nutrients `requirements` assesses: a nutrient of
-  # `choices$nutrients` without a requirement row has no method, and the
-  # note would name it as "NA".
-  m <- m[match(intersect(choices$nutrients, m$nutrient), m$nutrient), ]
-  if (nrow(m) == 0) {
-    return(term("usual_intake", "note"))
-  }
+  m <- m[match(choices$nutrients, m$nutrient), ]
   name <- as.character(lab(m$nutrient, "nutrient"))
-  # One substitution per nutrient (RV17): `fill()` puts one string into the
-  # pattern, so a vector of names would keep the first name in every row and
-  # warn that the replacement is longer than one element.
+  # One substitution per nutrient: `fill()` puts one string into the
+  # pattern, so a vector of names would give every row the first name and
+  # warn that the replacement has more than one element (RV17).
   b <- vapply(seq_along(name), function(i) {
     if (is.na(m$bioavailability[[i]])) {
       return("")
