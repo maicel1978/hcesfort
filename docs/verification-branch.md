@@ -776,3 +776,27 @@ R2.1, R2.2 and its by-domain instances) and once inside the guidance comment
 Gates of this run: **render and counts, closed**. Still open: the full suite
 (`devtools::test("D:/repos/hcesfort-prueba")`), `check()` and lint, the ten
 visual checks of §8, and the `12c.14c` render with the microdata.
+
+## 17. Keep the verification folder out of the branch
+
+The renders of §16 live in `verify/`, inside the checkout, and `verify/` is
+**not** in `.gitignore`. A `git add -A` therefore stages 134 files and
+65,329 lines of HTML, PNG and session information, and the next `merge
+--ff-only` carries them into `desarrollo-v0.1`. It happened once, on
+2026-12-21.
+
+The folder is an artefact of the verification, not of the package, so the
+rule is local and never committed — the shared `.gitignore` belongs to the
+governance of `desarrollo-v0.1` and must not change for this:
+
+```bash
+cd /d/repos/hcesfort-prueba
+git rm -r --cached verify
+printf 'verify/\nverify-old/\n' >> .git/info/exclude
+git commit -m "Keep the verification folder out of the branch"
+```
+
+`git rm -r --cached` untracks and leaves the files on disk, so the rendered
+HTML can still be opened; `.git/info/exclude` is local to the repository and
+is not part of any commit. Check with `git status`: it must say nothing
+about `verify/`.
