@@ -35,6 +35,18 @@ exhibit_env <- function(place = NULL, survey = NULL, review = "show",
   env
 }
 
+# The definition of one function of a template script that cannot be sourced
+# alone, because it runs the chain at load time (_results.R, _scenarios.R).
+# Evaluated in `env`, so the function sees the fixtures of exhibit_env().
+template_function <- function(env, file, name) {
+  code <- parse(file)
+  is_def <- vapply(code, function(e) {
+    is.call(e) && identical(e[[1]], as.name("<-")) &&
+      identical(e[[2]], as.name(name))
+  }, logical(1))
+  eval(code[[which(is_def)[[1]]]], env)
+}
+
 # Four vehicles judged by the presentation standard, n = 1962 each:
 # rice presented, its complement unreliable (mark ‡); sugar 0 events
 # (sentence); maize flour flagged for review for its degrees of freedom
@@ -289,4 +301,26 @@ test_that("a scenarios table without compliance is every level at 100%", {
   expect_identical(d$compliance, 100)
   env$scenarios$compliance <- 0.5
   expect_identical(env$scenario_table(NULL)$table$compliance, 50)
+})
+
+# RV17: `method_note()` filled the bioavailability phrase once, with the
+# whole vector of names, so every row carried the first name. The published
+# example hides it — its nutrients start with iron, the only one with a
+# factor — so this fixture puts vitamin A first and gives zinc a factor.
+test_that("each nutrient of the note carries its own bioavailability (RV17)", {
+  env <- exhibit_env()
+  env$method_note <- template_function(env, "_results.R", "method_note")
+  env$choices$nutrients <- c("vitamin_a", "iron", "zinc")
+  env$risk <- data.frame(
+    nutrient = c("vitamin_a", "iron", "zinc"),
+    method = rep("probability", 3),
+    bioavailability = c(NA, 0.10, 0.25)
+  )
+  note <- env$method_note()[[1]]
+  expect_match(note, "Iron: probability approach, iron bioavailability 10%",
+               fixed = TRUE)
+  expect_match(note, "Zinc: probability approach, zinc bioavailability 25%",
+               fixed = TRUE)
+  expect_match(note, "Vitamin A: probability approach", fixed = TRUE)
+  expect_false(grepl("vitamin A bioavailability", note, fixed = TRUE))
 })
