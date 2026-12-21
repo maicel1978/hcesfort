@@ -112,13 +112,16 @@ test_that("the period of the records used needs a used record with days", {
 test_that("a household estimated in intake without use is a join error", {
   # scenario-log.R: the households are the same, but one of them has no use
   # estimated, which is what happens when `use` comes from filtered grams.
+  # `afe` is in both tables because check_scenario_basis() reads it before
+  # the branch under test: a table without the column warns and still
+  # passes, which is a fixture that lies about the real tables.
   x <- new_hces_tbl(
-    data.frame(household_id = 1:2, intake_status = "estimated"),
+    data.frame(household_id = 1:2, intake_status = "estimated", afe = 1),
     "hces_intake", key = "household_id"
   )
   use <- new_hces_tbl(
     data.frame(household_id = 1:2, level = "vehicle", vehicle = "flour",
-               use_status = c("estimated", "no_food_records")),
+               use_status = c("estimated", "no_food_records"), afe = 1),
     "hces_vehicle_use", key = c("household_id", "level", "vehicle")
   )
   s <- data.frame(scenario = "s1", vehicle = "flour")
