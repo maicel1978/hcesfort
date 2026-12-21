@@ -198,3 +198,35 @@ with "Coverage: "; the label of that section in `en/terms.csv` is "Coverage
 of the vehicles". The test was written from memory of the report, never run.
 Fixed in the same commit: a test that asserts a label must take it from
 `terms.csv`, or it tests the memory of its author.
+
+### RV19. K2 measured the script of `tinytable`, not the report
+
+`test-report-results.R` asserts that no code reaches the results report: no
+`name()`, no backtick, no internal code of `labels.csv`/`terms.csv`. It ran
+the check on the whole Markdown, and the Markdown contains the tables, and
+the tables are `tinytable::tt()` objects written by `emit_table()` as a
+`{=html}` block whose portability (`theme_html(portable = TRUE)`) is an
+inline `<script>` of JavaScript. The text of that script is
+
+```
+tinytable_watch_rules()  table.querySelector(`[data-row="…"]`)  rgb()  …
+```
+
+so both assertions failed in both languages, on text no reader can see.
+
+The honest part: **why the same assertions passed on the base commit is not
+established.** The same template, the same `tinytable` in the same library
+and the same knit helper were used, and the base produced no failure. The
+difference was not found; the plausible candidates are an order-dependent
+state of `tinytable` in the session, or a version of the package in the
+library that day. It is recorded here as unknown rather than explained away.
+
+The fix follows the evidence and the lowest-risk rule: **the test, not the
+template.** The two prose checks now run on the lines outside fenced blocks,
+and the column-code check keeps running on the whole text, tables included,
+because that is where a code would leak as a header. A guard was added so
+the change cannot go vacuous: an odd number of fences fails the test instead
+of flipping the mask and leaving it nothing to check.
+
+Nothing in the report changes: the tables are still raw HTML with their
+script, which Pandoc keeps out of the reader's view.
