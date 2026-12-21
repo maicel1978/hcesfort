@@ -100,7 +100,7 @@ test_that("no code reaches the results report (K2)", {
     # column codes of the tables stay in `text`, for the check below (K2).
     # An odd number of fences would flip every line after the last one and
     # leave this test with nothing to check: fail instead of passing empty.
-    expect_identical(sum(grepl("^```", body)) %% 2, 0L)
+    expect_identical(sum(grepl("^```", body)) %% 2, 0)
     inside <- cumsum(grepl("^```", body)) %% 2 == 1
     prose <- paste(body[!inside & !grepl("^```", body)], collapse = "\n")
     expect_false(grepl("[A-Za-z_]+\\(\\)", prose), info = lang)
