@@ -776,3 +776,128 @@ R2.1, R2.2 and its by-domain instances) and once inside the guidance comment
 Gates of this run: **render and counts, closed**. Still open: the full suite
 (`devtools::test("D:/repos/hcesfort-prueba")`), `check()` and lint, the ten
 visual checks of §8, and the `12c.14c` render with the microdata.
+
+## 17. Keep the verification folder out of the branch
+
+The renders of §16 live in `verify/`, inside the checkout, and `verify/` is
+**not** in `.gitignore`. A `git add -A` therefore stages 134 files and
+65,329 lines of HTML, PNG and session information, and the next `merge
+--ff-only` carries them into `desarrollo-v0.1`. It happened once, on
+2026-12-21.
+
+The folder is an artefact of the verification, not of the package, so the
+rule is local and never committed — the shared `.gitignore` belongs to the
+governance of `desarrollo-v0.1` and must not change for this:
+
+```bash
+cd /d/repos/hcesfort-prueba
+git rm -r --cached verify
+printf 'verify/\nverify-old/\n' >> .git/info/exclude
+git commit -m "Keep the verification folder out of the branch"
+```
+
+`git rm -r --cached` untracks and leaves the files on disk, so the rendered
+HTML can still be opened; `.git/info/exclude` is local to the repository and
+is not part of any commit. Check with `git status`: it must say nothing
+about `verify/`.
+
+## 18. The CSVs of this branch follow `desarrollo-v0.1`, one line apart
+
+Found the hard way on 2026-12-21: copying `inst/report/en/terms.csv` and
+`es/terms.csv` from this branch into a sandbox built on `desarrollo-v0.1`
+**reverted four wording lines** that the live branch had changed, and three
+tests failed for a reason that had nothing to do with the fix:
+
+| Row | `d6d319fe` (this branch's base) | `desarrollo-v0.1` |
+|---|---|---|
+| `unsupported` | "Not supported: {items}." / "No se permite: {items}." | "Not enabled: {items}." / "No habilitadas: {items}." |
+| `unsupported_none` | "Every section is supported nationally and by every domain." | "Every section is enabled nationally and in every domain." |
+
+The rule, and it generalises to every file this branch shares with the live
+one: **carry the current file and apply your line**, never replace the file
+with the version of the base. The two files now hold the version of
+`desarrollo-v0.1` plus the single line of RV23 (`no_energy`), which is why
+the merge is clean: both sides change the same two lines to the same text,
+and only `no_energy` differs.
+
+`tests/testthat/_snaps/report-snapshots.md` needs no change: the snapshot of
+`desarrollo-v0.1` is already the one this branch carries, and it failed only
+because the rendered sentence followed the reverted CSV.
+
+## 19. The report suite is green, 2026-12-21
+
+Every context of the report tests, on the sandbox `prueba-m3` (the live
+branch plus this one), after the two syncs of §18:
+
+| Context | Result |
+|---|---|
+| `report-results` | **655** pass, 0 fail (467 s) |
+| `report-readiness` | **142** pass, 0 fail |
+| `report-snapshots` | **80** pass, 0 fail |
+| `report-exhibits` | **77** pass, 0 fail |
+| `report-template` | **33** pass, 0 fail |
+| `report-registry` | **21** pass, 0 fail |
+| `report-vocabulary` | **13** pass, 0 fail (1.8 s) |
+| **Total** | **1021**, `FAIL 0 | WARN 0 | SKIP 0` |
+
+Two errors of this session, both mine and both about paths, are worth
+keeping:
+
+- `>> .git/info/exclude` fails inside a linked worktree, because there
+  `.git` is a **file**, not a directory. The path is
+  `git rev-parse --git-path info/exclude`, and in a worktree it resolves to
+  the **common** git directory, so the rule is local to the repository but
+  shared by its worktrees — not by the commits.
+- `git rm -r --cached verify` says *pathspec did not match any files* when
+  the folder is already untracked. The question to ask is
+  `git ls-tree -r HEAD --name-only -- verify | wc -l`: 0 means the tip of
+  the branch carries no artefact.
+
+Then the whole suite, `devtools::test("D:/repos/hcesfort-prueba")` with no
+filter, which is the only thing that runs the 58 test files of `R/`:
+
+```
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 3898 ]    564.1 s
+```
+
+3,898 is 2,877 of the package, the 1,021 of the reports, and the snapshot
+and state files of the template. **No gate is open.** `git ls-tree -r HEAD
+--name-only -- verify | wc -l` returns 0 and `git status --short` is empty:
+the tip of `prueba-m3` carries no artefact of the verification.
+
+Two things to know about the merge itself:
+
+- it is a fast-forward, because `prueba-m3` was born from `desarrollo-v0.1`
+  and this branch entered through the merge commit `58337c2`. No conflict,
+  no resolution, nothing to re-decide.
+- the 134 files of `verify/` that a `git add -A` committed by mistake stay
+  in **one commit of the history**, not in the tree. It costs about a
+  megabyte of packed objects and nothing else; a release can squash it at
+  M5 if the maintainer wants the history clean.
+
+## 20. Landed, 2026-12-21
+
+The merge into the live branch, executed from `D:/repos/hcesfort`:
+
+```
+Updating c57853d..7e58f14
+Fast-forward
+ 24 files changed, 2506 insertions(+), 21 deletions(-)
+```
+
+No conflict, no resolution. Then `devtools::install("D:/repos/hcesfort")`
+against the merged tree, and three checks on the installed copy, all 1: the
+guard of `fill()`, the new `no_energy` of RV23, and the `"Not enabled:
+{items}."` of the live branch, untouched.
+
+What landed, in one line per kind: five template scripts and two CSVs (six
+findings plus one string, 39 lines of code and the guard), nine documents
+(three of them the sections that pose the open problems), and two test files
+of the branch (`test-coverage-gaps.R`) and one new (`test-report-vocabulary.R`).
+
+The only thing that failed was the cosmetic step: `git worktree remove
+--force ../hcesfort-prueba` cannot delete the folder on Windows while the R
+session holds it — `devtools::install()` from that path left the handle.
+The recipe, in order: restart the R session, answer `n` to the prompt, then
+`cd /d/repos && rm -rf hcesfort-prueba`, `git worktree prune`, and
+`git branch -d prueba-m3`. None of it touches the merged branch.
