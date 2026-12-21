@@ -800,3 +800,26 @@ git commit -m "Keep the verification folder out of the branch"
 HTML can still be opened; `.git/info/exclude` is local to the repository and
 is not part of any commit. Check with `git status`: it must say nothing
 about `verify/`.
+
+## 18. The CSVs of this branch follow `desarrollo-v0.1`, one line apart
+
+Found the hard way on 2026-12-21: copying `inst/report/en/terms.csv` and
+`es/terms.csv` from this branch into a sandbox built on `desarrollo-v0.1`
+**reverted four wording lines** that the live branch had changed, and three
+tests failed for a reason that had nothing to do with the fix:
+
+| Row | `d6d319fe` (this branch's base) | `desarrollo-v0.1` |
+|---|---|---|
+| `unsupported` | "Not supported: {items}." / "No se permite: {items}." | "Not enabled: {items}." / "No habilitadas: {items}." |
+| `unsupported_none` | "Every section is supported nationally and by every domain." | "Every section is enabled nationally and in every domain." |
+
+The rule, and it generalises to every file this branch shares with the live
+one: **carry the current file and apply your line**, never replace the file
+with the version of the base. The two files now hold the version of
+`desarrollo-v0.1` plus the single line of RV23 (`no_energy`), which is why
+the merge is clean: both sides change the same two lines to the same text,
+and only `no_energy` differs.
+
+`tests/testthat/_snaps/report-snapshots.md` needs no change: the snapshot of
+`desarrollo-v0.1` is already the one this branch carries, and it failed only
+because the rendered sentence followed the reverted CSV.
