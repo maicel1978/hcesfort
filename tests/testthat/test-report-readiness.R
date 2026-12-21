@@ -143,7 +143,9 @@ test_that("every figure has axis titles, data and its table (K5)", {
                   info = paste(lang, id))
       expect_gt(nrow(ggplot2::layer_data(g, 1)), 0)
       expect_true(id %in% names(r$tables))
-      expect_match(r$md, paste0("](figure/", id, ".png)"), fixed = TRUE)
+      expect_match(r$md, paste0('<img src="figure/', id, '.png"'),
+                   fixed = TRUE)
+      expect_match(r$md, ' alt="', fixed = TRUE)
     }
     q <- r$tables$D5
     expect_true(all(q$cum_share_grams >= 0 & q$cum_share_grams <= 100))

@@ -54,3 +54,42 @@ knit_report <- function(lang, report, append = NULL, remove = NULL,
 strip_comments <- function(md) {
   gsub("<!--.*?-->", "", md)
 }
+
+# Names of the packages a script, or the R chunks of a Quarto file, call as
+# `pkg::fun`.
+template_packages <- function(file) {
+  lines <- readLines(file, warn = FALSE, encoding = "UTF-8")
+  if (grepl("\\.qmd$", file)) {
+    inside <- cumsum(grepl("^```", lines)) %% 2 == 1
+    lines <- lines[inside & !grepl("^```|^#\\|", lines)]
+  }
+  data <- utils::getParseData(parse(text = lines, keep.source = TRUE))
+  unique(data$text[data$token == "SYMBOL_PACKAGE"])
+}
+
+# Packages a file of inst/report may call without a declaration: the ones
+# shipped with R, and the package itself.
+base_packages <- c("base", "compiler", "datasets", "graphics", "grDevices",
+                   "grid", "methods", "parallel", "splines", "stats",
+                   "stats4", "tcltk", "tools", "utils", "hcesfort")
+
+# Packages the DESCRIPTION declares, read from the tree under test (a check
+# and `devtools::test()` both leave `DESCRIPTION` two folders above the
+# tests) and, failing that, from the installed package.
+declared_packages <- function() {
+  file <- testthat::test_path("..", "..", "DESCRIPTION")
+  fields <- NULL
+  if (file.exists(file)) {
+    d <- read.dcf(file)[1, ]
+    fields <- unname(d[c("Depends", "Imports", "LinkingTo", "Suggests")])
+  } else {
+    d <- utils::packageDescription("hcesfort")
+    if (is.list(d)) {
+      fields <- unlist(d[c("Depends", "Imports", "LinkingTo", "Suggests")])
+    }
+  }
+  fields <- fields[!is.na(fields)]
+  out <- trimws(sub("\\(.*", "", unlist(strsplit(paste(fields,
+                                                        collapse = ","), ","))))
+  out[nzchar(out)]
+}

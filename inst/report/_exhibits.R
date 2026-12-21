@@ -30,6 +30,15 @@ enabled <- function(section, domain = NA) {
 }
 disabled_sentence <- function(section, domain = NA) {
   v <- verdict[verdict$section == section & verdict$domain %in% domain, ]
+  if (nrow(v) != 1) {
+    template_abort(paste0(
+      "The verdict has no row for the section `", section, "`",
+      if (is.na(domain)) "" else paste0(" and the domain `", domain, "`"),
+      ": the exhibit would print nothing. Name a section of ",
+      "readiness_verdict() in the column `verdict_section` of ",
+      "exhibits.csv, or leave it empty."
+    ))
+  }
   where <- if (is.na(domain)) {
     term(section, "section")
   } else {
@@ -137,7 +146,22 @@ save_figure <- function(g, key, title, rows) {
                                      ".png"))
   ggplot2::ggsave(file, g, width = 7, height = 1.2 + 0.3 * max(rows, 4),
                   dpi = 150)
-  cat("![", title, "](", file, ")\n\n", sep = "")
+  # The image as an element, not as Markdown: a Markdown image alone in a
+  # paragraph becomes a figure whose caption is its alt text, and the title
+  # is already printed above (A1 of docs/proposal-report-artifacts.md). The
+  # style keeps the width and the centring the CSS of the report gave it.
+  cat('<img src="', file, '" alt="', html_attribute(title),
+      '" style="display: block; margin-left: auto; margin-right: auto; ',
+      'max-width: 100%; height: auto">\n\n', sep = "")
+}
+
+# Text inside an HTML attribute: the characters that end the attribute or
+# the element, so that a title with a quotation mark cannot break the image.
+html_attribute <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("\"", "&quot;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;", x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
 }
 
 # Rows of data of a figure: of the plot, or of its layers when the plot

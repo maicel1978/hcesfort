@@ -137,8 +137,12 @@ test_that("show_exhibit() prints title, sentence, figure and notes (R19)", {
   at <- function(pattern) regexpr(pattern, text, fixed = TRUE)[[1]]
   expect_gt(at("**Figure R1.1."), 0)
   expect_gt(at("sugar = 0%"), at("**Figure R1.1."))
-  expect_gt(at("![Figure R1.1."), at("sugar = 0%"))
-  expect_gt(at("n = 1,962 households"), at("![Figure R1.1."))
+  # The image is an element whose alternative text is the title, not a
+  # Markdown image whose alt becomes a second caption (A1 and A2 of
+  # docs/proposal-report-artifacts.md).
+  expect_gt(at('<img src="figure/R1_1.png"'), at("sugar = 0%"))
+  expect_match(text, 'alt="Figure R1.1.', fixed = TRUE)
+  expect_gt(at("n = 1,962 households"), at('<img src="figure/R1_1.png"'))
   expect_gt(at("A line of this exhibit."), at("n = 1,962"))
   expect_true(file.exists(file.path("figure", "R1_1.png")))
   expect_s3_class(env$figures[["R1.1"]], "ggplot")
@@ -252,4 +256,48 @@ test_that("fig_histogram() weights the counts; percent axes run to 100", {
   g <- env$fig_interval(e, "acquired", "vehicle", "%", "", percent = TRUE)
   limits <- ggplot2::ggplot_build(g)$layout$panel_params[[1]]$x$limits
   expect_identical(limits, c(0, 100))
+})
+
+# The findings of the quality review of the template (2026-12-21,
+# docs/review-report-v3.md, RV2 and RV3): a comparison the design could not
+# compute, and a section the verdict does not have.
+test_that("a missing comparison is not a difference (D8)", {
+  env <- exhibit_env()
+  flag <- function(differs) {
+    data.frame(differs = env$term(differs, "flag"))
+  }
+  expect_true(env$any_differs(flag(c(TRUE, FALSE))))
+  # A cell with no households on one side of the contrast has no `differs`:
+  # `any()` over it would stop the render instead of reading "no".
+  expect_false(env$any_differs(flag(c(FALSE, NA))))
+  expect_false(env$any_differs(flag(c(NA, NA))))
+})
+
+test_that("a section the verdict does not know stops the render", {
+  env <- exhibit_env()
+  expect_error(env$disabled_sentence("not_a_section"),
+               class = "hcesfort_error_argument")
+  expect_error(env$disabled_sentence("coverage", "not_a_domain"),
+               class = "hcesfort_error_argument")
+  # The row it has still prints its sentence.
+  expect_match(env$disabled_sentence("coverage"), "^Coverage: ")
+})
+
+test_that("a scenarios table without compliance is every level at 100%", {
+  # R3.1 of the registry. `compliance` is not required: absent, every gram
+  # of the vehicle carries the level (R/schema-user.R), and the table says
+  # 100%, not an empty column.
+  env <- exhibit_env()
+  env$scenarios <- data.frame(
+    scenario = "wheat_flour", vehicle = "wheat_flour", nutrient = "iron",
+    level_mg_kg = 30, level_basis = "nutrient",
+    source = "synthetic: invented"
+  )
+  env$fortifiable_used <- function() FALSE
+  sys.source("_scenarios.R", env)
+  d <- env$scenario_table(NULL)$table
+  expect_identical(nrow(d), 1L)
+  expect_identical(d$compliance, 100)
+  env$scenarios$compliance <- 0.5
+  expect_identical(env$scenario_table(NULL)$table$compliance, 50)
 })

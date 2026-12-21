@@ -49,9 +49,9 @@ group_note <- function() {
     paste0(lab(x, "vehicle_group"), ": ",
            members(vehicles$vehicle[vehicles$vehicle_group %in% x]))
   }, character(1))
-  any <- paste0(lab("any_vehicle", "vehicle_group"), ": ",
-                members(vehicles$vehicle))
-  paste(c(parts, any), collapse = "; ")
+  every <- paste0(lab("any_vehicle", "vehicle_group"), ": ",
+                  members(vehicles$vehicle))
+  paste(c(parts, every), collapse = "; ")
 }
 
 # Median among acquirers, judged by sample size and degrees of freedom
