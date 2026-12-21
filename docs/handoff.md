@@ -10,6 +10,49 @@
   questions and the findings on the template), `git show
   3be3299:docs/handoff.md`.
 
+## Coverage session (2026-12-21)
+
+The maintainer brought a `covr::report()` of the package: 99.36% (4336 of
+4364 relevant lines), 28 lines missed in 13 files, 66 of the 79 files at
+100%.
+
+- `docs/coverage.md` (new): what covr measures, how to run it, how to read
+  the report, the table of the 28 lines, the workflow from a red line to a
+  test, when `# nocov` is honest, and what the number hides.
+- `tests/testthat/test-coverage-gaps.R` (new): 15 tests for those 28 lines.
+  Sixteen lines are reached through the exported function with the input a
+  user can produce; the rest in the helper, where the rule is written,
+  because the exported function checks first and never reaches the guard.
+- `CLAUDE.md`: `docs/coverage.md` added to "Read before working".
+  `.gitignore`: the report folder (`coverage.html`, `lib/`).
+
+**Not verified: the container had no R and no network to install it.**
+Every test was written by reading the guard and its fixtures, not by
+running it. First step, before anything else:
+
+```r
+devtools::test()                                  # FAIL 0 expected
+covr::percent_coverage(covr::package_coverage())  # 100 expected
+```
+
+If a test fails, the guess that is wrong is the one written in it, not the
+package: fix the test to match the code, and say which line moved.
+
+### Maintainer review points
+
+1. The new tests, one file: `testthat::test_file("tests/testthat/test-coverage-gaps.R")`.
+2. The report again, to confirm the 28 lines:
+
+   ```r
+   cov <- covr::package_coverage(type = "tests")
+   covr::percent_coverage(cov)
+   as.data.frame(covr::zero_coverage(cov))[, c("filename", "first_line")]
+   ```
+
+3. Whether the 90% threshold of `.github/workflows/test-coverage.yaml`
+   should go to 95% once the number is verified (`docs/coverage.md`, last
+   section).
+
 ## Maintainer's answers of 2026-11-21 (on the eight questions)
 
 1. No hybrid "original" report: only the corrected one is rendered. The
