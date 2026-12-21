@@ -53,6 +53,41 @@ package: fix the test to match the code, and say which line moved.
    should go to 95% once the number is verified (`docs/coverage.md`, last
    section).
 
+## Quality review of the reports (2026-12-21)
+
+The maintainer asked for a general quality review of the package, weighted
+toward `inst/report/`, the part being edited.
+
+- `docs/review-report-v3.md` (new): scope, method, what holds and the
+  evidence, sixteen findings with severity, the six fixed with their test,
+  the ten recorded, and the package-wide spot checks (limits, classed
+  errors, counts).
+- Six defects fixed, each with a test: the method note that named an
+  unassessed nutrient as "NA" (RV1); `any(x == "Yes")` over a column that
+  can be missing, which stopped the render of D8 (RV2); a section without
+  a verdict row that printed nothing (RV3); a `scenarios` table without
+  `compliance`, which is optional in the schema, which stopped R3.1
+  (RV4); `scales::label_number()` in the axes, a package the DESCRIPTION
+  does not declare (RV5); a local `any` shadowing the base function
+  (RV6).
+- New test: `template_packages()` in `helper-report.R` and the test of
+  `test-report-template.R` that every package called from `inst/report/`
+  is declared. `R CMD check` cannot see inside `inst/`: `scales` had
+  reached the template that way.
+- `docs/improvements.md`: the ten open findings (RV7 to RV16) with their
+  priority and the task each waits for.
+
+**Not verified: the container had no R.** Every fix was written by reading
+the code and its tests; none was executed. First step:
+
+```r
+devtools::test()
+```
+
+Then the two reports, in both languages, on `hces_example`: RV1 and RV4
+are inside a build of the results report, RV2 inside one of the readiness
+report.
+
 ## Maintainer's answers of 2026-11-21 (on the eight questions)
 
 1. No hybrid "original" report: only the corrected one is rendered. The

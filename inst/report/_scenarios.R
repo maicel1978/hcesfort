@@ -11,6 +11,9 @@ scenario_table <- function(instance) {
   for (col in c("compound", "form")) {
     if (is.null(sc[[col]])) sc[[col]] <- NA_character_
   }
+  # `compliance` is not required by the schema of the table: absent, every
+  # gram of the vehicle carries the level, that is, 1 (R/schema-user.R).
+  compliance <- if (is.null(sc$compliance)) rep(1, nrow(sc)) else sc$compliance
   compound <- sc$level_basis %in% "compound"
   level_mg_kg <- ifelse(compound, sc$level_mg_kg * sc$nutrient_fraction,
                         sc$level_mg_kg)
@@ -23,7 +26,7 @@ scenario_table <- function(instance) {
     vehicle = lab(sc$vehicle, "vehicle"),
     nutrient = lab(sc$nutrient, "nutrient"), compound_form = what,
     level_mg_kg = signif(level_mg_kg, 3),
-    compliance = pct(sc$compliance, 0),
+    compliance = pct(compliance, 0),
     source = lab(sc$source, "source")
   ), note = c(term("cumulative", "note"),
               if (fortifiable_used()) fortifiable_note()))

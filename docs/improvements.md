@@ -1198,3 +1198,25 @@ Adapter `10f77c2`: the expectations of S25 and E18 that failed on
 | Id | Priority | Item | Why | Task |
 |---|---|---|---|---|
 | P254 | high | **Before the adapter repository is made public, review the small cells of the step 2 results and the INCAP licence.** `acceptance-results/step2/step2_missing_values.csv` and `step2_unmatched_foods.csv` (adapter, commit `c8fcd78`) have rows that count one or two households; they hold no identifier and are published as they are while the repository is private (maintainer's decision of 2026-11-21). The same review settles whether the INCAP composition rows shipped in `inst/extdata/` may be redistributed (P26). | Disclosure control of small cells; redistribution terms of the composition table not recorded. | before the adapter goes public |
+
+## Quality review of the reports (2026-12-21)
+
+`inst/report/` read in full against the rules of `CLAUDE.md` (classed
+errors, nothing silent, no hidden default, one place per rule, a test for
+every claim), on the package rules the template relies on. Six defects
+fixed with their tests (RV1 to RV6) and ten observations recorded, in
+`docs/review-report-v3.md`, which carries the evidence, the fix and the
+test of each row. The open ones, in the terms of that document:
+
+| Id | Priority | Item | Why | Task |
+|---|---|---|---|---|
+| RV9 | medium | **The results chain hides a dependency between files.** `risk_args` and the risk estimate `s` are created inside `if (enabled("risk"))` of `_results.R`, while `iron_sensitivity()` (`_scenarios.R`) and `above_ul_estimates(x = s)` (`_upper.R`) read them from the environment. It holds because a table of `scenarios` needs `risk`, but a new exhibit outside that chain would fail at knit time with `object not found`. Option: build `risk_args` in `_chain.R` next to `intake`, and give `above_ul_estimates(x)` no default. | Only the order of the `.qmd` sections holds it together. | next exhibit of section 3 |
+| RV8 | low | **A numeric `scenario` column builds the comparators from the wrong cells.** `scenario_comparators()` indexes `out[[seen[1]]]`: positional for a numeric code, by name for text. `apply_scenario()` rejects a non-text code later, so the output is not wrong, the error is. Option: `as.character(codes)`. | One character of defence; needs a knit to test. | next change to `_results.R` |
+| RV10 | low | **`figure/` is never emptied.** `save_figure()` writes the PNG of each figure; the PNG of an exhibit removed from `exhibits.csv` stays in the folder. Option: `unlink("figure", recursive = TRUE)` when the registry is read. | A folder the analyst owns: verify in a render before emptying it. | next render |
+| RV11 | low | **The absent inputs are said twice, in two words.** The verdict detail says `region`; the sentence of `_chain.R` says `households$region`. Both are right for their reader; the report shows both. Option: one text, and the other reuses it. | Consistency of the opening page. | next change to the verdict |
+| RV12 | low | **`ifelse(hide, NA, value)` in `display()`, `shown_value()` and `effect_display()`** turns a column that is hidden in every row into a logical. Harmless today (missing prints as "—"), but the type of a column depends on the data. Option: scale, then assign `NA` on a numeric copy. | Three places, one pattern. | with the next change of `display()` |
+| RV13 | low | **`lower_first()` mangles acronyms and proper nouns** ("UL" becomes "uL"). The rule is deliberate (P145) and no label of `labels.csv` trips it today. Option: leave a label that is all capitals alone, with a test. | A future label would trip it silently. | next label added |
+| RV14 | low | **`check_choices()` does not check `place`, `survey` or the energy bounds.** A missing `place` gives a title ending in "NA"; `energy_lower < energy_upper` is assumed. The enumerated choices are checked. Option: two more checks, with the message style of the others. | The template adds a nicety, not a guarantee. | next change to `_inputs.R` |
+| RV15 | low | **The denominator of R1.4 is not stated in its note.** A household with no food records has `acquired` missing and leaves the denominator of "acquires no vehicle", as in R1.1. The rule is right; the sentence is missing. Option: a `note` term in both languages. | A reader cannot infer it from the figure. | next change to `_coverage.R` |
+| RV7 | low | **The audit detail `energy_range` is built in English** (`"500 to 6000 kcal"`) outside `terms.csv`, like every other detail of the log. It goes to the log, not to the report. Option: a `format` term per language, if the log is ever shown. | The vocabulary is for what a reader sees. | if the log is published |
+| RV16 | low | **A table whose `n` is missing everywhere loses the column silently**, since `exhibit_note()` prints it only when `na.omit(n)` has one value. No builder produces it today. Option: a note when the column is constant once and missing elsewhere. | Only reachable with a hand-made table. | note |

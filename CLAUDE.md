@@ -9,6 +9,7 @@
 - `docs/improvements.md`: proposals, their status and the decisions taken. It is long: do not read it whole. Read the items and sections that `docs/handoff.md` names (`grep -n` for their ids), and search it before adding an id so that none is repeated.
 - `docs/model-routing.md`: which model does which work and when to stop and hand off; `docs/handoff.md` (if present): state left by the previous session, continue from it.
 - `docs/coverage.md`: how to run and read a `covr::report()`, and what its missed lines mean; read it before adding tests to raise coverage.
+- `docs/review-report-v3.md`: the quality review of `inst/report/` (2026-12-21), with the sixteen findings RV1–RV16, the six fixed and their tests, and the package-wide checks; read it before editing a script of the template, and check `docs/improvements.md` for the open ones.
 
 ## Scope of the package
 - The core is survey-agnostic: no survey, country, food list or fixed set of nutrients in `R/`. It must adapt to any HCES through tables that satisfy the contracts.

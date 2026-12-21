@@ -4,9 +4,14 @@
 
 library(ggplot2)
 
-# Numbers on the axes with the thousands mark of the text (V-D25).
+# Numbers on the axes with the thousands mark of the text (V-D25). Base
+# `format()`, not `scales::label_number()`: the template may not use a
+# package the DESCRIPTION does not declare.
 axis_numbers <- function() {
-  scales::label_number(big.mark = term("big_mark", "format"))
+  function(x) {
+    format(x, big.mark = term("big_mark", "format"), trim = TRUE,
+           scientific = FALSE)
+  }
 }
 
 # Dot and interval of a table of `tables`: `x` is the column of the

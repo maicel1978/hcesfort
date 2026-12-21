@@ -152,7 +152,13 @@ adds <- function(x) {
 # note that the shares are of apparent, not usual, intake (P183).
 method_note <- function() {
   m <- unique(risk[c("nutrient", "method", "bioavailability")])
-  m <- m[match(choices$nutrients, m$nutrient), ]
+  # Only the nutrients `requirements` assesses: a nutrient of
+  # `choices$nutrients` without a requirement row has no method, and the
+  # note would name it as "NA".
+  m <- m[match(intersect(choices$nutrients, m$nutrient), m$nutrient), ]
+  if (nrow(m) == 0) {
+    return(term("usual_intake", "note"))
+  }
   name <- as.character(lab(m$nutrient, "nutrient"))
   b <- ifelse(is.na(m$bioavailability), "", paste0(
     ", ", fill(term("bioavailability", "note"), nutrient = lower_first(name)),

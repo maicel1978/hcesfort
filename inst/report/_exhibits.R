@@ -30,6 +30,15 @@ enabled <- function(section, domain = NA) {
 }
 disabled_sentence <- function(section, domain = NA) {
   v <- verdict[verdict$section == section & verdict$domain %in% domain, ]
+  if (nrow(v) != 1) {
+    template_abort(paste0(
+      "The verdict has no row for the section `", section, "`",
+      if (is.na(domain)) "" else paste0(" and the domain `", domain, "`"),
+      ": the exhibit would print nothing. Name a section of ",
+      "readiness_verdict() in the column `verdict_section` of ",
+      "exhibits.csv, or leave it empty."
+    ))
+  }
   where <- if (is.na(domain)) {
     term(section, "section")
   } else {

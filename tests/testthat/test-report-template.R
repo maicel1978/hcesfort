@@ -113,3 +113,28 @@ test_that("HTML tables reach Pandoc as raw HTML blocks (K15)", {
   expect_gt(sum(opens), 0)
   expect_true(all(inside[script]))
 })
+
+test_that("template_packages() reads scripts and the R chunks of a report", {
+  script <- withr::local_tempfile(fileext = ".R")
+  writeLines(c("x <- stats::setNames(1, 'a')", "y <- mean(1)"), script)
+  expect_identical(template_packages(script), "stats")
+  qmd <- withr::local_tempfile(fileext = ".qmd")
+  writeLines(c("---", "title: x", "---", "", "```{r}", "dplyr::filter(1)",
+               "```"), qmd)
+  expect_identical(template_packages(qmd), "dplyr")
+})
+
+test_that("the template calls only declared packages (RV5)", {
+  # The template of inst/ is not package code: R CMD check does not see a
+  # package it calls with `pkg::` and the DESCRIPTION does not declare.
+  # `scales::label_number()` reached the figures that way (2026-12-21).
+  root <- system.file("report", package = "hcesfort")
+  code <- c(list.files(root, "\\.R$", full.names = TRUE),
+            list.files(root, "\\.qmd$", recursive = TRUE, full.names = TRUE))
+  used <- unique(unlist(lapply(code, template_packages)))
+  declared <- c(base_packages, declared_packages())
+  if (length(declared) == length(base_packages)) {
+    testthat::skip("no DESCRIPTION to read the declared packages from")
+  }
+  expect_identical(sort(setdiff(used, declared)), character(0))
+})

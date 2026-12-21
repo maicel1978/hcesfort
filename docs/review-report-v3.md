@@ -1,0 +1,157 @@
+# Quality review of the reports (2026-12-21)
+
+- **Scope.** Everything a user of `use_report_template()` runs: the eleven
+  scripts of `inst/report/` (`_inputs.R`, `_chain.R`, `_tables.R`,
+  `_figures.R`, `_exhibits.R`, `_readiness.R`, `_verdict.R`, `_results.R`,
+  `_coverage.R`, `_scenarios.R`, `_upper.R`), the two reports in both
+  languages (`en/`, `es/`: `readiness.qmd`, `results.qmd`), the four tables
+  they read (`exhibits.csv`, `terms.csv`, `labels.csv`, `decisions.csv`),
+  `report.css`, and the package functions they call.
+- **Method.** Every file read in full. Each exhibit traced from its row of
+  `exhibits.csv` to its builder, its verdict gate and the note it prints.
+  Every word printed checked against `terms.csv` and `labels.csv`. The
+  package rules of `CLAUDE.md` checked against the template: classed
+  errors, nothing silent, no hidden default, one place per rule, a test for
+  every claim.
+- **Not done.** No R in this container and no network to install it: every
+  finding below comes from reading the code and its tests, and none of the
+  fixes was executed. The commands of the last section are the first thing
+  to run. The statistical method was not re-reviewed (it is tested against
+  `survey` elsewhere); the adapter repository was out of scope.
+
+## 1. Verdict
+
+The template is in good shape: one registry, one printer, one verdict, every
+word in a CSV, and a test suite that checks the reports as a reviewer
+reads them rather than as a developer writes them. The review found **four
+defects that a valid input can reach** (RV1 to RV4), two consistency
+problems (RV5, RV6) and ten smaller observations (RV7 to RV16). The six
+first are fixed here, each with the test that guards it; the ten others
+are recorded with the reason for leaving them.
+
+Nothing found changes a number: the defects are about what the report
+*prints* or *stops on*, not about what it computes.
+
+## 2. What holds, and the evidence
+
+| Property | Evidence |
+| --- | --- |
+| One place per rule | `exhibits.csv` is the registry; a builder does the table and the figure; `show_exhibit()` is the only printer; the verdict decides. `test-report-registry.R` fails if an exhibit has no title, no builder, no call, or no appendix table. |
+| Every printed word comes from a CSV | `term()` and `lab()` are the only sources; a code without a label stops the render with the missing codes listed. `test-report-readiness.R` ("terms.csv labels the whole vocabulary") and the es/en parity test of both tables. |
+| The analyst's file is separate | `_inputs.R` is the only file a survey enters, and every choice in it has no default (K12 test). `_chain.R`, `_tables.R` and the builders are evaluated, not edited. |
+| Nothing silent | An absent essential input disables every section with a sentence; an absent optional one leaves one sentence; a suppressed estimate keeps its row with "—"; an implausible household leaves the estimates and enters the log. |
+| Errors are the package's | `template_abort()` raises `hcesfort_error_argument`, so a report failure is caught like any other package error; and the template calls only exported functions (`test-report-template.R`). |
+| The languages cannot drift | One code base for both, checked by comparing the chunk tokens of `en/` and `es/`; the same report on the same data. |
+| The reports are tested as reports | They knit, print no code, give every figure a title, an axis title and a table, one meaning per mark, one sentence per zero event. Twelve tests of `test-report-readiness.R` and `test-report-results.R` map to the requirements R15–R24. |
+
+## 3. Findings
+
+Severity: **high** = a valid input stops the render or prints a wrong
+figure; **medium** = a valid input prints "NA", nothing, or the wrong type;
+**low** = robustness, naming or documentation; **note** = observation.
+
+| Id | Sev. | Where | Finding | Action |
+| --- | --- | --- | --- | --- |
+| RV1 | medium | `_results.R` `method_note()` | A nutrient of `choices$nutrients` without a row in `requirements` was named as `NA` in the method note ("NA: NA"). | Fixed |
+| RV2 | high | `_readiness.R` `show_unlinked_domains()` | `any(x == "Yes")` over a `differs` column that can be missing: `if (NA)` stops the render. Reachable whenever one side of the contrast has a zero weighted total (`unlinked_contrast()` returns `NA`): a value with no grams, or `measure = "expenditure"` with no expenditure in that value. | Fixed |
+| RV3 | medium | `_exhibits.R` `disabled_sentence()` | A section or domain without a row in the verdict prints `character(0)`: the exhibit disappears with no sentence and no error. | Fixed |
+| RV4 | high | `_scenarios.R` `scenario_table()` | `compliance` is optional in the schema of `scenarios` ("added as 1 when absent"); absent, the column was `numeric(0)` and `data.frame()` stops the results render. | Fixed |
+| RV5 | medium | `_figures.R` `axis_numbers()` | `scales::label_number()`: `scales` is not in the DESCRIPTION, only inside ggplot2. Works by accident; breaks where ggplot2 is absent and check cannot see it. | Fixed |
+| RV6 | low | `_coverage.R` `group_note()` | A local variable named `any` shadows the base function inside the function. | Fixed |
+| RV7 | low | `_chain.R` `energy_range` | The audit detail is built with the English word "to" outside `terms.csv` ("500 to 6000 kcal"). It goes to the log, not to the report. | Recorded |
+| RV8 | low | `_results.R` `scenario_comparators()` | `out[[seen[1]]]` indexes by position when the scenario column is numeric, so the comparator map is built from the wrong cells. The validation of `apply_scenario()` rejects a non-text code later, so the numbers are not wrong, the error is. | Recorded |
+| RV9 | low | `_results.R`, `_scenarios.R`, `_upper.R` | `risk_args` and `s` are created inside `if (enabled("risk"))` in `_results.R`, while `iron_sensitivity()` and `above_ul_estimates(x = s)` read them from the environment. It holds because `scenarios` needs `risk`, but a new exhibit outside that chain would fail at knit time. | Recorded |
+| RV10 | low | `_exhibits.R` `save_figure()` | `figure/` is never cleaned: the PNG of an exhibit removed from the registry stays in the folder. | Recorded |
+| RV11 | low | `_chain.R` vs `R/readiness-verdict.R` | The list of absent inputs is rendered as `households$region` by the template and as `region` by the verdict detail: two texts for the same fact in one report. | Recorded |
+| RV12 | low | `_tables.R` `display()`, `shown_value()`, `effect_display()` | `ifelse(hide, NA, value)` returns a logical column when every row is hidden, so the type of a column depends on the data. Harmless today (NA prints as "—"). | Recorded |
+| RV13 | low | `_tables.R` `lower_first()` | Lower-casing the first letter mangles acronyms and proper nouns ("UL" → "uL", "ENGIH" → "eNGIH"). | Recorded |
+| RV14 | low | `_chain.R` `check_choices()` | `place` and `survey` are not checked (a missing `place` gives a title ending in "NA") and `energy_lower < energy_upper` is not checked; the enumerated choices are. | Recorded |
+| RV15 | note | `_coverage.R` `no_vehicle_by_domain()` | A household with no food records has `acquired` missing and leaves the denominator of "acquires no vehicle", as in R1.1. The rule is not stated in the note of the section. | Recorded |
+| RV16 | note | `_tables.R` `print_table()`, `_exhibits.R` `exhibit_note()` | A constant `n` is dropped from the table and printed in the note only when `na.omit(n)` has one value: a table whose `n` is missing everywhere loses the column silently. | Recorded |
+
+## 4. Fixed here
+
+Each fix is the smallest change that removes the defect; each has a test.
+
+| Id | Change | Test |
+| --- | --- | --- |
+| RV1 | `method_note()` takes `intersect(choices$nutrients, m$nutrient)`, and returns only the usual-intake note when no nutrient is assessed. | `test-report-results.R`: a knit with `requirements` without zinc; the note has two lines, none with "NA", and no "Zinc". |
+| RV2 | `any_differs()` in `_tables.R`, next to `verdict_text()`, compares with `%in%`; `show_unlinked_domains()` uses it. | `test-report-exhibits.R`: `TRUE`/`FALSE` differ; `FALSE`/`NA` and `NA`/`NA` do not, and do not stop. |
+| RV3 | `disabled_sentence()` aborts with the file to fix when the verdict has no single row for the section (and domain). | `test-report-exhibits.R`: an unknown section and an unknown domain raise `hcesfort_error_argument`; the row the fixture has still prints its sentence. |
+| RV4 | `compliance` is `rep(1, nrow(sc))` when the column is absent, as the schema says. | `test-report-exhibits.R`: the table of a scenario without `compliance` says 100%, and 50% when it is 0.5. |
+| RV5 | `axis_numbers()` returns a base `format()` with the thousands mark of `terms.csv`. | `test-report-exhibits.R` (V-D25) checks the labels of the axis; `test-report-template.R` (new) checks that no file of `inst/report/` calls a package the DESCRIPTION does not declare. |
+| RV6 | The local variable is `every`. | No new test: the note already has one ("the members of each vehicle group"). |
+
+The new test of RV5 is the one that will keep catching this class of
+defect: `R CMD check` does not look inside `inst/`, so a package reached
+with `pkg::` from the template is invisible to it. `template_packages()`
+reads the scripts and the R chunks of the `.qmd` files, and the test
+compares them with `Imports`, `Suggests`, `Depends`, `LinkingTo` and the
+packages shipped with R.
+
+## 5. Recorded, not fixed
+
+| Id | Why it is left |
+| --- | --- |
+| RV7 | The log is data, not text of the report, and the bilingual vocabulary of `terms.csv` is for what a reader sees. The fix is a new `format` term (`"{lower} to {upper} kcal"` / `"{lower} a {upper} kcal"`), which adds a row that no report prints: do it only if the log will be shown. |
+| RV8 | The visible output is not affected (the schema of `scenarios` requires text, and `apply_scenario()` aborts first with a classed error); the fix is one `as.character(codes)` and the test needs a knit of the whole results report. A candidate for the task that next touches `scenario_comparators()`. |
+| RV9 | A refactor of the chain: move `risk_args` next to `intake` in `_chain.R` and give `above_ul_estimates(x)` no default. It cannot be verified without R, and the current order holds by construction; it belongs to the task that adds an exhibit to section 3. |
+| RV10 | Emptying a folder at knit time is a behaviour change to verify in a render (a user may keep other files in `figure/`). One line, once verified: `unlink("figure", recursive = TRUE)` next to the registry. |
+| RV11 | Both texts are defensible: the verdict names the variable, the sentence names the table and the variable. Decide one, then align `_chain.R` or the `detail` of `readiness_verdict()`, and say which in the design note. |
+| RV12 | No visible effect today. The fix is `out[[value]] <- scale(e$estimate); out[[value]][hide] <- NA`, in three places; do it with the next change of `display()`. |
+| RV13 | The rule is deliberate (P145) and the labels are short; a guard (`if (toupper(x) == x) return(x)`) would need a test with an acronym label. |
+| RV14 | The downstream functions reject a bad value with a classed error; the template only adds a nicer message earlier. Add both checks to `check_choices()` with the style of the others. |
+| RV15 | The rule is right (a household without records is not a non-consumer); what is missing is the sentence. Candidate for `_coverage.R` with a `note` term in both languages. |
+| RV16 | Only reachable with a table whose `n` is missing everywhere, which no builder produces. |
+
+## 6. Package-wide spot checks
+
+The template is the part reviewed; these are the package-wide rules it
+relies on, measured on this commit.
+
+| Rule (`CLAUDE.md`) | Measurement | Result |
+| --- | --- | --- |
+| Functions of at most 40 lines of body | 79 files of `R/`, 9988 lines | None over 40 |
+| Files of at most 300 lines | Largest: `estimate.R` 285, `data-reference.R` 268 | None over 300 |
+| Classed errors | 153 calls of `abort_hcesfort()`, one bare `stop()` (`design.R:127`, a re-raise) | Holds |
+| No line over 80 columns | `R/`, `inst/report/`, `tests/` | Holds |
+| Tests | 58 files, 611 `test_that()` blocks, 51 exported functions | Every export has tests |
+| Coverage | 99.36% before this session; the 28 missed lines are the guards closed by `test-coverage-gaps.R` | See `docs/coverage.md` |
+| No marker left in the tree | No `TODO`, `FIXME`, `XXX` | Holds; `SOURCE PENDING` appears only as an accepted value of `source` |
+
+What the package does **not** verify today, and this review did not either:
+the declared-package rule of `inst/` (now a test, RV5), the language of the
+audit log (RV7), and the two renderings of an absent input (RV11).
+
+## 7. How to verify this review
+
+```r
+# The whole suite, including the three new tests of the exhibits and the
+# new guard test of the declared packages.
+devtools::test()
+
+# The two reports, on the shipped example, in both languages.
+for (lang in c("en", "es")) {
+  dir <- tempfile()
+  hcesfort::use_report_template(dir, lang)
+  withr::with_dir(dir, {
+    quarto::quarto_render("readiness.qmd")
+    quarto::quarto_render("results.qmd")
+  })
+}
+```
+
+To see RV4 fail before the fix and pass after it, in a copy of the
+template: add `scenarios$compliance <- NULL` after `_inputs.R` and render
+`results.qmd`; R3.1 is the table of the scenarios. To see RV2, pass a
+domain with one value whose households have no expenditure and
+`measure = "expenditure"`: the methods of `estimate_unlinked()` return a
+missing `differs` for that cell.
+
+The three things worth deciding as maintainer:
+
+1. Whether RV7 (the audit log in English) is a defect or a decision.
+2. Whether the list of absent inputs is said once, in the words of the
+   verdict (RV11).
+3. Whether `figure/` is emptied at knit time (RV10), which changes a
+   folder the analyst owns.
