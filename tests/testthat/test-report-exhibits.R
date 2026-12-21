@@ -324,3 +324,20 @@ test_that("each nutrient of the note carries its own bioavailability (RV17)", {
   expect_match(note, "Vitamin A: probability approach", fixed = TRUE)
   expect_false(grepl("vitamin A bioavailability", note, fixed = TRUE))
 })
+
+# The guard that makes RV17 a class of error instead of a defect: the 28
+# other call sites of fill() pass one value by construction (collapse(),
+# format_n(), a scalar of choices, or vapply() per element).
+test_that("a sentence pattern is filled one value at a time (RV17)", {
+  env <- exhibit_env()
+  expect_identical(env$fill("A {x} of {y}.", x = "b", y = "c"), "A b of c.")
+  # The pattern is untouched by a name the pattern does not use.
+  expect_identical(env$fill("{x}", x = "a", y = "unused"), "a")
+  expect_error(env$fill("{x}", x = c("a", "b")),
+               class = "hcesfort_error_argument")
+  expect_error(env$fill("{x}", x = character(0)),
+               class = "hcesfort_error_argument")
+  # The message names the placeholder, so the render that stops says where.
+  expect_error(env$fill("{nutrient} bioavailability", nutrient = c("a", "b")),
+               "nutrient")
+})
