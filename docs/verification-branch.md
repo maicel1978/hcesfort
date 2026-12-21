@@ -874,3 +874,30 @@ Two things to know about the merge itself:
   in **one commit of the history**, not in the tree. It costs about a
   megabyte of packed objects and nothing else; a release can squash it at
   M5 if the maintainer wants the history clean.
+
+## 20. Landed, 2026-12-21
+
+The merge into the live branch, executed from `D:/repos/hcesfort`:
+
+```
+Updating c57853d..7e58f14
+Fast-forward
+ 24 files changed, 2506 insertions(+), 21 deletions(-)
+```
+
+No conflict, no resolution. Then `devtools::install("D:/repos/hcesfort")`
+against the merged tree, and three checks on the installed copy, all 1: the
+guard of `fill()`, the new `no_energy` of RV23, and the `"Not enabled:
+{items}."` of the live branch, untouched.
+
+What landed, in one line per kind: five template scripts and two CSVs (six
+findings plus one string, 39 lines of code and the guard), nine documents
+(three of them the sections that pose the open problems), and two test files
+of the branch (`test-coverage-gaps.R`) and one new (`test-report-vocabulary.R`).
+
+The only thing that failed was the cosmetic step: `git worktree remove
+--force ../hcesfort-prueba` cannot delete the folder on Windows while the R
+session holds it — `devtools::install()` from that path left the handle.
+The recipe, in order: restart the R session, answer `n` to the prompt, then
+`cd /d/repos && rm -rf hcesfort-prueba`, `git worktree prune`, and
+`git branch -d prueba-m3`. None of it touches the merged branch.
