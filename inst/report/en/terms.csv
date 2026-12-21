@@ -158,7 +158,7 @@ sentence,,not_met,not met
 sentence,,no_domain_differs,"In the unlinked share, no value of these domain variables differs from the other households: {domains}."
 sentence,,domain_absent,{domain}: the variable is absent from the households table.
 sentence,,energy,"Median apparent energy intake: {median} kcal per adult female equivalent per day ({level}% CI {low} to {high}), {pct}% of the energy of the reference person ({reference} kcal). Households outside the plausible range ({lower} to {upper} kcal): {outside}% ({level}% CI {outside_low} to {outside_high})."
-sentence,,no_energy,Energy is not assessed: `choices$energy` is empty.
+sentence,,no_energy,Energy is not assessed: the survey has no energy intake.
 sentence,,population_exclude,"The results leave out the {n} households, of {total} with an estimated apparent energy, whose apparent energy is outside the plausible range of {lower} to {upper} kcal per adult female equivalent per day; they stay in the survey design, outside every estimate (data readiness report, section 7)."
 sentence,,population_keep,"The results include the {n} households, of {total} with an estimated apparent energy, whose apparent energy is outside the plausible range of {lower} to {upper} kcal per adult female equivalent per day (data readiness report, section 7)."
 sentence,,ul_zero,"In the sample (n = {n}), no household exceeds the upper level of {nutrients} under any scenario (upper limit of the {level}% CI: {limits} of households)."

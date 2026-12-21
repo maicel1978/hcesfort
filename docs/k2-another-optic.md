@@ -93,3 +93,47 @@ K2 wanted to be.
   numbers has no code, but a column name in monospace is a deliberate
   choice someone may want. The catalogue makes the choice explicit; the
   boolean hid it.
+
+## 8. The experiment, run the same day
+
+The level-1 lint was run over the two `terms.csv` and the two `labels.csv`
+before a line of it became a test. It found **five codes with markup**, in
+the same rows of both languages:
+
+| Code | Row | What it carried | Reaches |
+|---|---|---|---|
+| `no_energy` | 161 | a backtick and `choices$energy` | **both reports**: `_results.R:178` and `readiness.qmd:87` |
+| `missing_values` | 216 | a backtick and `fill_composition()` | the readiness report, `_readiness.R:82` |
+| `energy_exclude` | 220 | a backtick and `energy_action` | the readiness report, `_readiness.R:270` |
+| `energy_keep` | 221 | the same | the same |
+
+The first is the one that reached a reader: "Energy is not assessed:
+\`choices$energy\` is empty." It is now "Energy is not assessed: the survey
+has no energy intake." in English and "La energía no se evalúa: la encuesta
+no tiene ingesta de energía." in Spanish. The other three stay: the readiness
+report speaks to the analyst, and there `fill_composition()` in monospace is
+not a leak, it is the instruction to run.
+
+That decision is the whole point of the experiment: **one CSV serves two
+audiences**, so the rule cannot be "no markup anywhere". It is "no markup in
+what the results report prints", and the scope is computed from the files
+that `results.qmd` sources and the readiness report does not:
+`_results.R`, `_coverage.R`, `_scenarios.R`, `_upper.R`, plus the `.qmd`
+itself, which prints terms inline.
+
+Implemented as `tests/testthat/test-report-vocabulary.R`: two tests, no
+knit, milliseconds, four rules (backtick, `name()`, `obj$x`, `<tag>`), the
+parity of the vocabulary between the two languages, and a check that the
+rules themselves tell prose from code.
+
+### What it does not catch, and it is worth knowing
+
+- a code built with `paste0()`, like `energy_exclude` — out of reach of a
+  test that looks for the code in quotes. Today those belong to the
+  readiness report; the day one belongs to the results report, this test
+  will not say so.
+- a **bare identifier**: the table D10 of the readiness report says
+  "Left out of the results (energy_action = "exclude")", and no rule of the
+  four catches `energy_action` without a backtick or a `$`. That is the
+  catalogue of §5 growing by one entry, and it is analyst-facing today.
+- the page itself: level 3 stays in the render gate, where Quarto exists.

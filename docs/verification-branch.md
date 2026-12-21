@@ -728,11 +728,14 @@ RV17 came out for a debate and came back after it (RV21): the site plus a
 guard in `fill()` that aborts when a placeholder is given more than one
 value. `docs/debate-rv17.md` is the record, with the 29 call sites measured.
 
-Consequence for the port: `inst/report/` changes **five** files —
+Consequence for the port: `inst/report/` changes **five scripts** —
 `_exhibits.R` (A1, A2, RV3, the guard), `_scenarios.R` (RV4), `_figures.R`
-(RV5), `_coverage.R` (RV6) and `_results.R` (RV17) — and 60 lines.
-`_readiness.R` and `_tables.R` are not part of the change, and the two tests
-that pinned RV1 and RV2 are gone.
+(RV5), `_coverage.R` (RV6) and `_results.R` (RV17) — **and the two
+`terms.csv`**, one string each (RV23: `no_energy` no longer prints
+`choices$energy` to a reader). `_readiness.R` and `_tables.R` are not part of
+the change, and the two tests that pinned RV1 and RV2 are gone. New test
+file: `tests/testthat/test-report-vocabulary.R`, the level-1 lint of
+`docs/k2-another-optic.md`.
 
 ## 16. The four renders, 2026-12-21 (second run, on the maintainer's machine)
 
