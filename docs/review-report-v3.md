@@ -289,3 +289,38 @@ with a bioavailability factor — so a test that knits the shipped report would
 have passed before and after. The fixture has to be built to fail, and
 `template_function()` now makes that cheap: it pulls one function out of a
 script that cannot be sourced alone and tests it in milliseconds.
+
+### RV22. K2 was asking the right question in the wrong place
+
+Three repairs of K2 in one day — RV18, RV19 and the type of the fence guard —
+none of them about the report. `docs/k2-another-optic.md` is the
+reformulation the maintainer asked for: K2 asks a question about the page and
+measures the Markdown, which is a program with text in it. A backtick on the
+page has three owners (the vocabulary of the CSVs, a printer, the renderer)
+and a boolean cannot say which, so the test is replaced in the plan by three
+levels in three places: the vocabulary, checked on the CSVs in milliseconds;
+the structure of the raw HTML blocks, checked on the Markdown where the knit
+is already paid for; and the page, checked in the render gate where Quarto
+exists. Nothing is changed here: it is the section where the problem gets
+posed better, and the cheapest experiment is the level-1 lint.
+
+### RV23. Five strings of the published CSVs carry the vocabulary of the code
+
+Found by the level-1 lint of `docs/k2-another-optic.md` §8, which was run
+before it became a test, and found **in milliseconds** — no knit, no render,
+and no chance for the published example to hide it, because the example
+never reaches the branches those strings belong to.
+
+Four codes, the same rows in both languages: `no_energy` (a backtick and
+`choices$energy`, printed by **both** reports), `missing_values`,
+`energy_exclude` and `energy_keep`. Only the first reaches a reader, and it
+is fixed in the two `terms.csv`: "Energy is not assessed: the survey has no
+energy intake." The other three stay, and the reasoning is the scope of the
+lint rather than a matter of taste: the readiness report speaks to the
+analyst, and there `fill_composition()` in monospace is the instruction to
+run, not a leak.
+
+The test that keeps it: `test-report-vocabulary.R`, four rules over the two
+CSVs of each language, the vocabulary of the four scripts that `results.qmd`
+sources and the readiness report does not, and the parity between the two
+languages.

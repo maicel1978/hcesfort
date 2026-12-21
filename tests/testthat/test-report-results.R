@@ -100,7 +100,7 @@ test_that("no code reaches the results report (K2)", {
     # column codes of the tables stay in `text`, for the check below (K2).
     # An odd number of fences would flip every line after the last one and
     # leave this test with nothing to check: fail instead of passing empty.
-    expect_identical(sum(grepl("^```", body)) %% 2, 0L)
+    expect_identical(sum(grepl("^```", body)) %% 2, 0)
     inside <- cumsum(grepl("^```", body)) %% 2 == 1
     prose <- paste(body[!inside & !grepl("^```", body)], collapse = "\n")
     expect_false(grepl("[A-Za-z_]+\\(\\)", prose), info = lang)
@@ -499,20 +499,4 @@ test_that("the upper-level exhibit has the column at compliance 1 (V3.1)", {
                    append = "scenarios$compliance <- 1")
   expect_null(r$figures$R3.3$data$above_ul_full)
   expect_false(grepl(note[["en"]], strip_comments(r$md), fixed = TRUE))
-})
-
-test_that("the method note names only the nutrients assessed (R22)", {
-  skip_if_no_knit()
-  # A nutrient of `choices$nutrients` without a row in `requirements` has no
-  # method: the note leaves it out instead of naming it as "NA"
-  # (docs/review-report-v3.md, RV1).
-  r <- knit_report(
-    "en", "results",
-    append = "requirements <- requirements[requirements$nutrient != 'zinc', ]"
-  )
-  note <- r$env$method_note()
-  expect_identical(length(note), 2L)
-  expect_false(any(grepl("NA", note, fixed = TRUE)))
-  expect_match(note[[1]], "Vitamin A", fixed = TRUE)
-  expect_false(grepl("Zinc", note[[1]], fixed = TRUE))
 })

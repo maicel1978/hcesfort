@@ -1,0 +1,116 @@
+---
+title: "Informe de preparación de los datos"
+lang: es
+format:
+  html:
+    toc: true
+    embed-resources: true
+    css: report.css
+execute:
+  echo: false
+  warning: false
+params:
+  lang: "es"
+---
+
+<!--
+Informe de preparación de los datos de hcesfort (use_report_template()).
+Responde: ¿puede esta encuesta sostener el análisis y qué falta por hacer
+antes de que pueda? Los insumos y las opciones viven en _inputs.R,
+compartido con results.qmd; no los fije aquí. Edite el título de arriba y
+el texto libre de abajo; las indicaciones para el analista quedan en
+comentarios como este y nunca llegan al informe.
+Cada exhibición se imprime con show_exhibit() y el ID de exhibits.csv;
+títulos, notas y frases vienen de terms.csv.
+Diseño: docs/design-reports-v3.md del paquete, sección 4.
+-->
+
+```{r setup}
+writeLines(utils::capture.output(utils::sessionInfo()),
+           "readiness-sessionInfo.txt")
+source("_inputs.R", local = TRUE)
+source("_chain.R", local = TRUE)
+source("_tables.R", local = TRUE)
+source("_figures.R", local = TRUE)
+source("_exhibits.R", local = TRUE)
+source("_readiness.R", local = TRUE)
+source("_verdict.R", local = TRUE)
+knitr::opts_chunk$set(results = "asis")
+```
+
+## 1. Veredicto
+
+```{r verdict}
+show_exhibit("D1")
+```
+
+Una sección queda habilitada cuando están disponibles los insumos que requiere y no incumple ninguno de los controles de preparación aplicables. Este estado indica que la sección puede calcularse con los datos suministrados y los umbrales configurados; no constituye una evaluación global de la calidad de la encuesta ni garantiza, por sí solo, la precisión o validez de cada estimación.
+
+## 2. Variables
+
+```{r variables}
+show_exhibit("D2")
+```
+
+**Insumos opcionales para los equivalentes de mujer adulta (AFE).** Estas variables pueden refinar o condicionar el cálculo de AFE, pero su ausencia no impide automáticamente obtener estimaciones de AFE. Cuando no se dispone de la edad del lactante en meses, el cálculo utiliza el requerimiento energético mensual medio del primer año de vida, según el sexo. Cuando no se dispone del peso individual de una persona adulta, se utilizan los pesos de referencia específicos por sexo suministrados en los insumos del informe. La proporción de comidas consumidas en el hogar solo se aplica cuando se activa explícitamente mediante `meal_share`; esta opción no está habilitada por el helper actual del informe.
+
+La ausencia de un insumo opcional debe interpretarse en relación con el componente del cálculo de AFE o con los resultados posteriores que dependan de él. Por sí sola, no invalida otros resultados independientes cuyos insumos requeridos estén disponibles.
+
+```{r readiness-stop}
+if (!ready) {
+  print_sentences(fill(term("not_ready", "sentence"),
+                       inputs = collapse(absent)))
+  knitr::knit_exit()
+}
+```
+
+## 3. Cantidad y calidad mínimas de los datos
+
+```{r checks}
+show_exhibit("D3")
+show_exhibit("D3.1")
+```
+
+El control de dominios pequeños evalúa la proporción de categorías del dominio que tienen menos del mínimo configurado de hogares con ingesta estimada. Se considera cumplido cuando esa proporción no supera el límite establecido. Por tanto, su cumplimiento no significa que todas las categorías alcancen el mínimo. Si no se cumple, se deshabilitan los resultados del dominio afectado, sin deshabilitar automáticamente los resultados nacionales ni los de otros dominios.
+
+## 4. Escalera de vinculación
+
+```{r ladder}
+show_exhibit("D4")
+```
+
+## 5. Cola de trabajo
+
+```{r queue}
+show_exhibit("D5")
+if (nrow(queue) > 0) show_exhibit("D6")
+```
+
+## 6. Regla de parada y su costo
+
+```{r stopping}
+show_exhibit("D7")
+show_unlinked_domains()
+```
+
+## 7. Plausibilidad de la energía
+
+```{r energy}
+if (is.null(energy_column)) {
+  print_sentences(term("no_energy", "sentence"))
+} else {
+  show_exhibit("D9")
+}
+```
+
+## 8. Decisiones tomadas con los datos
+
+```{r decisions}
+show_exhibit("D10")
+```
+
+## Apéndice
+
+```{r appendix}
+show_exhibit("DA1")
+```

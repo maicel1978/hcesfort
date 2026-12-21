@@ -137,8 +137,8 @@ sentence,,limit,límite del intervalo
 sentence,,supported,Los datos permiten estas secciones del informe de resultados: {sections}.
 sentence,,supported_none,Los datos no permiten ninguna sección del informe de resultados.
 sentence,,supported_domains,Cada una puede informarse también por {domains}.
-sentence,,unsupported,No habilitadas: {items}.
-sentence,,unsupported_none,Todas las secciones están habilitadas a nivel nacional y en todos los dominios.
+sentence,,unsupported,No se permite: {items}.
+sentence,,unsupported_none,Todas las secciones se permiten a nivel nacional y en todos los dominios.
 sentence,,left,Falta por hacer: {items}.
 sentence,,left_inputs,Falta por hacer: aportar los insumos esenciales {inputs}.
 sentence,,left_foods,"vincular {n} alimentos, que representan el {grams}% de los gramos incluidos"
@@ -158,7 +158,7 @@ sentence,,not_met,no se cumple
 sentence,,no_domain_differs,"En la proporción no vinculada, ningún valor de estas variables de dominio difiere del resto de los hogares: {domains}."
 sentence,,domain_absent,{domain}: la variable no está en la tabla de hogares.
 sentence,,energy,"Mediana de la ingesta aparente de energía: {median} kcal por equivalente de mujer adulta por día (IC {level}% {low} a {high}), el {pct}% de la energía de la persona de referencia ({reference} kcal). Hogares fuera del rango plausible ({lower} a {upper} kcal): {outside}% (IC {level}% {outside_low} a {outside_high})."
-sentence,,no_energy,La energía no se evalúa: `choices$energy` está vacío.
+sentence,,no_energy,La energía no se evalúa: la encuesta no tiene ingesta de energía.
 sentence,,population_exclude,"Los resultados dejan fuera los {n} hogares, de {total} con energía aparente estimada, cuya energía aparente está fuera del rango plausible de {lower} a {upper} kcal por equivalente de mujer adulta por día; siguen en el diseño muestral, fuera de toda estimación (informe de preparación de los datos, sección 7)."
 sentence,,population_keep,"Los resultados incluyen los {n} hogares, de {total} con energía aparente estimada, cuya energía aparente está fuera del rango plausible de {lower} a {upper} kcal por equivalente de mujer adulta por día (informe de preparación de los datos, sección 7)."
 sentence,,ul_zero,"En la muestra (n = {n}), ningún hogar supera el nivel máximo de {nutrients} con ningún escenario (límite superior del IC {level}%: {limits} de los hogares)."

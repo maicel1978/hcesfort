@@ -341,3 +341,12 @@ test_that("a sentence pattern is filled one value at a time (RV17)", {
   expect_error(env$fill("{nutrient} bioavailability", nutrient = c("a", "b")),
                "nutrient")
 })
+
+# A2: the title travels as the `alt` attribute of the figure, so a title
+# with a double quote must not end the attribute and turn the rest of the
+# sentence into markup.
+test_that("an attribute cannot be ended by its own value (A2)", {
+  env <- exhibit_env()
+  expect_identical(env$html_attribute('a "b" & <c>'),
+                   "a &quot;b&quot; &amp; &lt;c&gt;")
+})
