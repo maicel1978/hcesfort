@@ -116,6 +116,11 @@ pure functions (`format_n()`, `pct()`, `collapse()`, `lower_first()`,
 `axis_numbers()`, `exhibit_note()`, `html_attribute()`, `fill()`) would be
 fast, would run on every change, and would have caught RV17 without a knit.
 
+**First instance:** `template_function()` in `test-report-exhibits.R` pulls
+one definition out of a script that cannot be sourced alone and evaluates it
+against the fixtures of `exhibit_env()`. It tests `method_note()` in
+milliseconds, and it is how RV17 is pinned.
+
 Cost: the scripts are written to be sourced together and share state
 (`verdict`, `choices`, `tables`), so this needs a fixture that defines that
 state — which is what `exhibit_env()` in `test-report-exhibits.R` already

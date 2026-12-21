@@ -166,9 +166,9 @@ of the sources had not seen.
 
 ### RV17. The bioavailability note names the first nutrient for every row
 
-**Reverted on 2026-12-21, for debate**: `docs/debate-rv17.md` maps the 29
-call sites of `fill()`, four candidate fixes and the five consequences that
-are not visible from the call site. The text below is the finding.
+**Reverted for a debate and fixed after it** (RV21, `docs/debate-rv17.md`):
+two commits, the call site and a guard in `fill()`, each with its test. The
+text below is the finding.
 
 `_results.R::method_note()` built the per-nutrient text with
 
@@ -265,21 +265,27 @@ RV17 stays fixed. It is the one of the three that corrects a sentence that
 is false — every row of the note borrowing the first nutrient's
 bioavailability — and it has no alternative outside R.
 
-### RV21. RV17 came out too
+### RV21. RV17 came out, was debated, and came back as a class
 
 RV17 was the last patch standing, on the argument that it corrects a false
-sentence and has no alternative outside R. The maintainer asked for the
-opposite of a patch: a debate with several points of view, the solution of
-least risk, and the incidence of the change on the whole system measured
-first. So the branch carries no fix for it either, and `docs/debate-rv17.md`
-is the material: the 29 call sites of `fill()` classified by the mechanism
-that keeps each argument scalar, four candidates with their radius (local,
-class-level guard, both, prose), and the five consequences a reader of the
-diff would not see — the template is copied and never overwritten, so a fix
+sentence. The maintainer asked for the opposite of a patch: the incidence on
+the whole system measured first, several points of view, and the solution of
+least risk. So it came out of the branch and `docs/debate-rv17.md` was
+written instead: the 29 call sites of `fill()` classified by the mechanism
+that keeps each argument scalar (28 by construction, 1 wrong), four
+candidates with their radius, and five consequences a reader of the diff
+would not see — the template is copied and never overwritten, so a fix
 reaches new projects only; the knit hides the warning, so `WARN 0` does not
 prove the sentence; the defect speaks two languages with different words.
 
-The template now changes four files and 39 lines, all of them things the
-reader sees: the figure with its title as alternative text (A1, A2), a
-section the verdict does not know (RV3), a missing `compliance` (RV4), the
-axis numbers (RV5) and a shadowed `any` (RV6).
+The debate closed the same day, with the five readings recorded in §7 of
+that document: the site is fixed (it is a sentence a reader meets in the
+first exhibit of the results report), and so is the class, because `fill()`
+invited the error and the knit hid the warning. Two commits, two tests.
+
+The lesson worth keeping is the one about the tests: the published example
+**cannot** show this defect — its nutrients start with iron, the only one
+with a bioavailability factor — so a test that knits the shipped report would
+have passed before and after. The fixture has to be built to fail, and
+`template_function()` now makes that cheap: it pulls one function out of a
+script that cannot be sourced alone and tests it in milliseconds.

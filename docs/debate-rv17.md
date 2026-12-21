@@ -1,9 +1,8 @@
 # RV17 for debate: one sentence, four candidates, and the radius of each
 
-Written 2026-12-21. **Nothing here is implemented**: the fix that was in the
-branch (a `vapply` in `method_note()`) is reverted on the maintainer's
-instruction, and this document is the material for deciding it properly
-later, with the incidence on the whole system written down.
+Written 2026-12-21, **decided the same day**: see §7. The five points of view
+of the debate, the measurement of the radius and the two commits it
+produced.
 
 ## 1. The sentence
 
@@ -118,3 +117,32 @@ of this document is **S1 + S2 + the test of §5**, in this order and in three
 separate commits, so that each can be reverted alone — and with the copy
 question of §4.1 left explicitly out of scope, because it is a different
 problem (how a template is updated) that a fix must not pretend to solve.
+
+## 7. The decision
+
+Five readings of §1–§5, and what each would decide:
+
+| Point of view | Reading | Verdict |
+|---|---|---|
+| Nutrition | The percentage is right and the nutrient is wrong: the sentence attributes a bioavailability factor to vitamin A, which has none, and hides the one iron and zinc depend on. | Fix it; a note is part of the result |
+| Statistics | Nothing here is an estimate, so no threshold or interval is involved: the defect is in the prose that explains the estimates. | Fix it, and do not touch the numbers |
+| Software architecture | One site is wrong, and the function it calls invites the error: `fill()` silently accepts a vector and the knit hides the warning. Fixing the site alone leaves the invitation. | Fix the site **and** the class |
+| The analyst who edits the template | `_results.R` is a file they may have edited. A change there does not reach an existing copy (§4.1), and a guard that aborts the render stops *their* report. | Say it in the news, keep the message explicit |
+| The reviewer | A test that pins the sentence is worth more than either fix: without it `WARN 0` proves nothing. | Test first |
+
+Decided: **S1 + S2 + the two tests**, in two commits, and S3 rejected
+because dropping the placeholder fixes one sentence while leaving the
+mechanism that produced it.
+
+1. `cddc0a3` — `method_note()` substitutes the bioavailability phrase once
+   per nutrient, and a test reads the note in a fixture where the published
+   example cannot hide the defect (its nutrients start with iron, the only
+   one with a factor). The test pulls `method_note()` out of `_results.R`
+   with `template_function()`, because that script runs the chain at load
+   time: a unit test in milliseconds instead of a nine-minute knit.
+2. `72c2c37` — `fill()` aborts when a placeholder is given more than one
+   value, naming the placeholder. The 28 other call sites were read one by
+   one before this commit, and each passes one value by construction.
+
+S4 (renaming `fill` and `fill_each`) is left for the stage that touches the
+template's API, with the copy question of §4.1.

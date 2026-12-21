@@ -51,7 +51,7 @@ RV6, which do change drawn output (see §9, risks R3 and R4).
 | `_exhibits.R` | `disabled_sentence()` aborts when the verdict has no row for the section; `save_figure()` writes `<img src alt style>` instead of a Markdown image; new `html_attribute()` | RV3, A1, A2 |
 | `_tables.R` | untouched | — |
 | `_readiness.R` | untouched | — |
-| `_results.R` | untouched | — |
+| `_results.R` | `method_note()` substitutes the bioavailability phrase once per nutrient | RV17 |
 | `_scenarios.R` | `compliance` is 1 when the column is absent (it is optional in the schema) | RV4 |
 | `_figures.R` | `axis_numbers()` uses base `format()`, not `scales::label_number()` | RV5 |
 | `_coverage.R` | local `any` renamed to `every` in `group_note()` | RV6 |
@@ -724,11 +724,12 @@ statistics. What both need is a third state, not a patch; it is specified in
 `docs/spec-not-assessable.md` and recorded as RV20 in
 `docs/review-report-v3.md`.
 
-RV17, the last one standing, came out too (RV21): the maintainer wants a
-debate on it with the incidence on the whole system measured first, and
-`docs/debate-rv17.md` is that material.
+RV17 came out for a debate and came back after it (RV21): the site plus a
+guard in `fill()` that aborts when a placeholder is given more than one
+value. `docs/debate-rv17.md` is the record, with the 29 call sites measured.
 
-Consequence for the port: `inst/report/` changes **four** files —
-`_exhibits.R`, `_scenarios.R`, `_figures.R`, `_coverage.R` — and 39 lines.
-`_results.R`, `_readiness.R` and `_tables.R` are not part of the change, and
-the three tests that pinned RV1, RV2 and RV17 are gone.
+Consequence for the port: `inst/report/` changes **five** files —
+`_exhibits.R` (A1, A2, RV3, the guard), `_scenarios.R` (RV4), `_figures.R`
+(RV5), `_coverage.R` (RV6) and `_results.R` (RV17) — and 60 lines.
+`_readiness.R` and `_tables.R` are not part of the change, and the two tests
+that pinned RV1 and RV2 are gone.
