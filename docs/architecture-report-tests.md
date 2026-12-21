@@ -126,6 +126,10 @@ Cost: the scripts are written to be sourced together and share state
 state — which is what `exhibit_env()` in `test-report-exhibits.R` already
 does, for one file. Extending it is the work.
 
+**Level 2, worked example:** `docs/k2-another-optic.md` takes the test that
+failed three times in one day and splits it into a vocabulary lint, a
+structure check and a page gate.
+
 ## 7. What is not known
 
 - Why K2 passed on the base commit with the same template, the same
