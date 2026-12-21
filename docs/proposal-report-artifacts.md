@@ -1,16 +1,20 @@
 # Proposal: the artefacts of a rendered report (2026-12-21)
 
-**Status: not implemented.** Nothing in `inst/report/` was touched for this
-document. It records what was measured on the four rendered HTML files a
+**Status: A1 and A2 implemented (2026-12-21); A3 and A4 proposed.** The
+change of A1 and A2 touches one function of `inst/report/_exhibits.R` and
+three assertions of the test suite, and is the only change to the template
+made from this review.
+
+This document records what was measured on the four rendered HTML files the
 maintainer supplied (`readiness.html` and `readiness-2.html`, `results.html`
 and `results-2.html`; English and Spanish of the same synthetic run), the
-defects that survive a critical reading of that evidence, and the exact
-change proposed for each — with the reason it was not applied.
+defects that survive a critical reading of that evidence, and for each one
+the exact change: applied with the counts that must move, or proposed with
+the reason it waits.
 
-The rule applied here: a change to the template is applied only if its
-effect can be **verified without a render**, or if a wrong version of it
-fails loudly. A change whose only check is "look at the page" is written
-here as a proposal and left for the maintainer to authorise and knit.
+The rule applied: a change to the template is applied only if its effect can
+be **verified without a render** — or if a wrong version fails loudly — and
+if it is the only thing in its commit.
 
 ## 1. What is measured, and how
 
@@ -73,7 +77,7 @@ Pandoc's *implicit figures* turn a paragraph holding one image into a
 here the `alt` attribute is gone. `show_exhibit()` has already printed the
 title as a paragraph, hence the duplicate.
 
-Three candidates, none applied:
+Three candidates were considered, and the second is the one applied:
 
 1. **Empty alt** — `cat("![]( ", file, ")\n\n")`. Relies on Pandoc not
    building a figure for an empty alt, which I cannot test: there is no
@@ -96,18 +100,24 @@ Two facts make this a small but not trivial change:
 - A wrong version is silent: no error, just an image without a caption or
   without a figure. There is no test that can tell.
 
-**Verdict:** propose candidate 2, authorise it as one experiment, knit one
-report and count: `<figcaption>` must go from 21 to 0 in `results.html`,
-`alt=` from 0 to 21, and the images must keep their width. If any of the
-three fails, `git revert` the single commit and nothing else has moved.
-
-If it is authorised, the change is one function and three assertions:
+**Applied: candidate 2.** It is one commit, with nothing else in it, so
+that `git revert` restores the previous behaviour without touching anything
+else. The change as written:
 
 ```r
 # inst/report/_exhibits.R
-  cat("<img src=\"", file, "\" alt=\"", title,
-      "\" style=\"max-width: 100%\">\n\n", sep = "")
+  cat('<img src="', file, '" alt="', html_attribute(title),
+      '" style="display: block; margin-left: auto; margin-right: auto; ',
+      'max-width: 100%; height: auto">\n\n', sep = "")
 ```
+
+The `style` reproduces what the `<figure class="figure">` wrapper gave the
+image (`img-fluid`: `max-width: 100%`, `height: auto`) and the
+`quarto-figure-center` it carried; `inst/report/report.css` styles `img`
+directly for print, so the page-break rule still applies. `html_attribute()`
+escapes `&`, `"`, `<` and `>` in that order, so that a title with a
+quotation mark cannot end the attribute; no title of `terms.csv` has one
+today.
 
 ```r
 # tests/testthat/test-report-exhibits.R:140-141
@@ -132,7 +142,7 @@ exhibit title would give 36 tables an accessible name — and would print the
 title twice again unless the caption is styled hidden. Not applied for the
 same reason.
 
-## 4. A3 — number localisation is a decision, not a patch
+## 4. A3 — number localisation is a decision, not a patch (proposed)
 
 `inst/report/en/terms.csv:257` and `inst/report/es/terms.csv:257` both
 define `format,big_mark` as `,`. The thousands mark is applied in exactly
@@ -154,7 +164,7 @@ from `terms.csv` per language (which needs a `decimal_mark` row in both).
 Do not convert numbers to text inside the builders: `display()` sorts and
 `ci_text()` pads numbers.
 
-## 5. A4 — provenance
+## 5. A4 — provenance (proposed)
 
 Minimal footer, additive and independent of everything above:
 
@@ -192,21 +202,36 @@ maintainer's and the footer cannot be seen without a render.
 
 ```r
 # 1. Nothing else has moved.
-git status --short          # only the files of the change
-devtools::test()            # the full suite
+git status --short          # only _exhibits.R and two test files
+devtools::test()            # the full suite; the two report tests knit
 
 # 2. One report, both languages, synthetic example only.
 for (lang in c("en", "es")) {
   dir <- tempfile(); hcesfort::use_report_template(dir, lang)
   withr::with_dir(dir, quarto::quarto_render("results.qmd"))
 }
-
-# 3. The three numbers that must move (and only those).
-#    <figcaption>  21 -> 0     alt=  0 -> 21     <table> 25 -> 25
 ```
 
-If a figure loses its width or its caption entirely, the change is wrong
-and is reverted; the render, not the diff, decides.
+Then, on `results.html` and `readiness.html`, the four counts that decide
+the experiment:
+
+```sh
+grep -c '<figcaption' results.html      # 21 -> 0
+grep -c 'alt="' results.html            #  0 -> 21
+grep -c '<table' results.html           # 25 -> 25 (must not move)
+grep -c 'src="data:image/png' results.html   # still 21: embed-resources
+                                             # must still inline the images
+```
+
+and the two things only the eye can check: the images keep their width and
+their centring, and each figure title appears once. `readiness.html` gives
+the same four counts with 2 instead of 21.
+
+**If any of the four numbers does not move as written, the change is wrong
+and is reverted**: `git revert <sha>`. The render, not the diff, decides.
+The case to watch is `embed-resources`: if Quarto stops inlining a raw
+`<img>`, the report ships with broken images, and that is exactly why the
+fourth count exists.
 
 ## 8. What must not be done
 

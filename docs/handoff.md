@@ -99,20 +99,24 @@ improved, with the rule that only changes known to be safe are applied.
   with `alt`; 0 of 36 tables with `<caption>`; 23 of 23 figures printing
   their title twice), the ten findings that survive, and four proposals with
   the exact diff and the verification protocol.
-- **Nothing in `inst/report/` was changed**: each of the three candidate
-  fixes (figure caption and alt text, number localisation, provenance
-  footer) can only be checked by reading a render, and this container has
-  neither R nor Quarto nor Pandoc. The rule applied is written in the
-  document: a change is applied only if its effect is verifiable without a
-  render, or a wrong version fails loudly.
+- **A1 and A2 applied** (one commit, revert-ready): `save_figure()` emits
+  `<img src=… alt=… style=…>` instead of a Markdown image, so the figure
+  title is printed once and the image carries its alternative text;
+  `html_attribute()` escapes the title. Three assertions of
+  `test-report-exhibits.R` and `test-report-readiness.R` follow the new
+  shape. **Not executed** (no R, Quarto or Pandoc here): the four counts of
+  the verification protocol decide it — see the document, section 7.
+- A3 (number localisation) and A4 (provenance footer) remain proposals:
+  the first is a decision on the decimal convention, the second needs three
+  decisions of the maintainer.
 - One observation of the previous review is retracted: the space before the
   comma in `(choice \`energy_action\` , Table D10)` was an artefact of the
   text extraction, not of `terms.csv`.
 
-**Next step, for the maintainer:** authorise one experiment (the `<img>`
-with `alt`, one commit), knit one results report in one language and count
-`<figcaption>` 21 → 0 and `alt=` 0 → 21. Revert the commit if either number
-does not move.
+**Next step, for the maintainer:** knit one results report in one
+language and run the four counts (`<figcaption>` 21 → 0, `alt=` 0 → 21,
+`<table>` 25 → 25, `src="data:image/png` 21 → 21). If any of them does not
+move as written, `git revert` the commit.
 
 ## Maintainer's answers of 2026-11-21 (on the eight questions)
 

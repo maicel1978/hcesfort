@@ -137,8 +137,12 @@ test_that("show_exhibit() prints title, sentence, figure and notes (R19)", {
   at <- function(pattern) regexpr(pattern, text, fixed = TRUE)[[1]]
   expect_gt(at("**Figure R1.1."), 0)
   expect_gt(at("sugar = 0%"), at("**Figure R1.1."))
-  expect_gt(at("![Figure R1.1."), at("sugar = 0%"))
-  expect_gt(at("n = 1,962 households"), at("![Figure R1.1."))
+  # The image is an element whose alternative text is the title, not a
+  # Markdown image whose alt becomes a second caption (A1 and A2 of
+  # docs/proposal-report-artifacts.md).
+  expect_gt(at('<img src="figure/R1_1.png"'), at("sugar = 0%"))
+  expect_match(text, 'alt="Figure R1.1.', fixed = TRUE)
+  expect_gt(at("n = 1,962 households"), at('<img src="figure/R1_1.png"'))
   expect_gt(at("A line of this exhibit."), at("n = 1,962"))
   expect_true(file.exists(file.path("figure", "R1_1.png")))
   expect_s3_class(env$figures[["R1.1"]], "ggplot")
