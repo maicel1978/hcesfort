@@ -853,5 +853,24 @@ keeping:
   `git ls-tree -r HEAD --name-only -- verify | wc -l`: 0 means the tip of
   the branch carries no artefact.
 
-Still open, and it is the last gate before the merge: the tests of `R/`
-itself — `filter = "report"` never runs them.
+Then the whole suite, `devtools::test("D:/repos/hcesfort-prueba")` with no
+filter, which is the only thing that runs the 58 test files of `R/`:
+
+```
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 3898 ]    564.1 s
+```
+
+3,898 is 2,877 of the package, the 1,021 of the reports, and the snapshot
+and state files of the template. **No gate is open.** `git ls-tree -r HEAD
+--name-only -- verify | wc -l` returns 0 and `git status --short` is empty:
+the tip of `prueba-m3` carries no artefact of the verification.
+
+Two things to know about the merge itself:
+
+- it is a fast-forward, because `prueba-m3` was born from `desarrollo-v0.1`
+  and this branch entered through the merge commit `58337c2`. No conflict,
+  no resolution, nothing to re-decide.
+- the 134 files of `verify/` that a `git add -A` committed by mistake stay
+  in **one commit of the history**, not in the tree. It costs about a
+  megabyte of packed objects and nothing else; a release can squash it at
+  M5 if the maintainer wants the history clean.
