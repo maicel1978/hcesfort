@@ -688,7 +688,7 @@ the way.
 Real intake and use tables always carry `afe` — `R/scenario-log.R` reads it
 to compare the two bases — so the fixture was lying about its own tables.
 The fix adds `afe = 1` to both data frames in
-`tests/testthat/test-coverage-gaps.R` (commit `TRIAL-FIX`), which also
+`tests/testthat/test-coverage-gaps.R` (commit `36bbfb2`), which also
 matches the neighbouring test of the same file, which already had it.
 
 Two lessons for the runbook:
