@@ -40,7 +40,7 @@ RV6, which do change drawn output (see §9, risks R3 and R4).
 | Commit | Subject | Files | Revert is |
 |---|---|---|---|
 | `3d25d42` | Test the 28 guards the coverage report left uncovered | `tests/testthat/test-coverage-gaps.R` (new), `docs/coverage.md` (new), `.gitignore`, `CLAUDE.md`, `docs/handoff.md` | clean: tests and docs only |
-| `8a7cab2` | Fix six defects of the report template and guard its dependencies | 7 scripts of `inst/report/`, `tests/testthat/helper-report.R`, 4 test files, `docs/review-report-v3.md` (new), `docs/improvements.md`, `docs/handoff.md`, `CLAUDE.md` | clean, **but it carries all six fixes together** (§11.2) |
+| `8a7cab2` | Fix six defects of the report template and guard its dependencies | 7 scripts of `inst/report/`, `tests/testthat/helper-report.R`, 4 test files, `docs/review-report-v3.md` (new), `docs/improvements.md`, `docs/handoff.md`, `CLAUDE.md` | clean, **but it carries the four remaining fixes together** (§11.2) |
 | `7995c81` | Specify four changes to the report artefacts and apply none | `docs/proposal-report-artifacts.md` (new), `docs/handoff.md` | clean: docs only |
 | `2897cbb` | Print each figure once, with its title as alternative text | `inst/report/_exhibits.R`, `tests/testthat/test-report-exhibits.R`, `tests/testthat/test-report-readiness.R`, `docs/proposal-report-artifacts.md`, `docs/handoff.md` | clean, and it is the one that changes what a reader sees |
 
@@ -49,9 +49,9 @@ RV6, which do change drawn output (see §9, risks R3 and R4).
 | File | Change | Findings |
 |---|---|---|
 | `_exhibits.R` | `disabled_sentence()` aborts when the verdict has no row for the section; `save_figure()` writes `<img src alt style>` instead of a Markdown image; new `html_attribute()` | RV3, A1, A2 |
-| `_tables.R` | new `any_differs()`, which treats a missing `differs` as "no difference" | RV2 |
-| `_readiness.R` | `show_unlinked_domains()` calls `any_differs()` instead of `any(x == "TRUE")` | RV2 |
-| `_results.R` | `method_note()` intersects `choices$nutrients` with the nutrients of the risk table, and returns the plain note when empty | RV1 |
+| `_tables.R` | untouched | — |
+| `_readiness.R` | untouched | — |
+| `_results.R` | `method_note()` substitutes the bioavailability phrase once per nutrient instead of once per vector | RV17 |
 | `_scenarios.R` | `compliance` is 1 when the column is absent (it is optional in the schema) | RV4 |
 | `_figures.R` | `axis_numbers()` uses base `format()`, not `scales::label_number()` | RV5 |
 | `_coverage.R` | local `any` renamed to `every` in `group_note()` | RV6 |
@@ -713,3 +713,18 @@ RV17 is a defect of the report, not of the test: the note of iron could read
 
 Still open after this run: the four renders and the counts of §7, `check()`
 and lint (§6), and the ten visual checks of §8.
+
+### 1.5 Two of the six fixes were reverted
+
+`git revert` is not needed: the branch no longer contains them. RV1
+(`method_note()` and the nutrient without a requirement) and RV2 (the
+`any()` over a missing `differs`) were written, tested, and then reverted on
+the maintainer's question about what they mean in nutrition and in
+statistics. What both need is a third state, not a patch; it is specified in
+`docs/spec-not-assessable.md` and recorded as RV20 in
+`docs/review-report-v3.md`.
+
+Consequence for the port: `inst/report/_readiness.R` and
+`inst/report/_tables.R` are **not** part of the change, and the two tests
+that pinned RV1 and RV2 are gone. `_results.R` changes one function (RV17)
+and nothing else.

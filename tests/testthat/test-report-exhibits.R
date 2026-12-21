@@ -258,21 +258,8 @@ test_that("fig_histogram() weights the counts; percent axes run to 100", {
   expect_identical(limits, c(0, 100))
 })
 
-# The findings of the quality review of the template (2026-12-21,
-# docs/review-report-v3.md, RV2 and RV3): a comparison the design could not
-# compute, and a section the verdict does not have.
-test_that("a missing comparison is not a difference (D8)", {
-  env <- exhibit_env()
-  flag <- function(differs) {
-    data.frame(differs = env$term(differs, "flag"))
-  }
-  expect_true(env$any_differs(flag(c(TRUE, FALSE))))
-  # A cell with no households on one side of the contrast has no `differs`:
-  # `any()` over it would stop the render instead of reading "no".
-  expect_false(env$any_differs(flag(c(FALSE, NA))))
-  expect_false(env$any_differs(flag(c(NA, NA))))
-})
-
+# The finding RV3 of the quality review of the template (2026-12-21,
+# docs/review-report-v3.md): a section the verdict does not have.
 test_that("a section the verdict does not know stops the render", {
   env <- exhibit_env()
   expect_error(env$disabled_sentence("not_a_section"),

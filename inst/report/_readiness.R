@@ -195,7 +195,7 @@ show_unlinked_domains <- function() {
   same <- character(0)
   for (d in domains) {
     unlinked_by[[d]] <- unlinked_table(d)
-    if (any_differs(unlinked_by[[d]])) {
+    if (any(unlinked_by[[d]]$differs == term("TRUE", "flag"))) {
       show_exhibit("D8", d)
     } else {
       same <- c(same, d)

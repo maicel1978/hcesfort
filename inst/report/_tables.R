@@ -182,14 +182,6 @@ exact_sentence <- function(d) {
   if (is.null(s)) "" else s
 }
 
-# Whether any row of a table of estimate_unlinked() differs from the rest
-# of the population. A missing `differs` — a cell with no households on one
-# side of the contrast — is not a difference, and `any()` over a missing
-# value would stop the render.
-any_differs <- function(d) {
-  any(d$differs %in% term("TRUE", "flag"))
-}
-
 # Text of each row of a verdict: "enabled", or the reason and its detail.
 verdict_text <- function(v) {
   detail <- v$detail
