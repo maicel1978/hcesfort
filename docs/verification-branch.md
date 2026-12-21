@@ -823,3 +823,35 @@ and only `no_energy` differs.
 `tests/testthat/_snaps/report-snapshots.md` needs no change: the snapshot of
 `desarrollo-v0.1` is already the one this branch carries, and it failed only
 because the rendered sentence followed the reverted CSV.
+
+## 19. The report suite is green, 2026-12-21
+
+Every context of the report tests, on the sandbox `prueba-m3` (the live
+branch plus this one), after the two syncs of §18:
+
+| Context | Result |
+|---|---|
+| `report-results` | **655** pass, 0 fail (467 s) |
+| `report-readiness` | **142** pass, 0 fail |
+| `report-snapshots` | **80** pass, 0 fail |
+| `report-exhibits` | **77** pass, 0 fail |
+| `report-template` | **33** pass, 0 fail |
+| `report-registry` | **21** pass, 0 fail |
+| `report-vocabulary` | **13** pass, 0 fail (1.8 s) |
+| **Total** | **1021**, `FAIL 0 | WARN 0 | SKIP 0` |
+
+Two errors of this session, both mine and both about paths, are worth
+keeping:
+
+- `>> .git/info/exclude` fails inside a linked worktree, because there
+  `.git` is a **file**, not a directory. The path is
+  `git rev-parse --git-path info/exclude`, and in a worktree it resolves to
+  the **common** git directory, so the rule is local to the repository but
+  shared by its worktrees — not by the commits.
+- `git rm -r --cached verify` says *pathspec did not match any files* when
+  the folder is already untracked. The question to ask is
+  `git ls-tree -r HEAD --name-only -- verify | wc -l`: 0 means the tip of
+  the branch carries no artefact.
+
+Still open, and it is the last gate before the merge: the tests of `R/`
+itself — `filter = "report"` never runs them.
