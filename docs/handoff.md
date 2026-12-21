@@ -88,6 +88,32 @@ Then the two reports, in both languages, on `hces_example`: RV1 and RV4
 are inside a build of the results report, RV2 inside one of the readiness
 report.
 
+## Artefacts of a rendered report (2026-12-21)
+
+The maintainer supplied four rendered HTML files (readiness and results, in
+English and Spanish, one synthetic run) and asked what else could be
+improved, with the rule that only changes known to be safe are applied.
+
+- `docs/proposal-report-artifacts.md` (new): what was measured (473 and
+  1419 numeric tokens per pair, identical between languages; 0 of 23 images
+  with `alt`; 0 of 36 tables with `<caption>`; 23 of 23 figures printing
+  their title twice), the ten findings that survive, and four proposals with
+  the exact diff and the verification protocol.
+- **Nothing in `inst/report/` was changed**: each of the three candidate
+  fixes (figure caption and alt text, number localisation, provenance
+  footer) can only be checked by reading a render, and this container has
+  neither R nor Quarto nor Pandoc. The rule applied is written in the
+  document: a change is applied only if its effect is verifiable without a
+  render, or a wrong version fails loudly.
+- One observation of the previous review is retracted: the space before the
+  comma in `(choice \`energy_action\` , Table D10)` was an artefact of the
+  text extraction, not of `terms.csv`.
+
+**Next step, for the maintainer:** authorise one experiment (the `<img>`
+with `alt`, one commit), knit one results report in one language and count
+`<figcaption>` 21 → 0 and `alt=` 0 → 21. Revert the commit if either number
+does not move.
+
 ## Maintainer's answers of 2026-11-21 (on the eight questions)
 
 1. No hybrid "original" report: only the corrected one is rendered. The
