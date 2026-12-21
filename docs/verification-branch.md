@@ -429,6 +429,12 @@ Decisions this branch leaves to the maintainer:
 
 ## 12. Policy to accept this branch in `main`
 
+> **Superseded on 2026-12-21, after this section was written: see §14.** The
+> destination of this work is not `main`: `desarrollo-v0.1` is 250 commits
+> ahead of the base of this branch, and `ROADMAP.md` of that branch sends
+> the release through M3.5, M4 and M5. This section still describes how to
+> move these commits forward without losing them, which §14 reuses.
+
 `main` is at `d6d319fe`; the branch is 4 commits ahead and 0 behind, so a
 fast-forward merge preserves the four reverts and cannot conflict.
 
@@ -487,3 +493,134 @@ depends on separating them.
 4. `docs/handoff.md`, last three sections — the state left to the maintainer.
 5. The diff of the seven scripts (§1.1): 64 lines changed in total (55
    added, 9 removed), all of them readable in one sitting.
+
+---
+
+## 14. Addendum, 2026-12-21 (after §12): the base of this branch is 250
+commits behind the live working branch
+
+Read this before acting on §12.
+
+### 14.1 What was measured
+
+| Ref on `origin` | Commit | Relation to the base of this branch |
+|---|---|---|
+| `main` | `d6d319f` | identical to the base |
+| `reproducibilidad-local` | `d6d319f` | identical to the base |
+| `desarrollo-v0.1` | `c57853d` | **250 commits ahead, 0 behind** |
+
+The base of this branch is therefore the tip of `main`, not the state of the
+project. The live working branch is `desarrollo-v0.1`, and it has moved on:
+its `AGENTS.md`, `START-HERE.md` and `ROADMAP.md` (M0 to M5, M3.5 active)
+govern the work, and they demote `docs/roadmap.md`, `docs/improvements.md`
+and this branch's doc set to history. `START-HERE.md` also says, in the
+maintainer's own words: work only on `desarrollo-v0.1`; do not commit to,
+merge into or push to `main`.
+
+### 14.2 What those 250 commits change, measured
+
+`git diff --stat d6d319fe origin/desarrollo-v0.1` lists 28 files:
+
+- **Nothing in `R/`.** No exported function, no computation, no contract.
+- **Nothing in the seven scripts of `inst/report/` that this branch edits.**
+  The template files that changed there are only `es/readiness.qmd` and
+  `en/readiness.qmd` (+11 lines of prose each, and the `if (!ready)` block
+  moved to its own chunk) and `es/terms.csv`, `en/terms.csv` (4 wording
+  lines: "Not supported" becomes "Not enabled").
+- `tests/`: one assertion in `test-report-readiness.R` follows that wording,
+  and two lines of `_snaps/report-snapshots.md`.
+- The rest is governance and review documentation: `AGENTS.md`,
+  `START-HERE.md`, `ROADMAP.md`, `DECISIONS.md`, `docs/report-review-notes.md`
+  (2925 lines), `docs/report-review-charter.md`, `docs/report-pipeline-map.md`,
+  `docs/release-scope-proposal-v0.1.0.md`, the registers, and a rewritten
+  `docs/handoff.md` (+1243 lines).
+
+Consequences for this branch:
+
+1. The seven code changes are **compatible**: they touch lines that those 250
+   commits do not touch.
+2. The readiness counts of §7 stay at 2 figures and 11 tables: what changed
+   there is prose, not exhibits.
+3. `_snaps/report-snapshots.md` records `exhibit_text()` and contains **no**
+   `![` and no image line, so `2897cbb` does not invalidate it; and
+   `hces_example$scenarios` carries a `compliance` column, so RV4 is inert on
+   the example and does not move the snapshot either.
+4. The **documentation** of this branch is where the conflict lives:
+   `CLAUDE.md` (both edited the read-before list), `docs/handoff.md` (that
+   branch rewrote it; this one appended five sections) and `.gitignore` (both
+   appended at the tail).
+
+### 14.3 What this changes about the plan of §12
+
+- `main` is not the destination. Per `ROADMAP.md` of `desarrollo-v0.1`, the
+  work lands on `desarrollo-v0.1`, and the package reaches `main` only at
+  M5, the release-candidate gate. §12 is kept for its mechanics, not as the
+  policy.
+- M3.5 says: "Further changes remain item-specific and require maintainer
+  approval before implementation." The six fixes of `8a7cab2` and the figure
+  change of `2897cbb` were implemented in one session, on a stale base,
+  without that approval. They are therefore **proposals for M3.5**, to be
+  reviewed one item at a time, not a change to merge as a block.
+- The review of this branch and the review recorded in
+  `docs/report-review-notes.md` are not the same review and do not overlap in
+  their findings: the notes review the **content and wording of the rendered
+  ENGIH reports** (D5, D6, RT2, R3.2, R4.1, section by section) and state
+  that no source file was opened; this branch reviews the **template code and
+  the structure of the HTML** (the duplicated figure title, the missing
+  `alt`, six defects that stop a render). Neither supersedes the other.
+
+### 14.4 How to port it, without losing either side
+
+```bash
+git fetch origin
+git log --oneline -1 origin/desarrollo-v0.1      # expected: c57853d
+git switch desarrollo-v0.1
+git pull --ff-only
+git switch -c m3-port-informes                    # a local branch, no push yet
+
+# One commit at a time, so that a conflict is attributable and the
+# sequence can stop wherever the maintainer wants.
+git cherry-pick -n 3d25d42 && git add -A          # tests + docs/coverage.md
+git cherry-pick -n 8a7cab2 && git add -A          # the six fixes + their tests
+git cherry-pick -n 7995c81 && git add -A          # docs only
+git cherry-pick -n 2897cbb && git add -A          # A1 + A2
+git cherry-pick -n f57e835 && git add -A          # this runbook
+git status                                        # at most three conflicts
+```
+
+A conflict stops the line (`&&` does not run): resolve it with the table
+below, `git add -A`, and go on with the next line. `-n` leaves everything
+uncommitted, which is what M3.5 asks for: the changes
+sit in the working tree until the maintainer approves them item by item. To
+start over before the first commit, `git reset --hard` and repeat; nothing is
+lost from this branch, which keeps its own hashes.
+
+The conflicts to expect, at most three:
+
+| File | Resolution |
+|---|---|
+| `.gitignore` | keep both blocks: the four lines of this branch and the five of that one |
+| `CLAUDE.md` | keep the version of `desarrollo-v0.1` (the new read-before list) and add the two index lines of `3d25d42` and `8a7cab2` under it |
+| `docs/handoff.md` | `git checkout --ours docs/handoff.md`: keep the handoff of `desarrollo-v0.1`; move the five session sections of this branch to a new file, `docs/handoff-report-audit-2026-12-21.md`, and cite it from the handoff in one line |
+
+**Do not port file by file with `git checkout <branch> -- <path>`.** It looks
+cheaper and it silently reverts a change: `tests/testthat/test-report-readiness.R`
+on `desarrollo-v0.1` expects "Not enabled" (line 293) while the copy of this
+branch still says "Not supported"; copying the whole file would bring back the
+old wording and the test would fail against that branch's `terms.csv`.
+`cherry-pick` merges hunk by hunk and keeps both.
+
+After resolving, and before any commit:
+
+```r
+devtools::test()                     # on the ported tree, not on this one
+```
+
+and then the renders of §6 on the ported tree. Only after that, commit in
+items the maintainer names, with a message that cites the finding (RV1, A1…).
+
+### 14.5 One nit in that branch, for the record
+
+`.Rbuildignore` of `desarrollo-v0.1` appends `^.*\.Rproj$` and
+`^\.Rproj\.user$`, which the same file already lists at the top. Harmless,
+duplicated, and not worth a commit on its own.
