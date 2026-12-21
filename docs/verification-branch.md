@@ -571,22 +571,33 @@ Consequences for this branch:
 
 ### 14.4 How to port it, without losing either side
 
+The recommended route is a **disposable worktree**: a second folder on a new
+local branch, so that `desarrollo-v0.1` is not touched at all until the tests
+pass, and the working copy of `desarrollo-v0.1` (with whatever is open in
+RStudio) is never switched, stashed or disturbed.
+
 ```bash
 git fetch origin
-git log --oneline -1 origin/desarrollo-v0.1      # expected: c57853d
-git switch desarrollo-v0.1
-git pull --ff-only
-git switch -c m3-port-informes                    # a local branch, no push yet
+git log --oneline -1 desarrollo-v0.1 origin/desarrollo-v0.1   # expect c57853d
+git worktree add ../hcesfort-prueba -b prueba-m3 desarrollo-v0.1
+cd ../hcesfort-prueba
 
-# One commit at a time, so that a conflict is attributable and the
-# sequence can stop wherever the maintainer wants.
+# One commit at a time, uncommitted, so that a conflict is attributable and
+# the sequence can stop wherever the maintainer wants.
 git cherry-pick -n 3d25d42 && git add -A          # tests + docs/coverage.md
 git cherry-pick -n 8a7cab2 && git add -A          # the six fixes + their tests
 git cherry-pick -n 7995c81 && git add -A          # docs only
 git cherry-pick -n 2897cbb && git add -A          # A1 + A2
-git cherry-pick -n f57e835 && git add -A          # this runbook
 git status                                        # at most three conflicts
 ```
+
+The two documentation commits of this branch (`f57e835`, `59a2a8d`) are left
+out on purpose: this runbook describes a session, not the project, and the
+contract of `desarrollo-v0.1` has its own place for the state of the work.
+
+If a worktree is not wanted, the same sequence works in the main checkout
+after `git switch -c m3-port-informes`, at the cost of switching the branch
+under the analyst's feet.
 
 A conflict stops the line (`&&` does not run): resolve it with the table
 below, `git add -A`, and go on with the next line. `-n` leaves everything
@@ -619,7 +630,29 @@ devtools::test()                     # on the ported tree, not on this one
 and then the renders of §6 on the ported tree. Only after that, commit in
 items the maintainer names, with a message that cites the finding (RV1, A1…).
 
-### 14.5 One nit in that branch, for the record
+### 14.5 The two side effects, and how to undo each one
+
+| Side effect | When | Undo |
+|---|---|---|
+| `devtools::install()` replaces the installed `hcesfort` for every project | the renders of §6 need it (`_inputs.R` calls `library(hcesfort)`) | reinstall from the real checkout: `cd <real checkout> && devtools::install()` |
+| A new folder, a new local branch and its index | `git worktree add` | `git worktree remove --force ../hcesfort-prueba && git branch -D prueba-m3` |
+
+`devtools::test()` has no side effect: it loads the tree in memory and writes
+nothing outside the worktree.
+
+To land the approved items once the tests are green, from the main checkout:
+
+```bash
+git switch desarrollo-v0.1
+git merge --ff-only prueba-m3        # the sandbox is a descendant: fast-forward
+```
+
+If `--ff-only` refuses, `desarrollo-v0.1` moved while the sandbox existed.
+Then either rebase the sandbox on it inside the worktree
+(`git rebase desarrollo-v0.1`), or accept a merge commit; do not force
+anything.
+
+### 14.6 One nit in that branch, for the record
 
 `.Rbuildignore` of `desarrollo-v0.1` appends `^.*\.Rproj$` and
 `^\.Rproj\.user$`, which the same file already lists at the top. Harmless,
