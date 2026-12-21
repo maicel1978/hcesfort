@@ -699,6 +699,17 @@ Two lessons for the runbook:
 2. A test that exercises a branch must build the tables that branch will
    actually receive, not the smallest table that reaches it.
 
-Still open after this run: the full suite on the merged tree (§4), the four
-renders and the counts of §7, `check()` and lint (§6), and the ten visual
-checks of §8.
+The full suite on the merged tree then found two more defects, both in this
+branch and neither visible by reading:
+
+| Where | What | Fixed in |
+|---|---|---|
+| `test-report-exhibits.R` | expected "Coverage: " where `en/terms.csv` says "Coverage of the vehicles" (RV18) | the same commit |
+| `_results.R::method_note()` | `fill()` with a vector of names kept the first name in every row and warned (RV17) | the same commit |
+
+RV17 is a defect of the report, not of the test: the note of iron could read
+"vitamin A bioavailability 10%". It is recorded in
+`docs/review-report-v3.md` §8 with the nineteen other call sites of `fill()`.
+
+Still open after this run: the four renders and the counts of §7, `check()`
+and lint (§6), and the ten visual checks of §8.

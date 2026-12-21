@@ -155,3 +155,46 @@ The three things worth deciding as maintainer:
    verdict (RV11).
 3. Whether `figure/` is emptied at knit time (RV10), which changes a
    folder the analyst owns.
+
+## 8. Found by running, not by reading (2026-12-21)
+
+The first execution of this work, on the maintainer's machine and on a merge
+of `desarrollo-v0.1` with these commits, produced two failures that the review
+of the sources had not seen.
+
+### RV17. The bioavailability note names the first nutrient for every row
+
+`_results.R::method_note()` built the per-nutrient text with
+
+```r
+b <- ifelse(is.na(m$bioavailability), "", paste0(
+  ", ", fill(term("bioavailability", "note"), nutrient = lower_first(name)),
+  " ", pct(m$bioavailability, 0), "%"
+))
+```
+
+`fill()` is `gsub()` with one substitution string, so a vector of names keeps
+`name[[1]]` in every element and `gsub()` warns *argument 'replacement' has
+length > 1 and only the first element will be used*. With vitamin A (no
+bioavailability) and iron (10%) the note of iron reads "vitamin A
+bioavailability 10%": a wrong label in a report sentence, plus a warning on
+every render.
+
+Fixed: one substitution per nutrient with `vapply()`. Same output when there
+is one nutrient; correct labels and no warning when there are more.
+
+**The same trap is still open in `fill()`**: it silently truncates any
+replacement of length > 1. The other nineteen call sites of `inst/report/`
+pass a scalar (checked by reading them: the only ones that could pass a vector
+are `_scenarios.R:105` with `cmp` and `_readiness.R:188` with `level`, and
+both are scalars there), so a guard was **not** added: it would change a
+shared helper on the strength of a reading, not a run. Candidate follow-up:
+make `fill()` stop when a value has length > 1.
+
+### RV18. A test of this branch asserted the wrong label
+
+`test-report-exhibits.R` expected `disabled_sentence("coverage")` to start
+with "Coverage: "; the label of that section in `en/terms.csv` is "Coverage
+of the vehicles". The test was written from memory of the report, never run.
+Fixed in the same commit: a test that asserts a label must take it from
+`terms.csv`, or it tests the memory of its author.
