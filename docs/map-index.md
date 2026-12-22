@@ -23,7 +23,7 @@ one of them, or none, and concludes that no map exists.
 | The question | Open | Task | Date | What state it is in |
 |---|---|---|---|---|
 | Which document governs, and which ones must not be read as instructions? | `docs/document-authority-map.md` | M1.x | 2026-12-16 | Authority hierarchy, 8 levels; five conflicts to reconcile |
-| Which records contradict each other? | `docs/discrepancy-register.md` | M1.2 | 2026-12-16 | DOC-001 … DOC-008; seven resolved or classified, one unresolved (D-007) |
+| Which records contradict each other? | `docs/discrepancy-register.md` | M1.2 | 2026-12-16 | DOC-001 … DOC-008, eight entries |
 | What is actually implemented, and how does the data flow? | `docs/technical-architecture-map.md` | M1.3 | source revision `1de8119` | Public API by responsibility, schema engine, audit carrier, ten-step flow |
 | What do the tests establish? | `docs/test-evidence-map.md` | M1.4 | 2026-12-16 | Evidence by functional area; what a passing test does and does not prove |
 | How is a report built? | `docs/report-pipeline-map.md` | M1.5 | 2026-12-16 | Both pipelines, `exhibits.csv`, exhibit mechanism, test correspondence |
@@ -211,10 +211,23 @@ the number I am reading?*
 | RT2 | results | Technical note | `standard_table` | `ref_presentation_standard` |
 | RT3 | results | Technical note | `iron_sensitivity` | `inadequacy(method = "iron_probability")` |
 
-Four exports no report file calls: `nutrient_density()`, `flag_precision()`,
-`who2009_levels()`, `fill_composition()`. They are API for a user or an adapter,
-not producers of an exhibit; the only place to see what they return is the example
-on their page.
+**Twenty of the 51 exports are not called by name in `inst/report/*.R`** — the
+command in §7 prints them. Twelve are the validation layer that a user or an
+adapter invokes (`validate_households()`, `validate_members()`,
+`validate_acquisitions()`, `validate_survey()`, `validate_composition()`,
+`validate_enrichment()`, `validate_scenarios()`, `validate_crosswalk()`,
+`validate_unit_factors()`, `validate_vehicles()`, `validate_food_groups()`,
+`check_crosswalk()`); `hces_schema()`, `audit_summary()` and
+`use_report_template()` are called by the template's own path or by hand, not by
+the report body; `inadequacy()` is called through `do.call()` and therefore does
+not match a literal grep. The remaining four — `fill_composition()`,
+`flag_precision()`, `nutrient_density()`, `who2009_levels()` — are API surface
+that nothing in either report exercises, and the only place to see what they
+return is the example on their page.
+
+That count was wrong in the first draft of this file (it said four, from a partial
+grep). The command of §7 produced twenty; the sentence was corrected before the
+commit, which is the only reason to trust any number here.
 
 ---
 
@@ -257,7 +270,115 @@ file.
 
 ---
 
-## 7. What this index does not claim
+## 7. How to verify every claim in this file
+
+Nothing here is testimony if a command regenerates it. This block runs in Git
+Bash from the repository root and prints the number each claim rests on; if a
+number differs from what the tables above say, the tables are stale and this file
+is wrong.
+
+```bash
+cd /d/repos/hcesfort
+chk() { printf '%-34s %s\n' "$1" "$2"; }
+
+chk "exports (Annex A)"          "$(grep -c '^export(' NAMESPACE)"                     # 51
+chk "Rd pages"                   "$(ls man/*.Rd | wc -l)"                              # 58
+chk "Rd without \value"          "$(grep -L '\\value' man/*.Rd | wc -l)"              # 12
+chk "Rd without \examples"       "$(grep -L '\\examples' man/*.Rd | wc -l)"           # 5
+chk "@references in R/"          "$(grep -h '@references' R/*.R | wc -l)"              # 0
+chk "Rd pages with references"   "$(grep -l '\\references' man/*.Rd | wc -l)"         # 0
+chk "exhibits"                   "$(( $(wc -l < inst/report/exhibits.csv) - 1 ))"      # 27
+chk "vignettes"                  "$(ls vignettes/*.Rmd | wc -l)"                       # 1
+chk "pkgdown site"               "$(ls _pkgdown.yml 2>/dev/null || echo absent)"       # absent
+chk "D7 as design decision"      "$(grep -c '^[1-7]\. \*\*D7\.' docs/design-report-template.md)"  # 1
+chk "D7 as exhibit"              "$(grep -c '^D7,' inst/report/exhibits.csv)"          # 1
+chk "qmd that source _chain.R"   "$(grep -l 'source("_chain.R"' inst/report/en/*.qmd | wc -l)"  # 2
+chk "maps and registers"         "$(ls docs/*map*.md docs/*register*.md 2>/dev/null | wc -l)"  # 9
+```
+
+The trailing comments are the expected value. If one differs, the table that
+depends on it is stale and this file is wrong — which is the whole point of
+writing them down.
+
+`maps and registers` counts nine on this branch: `analysis-map`,
+`document-authority-map`, `report-pipeline-map`, `technical-architecture-map`,
+`test-evidence-map`, `recovery-map`, this index, `discrepancy-register` and
+`material-evidence-register`. A lower number means a partial checkout, not a
+missing document: the sandbox used to write this file was eleven files behind in
+`docs/`, which is how the maps were missed the first time.
+
+Four claims need their own command because they are lists, not counts:
+
+```bash
+# The two exports with no example (Annex A); the other three are not functions.
+grep -L '\\examples' man/*.Rd
+
+# The twenty exports no report script calls by name (Annex B). Note that
+# `inadequacy()` appears here but is called through `do.call()`.
+for f in $(grep '^export(' NAMESPACE | sed 's/export(\(.*\))/\1/'); do
+  grep -q "\b$f(" inst/report/*.R || echo "$f"
+done
+
+# The collision of Annex C: D1..D7 as exhibits and as design decisions.
+cut -d, -f1 inst/report/exhibits.csv | grep '^D[1-7]$' | tr '\n' ' '; echo
+grep -n '^[1-7]\. \*\*D[1-7]\.' docs/design-report-template.md
+
+# The two reports are not chained (MR-02): both load the chain, neither reads
+# the other's output.
+grep -n '_inputs\\.R\|_chain\\.R' inst/report/en/*.qmd
+```
+
+**What no command here establishes.** That the estimators are correct, that the
+numbers in a rendered report are right, that the tests pass today, or that the
+review findings were resolved. Those need R, a render, and CI — which is exactly
+why §2 lists them as the real gaps and why the microdata render is the next
+action.
+
+---
+
+## 8. Testimony, evidence, and what may be duplicated
+
+The question that produced this file, in the maintainer's words: how do we know
+that what a model wrote is true, and not inferred from the many documents produced
+since? The answer is a classification, and it is worth writing down because every
+session re-derives it badly.
+
+| Kind | What it is | Examples here | Can it be wrong? |
+|---|---|---|---|
+| **Evidence** | What the code, the tests, the CI runs and the git history do | `R/`, `tests/`, `inst/report/`, the workflows, the commits | Only if it was never run, or run on another tree |
+| **Document of record** | What a human decided and signed | `DECISIONS.md`, `ROADMAP.md` statuses, an approval in `docs/improvements.md` | Yes, about the world; no, about the decision |
+| **Derived claim** | A number a command regenerates from the two above | the counts of §7, the tables of Annexes A and B | Yes, as soon as the tree moves |
+| **Testimony** | What a model concluded from reading, without a command | every "the reports are complementary", every "this is the largest gap", most of `docs/` | Yes, and silently |
+
+Everything under `docs/` is testimony or a derived claim: the M1.2–M1.6 maps were
+written by an assistant from the tree at a stated revision, and so were the
+recovery map and this index. That does not make them useless — a map written from
+the source is far better than no map — but it means **a derived claim is only true
+while its command still prints the same number**, and a testimony is only as good
+as the reader's willingness to check it.
+
+The rule that follows: **a document may paraphrase only what it cannot count.**
+Names, identifiers, counts and file paths are safe. Conclusions must be pointing
+to their home.
+
+### What may be duplicated, and what may not
+
+| Kind of duplication | Verdict | Why |
+|---|---|---|
+| **Replicated evidence** — the same number computed twice, by different means | **Keep it** | This is not redundancy, it is replication. Two independent counts that agree are the only defence against a model's arithmetic. The render protocol already works this way: the maintainer counts, the session counts, and a disagreement is the finding |
+| **Duplicated state** — the same status stored in two places | **Remove it** | When one copy moves and the other does not, the stale one wins by being read. Today "M3.5 is active" lives in `ROADMAP.md`, `docs/handoff.md`, `docs/recovery-map.md` and the index; the defence is that §0 wins and the others point at it, not that they agree |
+| **Duplicated narrative** — a document summarising another document's conclusions | **Do not write it** | It drifts, and it borrows authority it has not earned. This is what 1.1 MB of `docs/` mostly is, and it is why more prose made the project less transparent, not more |
+
+**On pruning.** The old branches and `main` are the archive: nothing deleted from
+`desarrollo-v0.1` is lost, and `git log` keeps every word. That makes pruning
+safe in principle — but pruning is not the bottleneck and it is not free of risk,
+so the order is: index first (done), then the doctrine above, then prune only what
+contradicts §0, one file per commit, and never in the same commit as a change of
+content.
+
+---
+
+## 9. What this index does not claim
 
 - It does not say the code is correct, or that the estimators are the right ones
   for nutrition. Correctness is `tests/` and `docs/review-report-v3.md`; the
