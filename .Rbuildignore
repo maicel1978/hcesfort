@@ -11,3 +11,11 @@
 ^codecov\.yml$
 ^_pkgdown\.yml$
 ^pkgdown$
+^prueba_a_mano\.R$
+^prueba_informe$
+^.*\.Rproj$
+^\.Rproj\.user$
+^AGENTS\.md$
+^DECISIONS\.md$
+^ROADMAP\.md$
+^START-HERE\.md$
