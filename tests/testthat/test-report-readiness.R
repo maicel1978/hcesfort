@@ -295,7 +295,7 @@ test_that("a disabled section and a domain are named in the summary (DR9)", {
   ))
   md <- strip_comments(r$md)
   expect_match(md, paste0(
-    "Not supported: Contribution of each food group, disabled: input ",
+    "Not enabled: Contribution of each food group, disabled: input ",
     "absent \\(food_groups\\); analysis by expenditure quintile, disabled: ",
     "threshold not met \\(Values of the domain with few households\\)\\."
   ))
