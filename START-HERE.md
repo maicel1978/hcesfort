@@ -20,24 +20,23 @@ Read these files from the repository's `desarrollo-v0.1` branch, in this order:
 2. `ROADMAP.md` — current scope, milestone status and the one active task.
 3. `DECISIONS.md` — approved decisions and unresolved interpretations.
 4. `docs/handoff.md` — latest state and exact next action.
+5. `docs/recovery-map.md` — how the four repositories and the two planning schemes fit together, and which documents are superseded.
 
 `DECISIONS.md` is also the canonical register of approved durable design principles. Identify the principles relevant to the active task; they are governing criteria, not proof that the implementation already complies.
 
-Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason. If M3.0 (Quarto report review) is active, read `docs/report-review-charter.md` and begin by hearing the maintainer's existing observations; do not request or inspect report files before that discussion.
+Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason: §0 of `docs/handoff.md` lists what is closed and must not be repeated, and it supersedes any older section of any document. When a document and §0 disagree, §0 wins and the other document is out of date.
 
 ## Ready-to-use continuation prompt
 
 Copy and paste this instruction into a new conversation:
 
-> Continue the HCESfort project from its current state. Repository: https://github.com/maicel1978/hcesfort. Work only on branch `desarrollo-v0.1`.
+> Read `START-HERE.md` of `maicel1978/hcesfort`, branch `desarrollo-v0.1`, and follow the order it gives. Then §0 of `docs/handoff.md`, which supersedes everything older. Do not reopen work that §0 lists as closed.
 >
-> First read, in this order, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md` from that branch. Treat them as the operational instructions and current handoff. Then verify the branch and latest commit before doing any work.
+> `AGENTS.md` governs how you work; `ROADMAP.md` says what is next; `DECISIONS.md` holds the durable decisions; `docs/recovery-map.md` explains how the four repositories and the two planning schemes fit together, and which documents are superseded.
 >
-> Follow `AGENTS.md` strictly. The roadmap is the living source of truth: resume only its first active task, preserve completed work, and update the roadmap and handoff when evidence changes. Do not add features or change package code unless the current task and maintainer approval explicitly authorize it. Do not work on or push to `main`. Branch protection is currently deferred; therefore use extra care and never claim that `main` is protected. If M3.0 is active, read `docs/report-review-charter.md` and start by listening to the maintainer's observations, conventions, doubts and suggestions; do not begin with file inspection or an upload request.
+> Act as a critical, scope-controlling technical adviser. Distinguish confirmed facts, documented-but-unverified claims, pending work and matters that cannot be determined. Cite concrete paths, symbols, commits and test evidence. Do not repeat a successful check without a reason. Communicate in Spanish. Before changing anything, state the task, the scope, the evidence and the acceptance criteria; at the end, report what was actually done, what remains unresolved and the single next action.
 >
-> Act as a critical, scope-controlling technical adviser. Distinguish confirmed facts, documented-but-unverified claims, pending work and matters that cannot be determined. Cite concrete paths, symbols, commits and test evidence. Do not repeat successful checks without a reason. Communicate in Spanish. Before making changes, state the task, scope, evidence and acceptance criteria. At the end, report what was actually done, what remains unresolved, and the single next action.
->
-> If you cannot access the repository or branch, say so explicitly and ask me to provide the relevant files; do not guess or pretend to have read them.
+> Do not work on or push to `main`. Branch protection is deferred: never claim that `main` is protected. If you cannot read the repository, say so and ask for the files; never guess or pretend to have read them.
 
 ## Important access limitation
 
