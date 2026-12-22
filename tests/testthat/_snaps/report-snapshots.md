@@ -6,12 +6,12 @@
       [D1] Table D1. Verdict: sections and domains the data support
       
       section | national | region | area | expenditure_group
-      Coverage of the vehicles | enabled | enabled | enabled | enabled
-      Quantity among acquirers | enabled | enabled | enabled | enabled
+      Coverage of the fortification vehicles | enabled | enabled | enabled | enabled
+      Quantity of the vehicle among the households that acquire it | enabled | enabled | enabled | enabled
       Inadequate apparent intake | enabled | enabled | enabled | enabled
       Fortification scenarios | enabled | enabled | enabled | enabled
-      Contribution of each food group | enabled | enabled | enabled | enabled
-      The data support these sections of the results report: Coverage of the vehicles, Quantity among acquirers, Inadequate apparent intake, Fortification scenarios and Contribution of each food group.
+      Contribution of each food group to apparent intake | enabled | enabled | enabled | enabled
+      The data support these sections of the results report: Coverage of the fortification vehicles, Quantity of the vehicle among the households that acquire it, Inadequate apparent intake, Fortification scenarios and Contribution of each food group to apparent intake.
       Each of them can also be reported by region, area and expenditure quintile.
       Every section is enabled nationally and in every domain.
       Left to do: link 44 foods, which hold 3.4% of the included grams and 2.4% of the included expenditure.
@@ -330,9 +330,9 @@
       crosswalk | NA | essential | yes |  NA | all sections
       composition | NA | essential | yes |  NA | all sections
       enrichment | NA | optional | yes |  NA | unfortified baseline
-      vehicles | NA | optional | yes |  NA | Coverage of the vehicles, Quantity among acquirers and Fortification scenarios
+      vehicles | NA | optional | yes |  NA | Coverage of the fortification vehicles, Quantity of the vehicle among the households that acquire it and Fortification scenarios
       scenarios | NA | optional | yes |  NA | Fortification scenarios
-      food_groups | NA | optional | yes |  NA | Contribution of each food group
+      food_groups | NA | optional | yes |  NA | Contribution of each food group to apparent intake
 
 # exhibits of the readiness report, es (Q1)
 
@@ -342,12 +342,12 @@
       [D1] Cuadro D1. Veredicto: secciones y dominios que los datos permiten
       
       section | national | region | area | expenditure_group
-      Cobertura de los vehículos | habilitada | habilitada | habilitada | habilitada
-      Cantidad entre quienes adquieren | habilitada | habilitada | habilitada | habilitada
+      Cobertura de los vehículos de fortificación | habilitada | habilitada | habilitada | habilitada
+      Cantidad del vehículo en los hogares que lo adquieren | habilitada | habilitada | habilitada | habilitada
       Ingesta aparente inadecuada | habilitada | habilitada | habilitada | habilitada
       Escenarios de fortificación | habilitada | habilitada | habilitada | habilitada
-      Aporte de cada grupo de alimentos | habilitada | habilitada | habilitada | habilitada
-      Los datos permiten estas secciones del informe de resultados: Cobertura de los vehículos, Cantidad entre quienes adquieren, Ingesta aparente inadecuada, Escenarios de fortificación y Aporte de cada grupo de alimentos.
+      Aporte de cada grupo de alimentos a la ingesta aparente | habilitada | habilitada | habilitada | habilitada
+      Los datos permiten estas secciones del informe de resultados: Cobertura de los vehículos de fortificación, Cantidad del vehículo en los hogares que lo adquieren, Ingesta aparente inadecuada, Escenarios de fortificación y Aporte de cada grupo de alimentos a la ingesta aparente.
       Cada una puede informarse también por región, área y quintil de gasto.
       Todas las secciones están habilitadas a nivel nacional y en todos los dominios.
       Falta por hacer: vincular 44 alimentos, que representan el 3.4% de los gramos incluidos y el 2.4% del gasto incluido.
@@ -666,9 +666,9 @@
       crosswalk | NA | esencial | sí |  NA | todas las secciones
       composition | NA | esencial | sí |  NA | todas las secciones
       enrichment | NA | opcional | sí |  NA | línea de base sin fortificar
-      vehicles | NA | opcional | sí |  NA | Cobertura de los vehículos, Cantidad entre quienes adquieren y Escenarios de fortificación
+      vehicles | NA | opcional | sí |  NA | Cobertura de los vehículos de fortificación, Cantidad del vehículo en los hogares que lo adquieren y Escenarios de fortificación
       scenarios | NA | opcional | sí |  NA | Escenarios de fortificación
-      food_groups | NA | opcional | sí |  NA | Aporte de cada grupo de alimentos
+      food_groups | NA | opcional | sí |  NA | Aporte de cada grupo de alimentos a la ingesta aparente
 
 # exhibits of the results report, en (Q1)
 

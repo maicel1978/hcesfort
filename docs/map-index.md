@@ -199,7 +199,7 @@ the number I am reading?*
 | D10 | readiness | 8 Decisions taken with the data | `decisions_table` | `read_decisions()` |
 | DA1 | readiness | Appendix | `inventory_table` | `readiness_inventory()` |
 | R0 | results | Main findings | `findings_figure` | the four sections below |
-| R1.1 | results | 1 Coverage of the vehicles | `coverage_vehicle` | `vehicle_coverage()`, `estimate_households()` |
+| R1.1 | results | 1 Coverage of the fortification vehicles | `coverage_vehicle` | `vehicle_coverage()`, `estimate_households()` |
 | R1.2 | results | 1 | `coverage_group` | `vehicle_coverage()`, `estimate_households()` |
 | R1.3 | results | 1 | `quantity_vehicle` | `estimate_households()` |
 | R1.4 | results | 1 | `no_vehicle_by_domain` | `vehicle_coverage()` |
@@ -209,7 +209,7 @@ the number I am reading?*
 | R3.2 | results | 3 | `effect_figure` | `estimate_difference()` |
 | R3.3 | results | 3 | `above_ul_figure` | `above_ul()` |
 | R3.4 | results | 3 | `effect_by_domain` | `estimate_difference()`, `estimate_households()` |
-| R4.1 | results | 4 Contribution of each food group | `food_group_figure` | `food_group_shares()`, `food_group_intake()` |
+| R4.1 | results | 4 Contribution of each food group to apparent intake | `food_group_figure` | `food_group_shares()`, `food_group_intake()` |
 | RT1 | results | Technical note | `requirements_table` | `ref_requirements` (printed as data) |
 | RT2 | results | Technical note | `standard_table` | `ref_presentation_standard` |
 | RT3 | results | Technical note | `iron_sensitivity` | `inadequacy(method = "iron_probability")` |

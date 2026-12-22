@@ -85,11 +85,11 @@ needed_by,,quantities,cantidades de cada hogar
 needed_by,,linkage_expenditure,vinculación por gasto
 needed_by,,baseline,línea de base sin fortificar
 needed_by,,fortifiable_vehicle,cobertura del vehículo fortificable
-section,,coverage,Cobertura de los vehículos
-section,,quantity,Cantidad entre quienes adquieren
+section,,coverage,Cobertura de los vehículos de fortificación
+section,,quantity,Cantidad del vehículo en los hogares que lo adquieren
 section,,risk,Ingesta aparente inadecuada
 section,,scenarios,Escenarios de fortificación
-section,,food_groups,Aporte de cada grupo de alimentos
+section,,food_groups,Aporte de cada grupo de alimentos a la ingesta aparente
 verdict,,enabled,habilitada
 verdict_reason,,missing_input,deshabilitada: falta el insumo
 verdict_reason,,threshold_not_met,deshabilitada: umbral no cumplido
