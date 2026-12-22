@@ -138,3 +138,14 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Evidence:** maintainer instruction in the 2026-12-19 HCESfort continuity discussion, recorded in `docs/report-review-notes.md` §31.
 - **Boundary:** the existing English synthetic-example reports are not English renderings of ENGIH 2018 and cannot establish numerical equivalence with the Spanish ENGIH reports. A same-analysis bilingual rendering check remains a publication-stage verification item. This principle does not authorize unreviewed changes to templates, methods, APIs, contracts or adapters.
 - **Status:** approved by maintainer.
+
+## D-015 — The section labels of the verdict are the headings of the results report
+
+- **Date:** 2026-12-21
+- **Type:** proposed design principle.
+- **Decision/principle:** each label of the `section` family of `inst/report/en/terms.csv` and `inst/report/es/terms.csv` is literally the heading that `inst/report/<lang>/results.qmd` gives to that section. The verdict table of the readiness report is headed "Section of the results report": its rows name what the reader will find in the other report, so a row that is not a heading there points at nothing. Renaming a section therefore takes both edits in the same commit — the row of `terms.csv` and the heading of `results.qmd` — and, because the reader sees it, an accepted snapshot.
+- **Evidence:** `R/readiness-map.R` (`readiness_sections()`, the five keys and the order of the table); the `section` rows of both `terms.csv` (lines 88–92); the headings of `results.qmd`; commit `57924d9`, which aligned `risk` ("Risk of inadequate apparent intake" to "Inadequate apparent intake"), leaving four of the five rows equal to their heading.
+- **Named, not hidden:** `quantity` ("Quantity among acquirers" / "Cantidad entre quienes adquieren") is a section of the verdict and a subsection of the results report, where its exhibit R1.3 sits under heading 1. Whether it becomes a heading of its own or leaves the verdict is **unresolved**: it is a decision, not a defect, and `docs/handoff.md` §0 records it as such. Until it is decided, the verdict table announces one section more than the results report has headings, and that is the only remaining difference between the two.
+- **Also applied the same day, as an editorial convention rather than a separate decision:** the four templates open with a visible paragraph naming the other report and what it answers (commit `57924d9`). Before, that dependency was written only in an HTML comment that never reached the reader.
+- **Boundary:** this principle governs labels and headings. It does not authorize reordering the sections of either report, renumbering the exhibit identifiers, or changing their content; those require their own decision.
+- **Status:** proposed by the assistant on 2026-12-21, implemented for four of the five sections; awaiting maintainer approval. `quantity` unresolved.
