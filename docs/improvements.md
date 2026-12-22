@@ -1199,6 +1199,12 @@ Adapter `10f77c2`: the expectations of S25 and E18 that failed on
 |---|---|---|---|---|
 | P254 | high | **Before the adapter repository is made public, review the small cells of the step 2 results and the INCAP licence.** `acceptance-results/step2/step2_missing_values.csv` and `step2_unmatched_foods.csv` (adapter, commit `c8fcd78`) have rows that count one or two households; they hold no identifier and are published as they are while the repository is private (maintainer's decision of 2026-11-21). The same review settles whether the INCAP composition rows shipped in `inst/extdata/` may be redistributed (P26). | Disclosure control of small cells; redistribution terms of the composition table not recorded. | before the adapter goes public |
 
+## Names of the report sections and glossary (2026-12-22, from T10)
+
+| Id | Priority | Item | Why | Task |
+|---|---|---|---|---|
+| P255 | medium | **Review the five section names once, together with the glossary the maintainer wants in the documentation.** Keep as they are: "Inadequate apparent intake" (the term fixed in `docs/design-reports-v3.md` section 8) and "Fortification scenarios". Candidates, not approved: `quantity`, "Quantity among acquirers" does not say of what, nor that the unit is the household ("Quantity of vehicle in the households that acquire it" / "Cantidad del vehículo en los hogares que lo adquieren"); `coverage`, add "fortification" to "vehicles"; `food_groups`, say to what they contribute ("to apparent intake" / "a la ingesta aparente"). In the same review, decide where R1.4 goes: "households that acquire no vehicle" is printed under the subsection `quantity` and is a coverage figure. | Asked by the maintainer on 2026-12-22. The template is frozen until the microdata render is compared (`docs/handoff.md` section 0), and defining each term first shows which name fits it, so each name changes once at most. A change of name follows D-015: `terms.csv`, `results.qmd` and the accepted snapshot, in both languages. The glossary starts from the table of design v3 section 8, not from the old draft (`docs/report-review-notes.md` section 4). | M4, after the microdata render and before v0.1.0 |
+
 ## Quality review of the reports (2026-12-21)
 
 `inst/report/` read in full against the rules of `CLAUDE.md` (classed
