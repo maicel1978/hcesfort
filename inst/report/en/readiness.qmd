@@ -23,6 +23,10 @@ titles, notes and sentences come from terms.csv.
 Design: docs/design-reports-v3.md of the package, section 4.
 -->
 
+This report says whether the survey can support the analysis, and what is
+left to do before it can. The results are in the results report, which
+shows only the sections this verdict enables.
+
 ```{r setup}
 writeLines(utils::capture.output(utils::sessionInfo()),
            "readiness-sessionInfo.txt")

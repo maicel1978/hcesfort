@@ -28,6 +28,10 @@ sus tablas, en el apéndice, con el mismo ID.
 Diseño: docs/design-reports-v3.md del paquete, sección 6.
 -->
 
+Este informe presenta resultados para las secciones que habilita el
+veredicto de preparación; las que no habilita se nombran allí, con el
+motivo. Lea primero el informe de preparación.
+
 ```{r setup}
 writeLines(utils::capture.output(utils::sessionInfo()),
            "results-sessionInfo.txt")
