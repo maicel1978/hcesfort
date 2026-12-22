@@ -48,7 +48,8 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
-
-# covr report (docs/coverage.md)
-coverage.html
-/lib/
+prueba_a_mano.R
+prueba_informe/
+*.Rproj
+.Rproj.user/
+.RData
