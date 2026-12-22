@@ -182,3 +182,13 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Status:** proposed by the assistant on 2026-12-21, in the maintainer's words
   of that date ("el paquete se puede usar no solo a partir de las plantillas
   copiadas; eso se usa pero no es la única vía"); awaiting maintainer approval.
+
+## D-017 — Risk-tiered review gates replace universal blocking
+
+- **Date:** 2026-12-21
+- **Type:** working-method principle.
+- **Decision/principle:** review gates are tiered by risk. **Tier A** — blocking dossier, maintainer verdict before the next section opens — for decisions that change numbers, methods or API, reader-facing template defaults, or irreversibly freeze scope. **Tier B** — batched approval — for tests, vocabulary and documentation whose claim is asserted by a named test and a green suite. **Tier C** — mechanical — closes on green CI plus the shown diff, with the maintainer's merge as the approval. Until a task is classified it is treated as Tier A. Evidence replaces prose: required CI checks are the evidence, and the review sheet is frozen as a historical log once its register clears.
+- **Tracking mechanism (requested by the maintainer, 2026-12-21):** `docs/review-2026-12-21.md` carries a **Tracking:** line under every section heading — state, tier, last update, next step — updated in the same turn the state changes, and every working-session reply names the section being discussed, so both parties always know what is on the table.
+- **Evidence:** `docs/review-2026-12-21.md` §6.1 (critique of the flow) and §7 (classification of T3–T14, plain-words summary, inputs only the maintainer can supply); `ROADMAP.md` milestones M0–M5 as the standard skeleton this feeds.
+- **Boundary:** this decision approves the classification and this record only. It does not approve any Tier A answer (the `quantity` decision, the truth of the reference entries, the verdicts on D-015/D-016, keeping or deleting `docs/spec-not-assessable.md`), changes no code, number or report text, and publishes nothing. The template and code stay frozen until the microdata comparison in `docs/handoff.md` §0 exists.
+- **Status:** adopted by the maintainer on 2026-12-21 ("lo haremos así"; batch approval after the plain-words summary in the review sheet §7). The classification of T3–T14 is approved in the same batch; the individual task verdicts remain pending per tier.

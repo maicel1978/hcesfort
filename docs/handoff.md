@@ -101,6 +101,14 @@ report and language; the sections the verdict enables on real data; no
 moves, identified by table. Record the outcome here. Until that comparison
 exists, do not change the template or the code.
 
+*Addendum 2026-12-21 (session): the review adopted risk-tiered gates
+(`DECISIONS.md` D-017; review sheet §§6.1–7). The render above remains the
+single evidence bottleneck and the template/code freeze stands; in parallel,
+Tier B/C review rows are batched without changing template or code (review
+sheet §7). Tier A sections — `quantity`, reference truth, verdicts on
+D-015/D-016, spec keep/delete — open one at a time. Each review-sheet section
+carries a live Tracking line, updated in the turn its state changes.*
+
 ### Boundaries, unchanged
 
 - `desarrollo-v0.1` only; `main` stays read-only and unprotected.
