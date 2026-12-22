@@ -87,7 +87,7 @@ needed_by,,baseline,línea de base sin fortificar
 needed_by,,fortifiable_vehicle,cobertura del vehículo fortificable
 section,,coverage,Cobertura de los vehículos
 section,,quantity,Cantidad entre quienes adquieren
-section,,risk,Riesgo de ingesta aparente inadecuada
+section,,risk,Ingesta aparente inadecuada
 section,,scenarios,Escenarios de fortificación
 section,,food_groups,Aporte de cada grupo de alimentos
 verdict,,enabled,habilitada
