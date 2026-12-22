@@ -42,10 +42,19 @@ knitr::opts_chunk$set(results = "asis")
 show_exhibit("D1")
 ```
 
+A section is enabled when its required inputs are available and it does not fail any applicable readiness check. This status indicates that the section can be computed with the supplied data and configured thresholds; it is not an overall assessment of survey quality and does not, by itself, guarantee the precision or validity of every estimate.
+
 ## 2. Variables
 
 ```{r variables}
 show_exhibit("D2")
+```
+
+**Optional inputs for adult female equivalents (AFE).** These variables may refine or condition the AFE calculation, but their absence does not automatically prevent AFE estimates. When infant age in months is unavailable, the calculation uses the mean monthly energy requirement for the first year of life, by sex. When individual adult weight is unavailable, sex-specific reference weights supplied in the report inputs are used. The share of meals consumed at home is applied only when explicitly enabled through `meal_share`; this option is not enabled by the current report helper.
+
+The absence of an optional input should be interpreted in relation to the AFE component or downstream results that depend on it. It does not, by itself, invalidate unrelated results whose required inputs are available.
+
+```{r readiness-stop}
 if (!ready) {
   print_sentences(fill(term("not_ready", "sentence"),
                        inputs = collapse(absent)))
@@ -59,6 +68,8 @@ if (!ready) {
 show_exhibit("D3")
 show_exhibit("D3.1")
 ```
+
+The small-domain check evaluates the proportion of domain categories with fewer than the configured minimum number of households with estimated intake. The check is met when that proportion does not exceed the specified limit. Therefore, passing the check does not mean that every category meets the minimum. If the check is not met, results are disabled for the affected domain, without automatically disabling national results or results for other domains.
 
 ## 4. Linkage ladder
 
