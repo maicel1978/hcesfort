@@ -281,7 +281,7 @@ test_that("a section the verdict does not know stops the render", {
   # The row it has still prints its sentence, with the label of the
   # section in terms.csv.
   expect_match(env$disabled_sentence("coverage"),
-               "^Coverage of the vehicles: ")
+               "^Coverage of the fortification vehicles: ")
 })
 
 test_that("a scenarios table without compliance is every level at 100%", {

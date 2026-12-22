@@ -12,14 +12,16 @@ say_results <- list(
     exact = "In the sample, the same value in every household",
     ul_zero = "no household exceeds the upper level of",
     region_disabled = "Region: disabled: input absent",
-    food_groups_disabled = "Contribution of each food group: disabled",
+    food_groups_disabled =
+      "Contribution of each food group to apparent intake: disabled",
     no_data = "No data", no_content = "No zinc from: "
   ),
   es = list(
     exact = "En la muestra, el mismo valor en todos los hogares",
     ul_zero = "ningún hogar supera el nivel máximo de",
     region_disabled = "Región: deshabilitada: falta el insumo",
-    food_groups_disabled = "Aporte de cada grupo de alimentos: deshabilitada",
+    food_groups_disabled = paste0("Aporte de cada grupo de alimentos a la ",
+                                  "ingesta aparente: deshabilitada"),
     no_data = "Sin dato", no_content = "Sin aporte de zinc: "
   )
 )

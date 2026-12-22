@@ -142,18 +142,19 @@ An approved principle is not proof of implementation. Verify current code, tests
 ## D-015 — The section labels of the verdict are the headings of the results report
 
 - **Date:** 2026-12-21
-- **Type:** proposed design principle.
+- **Type:** approved design principle.
 - **Decision/principle:** each label of the `section` family of `inst/report/en/terms.csv` and `inst/report/es/terms.csv` is literally a heading — section or subsection — that `inst/report/<lang>/results.qmd` gives to that section. (Subsection level added 2026-12-21 for `quantity`, below.) The verdict table of the readiness report is headed "Section of the results report": its rows name what the reader will find in the other report, so a row that is not a heading there points at nothing. Renaming a section therefore takes both edits in the same commit — the row of `terms.csv` and the heading of `results.qmd` — and, because the reader sees it, an accepted snapshot.
 - **Evidence:** `R/readiness-map.R` (`readiness_sections()`, the five keys and the order of the table); the `section` rows of both `terms.csv` (lines 88–92); the headings of `results.qmd`; commit `57924d9`, which aligned `risk` ("Risk of inadequate apparent intake" to "Inadequate apparent intake"), leaving four of the five rows equal to their heading.
 - **Named, not hidden — resolved 2026-12-21:** `quantity` ("Quantity among acquirers" / "Cantidad entre quienes adquieren") is a section of the verdict whose only exhibit, R1.3 (median quantity among acquirers), sits under Coverage. On 2026-12-21 the maintainer decided (review sheet §9, option B refined) to title it as a **subsection inside Coverage** in both languages, keeping its label verbatim — no renumbering, no snapshot change — and to keep the guard test's exception list empty by reading subsection headings too. Removing `quantity` from the verdict was considered and **deferred until after v0.1.0**: the maintainer judges that eliminating it mid-way risks breaking the package for a coherence gain that does not justify it now, and any scientific restructuring of the results report (including how its many tables and appendices are ordered) is a separate, later decision. Until then the verdict announces five sections and the results report titles four sections plus this subsection.
 - **Also applied the same day, as an editorial convention rather than a separate decision:** the four templates open with a visible paragraph naming the other report and what it answers (commit `57924d9`). Before, that dependency was written only in an HTML comment that never reached the reader.
 - **Boundary:** this principle governs labels and headings. It does not authorize reordering the sections of either report, renumbering the exhibit identifiers, or changing their content; those require their own decision.
-- **Status:** proposed by the assistant on 2026-12-21; `quantity` resolved 2026-12-21 as above (subsection heading, review sheet §9); the principle as a whole still awaits maintainer approval (T10).
+- **Status:** approved by the maintainer on 2026-12-22 ("Quiero que las secciones se llamen siempre igual en los dos informes"; T10, review sheet §11). Proposed by the assistant on 2026-12-21; `quantity` resolved the same day as above (subsection heading, review sheet §9). In the same answer the maintainer asked whether the five names are the most precise ones and announced a glossary: the glossary is P255 in `docs/improvements.md`.
+- **Names changed under this principle, 2026-12-22:** the maintainer liked the names proposed and authorised them if safe ("si es facil es mejor asi que sea ese nombre en espaol e inles"). `coverage`: "Coverage of the fortification vehicles" / "Cobertura de los vehículos de fortificación". `quantity`: "Quantity of the vehicle among the households that acquire it" / "Cantidad del vehículo en los hogares que lo adquieren" (this replaces the label kept verbatim on 2026-12-21, above). `food_groups`: "Contribution of each food group to apparent intake" / "Aporte de cada grupo de alimentos a la ingesta aparente". `risk` and `scenarios` keep theirs. Text only: no key, number, exhibit, title of a table or figure, or order changes; it is a bounded exception to the template freeze of `docs/handoff.md` §0.
 
 ## D-016 — The report template is one route to a report, not the only one
 
 - **Date:** 2026-12-21
-- **Type:** proposed scope principle.
+- **Type:** approved scope principle.
 - **Decision/principle:** `use_report_template()` copies a working example, not a
   requirement. A user may build a report of their own from the outputs of the
   package, and the package must not assume that the template is the route.
@@ -179,9 +180,11 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Boundary:** this principle records a direction and names a gap. It does not
   authorise a second template, a report engine, a new export or a change of the
   public API before M4, and it changes no behaviour today.
-- **Status:** proposed by the assistant on 2026-12-21, in the maintainer's words
+- **Status:** approved by the maintainer on 2026-12-22 ("sí"; T10, review sheet
+  §11). Proposed by the assistant on 2026-12-21, in the maintainer's words
   of that date ("el paquete se puede usar no solo a partir de las plantillas
-  copiadas; eso se usa pero no es la única vía"); awaiting maintainer approval.
+  copiadas; eso se usa pero no es la única vía"). The gap named above stays
+  open: approving the principle does not schedule the accessors.
 
 ## D-017 — Risk-tiered review gates replace universal blocking
 

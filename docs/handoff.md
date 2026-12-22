@@ -121,6 +121,14 @@ session from `desarrollo-v0.1` and read review sheet §§8 and 11; the prompt is
 in §8. The microdata render above is still the single evidence bottleneck, and
 the freeze stands.*
 
+*Addendum 2026-12-22 (T10 closed). The maintainer approved D-015 and D-016 (review
+sheet §11) and authorised one exception to the template freeze: three section names
+changed in both languages, text only (`DECISIONS.md` D-015). When the microdata
+render is compared with the previous run, those three names are expected to differ,
+in the headings of the results report and in the verdict and inventory tables of the
+readiness report; no number and none of the six counts may move because of them.
+Next conversational task: T11, keep or delete `docs/spec-not-assessable.md`.*
+
 ### Boundaries, unchanged
 
 - `desarrollo-v0.1` only; `main` stays read-only and unprotected.
