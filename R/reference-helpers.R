@@ -19,6 +19,11 @@
 #' @param bmr BMR equations, by default [ref_bmr_equations] (FAO/WHO/UNU
 #'   2004).
 #' @returns One number, kcal per day.
+#' @references
+#' FAO. 2004. Human energy requirements. Report of a Joint FAO/WHO/UNU
+#' Expert Consultation, Rome, 17-24 October 2001. FAO Food and
+#' Nutrition Technical Report Series 1. Table 5.2 (Schofield equations)
+#' for the basal metabolic rate.
 #' @seealso [adult_equivalents()], [ref_bmr_equations].
 #' @examples
 #' # A woman of 18-30 years, 55 kg, PAL 1.76: about 2,291 kcal per day.
@@ -76,6 +81,10 @@ reference_energy <- function(sex, age_years, weight_kg, pal,
 #' @returns The rows of `table` that apply, one per nutrient, extraction
 #'   and compound. A compound not recommended at that availability is kept
 #'   with `recommended = FALSE` and a missing level.
+#' @references
+#' World Health Organization. 2009. Recommendations on wheat and maize
+#' flour fortification. Meeting report: interim consensus statement.
+#' WHO/NMH/NHD/MNM/09.1. Geneva. Table 1 and its footnotes.
 #' @seealso [ref_who2009_flour], [vehicle_coverage()], [apply_scenario()].
 #' @examples
 #' who2009_levels(120, extraction = "low")

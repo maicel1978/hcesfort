@@ -152,6 +152,17 @@ it; otherwise the call fails with \code{hcesfort_error_coverage} (field
 \code{measure = "records_used"}). The share by purchased grams is reported
 with it. \code{0} accepts any loss and says so in the log.
 }
+\references{
+Institute of Medicine. 2000. Dietary Reference Intakes: Applications in Dietary Assessment. Washington, DC: The National Academies Press. doi:10.17226/9956. Chapter 4, pp. 73-105: the requirement of usual intake (p. 73), the conditions under which the cut-point works well (p. 81, Box 4-1) and the bias introduced by the variance of a distribution of 1-day intakes (p. 99).
+
+Institute of Medicine. 2001. Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc. Washington, DC: The National Academies Press. doi:10.17226/10026. Appendix Tables I-3 (p. 699) and I-4 (p. 700) for the distribution of iron requirements, chapter 9, pp. 315-316, for bioavailability, and Table I-7 (p. 703, footnote a) for the iron probability approach.
+
+Institute of Medicine. 1998. Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline. Washington, DC: The National Academies Press. doi:10.17226/6015. Estimated average requirements of the nutrients it covers.
+
+Institute of Medicine. 2000. Dietary Reference Intakes for Vitamin C, Vitamin E, Selenium, and Carotenoids. Washington, DC: The National Academies Press. doi:10.17226/9810. Estimated average requirements of the nutrients it covers.
+
+Institute of Medicine. 2011. Dietary Reference Intakes for Calcium and Vitamin D. Washington, DC: The National Academies Press. doi:10.17226/13050. Estimated average requirements of the nutrients it covers.
+}
 \examples{
 nutrients <- nutrient_registry(hces_example$nutrients)
 baseline <- unfortified_baseline(hces_example$composition,

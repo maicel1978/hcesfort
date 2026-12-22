@@ -36,6 +36,9 @@ of \code{bmr} for that sex and age. Its use is the \code{reference_kcal} of
 \code{\link[=adult_equivalents]{adult_equivalents()}}, so that the reference person and the members are
 computed from the same equations.
 }
+\references{
+FAO. 2004. Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation, Rome, 17-24 October 2001. FAO Food and Nutrition Technical Report Series 1. Table 5.2 (Schofield equations) for the basal metabolic rate.
+}
 \examples{
 # A woman of 18-30 years, 55 kg, PAL 1.76: about 2,291 kcal per day.
 reference_energy("female", 25, weight_kg = 55, pal = 1.76)

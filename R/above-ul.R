@@ -85,6 +85,28 @@
 #'   and `above_ul_total` are numbers in `[0, 1]`, as `p_inadequate` of
 #'   [inadequacy()]: 0 or 1 for one intake, the probability of being above
 #'   the UL under all-or-nothing compliance.
+#' @references
+#' Institute of Medicine. 1998. Dietary Reference Intakes for Thiamin,
+#' Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic
+#' Acid, Biotin, and Choline. Washington, DC: The National Academies
+#' Press. doi:10.17226/6015. Tolerable upper intake levels of the
+#' nutrients it covers.
+#'
+#' Institute of Medicine. 2000. Dietary Reference Intakes for Vitamin
+#' C, Vitamin E, Selenium, and Carotenoids. Washington, DC: The
+#' National Academies Press. doi:10.17226/9810. Tolerable upper intake
+#' levels of the nutrients it covers.
+#'
+#' Institute of Medicine. 2001. Dietary Reference Intakes for Vitamin
+#' A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron,
+#' Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc.
+#' Washington, DC: The National Academies Press. doi:10.17226/10026.
+#' Tolerable upper intake levels of the nutrients it covers.
+#'
+#' Institute of Medicine. 2011. Dietary Reference Intakes for Calcium
+#' and Vitamin D. Washington, DC: The National Academies Press.
+#' doi:10.17226/13050. Tolerable upper intake levels of the nutrients
+#' it covers.
 #' @seealso [inadequacy()], [apply_scenario()].
 #' @examples
 #' nutrients <- nutrient_registry(hces_example$nutrients)

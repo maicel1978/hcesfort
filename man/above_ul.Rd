@@ -118,6 +118,15 @@ each state is compared with the UL, and \code{above_ul_added},
 over the states with the weights \code{state_probability} (the amounts equal
 those of average content); the log notes \code{states_collapsed}.
 }
+\references{
+Institute of Medicine. 1998. Dietary Reference Intakes for Thiamin, Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic Acid, Biotin, and Choline. Washington, DC: The National Academies Press. doi:10.17226/6015. Tolerable upper intake levels of the nutrients it covers.
+
+Institute of Medicine. 2000. Dietary Reference Intakes for Vitamin C, Vitamin E, Selenium, and Carotenoids. Washington, DC: The National Academies Press. doi:10.17226/9810. Tolerable upper intake levels of the nutrients it covers.
+
+Institute of Medicine. 2001. Dietary Reference Intakes for Vitamin A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese, Molybdenum, Nickel, Silicon, Vanadium, and Zinc. Washington, DC: The National Academies Press. doi:10.17226/10026. Tolerable upper intake levels of the nutrients it covers.
+
+Institute of Medicine. 2011. Dietary Reference Intakes for Calcium and Vitamin D. Washington, DC: The National Academies Press. doi:10.17226/13050. Tolerable upper intake levels of the nutrients it covers.
+}
 \examples{
 nutrients <- nutrient_registry(hces_example$nutrients)
 baseline <- unfortified_baseline(hces_example$composition,
