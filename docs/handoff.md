@@ -1,15 +1,110 @@
 # Current handoff — M3.5 editorial decisions and controlled changes
 
-- **Updated:** 2026-12-20
+- **Updated:** 2026-12-21
 - **Repository:** `maicel1978/hcesfort`
 - **Working branch:** `desarrollo-v0.1`
-- **Latest checkpoint:** M3.5 D2 note implemented in both readiness QMD sources; bilingual render/visual verification pending. M3.5 remains the only ACTIVE task in `ROADMAP.md`.
+- **Latest checkpoint:** 2026-12-21, §0 below. It supersedes this header and §3: the report template, its four rendered reports and the two-report consistency are closed with the evidence quoted there. The single next action is the microdata render.
 - **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
 - **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
 - **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
 - **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
 
-## 1. M3.2 completed — findings and boundary
+## 0. Checkpoint 2026-12-21 — read this first
+
+Supersedes the header and §3 of this document. Sections 1–5 are the
+2026-12-20 checkpoint and are kept as history; where they disagree with
+this section, this section wins.
+
+- **Remote HEAD:** `6483579` ("Accept the label of the risk section"),
+  pushed to `desarrollo-v0.1`. The maintainer's local tree is clean and
+  aligned with it.
+- **Scope of the 2026-12-21 work:** documentary and editorial only. No
+  file of `R/`, no method, no API, no data contract and no number changed.
+
+### Evidence of what is closed
+
+| Item | Value | Where it was produced |
+|---|---|---|
+| Report tests (`filter = "report"`) | `PASS 1021`, 486.2 s | Maintainer's machine, 2026-12-21 |
+| Vocabulary and snapshot contexts | `PASS 93`, after accepting 4 snapshot lines | Maintainer's machine, 2026-12-21 |
+| Full suite (`devtools::test()`) | `PASS 3898`, 564.1 s, 0 failed, 0 warned, 0 skipped | Maintainer's machine, 2026-12-21 |
+| Four rendered HTML (readiness and results, EN and ES) | `<figcaption>` 0; `alt` 21 / 2; `<table>` 25 / 11 | Same template, invented survey |
+| Commits | `57924d9` (both reports name each other; `risk` label aligned), `6483579` (snapshot accepted) | `desarrollo-v0.1` |
+
+The procedure that produced these values, with the commands and the
+expected numbers, is `docs/verification-branch.md` §§16–20.
+
+### What the two commits of 2026-12-21 changed
+
+1. The four QMD templates now open with a visible paragraph saying what the
+   report answers and naming the other report. Before, that dependency was
+   written only in an HTML comment that never reached the reader.
+2. The `risk` label of `terms.csv` is now `Inadequate apparent intake` /
+   `Ingesta aparente inadecuada`, which is the heading of section 2 of
+   `results.qmd` and the column header of the exhibit tables. Four of the
+   five labels of the verdict table are now literally the headings of the
+   results report.
+
+### Do not repeat
+
+- The section-by-section review of the rendered reports (M3.3) is closed
+  with bounded scope (2026-12-19).
+- The visual gate of §8 of `docs/verification-branch.md` (ten checks on the
+  four renders) is closed: the values in the table above are its result.
+- The level-1 vocabulary lint exists (`tests/testthat/test-report-vocabulary.R`,
+  13 tests, 1.8 s) and runs with the report contexts. Five hits were found
+  and one reached a reader; only that one was rewritten.
+- The snapshot of the readiness verdict is accepted; do not re-accept it
+  without a reason.
+
+### Classification of what is open
+
+**Confirmed, with evidence.** The report suite is green (1,021); the full
+suite is green (3,898); the four renders exist and were reviewed; each
+figure is printed once, with the title as `alt` and no visible caption;
+each table is emitted as a single HTML table; `terms.csv` and
+`results.qmd` agree on four of five section labels.
+
+**Documented but not verified in this checkpoint.** The microdata render
+(`12c.14c`). The reports have not been produced from the maintainer's
+survey data since the template changes of 2026-12-21, so no number has
+been re-checked against a microdata run.
+
+**Pending.** (a) The microdata render and its visual gate. (b)
+`devtools::check()` through CI, plus `lintr` on the touched files: Rtools
+4.4 cannot build for R 4.6 on the maintainer's machine, so this runs in
+CI. (c) The decision on `quantity`: it is a section of the verdict and a
+subsection of `results.qmd`, and until it is decided the verdict table
+announces one section more than the results report has headings. (d) The
+order of the vignette and its opening map. (e) `@references` on the four
+functions that apply an external method: they cite IOM, FAO and NCHS with
+page numbers and nothing links the citation to the source. (f) Logo,
+pkgdown site and report icon, deferred by the maintainer to release
+preparation.
+
+**Not determinable.** Whether the original analysis and the current core
+treat absent household–vehicle records equivalently (M3.2, §1 below). It
+still requires documentary evidence and must not be reopened without it.
+
+### Single next action
+
+Render the readiness and results reports from the maintainer's survey data
+with the current template, and compare against the previous microdata run.
+Acceptance criteria: the six counts (`<figcaption>`, `alt`, `<table>`) per
+report and language; the sections the verdict enables on real data; no
+`NA`, warning or dropped section in the render log; and any number that
+moves, identified by table. Record the outcome here. Until that comparison
+exists, do not change the template or the code.
+
+### Boundaries, unchanged
+
+- `desarrollo-v0.1` only; `main` stays read-only and unprotected.
+- No microdata in the repository, in the conversation or in a document.
+- No method, API, contract or default change without express authorization.
+- An editorial change and a change of content do not travel in the same
+  commit.
+
+## 1. M3.2 completed — findings and boundary *(2026-12-20 checkpoint, kept as history)*
 
 M3.2 is **DONE with a bounded documentary limitation**. The denominator matrix and the directed comparison are recorded in `docs/report-review-notes.md` §17.
 
