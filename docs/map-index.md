@@ -18,7 +18,7 @@ one of them, or none, and concludes that no map exists.
 
 ---
 
-## 1. The ten records
+## 1. The eleven records
 
 | The question | Open | Task | Date | What state it is in |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@ one of them, or none, and concludes that no map exists.
 | What is the state of the project and the next action? | `docs/handoff.md` **§0** | checkpoint | 2026-12-21 | The authoritative checkpoint; supersedes every older section |
 | What is the plan, and what has been decided? | `ROADMAP.md` + `DECISIONS.md` | — | rolling | M0–M5 with a status vocabulary; D-001 … D-015 |
 | How do the four repositories fit, and which of them is dead? | `docs/recovery-map.md` | E1 | 2026-12-21 | F0–F5 ↔ M0–M5, the eight handoff items, the broken continuation prompt |
+| How should one task be worked, and why was this option chosen? | `docs/task-template.md` | — | 2026-12-21 | The nine fields of a working record, and when not to write one |
 
 Two reading conventions that follow from the above, and that a new session gets
 wrong by default:
