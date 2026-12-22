@@ -90,6 +90,6 @@ declared_packages <- function() {
   }
   fields <- fields[!is.na(fields)]
   out <- trimws(sub("\\(.*", "", unlist(strsplit(paste(fields,
-                                                        collapse = ","), ","))))
+                                                       collapse = ","), ","))))
   out[nzchar(out)]
 }
