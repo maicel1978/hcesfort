@@ -3,6 +3,12 @@
 # readiness report says "Section of the results report": a row that is not a
 # heading there sends the reader to something that does not exist.
 #
+# Scope: this constrains the pair that the package ships and that
+# `use_report_template()` hands over. The template is one route to a report,
+# not the only one: a user who writes their own document drives
+# `readiness_verdict()` by section key and titles the sections as they like,
+# and nothing here reaches into that document.
+#
 # `quantity` is the one documented exception. It is a section of the verdict and
 # a subsection of `results.qmd`, where exhibit R1.3 sits under heading 1, and
 # `docs/handoff.md` section 0, item (c), records the decision as pending. The
