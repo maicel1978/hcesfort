@@ -3,12 +3,13 @@
 `hcesfort` is an R package to estimate apparent micronutrient intake and model food fortification scenarios from Household Consumption and Expenditure Surveys (HCES). First case: ENGIH 2018 (Dominican Republic). Next: Peru.
 
 ## Read before working
-- `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md`: current cross-provider contract, active task, approved decisions and continuity state. These govern this file.
-- `docs/specification.md`: purpose, architecture and principles; it is explicitly a v0.2 draft, not a definitive v0.1 contract.
+- `docs/specification.md`: purpose, architecture, principles.
 - `docs/analysis-map.md`: mapping from the ENGIH 2018 analysis to the package, with the errors found (E1–E26).
-- `docs/roadmap.md`: historical roadmap only. Do not use its first open checkbox as the current task; `ROADMAP.md` is the operational roadmap.
-- `docs/improvements.md`: historical proposals, responses and decisions. It is long: read only the relevant IDs/sections named by the current handoff or task; do not reactivate old items automatically.
-- `docs/model-routing.md`: advisory model-selection and handoff guidance, subordinate to `AGENTS.md` and `ROADMAP.md`.
+- `docs/roadmap.md`: tasks in order; work only on the first open task.
+- `docs/improvements.md`: proposals, their status and the decisions taken. It is long: do not read it whole. Read the items and sections that `docs/handoff.md` names (`grep -n` for their ids), and search it before adding an id so that none is repeated.
+- `docs/model-routing.md`: which model does which work and when to stop and hand off; `docs/handoff.md` (if present): state left by the previous session, continue from it.
+- `docs/coverage.md`: how to run and read a `covr::report()`, and what its missed lines mean; read it before adding tests to raise coverage.
+- `docs/review-report-v3.md`: the quality review of `inst/report/` (2026-12-21), with the sixteen findings RV1–RV16, the six fixed and their tests, and the package-wide checks; read it before editing a script of the template, and check `docs/improvements.md` for the open ones.
 
 ## Scope of the package
 - The core is survey-agnostic: no survey, country, food list or fixed set of nutrients in `R/`. It must adapt to any HCES through tables that satisfy the contracts.
@@ -17,6 +18,8 @@
 
 ## Language
 Code, identifiers, roxygen documentation, tests, commit messages and docs/ in English. A Spanish version of the main vignette is added in task 12. Talk to the maintainer in Spanish.
+
+Exception (maintainer-approved 2026-12-22): `docs/review-2026-12-21.md` alone is written in Spanish from its translation commit on — the last English version stays in Git history and is not maintained. No other file under `docs/` may be Spanish.
 
 ## Source of the method
 The repository `maicel1978/analisis_ENGIH2018` (branch `main`) is the origin of the method and the validation reference. Its code may be reused. When porting a function: generalise it (no ENGIH variable names or codes in the core), add tests, and state the source script and function in the commit message (`Ported from scripts/05_ingesta_micronutrientes.R::estimar()`).

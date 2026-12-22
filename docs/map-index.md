@@ -52,12 +52,14 @@ wrong by default:
 
 The maps are not the gap. These four are, and none of them is a missing document:
 
-1. **References present, truth unverified.** Six of 58 pages carry a
+1. **References present, truth verified [closed 2026-12-22].** Six of 58 pages carry a
    `\references` section (13 entries citing 8 documents, every document of
-   `data-raw/SOURCES.md`); 6 `@references` blocks live in `R/`. What remains
-   open is whether each entry is *true* — nobody has opened the eight
-   documents for this bibliography — so this gap is now verification
-   (Tier A, review sheet T5), not absence. Count them with §7 below.
+   `data-raw/SOURCES.md`); 6 `@references` blocks live in `R/`. **Folded from
+   review sheet §10 the day it closed:** the agent opened all eight documents,
+   the maintainer approved all 34 checked rows and nine fix points, the fixes
+   were applied and the help regenerated (`65558d8`), and his A3 evidence plus
+   the deliberate-change test passed — each entry now agrees with its source.
+   Count them with §7 below.
 2. **Three vignette materials were announced and one is tracked.** MR-07 records
    it: the maintainer referred to two materials related to the reports and one
    methodological, and only `vignettes/getting-started.Rmd` is in the tree.
