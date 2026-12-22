@@ -109,6 +109,18 @@ sheet §7). Tier A sections — `quantity`, reference truth, verdicts on
 D-015/D-016, spec keep/delete — open one at a time. Each review-sheet section
 carries a live Tracking line, updated in the turn its state changes.*
 
+*Addendum 2026-12-22 (session handoff). Closed since this checkpoint, do not
+reopen: pending item (c), `quantity`, is a subsection of Coverage (`f7b6987`,
+review sheet §9), so all five labels of the verdict are headings; pending item
+(e), the references, are present and checked against their sources (`0947aa8`,
+`65558d8`, review sheet §10); of item (b), R-CMD-check (macOS included), lint and
+coverage are green on `65558d8`, `f71271c` and `8be668a`. The review sheet
+`docs/review-2026-12-21.md` is in Spanish since `0aff47d`. The next
+conversational task is T10, the maintainer's yes or no on D-015 and D-016: start a
+session from `desarrollo-v0.1` and read review sheet §§8 and 11; the prompt is
+in §8. The microdata render above is still the single evidence bottleneck, and
+the freeze stands.*
+
 ### Boundaries, unchanged
 
 - `desarrollo-v0.1` only; `main` stays read-only and unprotected.
