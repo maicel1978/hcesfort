@@ -21,6 +21,7 @@ Read these files from the repository's `desarrollo-v0.1` branch, in this order:
 3. `DECISIONS.md` — approved decisions and unresolved interpretations.
 4. `docs/handoff.md` — latest state and exact next action.
 5. `docs/recovery-map.md` — how the four repositories and the two planning schemes fit together, and which documents are superseded.
+6. `docs/task-template.md` — the shape of a working record; use it before any task that has a real choice in it, and close it when the task ends.
 
 `DECISIONS.md` is also the canonical register of approved durable design principles. Identify the principles relevant to the active task; they are governing criteria, not proof that the implementation already complies.
 

@@ -149,3 +149,36 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Also applied the same day, as an editorial convention rather than a separate decision:** the four templates open with a visible paragraph naming the other report and what it answers (commit `57924d9`). Before, that dependency was written only in an HTML comment that never reached the reader.
 - **Boundary:** this principle governs labels and headings. It does not authorize reordering the sections of either report, renumbering the exhibit identifiers, or changing their content; those require their own decision.
 - **Status:** proposed by the assistant on 2026-12-21, implemented for four of the five sections; awaiting maintainer approval. `quantity` unresolved.
+
+## D-016 — The report template is one route to a report, not the only one
+
+- **Date:** 2026-12-21
+- **Type:** proposed scope principle.
+- **Decision/principle:** `use_report_template()` copies a working example, not a
+  requirement. A user may build a report of their own from the outputs of the
+  package, and the package must not assume that the template is the route.
+  Everything a report needs should therefore be reachable through the API, as
+  data: the five section keys in their canonical order, whether each is enabled
+  and why (`readiness_verdict()`), the exhibit registry and the vocabulary labels
+  of a language.
+- **What already holds:** `R/readiness-verdict.R` builds from
+  `readiness_sections()`, so the keys, their order, `enabled`, `reason` and
+  `detail` are exported. A user who writes their own document can drive the
+  decision of what to show without copying anything.
+- **Named, not hidden:** the exhibit registry and the labels are reachable only
+  as files inside a copied template. `inst/report/_exhibits.R` line 18 reads
+  `exhibits.csv` with a relative path, so it works only in a copy, and no
+  exported accessor exists for `exhibits.csv` or for
+  `inst/report/<lang>/terms.csv`. The gap is real and it is recorded, not
+  patched: a user assembling their own report has to rebuild by hand the map
+  from section key to exhibit.
+- **Consequence for the tests:** the coherence test between the shipped
+  `terms.csv` and the shipped `results.qmd` (`tests/testthat/test-report-headings.R`)
+  is a regression test of the shipped example. It states its scope in its own
+  header and does not bind a user's own document.
+- **Boundary:** this principle records a direction and names a gap. It does not
+  authorise a second template, a report engine, a new export or a change of the
+  public API before M4, and it changes no behaviour today.
+- **Status:** proposed by the assistant on 2026-12-21, in the maintainer's words
+  of that date ("el paquete se puede usar no solo a partir de las plantillas
+  copiadas; eso se usa pero no es la única vía"); awaiting maintainer approval.
