@@ -27,12 +27,17 @@ this section, this section wins.
 |---|---|---|
 | Report tests (`filter = "report"`) | `PASS 1021`, 486.2 s | Maintainer's machine, 2026-12-21 |
 | Vocabulary and snapshot contexts | `PASS 93`, after accepting 4 snapshot lines | Maintainer's machine, 2026-12-21 |
-| Full suite (`devtools::test()`) | `PASS 3898`, 564.1 s, 0 failed, 0 warned, 0 skipped | Maintainer's machine, 2026-12-21 |
+| Full suite (`devtools::test()`) | `PASS 3898`, 564.1 s, 0 failed, 0 warned, 0 skipped | Maintainer's machine, 2026-12-21, before the guard test of D-015 |
+| Full suite (`devtools::test()`), with the guard test and the accepted snapshot | `PASS 3904`, 553.1 s, 0 failed, 0 warned, 0 skipped | Maintainer's machine, 2026-12-21 |
 | Four rendered HTML (readiness and results, EN and ES) | `<figcaption>` 0; `alt` 21 / 2; `<table>` 25 / 11 | Same template, invented survey |
 | Commits | `57924d9` (both reports name each other; `risk` label aligned), `6483579` (snapshot accepted) | `desarrollo-v0.1` |
 
 The procedure that produced these values, with the commands and the
-expected numbers, is `docs/verification-branch.md` §§16–20.
+expected numbers, is `docs/verification-branch.md` §§16–20. The two suite rows
+differ by six, and six is what the guard test of D-015 adds: an earlier run of
+the same tree read `PASS 3900` with four failures in that test, and 3900 + 4 =
+3904. The number moved because a test was added, not because the package
+changed.
 
 ### What the two commits of 2026-12-21 changed
 
@@ -60,7 +65,7 @@ expected numbers, is `docs/verification-branch.md` §§16–20.
 ### Classification of what is open
 
 **Confirmed, with evidence.** The report suite is green (1,021); the full
-suite is green (3,898); the four renders exist and were reviewed; each
+suite is green (3,904); the four renders exist and were reviewed; each
 figure is printed once, with the title as `alt` and no visible caption;
 each table is emitted as a single HTML table; `terms.csv` and
 `results.qmd` agree on four of five section labels.
