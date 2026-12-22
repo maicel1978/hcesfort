@@ -1,0 +1,151 @@
+# HCESfort — decision and design-principles log
+
+This is the canonical repository record for approved decisions **and durable design principles** that govern scope, architecture, interpretation and collaboration. It is not a transcript or a proposal register. Record only principles/decisions that must remain valid across tasks and sessions, with status, rationale, evidence and limits.
+
+## How to interpret entries
+
+- **Approved decision:** a choice made by the maintainer that governs future work.
+- **Approved design principle:** a durable criterion that guides implementation and interpretation, but does not assert that the current code already complies.
+- **Unresolved:** a question or semantic interpretation deliberately left open; it must not be silently treated as settled.
+
+An approved principle is not proof of implementation. Verify current code, tests and outputs separately. Recommendations and hypotheses do not become approved entries without maintainer agreement.
+
+## D-001 — Working branch
+
+- **Date:** 2026-12-16
+- **Decision:** use `desarrollo-v0.1` as the active development branch; keep `main` as the release/reference branch.
+- **Status:** approved.
+- **Evidence:** branch `desarrollo-v0.1` exists remotely at bootstrap commit `f36543a`; `main` is at `d6d319f`.
+- **Constraint:** no direct work on or integration into `main` without an explicit maintainer decision.
+
+## D-002 — Protect the release branch
+
+- **Date:** 2026-12-16
+- **Decision:** `main` must be protected against direct pushes and destructive updates; changes should arrive through reviewed pull requests and agreed checks.
+- **Status:** approved in principle; **implementation pending**.
+- **Evidence:** GitHub currently reports `main` and `desarrollo-v0.1` as unprotected and no repository rulesets were returned.
+- **Next action:** maintainer enables protection in GitHub and verifies the resulting settings. Do not describe the branch as protected before that verification.
+
+## D-003 — First release target
+
+- **Date:** 2026-12-16
+- **Decision:** organise current work around a coherent HCESfort v0.1.0 release candidate before pursuing broader enhancements.
+- **Status:** approved.
+- **Constraint:** this is a project target, not a claim that the package is already ready for release or guaranteed to pass CRAN/rOpenSci review.
+
+## D-004 — Freeze feature expansion during reconstruction
+
+- **Date:** 2026-12-16
+- **Decision:** do not add features while reconstructing the actual state, reconciling documentation and defining v0.1.0 acceptance criteria.
+- **Status:** approved.
+- **Reason:** prevent scope drift and avoid expanding an implementation whose current contracts and report flow have not yet been fully reconstructed.
+
+## D-005 — Evidence categories
+
+- **Date:** 2026-12-16
+- **Decision:** classify material findings as **Confirmed**, **Documented, not verified**, **Pending** or **Not determinable**.
+- **Status:** approved.
+- **Reason:** prevent claims in old handoffs, reports or AI-generated reviews from being mistaken for independently verified facts.
+
+## D-006 — Core and survey-adapter boundary
+
+- **Date:** 2026-12-16 (reaffirmed from prior project decisions)
+- **Decision:** keep the package core survey-agnostic. Survey-specific data preparation, mappings, dictionaries and country-specific choices belong to adapters or source owners unless a demonstrated core contract requires otherwise.
+- **Status:** approved.
+- **Reason:** HCESfort is a fortification-analysis package that should integrate with upstream survey work rather than duplicate or assume responsibility for it.
+
+## D-007 — Upstream quintile semantics
+
+- **Date:** 2026-12-16 (reaffirmed from prior project discussion)
+- **Decision:** HCESfort must not silently relabel an upstream quintile as an expenditure quintile or certify how the source calculated it. Use the source dictionary and adapter evidence; document that the package consumes the supplied variable and does not validate its upstream construction.
+- **Status:** principle approved; the exact ENGIH 2018 label/definition remains unresolved pending source evidence.
+- **Reason:** the BCRD publication and the adapter's historical label have not been reconciled sufficiently to justify an unsupported semantic claim.
+
+## D-008 — Documentation authority
+
+- **Date:** 2026-12-16
+- **Decision:** `AGENTS.md`, `ROADMAP.md` and `DECISIONS.md` are the cross-provider operational documents; `docs/handoff.md` is the live session handoff. Existing technical and historical documents remain preserved until reconciled.
+- **Status:** approved.
+- **Constraint:** these documents do not override current code or test evidence; contradictions must be surfaced rather than silently resolved.
+
+
+## D-009 — Defer branch protection temporarily
+
+- **Date:** 2026-12-16
+- **Decision:** defer GitHub branch-protection configuration for `main`; do not block project progress on this administrative task.
+- **Status:** approved by maintainer.
+- **Risk control while deferred:** all AI and human development work remains on `desarrollo-v0.1`; no direct pushes, merges or commits to `main`; no force pushes or destructive Git operations; integration requires explicit maintainer approval.
+- **Revisit:** when convenient, preferably before the first release candidate or any collaborative integration workflow.
+
+
+## D-010 — Approved scope and acceptance boundary for v0.1.0
+
+- **Date:** 2026-12-16
+- **Decision:** HCESfort v0.1.0 targets the generic, survey-agnostic `hcesfort` core. The ENGIH 2018 adapter remains a separate companion package and integration demonstration; its survey-specific parsing, labels, parameters and decisions do not become core defaults.
+- **Status:** approved by maintainer on 2026-12-16.
+- **Evidence:** maintainer approval of `docs/release-scope-proposal-v0.1.0.md`.
+- **Acceptance boundary:**
+  - Preserve the historical A1–A4 acceptance evidence for the unchanged calculation path; do not repeat it solely because a session or adviser changed. Re-run affected acceptance layers when calculation code, reference data, dependencies or contracts change.
+  - Retain the maintainer's manual checks of households 1, 13 and 40 as pending human acceptance evidence; they cannot be replaced by tests authored by the same implementer/AI.
+  - The maintainer reports that the current readiness and results reports were rendered using ENGIH 2018 data. Their visual, numerical, terminological and interpretive review remains pending. Inspect the existing HTML first; do not rerender merely to duplicate an existing run. Rerender only if a source correction or reproducibility check requires it.
+  - The ENGIH errata table 12c.15 remains a separate ENGIH deliverable, not part of the generic core package release scope.
+  - The currently tracked `vignettes/getting-started.Rmd` is the minimum generic vignette proposed for the core. Additional maintainer materials will be classified before inclusion; they are not automatically package requirements.
+  - Do not claim external scientific validation of the method or interpret apparent-intake screening estimates as usual-intake inadequacy prevalences.
+- **Constraint:** no feature expansion; no changes to scientific methods, API or data contracts without separate evidence and maintainer approval.
+
+## D-011 — Neutral display label for the unresolved ENGIH quintile
+
+- **Date:** 2026-12-16
+- **Decision:** until direct source documentation links the ENGIH microdata field `quintil` to a defined statistical construction, the ENGIH reports must not label it as an expenditure quintile or assert that it is the published per-capita income quintile. Use the neutral display label **«Quintil suministrado por la encuesta» / “Survey-provided quintile”**, with a note that HCESfort consumes the supplied variable and does not validate its upstream construction.
+- **Status:** approved by maintainer on 2026-12-16; adapter implementation remains a separate bounded task.
+- **Evidence:** maintainer approval of the v0.1.0 scope proposal; core D-007; adapter `inst/report/{es,en}/labels.csv` at `ff797b0`; `docs/F1-DOC-1-QUINTIL-ENGIH2018.md` in the coordination repository.
+- **Constraint:** this presentation decision does not resolve the underlying variable's semantics. Do not recompute or relabel the data column itself. Any change is limited to labels and explanatory text in the ENGIH adapter/report resources.
+
+## D-012 — Temporarily prioritise the Quarto report review before M2.2
+
+- **Date:** 2026-12-16
+- **Decision:** at the maintainer's direction, pause M2.2 and open a dedicated, deliberate review-and-consolidation stage for the existing readiness and results Quarto reports before resuming the core-verification sequence.
+- **Status:** approved by maintainer on 2026-12-16.
+- **Reason:** the reports are potential foundations for HCESfort's user documentation and vignettes. Their analytical structure, terminology, conventions, methodological explanations, presentation and maintainability require substantive debate; this is not a quick visual check or a task to perform lightly.
+- **Scope:** first collect the maintainer's pre-existing observations, doubts, conventions and suggestions; then reconstruct the source/file structure and report pipelines; review current rendered artifacts; teach safe local editing on copies; record decisions and accepted changes. Claude may be used as a discussion/contrast partner through material the maintainer supplies, while the maintainer retains final authority.
+- **Initial sequencing at approval (2026-12-16):** M3.0 was the first active task; M2.2 was paused, not cancelled, and remained the next core task after the report-review stage. Subsequent task-status changes are recorded in `ROADMAP.md`; this decision establishes the report-first ordering, not a permanent M3.0 status.
+- **Constraints:** do not modify package code, scientific methods, public APIs, data contracts or live report templates as part of the initial deliberation. Do not rerender merely to duplicate the reported ENGIH real-data rendering. Do not request or transfer household-level ENGIH microdata. Work with copies for any editing exercise and obtain task-specific approval before changes to project sources.
+- **Evidence:** maintainer instruction in the 2026-12-16 continuity session; updated roadmap and `docs/report-review-charter.md`.
+
+
+## D-013 — Variable availability and progressive analytical scope
+
+- **Date:** 2026-12-18
+- **Type:** approved design principle.
+- **Decision/principle:** HCESfort must be understood and evaluated against surveys with variable information availability. The absence of a variable or domain must not automatically prevent analyses that remain valid with the available essential inputs. Analytical scope should degrade progressively: missing information may disable only the calculations or disaggregations that depend on it, while preserving national or other independent results when their requirements are met.
+- **Required distinctions:**
+  1. **Essential inputs:** required for a particular calculation or result.
+  2. **Domain/disaggregation variables:** enable regional, rural/urban, quintile or other subgroup analyses; their absence should not by itself invalidate a national result.
+  3. **Complementary inputs:** enrich interpretation or enable additional outputs without being prerequisites for unrelated results.
+  4. **Availability states:** distinguish a missing column, a present column with all values missing, and a present column with partial missingness. Do not treat these states as equivalent.
+  5. **Effective populations and denominators:** make clear which records/households contribute to each estimate, how missing values affect the denominator, and what coverage limitations follow.
+- **Integrity constraint:** preserve the distinction between observed data, derived classifications, assumptions and unknown values. Do not silently impute, recode, filter or exclude records. Any assumption introduced by the user, adapter or analysis must be explicit, traceable and open to independent review.
+- **Recovery and bias:** seek the greatest defensible recovery of usable records/households without introducing selection bias. Where recovery is partial, quantify what is included and excluded and assess whether the retained subset differs in ways that may affect results. Do not equate a larger recovered sample with unbiased recovery.
+- **Status and evidence boundary:** approved by the maintainer in the continuity discussion on 2026-12-18. This is a governing design principle, **not a finding that every current core function, adapter or report already implements it**. M3.2 must establish actual behavior from code and evidence. Do not change core functions or methods merely to force conformance during the current reconstruction.
+- **Scope constraint:** first identify what the existing implementation already supports and what the current workflow exposes. Do not design or implement new mechanisms until the current behavior and any genuine gap are understood and separately approved.
+
+
+## D-014 — Bilingual parity of report architecture and content
+
+- **Date:** 2026-12-19
+- **Type:** approved design principle.
+- **Decision/principle:** the English and Spanish report versions must provide equivalent structure and capabilities for publication: matching sections, tables, figures and report components; equivalent coverage and coherent mapping of language resources; and semantically equivalent methodological explanations, caveats and decision disclosures. When the same analysis is rendered in both languages, both reports must represent the same data, configuration and results. Natural, idiomatic wording is required; literal word-for-word translation is not.
+- **Evidence:** maintainer instruction in the 2026-12-19 HCESfort continuity discussion, recorded in `docs/report-review-notes.md` §31.
+- **Boundary:** the existing English synthetic-example reports are not English renderings of ENGIH 2018 and cannot establish numerical equivalence with the Spanish ENGIH reports. A same-analysis bilingual rendering check remains a publication-stage verification item. This principle does not authorize unreviewed changes to templates, methods, APIs, contracts or adapters.
+- **Status:** approved by maintainer.
+
+## D-015 — The section labels of the verdict are the headings of the results report
+
+- **Date:** 2026-12-21
+- **Type:** proposed design principle.
+- **Decision/principle:** each label of the `section` family of `inst/report/en/terms.csv` and `inst/report/es/terms.csv` is literally the heading that `inst/report/<lang>/results.qmd` gives to that section. The verdict table of the readiness report is headed "Section of the results report": its rows name what the reader will find in the other report, so a row that is not a heading there points at nothing. Renaming a section therefore takes both edits in the same commit — the row of `terms.csv` and the heading of `results.qmd` — and, because the reader sees it, an accepted snapshot.
+- **Evidence:** `R/readiness-map.R` (`readiness_sections()`, the five keys and the order of the table); the `section` rows of both `terms.csv` (lines 88–92); the headings of `results.qmd`; commit `57924d9`, which aligned `risk` ("Risk of inadequate apparent intake" to "Inadequate apparent intake"), leaving four of the five rows equal to their heading.
+- **Named, not hidden:** `quantity` ("Quantity among acquirers" / "Cantidad entre quienes adquieren") is a section of the verdict and a subsection of the results report, where its exhibit R1.3 sits under heading 1. Whether it becomes a heading of its own or leaves the verdict is **unresolved**: it is a decision, not a defect, and `docs/handoff.md` §0 records it as such. Until it is decided, the verdict table announces one section more than the results report has headings, and that is the only remaining difference between the two.
+- **Also applied the same day, as an editorial convention rather than a separate decision:** the four templates open with a visible paragraph naming the other report and what it answers (commit `57924d9`). Before, that dependency was written only in an HTML comment that never reached the reader.
+- **Boundary:** this principle governs labels and headings. It does not authorize reordering the sections of either report, renumbering the exhibit identifiers, or changing their content; those require their own decision.
+- **Status:** proposed by the assistant on 2026-12-21, implemented for four of the five sections; awaiting maintainer approval. `quantity` unresolved.
