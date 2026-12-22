@@ -1,7 +1,7 @@
 # lintr on the whole package; any lint fails the job.
 on:
   push:
-    branches: [main]
+    branches: [main, desarrollo-v0.1]
   pull_request:
 
 name: lint

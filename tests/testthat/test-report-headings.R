@@ -15,8 +15,22 @@
 # list below is not a permission slip: the second assertion fails when an
 # exception stops being one, so the list can only shrink by editing it — which
 # is the point of freezing a known difference instead of forgetting it.
+#
+# The exception is written as the section `code`, not as its label, because the
+# code is the identity of a section: it is the same in both languages and it is
+# the key `readiness_sections()` uses. The first version of this test compared
+# labels against an exception expressed as a code, and it failed on the
+# maintainer's machine with "Quantity among acquirers" as the difference. The
+# comparison is now by code on both sides.
 
-section_exceptions <- c("quantity")
+section_exceptions <- "quantity"
+
+# The rows of the `section` family of `terms.csv` of `lang`: code and label.
+section_rows <- function(lang) {
+  file <- system.file("report", lang, "terms.csv", package = "hcesfort")
+  d <- utils::read.csv(file, encoding = "UTF-8", stringsAsFactors = FALSE)
+  d[d$type == "section", c("code", "label")]
+}
 
 # Headings of the results report of `lang`, without the `## ` marker and
 # without the ordinal that orders the sections.
@@ -27,25 +41,17 @@ results_headings <- function(lang) {
   sub("^[0-9]+\\. ", "", headings)
 }
 
-# Labels of the `section` family of `terms.csv` of `lang`, in file order.
-section_labels <- function(lang) {
-  file <- system.file("report", lang, "terms.csv", package = "hcesfort")
-  d <- utils::read.csv(file, encoding = "UTF-8", stringsAsFactors = FALSE)
-  d$label[d$type == "section"]
-}
-
 test_that("each section label is a heading of the results report (D-015)", {
   for (lang in c("en", "es")) {
-    labels <- section_labels(lang)
-    headings <- results_headings(lang)
-    expect_gt(length(labels), 0L)
+    rows <- section_rows(lang)
+    expect_gt(nrow(rows), 0L)
 
     # Everything that is not a heading must be a declared exception.
-    missing <- setdiff(labels, headings)
-    expect_identical(setdiff(missing, section_exceptions), character(0))
+    no_heading <- rows$code[!rows$label %in% results_headings(lang)]
+    expect_identical(setdiff(no_heading, section_exceptions), character(0))
 
     # And every declared exception must still be missing: when `quantity` gains
     # a heading, or leaves the verdict, this fails until the list is edited.
-    expect_true(all(section_exceptions %in% missing))
+    expect_true(all(section_exceptions %in% no_heading))
   }
 })

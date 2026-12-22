@@ -57,6 +57,15 @@
 #'   complement, one minus the proportion, fails the relative width
 #'   criterion; the standards present the proportion with a footnote).
 #'   Its audit log counts each status and each reason.
+#' @references
+#' Parker JD, Talih M, Malec DJ, et al. 2017. National Center for
+#' Health Statistics Data Presentation Standards for Proportions. Vital
+#' and Health Statistics, Series 2, No. 175. Hyattsville, MD: National
+#' Center for Health Statistics. Revision of 1 November 2018; Table II
+#' updated 8 April 2021. The table on p. 2 and the definitions on pp.
+#' 3-4 give the thresholds, the flow chart of Appendix I (p. 7) the
+#' order in which they apply, and p. 5 the absence of thresholds for
+#' means and medians.
 #' @seealso [ref_presentation_standard], [estimate_households()].
 #' @examples
 #' grams <- convert_units(hces_example$acquisitions,

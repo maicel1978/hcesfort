@@ -40,6 +40,12 @@ computed from the same equations.
 # A woman of 18-30 years, 55 kg, PAL 1.76: about 2,291 kcal per day.
 reference_energy("female", 25, weight_kg = 55, pal = 1.76)
 }
+\references{
+FAO. 2004. Human energy requirements. Report of a Joint FAO/WHO/UNU
+Expert Consultation, Rome, 17-24 October 2001. FAO Food and
+Nutrition Technical Report Series 1. Table 5.2 (Schofield equations)
+for the basal metabolic rate.
+}
 \seealso{
 \code{\link[=adult_equivalents]{adult_equivalents()}}, \link{ref_bmr_equations}.
 }

@@ -75,6 +75,11 @@ r <- survey::svyratio(~flour_g_d, ~n_members,
 options(old)
 who2009_levels(coef(r), extraction = "low")
 }
+\references{
+World Health Organization. 2009. Recommendations on wheat and maize
+flour fortification. Meeting report: interim consensus statement.
+WHO/NMH/NHD/MNM/09.1. Geneva. Table 1 and its footnotes.
+}
 \seealso{
 \link{ref_who2009_flour}, \code{\link[=vehicle_coverage]{vehicle_coverage()}}, \code{\link[=apply_scenario]{apply_scenario()}}.
 }
