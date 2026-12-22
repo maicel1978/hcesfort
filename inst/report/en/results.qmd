@@ -26,6 +26,10 @@ their tables are in the appendix, under the same ID.
 Design: docs/design-reports-v3.md of the package, section 6.
 -->
 
+This report states results for the sections the readiness verdict enables;
+the sections it does not enable are named there, with the reason. Read the
+readiness report first.
+
 ```{r setup}
 writeLines(utils::capture.output(utils::sessionInfo()),
            "results-sessionInfo.txt")

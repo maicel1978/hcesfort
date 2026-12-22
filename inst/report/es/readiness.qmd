@@ -25,6 +25,10 @@ títulos, notas y frases vienen de terms.csv.
 Diseño: docs/design-reports-v3.md del paquete, sección 4.
 -->
 
+Este informe dice si la encuesta puede sostener el análisis y qué queda
+por hacer antes de que pueda. Los resultados están en el informe de
+resultados, que muestra solo las secciones que habilita este veredicto.
+
 ```{r setup}
 writeLines(utils::capture.output(utils::sessionInfo()),
            "readiness-sessionInfo.txt")
