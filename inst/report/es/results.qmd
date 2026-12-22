@@ -70,6 +70,11 @@ este informe. La plantilla no escribe ninguno.
 
 ```{r coverage}
 if (show_exhibit("R1.1")) show_exhibit("R1.2")
+```
+
+### Cantidad entre quienes adquieren
+
+```{r quantity}
 show_exhibit("R1.3")
 if (enabled("coverage")) show_domains("R1.4")
 ```
