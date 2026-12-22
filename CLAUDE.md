@@ -19,6 +19,8 @@
 ## Language
 Code, identifiers, roxygen documentation, tests, commit messages and docs/ in English. A Spanish version of the main vignette is added in task 12. Talk to the maintainer in Spanish.
 
+Exception (maintainer-approved 2026-12-22): `docs/review-2026-12-21.md` alone is written in Spanish from its translation commit on — the last English version stays in Git history and is not maintained. No other file under `docs/` may be Spanish.
+
 ## Source of the method
 The repository `maicel1978/analisis_ENGIH2018` (branch `main`) is the origin of the method and the validation reference. Its code may be reused. When porting a function: generalise it (no ENGIH variable names or codes in the core), add tests, and state the source script and function in the commit message (`Ported from scripts/05_ingesta_micronutrientes.R::estimar()`).
 
