@@ -52,12 +52,12 @@ wrong by default:
 
 The maps are not the gap. These four are, and none of them is a missing document:
 
-1. **No references.** 0 of 51 exports carry `@references`; 0 of 58 pages carry
-   `\references`. The four functions that apply an external method —
-   `adult_equivalents()`, `inadequacy()`, `above_ul()`, `flag_presentation()` —
-   name IOM, FAO and NCHS in prose, with page numbers, and nothing links the
-   citation to the source. `data-raw/SOURCES.md` lists the primary documents; the
-   link from code to source does not exist.
+1. **References present, truth unverified.** Six of 58 pages carry a
+   `\references` section (13 entries citing 8 documents, every document of
+   `data-raw/SOURCES.md`); 6 `@references` blocks live in `R/`. What remains
+   open is whether each entry is *true* — nobody has opened the eight
+   documents for this bibliography — so this gap is now verification
+   (Tier A, review sheet T5), not absence. Count them with §7 below.
 2. **Three vignette materials were announced and one is tracked.** MR-07 records
    it: the maintainer referred to two materials related to the reports and one
    methodological, and only `vignettes/getting-started.Rmd` is in the tree.
@@ -286,8 +286,8 @@ chk "exports (Annex A)"          "$(grep -c '^export(' NAMESPACE)"              
 chk "Rd pages"                   "$(ls man/*.Rd | wc -l)"                              # 58
 chk "Rd without \value"          "$(grep -L '\\value' man/*.Rd | wc -l)"              # 12
 chk "Rd without \examples"       "$(grep -L '\\examples' man/*.Rd | wc -l)"           # 5
-chk "@references in R/"          "$(grep -h '@references' R/*.R | wc -l)"              # 0
-chk "Rd pages with references"   "$(grep -l '\\references' man/*.Rd | wc -l)"         # 0
+chk "@references in R/"          "$(grep -h '@references' R/*.R | wc -l)"              # 6
+chk "Rd pages with references"   "$(grep -l '\\references' man/*.Rd | wc -l)"         # 6
 chk "exhibits"                   "$(( $(wc -l < inst/report/exhibits.csv) - 1 ))"      # 27
 chk "vignettes"                  "$(ls vignettes/*.Rmd | wc -l)"                       # 1
 chk "pkgdown site"               "$(ls _pkgdown.yml 2>/dev/null || echo absent)"       # absent
