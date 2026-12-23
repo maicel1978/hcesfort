@@ -7,13 +7,13 @@ para los agentes.
 
 ### Estás aquí: paso 1, terminar los dos informes
 
-**Lo siguiente:** que digas si aplicamos los 14 cambios de texto que aprobaste el 19 de
-diciembre y que nunca llegaron a los informes.
+**Lo siguiente:** revisas en los informes los 14 textos que aprobaste el 19 de diciembre
+y dices cuáles ya están, cuáles faltan y cuáles no quieres.
 
 | Parte del paso 1 | Estado |
 |---|---|
 | a. Comparar los números con los de noviembre | **Hecho** el 23 de diciembre: 0 distintos en los dos informes |
-| b. Aplicar los 14 cambios aprobados | **Aquí:** espera tu ok |
+| b. Revisas los 14 textos aprobados; después el agente aplica los que falten | **Aquí:** revisas tú; nada se cambia antes |
 | c. Pasar las pruebas, generar otra vez los dos informes y repetir la comparación | Después |
 | d. Leerlos con calma y resolver tus dudas y los cambios que salgan | Después; puedes preguntar en cualquier momento |
 | e. Tu «ok, terminamos» | Después |
@@ -35,6 +35,8 @@ diciembre y que nunca llegaron a los informes.
 4. **Si no puedes explicarlo, no entra.**
 5. **Cambiar un cálculo exige** una fuente, una prueba y comparar los números antes
    y después.
+   **Una prueba no se cambia para que un cambio pase:** si falla y no lo esperábamos,
+   el cambio está mal.
 6. **Al hablar contigo no se usan códigos sueltos:** se dice qué es la cosa.
 7. **Puedes preguntar cualquier cosa.** Se responde y se vuelve al punto donde
    estábamos. Si te dispersas, el agente te lo recuerda.

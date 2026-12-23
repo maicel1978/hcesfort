@@ -175,7 +175,18 @@ the ones above.*
   guides on `arena/b94782c0-hcesfort`. They are input for step 2: rescue single files,
   never merge those branches.*
 
-**Single next action:** his yes or no to the fourteen changes. Then apply them, run the
+- *Tests that touch these texts, read on 2026-12-23. Wording only:
+  `_snaps/report-snapshots.md` and the two literals of `test-report-results.R` lines
+  477-479 (change 12). They may follow an approved wording, in a list shown to him
+  first, and no number in them may move. Two traps: (a) the header `value` is shared
+  by D3, where "Value (%)" is right, and RT2, where it is wrong, so change 11 needs a
+  header of its own; (b) `test-report-exhibits.R` line 270 fixes percent axes at 0 to
+  100, so change 10 is made in R1.4 only and that test stays as it is.*
+- *Change 6 may be partly present: the decisions table of the adapter was described in
+  §52.3 as saying that the energy range has no published source.*
+
+**Single next action:** he checks the fourteen texts in the rendered reports and says
+which are present, missing or unwanted; nothing changes before that. Then apply them, run the
 tests, render and compare again, and only then his section-by-section reading, so that
 he reads the reports once.
 
