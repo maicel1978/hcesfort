@@ -54,8 +54,8 @@ figure; **medium** = a valid input prints "NA", nothing, or the wrong type;
 
 | Id | Sev. | Where | Finding | Action |
 | --- | --- | --- | --- | --- |
-| RV1 | medium | `_results.R` `method_note()` | A nutrient of `choices$nutrients` without a row in `requirements` was named as `NA` in the method note ("NA: NA"). | Reverted; specified |
-| RV2 | high | `_readiness.R` `show_unlinked_domains()` | `any(x == "Yes")` over a `differs` column that can be missing: `if (NA)` stops the render. Reachable whenever one side of the contrast has a zero weighted total (`unlinked_contrast()` returns `NA`): a value with no grams, or `measure = "expenditure"` with no expenditure in that value. | Reverted; specified |
+| RV1 | medium | `_results.R` `method_note()` | A nutrient of `choices$nutrients` without a row in `requirements` was named as `NA` in the method note ("NA: NA"). | Reverted, then fixed on 2026-12-23 (`docs/spec-not-assessable.md` §7) |
+| RV2 | high | `_readiness.R` `show_unlinked_domains()` | `any(x == "Yes")` over a `differs` column that can be missing: `if (NA)` stops the render. Reachable whenever one side of the contrast has a zero weighted total (`unlinked_contrast()` returns `NA`): a value with no grams, or `measure = "expenditure"` with no expenditure in that value. | Reverted, then fixed on 2026-12-23 (`docs/spec-not-assessable.md` §7) |
 | RV3 | medium | `_exhibits.R` `disabled_sentence()` | A section or domain without a row in the verdict prints `character(0)`: the exhibit disappears with no sentence and no error. | Fixed |
 | RV4 | high | `_scenarios.R` `scenario_table()` | `compliance` is optional in the schema of `scenarios` ("added as 1 when absent"); absent, the column was `numeric(0)` and `data.frame()` stops the results render. | Fixed |
 | RV5 | medium | `_figures.R` `axis_numbers()` | `scales::label_number()`: `scales` is not in the DESCRIPTION, only inside ggplot2. Works by accident; breaks where ggplot2 is absent and check cannot see it. | Fixed |

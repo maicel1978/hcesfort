@@ -5,60 +5,22 @@
 This section wins over every other document. Everything below it is history.
 
 **Where the work is.** Step 1 of the guide at the top of `ROADMAP.md`
-(`DECISIONS.md` D-018): finish the two reports. T11 and the other open rows of the
-review sheet are not the next task.
+(`DECISIONS.md` D-020). The approved wording and the two defects (RV1, RV2) are in
+the templates, in Spanish and in English, with their tests. CI at
+`5e1aa09`: lint, coverage, Windows and three Linux jobs passed; the macOS job was
+cancelled. Pull request 2 exists only to run the checks: do not merge it, and do not
+close it while the branch is in use.
 
-**Whose turn it is.** His. He checks fourteen texts in the two reports rendered from
-ENGIH 2018 data and answers, for each number, «está», «falta» or «no lo quiero». The
-list he uses is in the guide of `ROADMAP.md`. Until he answers, do not change
-templates, tests or code.
+**Whose turn it is.** His: install, render into a **new** folder, run `compara.sh`
+(0 numbers may differ), read both reports once. Only his «ok, terminamos» closes the
+step. Then step 2, one household from start to finish.
 
-**When he answers, in this order:**
+**Not in the core.** The wording "Survey-provided quintile" (D-011) and what the
+approved texts say about ENGIH figures belong in the `labels.csv` and `decisions.csv`
+of the adapter, `hcesfort.engih2018`, which this session could not read (404).
 
-1. Apply only what he approves, in Spanish and in English, with the wording of
-   `docs/report-review-notes.md`.
-2. If a stored text of a test must follow an approved wording, show him the lines
-   before and after, first. No number may move. If a calculation test fails, the change
-   is wrong: never edit a test to let a change pass.
-3. CI, then he installs, renders into a **new** folder and compares again: 0 numbers
-   may differ.
-4. He reads both reports calmly and his doubts are resolved.
-5. Only his «ok, terminamos» closes the step. Then step 2, the documentation.
-
-### The fourteen approved changes
-
-He approved them on 2026-12-19. None of their texts was found in `inst/report/` on
-2026-12-23.
-
-| # | Approved change | Record in `docs/report-review-notes.md` |
-|---|---|---|
-| 1 | Ladder: what the two percentages are taken over | §50.5 |
-| 2 | Stopping rule: a minimum of 0% is not a quality assessment | §§52.2, 53 |
-| 3 | Unlinked share: yes/no comes from the unrounded limits | §43 |
-| 4 | Energy: weighted percentage against unweighted count | §§45, 46 |
-| 5 | Energy note without the internal name `energy_action` | §42 |
-| 6 | Energy range: inherited choice, no published source | §70.5 |
-| 7 | Decisions table: title and introductory note | §§52.3, 53 |
-| 8 | `composition_id`: "Composition identifier" | §44 |
-| 9 | AFE / EMA expanded at first visible use | §48 |
-| 10 | R1.4: axis from 0 to the largest upper limit plus a margin | §47 |
-| 11 | RT2: "Value" instead of "Value (%)", criteria and note | §57 |
-| 12 | `above_ul_full`: "Above UL at 100% compliance (%)" | §44 |
-| 13 | Technical note: wording of S1 and S3 | §41 |
-| 14 | Quintile label "Survey-provided quintile" (adapter) | §64, `DECISIONS.md` D-011 |
-
-- Texts 1, 2, 4 and 6 quote figures or choices of ENGIH 2018. The template is generic:
-  only the general sentence goes there; what is specific goes in the adapter,
-  `hcesfort.engih2018`, which the last session could not read (404).
-- The section names fixed by D-015 do not change.
-- Change 6 may be partly present: §52.3 describes the decisions table of the adapter as
-  saying that the energy range has no published source.
-- Trap in change 11: the header `value` is shared by D3, where "Value (%)" is right, and
-  RT2, where it is wrong. RT2 needs a header of its own.
-- Trap in change 10: `test-report-exhibits.R` line 270 fixes percent axes at 0 to 100.
-  Change R1.4 only; that test stays as it is.
-- Tests that hold these texts, wording only: `_snaps/report-snapshots.md` and the two
-  literals of `test-report-results.R` lines 477-479 (change 12).
+**Never** edit a test to let a change pass. The stored texts that moved are wording
+only; the one count they hold (33 households) is the same.
 
 ### Closed: do not repeat or list as pending
 
@@ -70,7 +32,7 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
 | Comparison with the report of 2026-11-21 | 0 numbers differ: readiness 1,019 rows, results 535 rows; tables 11 and 27; 2 and 23 figures identical by md5; no visible `NA`; no warnings. `<figcaption>` to 0 is the intended change of `2897cbb`. The text differences (21 and 34 lines) were counted, not read |
 | Glossary | Dropped by him on 2026-12-22 |
 
-### For step 2, not before
+### For steps 2 and 3, not before
 
 - He wants a README in Spanish and in English and two guides (vignettes or articles),
   one per report; each calculation with a small example that he can check by hand.
@@ -79,7 +41,7 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
   decided in step 2: yes, the same `hces_example`, following one household through the
   chain. Today the README shows the code and no intermediate number. The README stays
   short and the steps go in the guides. The weighted percentage needs several
-  households, and its interval is checked in step 3, not by hand.
+  households, and its interval is checked in step 4, not by hand.
 - The limits are already written in English, in the README ("What the figures are and
   are not") and in section 5 of `vignettes/getting-started.Rmd`. Pending: his reading
   and the Spanish version. Do not list them as missing.
@@ -94,26 +56,15 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
 
 ### Critical review of the flow, 2026-12-23
 
-He asked for a hostile review of the steps up to 0.1.0 and then for the ideal, shortest
-and still robust path. The proposal is in the guide of `ROADMAP.md`, **not approved**; if
-he approves it, it replaces the five steps of D-018. He decided himself that ENGIH reports
-do not hold back 0.1.0 (`DECISIONS.md` D-019). Facts behind the proposal:
+Facts behind the four steps of `DECISIONS.md` D-020:
 
 - From `main` (2026-11-21) to `b7f0b85` no line of code changed in `R/`, only comments;
   `docs/` grew by about 9,300 lines.
 - `main` is an ancestor of `desarrollo-v0.1`, 289 commits behind, and the README installs
   from `main`. It still has the wrong nutrient in the bioavailability note (RV17).
-- None of the fourteen texts was found in the templates, so asking him to look for them
-  first is work that can be saved. It was his choice: ask, do not assume.
 
 Facts checked in the code:
 
-- **RV2 is live, and the documents are wrong about it.** `docs/spec-not-assessable.md`
-  §§5 and 7 and `docs/review-report-v3.md` say that the patch was reverted and that the
-  render stops. In fact `inst/report/_tables.R::any_differs()` uses `%in%`, so a contrast
-  that is all `NA` goes to the sentence "no value differs", which the same document calls
-  the worst answer. No test covers it. The ENGIH report has households on both sides of
-  every contrast, so it is not affected. RV1 (`method_note()`, `match()`) is live too.
 - **An independent recalculation exists.** `data-raw/golden_example.R` uses base R and
   `survey` only and is compared at 1e-8. It covers national means, folate and iron
   inadequacy with interval, one difference and two food-group shares, under average

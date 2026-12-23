@@ -5,59 +5,59 @@
 **Lee solo esta sección.** Lo que viene después, en inglés, es el detalle técnico
 para los agentes.
 
-### Estás aquí: paso 1, terminar los dos informes
+### Estás aquí: paso 1, las plantillas
 
-**Lo siguiente:** revisas en los informes los 14 textos que aprobaste el 19 de diciembre
-y dices cuáles ya están, cuáles faltan y cuáles no quieres. La lista está más abajo.
+**Lo siguiente:** generas los dos informes en una carpeta nueva y los lees una vez, con
+los cambios ya puestos.
 
 | Parte del paso 1 | Estado |
 |---|---|
-| a. Comparar los números con los de noviembre | **Hecho** el 23 de diciembre: 0 distintos en los dos informes |
-| b. Revisas los 14 textos aprobados; después el agente aplica los que falten | **Aquí:** revisas tú; nada se cambia antes |
-| c. Pasar las pruebas, generar otra vez los dos informes y repetir la comparación | Después |
-| d. Leerlos con calma y resolver tus dudas y los cambios que salgan | Después; puedes preguntar en cualquier momento |
-| e. Tu «ok, terminamos» | Después |
+| a. Comparar los números con los de noviembre | **Hecho** el 23 de diciembre: 0 distintos |
+| b. Aplicar los textos aprobados y arreglar los dos fallos | **Hecho**, en español y en inglés |
+| c. Pasar las pruebas del paquete | **Hecho** en Windows y en tres versiones de Linux; Mac se canceló y queda para el paso 4 |
+| d. Instalar, generar los informes y comparar los números: tienen que salir 0 distintos | **Aquí:** te toca a ti |
+| e. Leerlos con calma; se resuelven tus dudas y lo que salga | Después |
+| f. Tu «ok, terminamos» | Después |
 
 | Paso | Qué hacemos | Termina cuando | Estado |
 |---|---|---|---|
-| **1. Terminar los dos informes** | Lees el de preparación de los datos y el de resultados. Resolvemos tus dudas y hacemos los cambios que apruebes, con las pruebas en verde y los números comparados | Dices que los dos se quedan como están | **Aquí** |
-| **2. Documentar y entender** | README en español y en inglés, y dos guías de uso: una por informe. Cada cálculo se explica con un ejemplo pequeño que puedas comprobar a mano | Puedes explicar cada cálculo con tus palabras | Después |
-| **3. Intentar romperlo** | Lo usas a fondo, preguntas, cambias cosas. Repetimos los cálculos por otro camino, sin usar el paquete, y compruebas a mano los hogares 1, 13 y 40 | Los números coinciden o sabemos por qué no; los errores están arreglados | Después |
-| **4. Cerrar la primera versión** | Todas las comprobaciones, instalación desde cero, número de versión y sitio web | Decides publicarla | Después |
-| **5. Llevarlo fuera** | Revisión de rOpenSci, después CRAN y después el artículo | Cada uno lo acepta o decides parar | Después |
+| **1. Plantillas** | Los textos que aprobaste y los dos fallos, de una vez | Dices que los dos informes se quedan como están | **Aquí** |
+| **2. Un hogar, de principio a fin** | Cada cálculo a mano, primero con el ejemplo y después con tus hogares 1, 13 y 40 | Los números coinciden y puedes explicar cada cálculo con tus palabras | Después |
+| **3. Contarlo** | README en español y en inglés que enseñe y venda lo que hay, dos guías (una por informe), sitio web, logo e iconos | Una persona que no lo conoce entiende qué hace y cómo empezar | Después |
+| **4. Probarlo a fondo y publicar la 0.1.0** | Intentar romperlo, límites escritos, instalación desde cero, `main` al día. Sale marcada como experimental | Decides publicarla | Después |
 
-### Tu lista: los 14 textos
+Después de la 0.1.0: personas de fuera, correo para CRAN, rOpenSci, CRAN y artículo.
+Hasta la 0.1.0 no se escriben más documentos sobre cómo trabajar.
 
-Abre los dos informes de `C:\trabajo\informe-engih2018-nuevo\` y busca con Ctrl+F.
-Responde el número con **«está»**, **«falta»** o **«no lo quiero»**. Puedes hacerlo por
-partes. Anota también cualquier otra cosa que te parezca rara.
+### Qué ha cambiado en los informes
 
 **En `readiness.html`, los datos:**
 
-| Nº | Busca | Lo que aprobaste |
+| Nº | Dónde | Qué verás |
 |---|---|---|
-| 1 | `Escalera de vinculación` | Una nota que diga sobre qué total se calcula «Registros (%)» y sobre cuál «Gramos (%)» |
-| 2 | `Regla de parada` | Una nota que diga que cumplir un mínimo del 0 % no es una evaluación de calidad |
-| 3 | `Difiere del resto` | Una nota que diga que el Sí o No se decide antes de redondear |
-| 4 | `Ingesta aparente de energía` | Una nota que distinga el porcentaje ponderado del número de hogares, que no lo es |
-| 5 | `energy_action` | En la nota de la figura de energía, una frase normal en vez de ese nombre interno |
-| 6 | `6.000` o `6 000` | Que el rango de 500 a 6.000 kcal viene del análisis original y no tiene fuente publicada |
-| 7 | `Decisiones tomadas con los datos` | El título «Decisiones, supuestos y fuentes pendientes de esta aplicación», con una nota |
-| 8 | `Filas de composición` | «Identificador de composición» |
+| 1 | Escalera de vinculación | Una nota que dice sobre qué total se calcula «Registros (%)» y sobre cuál «Gramos (%)» |
+| 2 | Regla de parada | Si el mínimo es 0 %, una nota que dice que eso no evalúa la calidad |
+| 3 | Difiere del resto | Una nota que dice que el Sí o No se decide antes de redondear |
+| 4 | Ingesta aparente de energía | Una nota que separa el porcentaje ponderado del número de hogares, que no lo es |
+| 5 | La misma nota | Una frase normal en vez de `energy_action` |
+| 6 | La misma nota | Que el rango de energía es una elección de esta aplicación |
+| 7 | Tabla de decisiones | El título «Decisiones, supuestos y fuentes pendientes de esta aplicación», con una nota |
+| 8 | Cola de trabajo | «Identificador de composición» |
 
 **En `results.html`, los resultados:**
 
-| Nº | Busca | Lo que aprobaste |
+| Nº | Dónde | Qué verás |
 |---|---|---|
-| 9 | `EMA` (en los dos informes) | La primera vez, «equivalente de mujer adulta (EMA)» |
-| 10 | `Hogares que no adquieren ningún vehículo` | Un eje que empiece en 0 y termine cerca del valor más alto, no en 100, y una nota que lo diga |
-| 11 | `Norma de presentación utilizada` | La columna «Valor», no «Valor (%)», y qué unidad usa cada criterio |
-| 12 | `Con cumplimiento 1` | «Por encima del UL con cumplimiento del 100 % (%)» |
-| 13 | `Desviación S1` y `Desviación S3` | Un texto nuevo que separe lo que dice la norma de lo que hace el paquete |
-| 14 | `Quintil` (en los dos informes) | «Quintil suministrado por la encuesta» |
+| 9 | Primera mención, en los dos informes | «equivalente de mujer adulta (EMA)» |
+| 10 | Hogares que no adquieren ningún vehículo | Un eje que empieza en 0 y termina en el límite más alto, y una nota que lo dice |
+| 11 | Norma de presentación utilizada | La columna «Valor» y la unidad de cada criterio |
+| 12 | Nivel máximo tolerable (UL) | «Por encima del UL con cumplimiento del 100% (%)» |
+| 13 | Desviaciones S1 y S3 | Un texto que separa lo que dice la norma de lo que hace el paquete |
+| 14 | Quintil | **Todavía no lo verás:** ese nombre se cambia en el otro repositorio, `hcesfort.engih2018` |
 
-En los números 7, 8 y 12, si encuentras el texto de «Busca», falta el cambio. En el 5
-solo cuenta la nota que va debajo de la figura de energía.
+Los dos fallos: el informe decía «ningún valor difiere» cuando no había datos para
+comparar, y escribía «NA: NA» en un nutriente sin requerimiento. En tu informe no
+aparecía ninguno de los dos.
 
 ### Reglas
 
@@ -80,12 +80,12 @@ solo cuenta la nota que va debajo de la figura de energía.
 | Si ves… | Es… | En esta guía |
 |---|---|---|
 | M0, M1 | Preparar el repositorio y entender lo que había | Hecho |
-| M2 | Comprobar los cálculos | Paso 3; los ejemplos a mano, en el paso 2 |
+| M2 | Comprobar los cálculos | Paso 2; lo que falte, en el paso 4 |
 | M3 | Revisar los dos informes. M3.5 son tus decisiones y los cambios | Paso 1 |
-| M4 | Documentación | Paso 2 |
+| M4 | Documentación | Paso 3 |
 | M5 | Control final antes de publicar | Paso 4 |
 | T1 a T14 | Filas de la hoja de revisión del 21 de diciembre: cambios de un agente que tú apruebas o rechazas | Ninguna pendiente frena el paso 1 |
-| T11 | Una nota sobre dos fallos de los informes. Uno puede imprimir una frase falsa: «ningún valor difiere» cuando no hay datos para comparar. No afecta a tu informe de ENGIH, pero hay que arreglarlo | Paso 1, cuando lo autorices |
+| T11 | Una nota sobre dos fallos de los informes, ya arreglados. Falta decidir si la nota se borra | No frena nada |
 | D-001, D-002… | Decisiones tuyas ya aprobadas, en `DECISIONS.md` | Consulta |
 | P1, P2… | Propuestas de mejora, en `docs/improvements.md` | Consulta |
 | RV1, RV2… | Fallos encontrados al revisar el código de los informes | Paso 1 |
@@ -95,35 +95,17 @@ solo cuenta la nota que va debajo de la figura de energía.
 
 | Cualidad | Hoy | Se cierra en |
 |---|---|---|
-| Ejemplos en la ayuda | 49 de 51 funciones; faltan `audit_log()` y `restore_audit()` | Paso 2 |
-| Bibliografía en la ayuda | **Hecho y aprobado por ti el 22 de diciembre:** las 6 funciones que usan tablas publicadas y las 8 tablas de referencia. No se repite. Dos páginas más citan un artículo dentro del texto, sin lista al final | Detalle para el paso 2 |
-| README en español y guías de uso | Una guía, en inglés; hay borradores del 15 de diciembre | Paso 2 |
-| Pruebas automáticas | 3,904 superadas, 0 fallos (tu máquina, 21 de diciembre) | Se mantiene siempre |
+| Ejemplos en la ayuda | 49 de 51 funciones; faltan `audit_log()` y `restore_audit()` | Paso 3 |
+| Bibliografía en la ayuda | **Hecho y aprobado por ti el 22 de diciembre:** las 6 funciones que usan tablas publicadas y las 8 tablas de referencia. No se repite. Dos páginas más citan un artículo dentro del texto, sin lista al final | Detalle para el paso 3 |
+| README en español y guías de uso | Una guía, en inglés; hay borradores del 15 de diciembre | Paso 3 |
+| Pruebas automáticas | 3,904 superadas, 0 fallos (tu máquina, 21 de diciembre), y las nuevas de los dos fallos | Se mantiene siempre |
 | Funciona en Windows, Linux y Mac | Los tres en verde el 22 de diciembre; en el último cambio, solo de textos y una prueba, Mac no llegó a ejecutarse | Paso 4 |
-| Cálculos comprobados por otro camino | Hay un recálculo sin el paquete (`data-raw/golden_example.R`) que coincide, pero lo escribió la misma IA y no cubre medianas ni resultados por grupo. Falta lo que no depende de ella: tus hogares 1, 13 y 40, y comparar con otros | Paso 3 |
-| Correo de contacto | Dirección de GitHub que no recibe correo; CRAN exige una que funcione | Paso 4 |
-| Versión publicada y sitio web | No hay | Paso 4 |
+| Cálculos comprobados por otro camino | Hay un recálculo sin el paquete (`data-raw/golden_example.R`) que coincide, pero lo escribió la misma IA y no cubre medianas ni resultados por grupo. Falta lo que no depende de ella: tus hogares 1, 13 y 40, y comparar con otros | Pasos 2 y 4 |
+| Correo de contacto | Dirección de GitHub que no recibe correo; CRAN exige una que funcione | Después de la 0.1.0 |
+| Sitio web, logo e iconos | No hay sitio; hay un borrador de logo | Paso 3 |
+| Versión publicada | No hay | Paso 4 |
 | Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
-| Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
-
-### Camino más corto, propuesto el 23 de diciembre y sin aprobar
-
-**Decidido por ti:** la versión 0.1.0 no necesita informes de ENGIH en ningún idioma.
-
-Si lo apruebas, sustituye a la tabla de cinco pasos:
-
-1. **Plantillas, de una vez.** El agente aplica los 14 textos ya aprobados y arregla los
-   dos fallos. Tú lees el resultado una sola vez.
-2. **Un hogar, de principio a fin.** Cada cálculo a mano, primero con el ejemplo y después
-   con tus hogares 1, 13 y 40. Así se entiende y se comprueba a la vez.
-3. **Contarlo.** README y dos guías, hechos a partir del paso 2.
-4. **Probarlo a fondo y publicar la 0.1.0 como experimental**, con sus límites escritos y
-   `main` al día.
-
-Después, con la 0.1.0 publicada: personas de fuera, sitio web, correo para CRAN,
-rOpenSci, CRAN y artículo.
-
-Hasta la 0.1.0 no se escriben más documentos sobre cómo trabajar.
+| Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Paso 3 |
 
 ### Propuestas del revisor
 
@@ -134,8 +116,8 @@ Dijiste que son importantes (23 de diciembre). Cada una se decide al llegar a su
    (`wfp-MIMI/MIMI-R-functions`). Solo comparar resultados: su licencia, GPL-3, no
    permite copiarlo aquí sin cambiar la nuestra.
 2. **Que una persona de nutrición o de encuestas**, que no seas tú ni una IA, lo
-   pruebe antes del paso 4.
-3. **Preguntar a rOpenSci si el paquete les encaja** al terminar el paso 2, antes de
+   pruebe después de publicar la 0.1.0.
+3. **Preguntar a rOpenSci si el paquete les encaja** después de la 0.1.0, antes de
    preparar el envío.
 4. **Llevar la cuenta de lo que decides y compruebas tú.** rOpenSci y la revista JOSS
    piden declarar el uso de IA y que el autor haya revisado el resultado.
@@ -144,7 +126,7 @@ Dijiste que son importantes (23 de diciembre). Cada una se decide al llegar a su
 
 ## Technical roadmap
 
-The order of work is the Spanish guide above (`DECISIONS.md` D-018). The milestones
+The order of work is the Spanish guide above (`DECISIONS.md` D-020). The milestones
 below keep the technical detail, not the order. When they disagree, the guide wins.
 Update the guide in the same commit as any change of step.
 

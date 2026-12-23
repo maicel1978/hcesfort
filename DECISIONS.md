@@ -205,7 +205,7 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **What changes:** M4 (documentation) now comes before M2 (verification of the calculations), and the website moves from v1.0 to step 4. This replaces the return to M2.2 set by D-012, the order of `docs/recovery-map.md` §6 and that of `docs/roadmap.md`.
 - **Known risk and its mitigation:** documenting before verifying may explain a wrong calculation. Each calculation explained in step 2 therefore carries a small example that can be checked by hand.
 - **Boundary:** approves an order and rules of work. It changes no code, number, method or report text. The reviewer's proposals in the guide are not approved by this entry.
-- **Status:** approved by the maintainer on 2026-12-23 ("si, ese flujo me sirve").
+- **Status:** approved by the maintainer on 2026-12-23 ("si, ese flujo me sirve"). The order was superseded the same day by D-020; the rules stay.
 
 ## D-019 — Version 0.1.0 does not need ENGIH reports in any language
 
@@ -215,3 +215,13 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **What changes:** the check of the same ENGIH analysis in both languages, which D-014 left for the publication stage, no longer applies to 0.1.0. The equivalence of the two templates required by D-014 stays. This completes D-010, which already kept the ENGIH adapter separate.
 - **What does not change:** the ENGIH reports he is reading remain his way of reviewing the templates, and the manual checks of households 1, 13 and 40 required by D-010 remain pending.
 - **Status:** decided by the maintainer on 2026-12-23 ("para el paquete no hace falta tener informes de ENGIH en español o inglés"; spelling corrected).
+
+## D-020 — Four steps to version 0.1.0, with the website and the identity inside it
+
+- **Date:** 2026-12-23
+- **Type:** working-method and scope decision; supersedes the order of D-018.
+- **Decision/principle:** (1) templates, in one go: the wording approved on 2026-12-19 and the two defects of `docs/spec-not-assessable.md` (RV1, RV2) are applied together and he reads the result once; (2) one household from start to finish, every calculation by hand, first in the example and then in his households 1, 13 and 40; (3) tell it: README in Spanish and in English, two guides, website, logo and icons; (4) test hard and publish 0.1.0 as experimental, with its limits written and `main` up to date.
+- **What changes:** the calculations are verified while they are explained, before the README is written. The website, the logo and the icons are part of 0.1.0. Outside testers, the CRAN email, rOpenSci, CRAN and the paper come after it.
+- **What does not change:** the rules of D-018: one task at a time, only he closes a step, a test is never edited to let a change pass. Step 2 is never skipped.
+- **Boundary:** authorises the changes of step 1. It approves no change of a calculation and publishes nothing.
+- **Status:** approved by the maintainer on 2026-12-23 ("lo apruebo, pero con toda la pacotilla, sitio web, iconos, todo lo que [lleva] un paquete de altura, de calidad").
