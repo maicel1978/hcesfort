@@ -16,18 +16,21 @@
 #' individual in the group is needed" (IOM 2000b, p. 73). The package
 #' applies them to what a household acquired over `period_days`, per adult
 #' equivalent, with no adjustment. Purchase frequency and stocks add
-#' variance that usual intake does not have, and "the variance of the
+#' variance that usual intake does not have. "The variance of the
 #' estimated distribution will contain an unwanted day-to-day variability
 #' component. Therefore, estimates of the prevalence of nutrient inadequacy
-#' will be biased" (IOM 2000b, p. 99): the share below a fixed requirement
-#' moves towards 50%, up when the requirement is below the median intake
-#' and down when it is above. The cut-point "works well when: intakes are
+#' will be biased" (IOM 2000b, p. 99). Extending the bias to household
+#' purchases is this package's reasoning: the share below a fixed
+#' requirement moves towards 50%, up when the requirement is below the
+#' median intake and down when it is above. The cut-point
+#' "works well when: intakes are
 #' accurately measured; actual prevalence in the group is neither very low
 #' nor very high; estimated usual intakes of individuals are independent of
 #' each individual's requirement; the distribution of requirements is
 #' approximately symmetrical; variability in intakes among individuals in
-#' the group is greater than the variability in requirements" (IOM 2000b,
-#' p. 81, Box 4-1). The iron probabilities "may be used ... to evaluate
+#' the group is greater than the variability in requirements of the
+#' individuals" (IOM 2000b, p. 81, Box 4-1). The iron probabilities "may
+#' be used ... to evaluate
 #' adjusted distributions of usual intakes ... Not to be applied in the
 #' assessment of individuals" (IOM 2001, Table I-7, p. 703, footnote a). A
 #' result is the share of households whose *apparent* intake is below the
@@ -66,10 +69,10 @@
 #' probability of 1 has been assigned to all usual intakes falling below
 #' the two and one-half percentile of requirement and a probability of 0
 #' has been assigned to all usual intakes falling above the ninety-seven
-#' and one-half percentile" (IOM 2001, Table I-7, p. 703, footnote d). The
-#' jump at each end is the share outside the table; the households in the
-#' tails are counted in the log (`tails_fixed`). One `b` applies to the
-#' whole intake, baseline and added.
+#' and one-half percentile of requirement" (IOM 2001, Table I-7, p. 703,
+#' footnote d). The jump at each end is the share outside the table; the
+#' households in the tails are counted in the log (`tails_fixed`). One `b`
+#' applies to the whole intake, baseline and added.
 #' `bioavailability` has no default; several values give several rows.
 #'
 #' **Coverage.** `min_coverage` is required. For each nutrient assessed, the
@@ -129,12 +132,13 @@
 #'   `ear`, `bioavailability` and `p_inadequate` (missing when the household
 #'   is not `estimated`).
 #' @references
-#' Institute of Medicine. 2000. Dietary Reference Intakes: Applications
+#' Institute of Medicine. 2000b. Dietary Reference Intakes: Applications
 #' in Dietary Assessment. Washington, DC: The National Academies Press.
 #' doi:10.17226/9956. Chapter 4, pp. 73-105: the requirement of usual
 #' intake (p. 73), the conditions under which the cut-point works well
-#' (p. 81, Box 4-1) and the bias introduced by the variance of a
-#' distribution of 1-day intakes (p. 99).
+#' (p. 81, Box 4-1), the recommendation of the probability approach for
+#' iron in menstruating women (p. 91) and the bias introduced by the
+#' variance of a distribution of 1-day intakes (p. 99).
 #'
 #' Institute of Medicine. 2001. Dietary Reference Intakes for Vitamin
 #' A, Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron,
@@ -142,8 +146,9 @@
 #' Washington, DC: The National Academies Press. doi:10.17226/10026.
 #' Appendix Tables I-3 (p. 699) and I-4 (p. 700) for the distribution
 #' of iron requirements, chapter 9, pp. 315-316, for bioavailability,
-#' and Table I-7 (p. 703, footnote a) for the iron probability
-#' approach.
+#' Table I-7 (p. 703, footnotes a and d) for the iron probability
+#' approach, and the estimated average requirements of iron (p. 344),
+#' zinc (p. 475) and vitamin A (p. 115).
 #'
 #' Institute of Medicine. 1998. Dietary Reference Intakes for Thiamin,
 #' Riboflavin, Niacin, Vitamin B6, Folate, Vitamin B12, Pantothenic
