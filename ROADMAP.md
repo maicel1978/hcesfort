@@ -7,12 +7,20 @@ para los agentes.
 
 ### Estás aquí: paso 1, terminar los dos informes
 
-**Lo siguiente:** leer el informe de preparación de los datos (`readiness.html`),
-sección 1, «Veredicto», y anotar tus dudas.
+**Lo siguiente:** que digas si aplicamos los 14 cambios de texto que aprobaste el 19 de
+diciembre y que nunca llegaron a los informes.
+
+| Parte del paso 1 | Estado |
+|---|---|
+| a. Comparar los números con los de noviembre | **Hecho** el 23 de diciembre: 0 distintos en los dos informes |
+| b. Aplicar los 14 cambios aprobados | **Aquí:** espera tu ok |
+| c. Pasar las pruebas, generar otra vez los dos informes y repetir la comparación | Después |
+| d. Leerlos con calma y resolver tus dudas y los cambios que salgan | Después; puedes preguntar en cualquier momento |
+| e. Tu «ok, terminamos» | Después |
 
 | Paso | Qué hacemos | Termina cuando | Estado |
 |---|---|---|---|
-| **1. Terminar los dos informes** | Lees el de preparación de los datos y el de resultados. Resolvemos tus dudas, hacemos los cambios que apruebes y terminamos de comparar los números con los de noviembre | Dices que los dos se quedan como están | **Aquí** |
+| **1. Terminar los dos informes** | Lees el de preparación de los datos y el de resultados. Resolvemos tus dudas y hacemos los cambios que apruebes, con las pruebas en verde y los números comparados | Dices que los dos se quedan como están | **Aquí** |
 | **2. Documentar y entender** | README en español y en inglés, y dos guías de uso: una por informe. Cada cálculo se explica con un ejemplo pequeño que puedas comprobar a mano | Puedes explicar cada cálculo con tus palabras | Después |
 | **3. Intentar romperlo** | Lo usas a fondo, preguntas, cambias cosas. Repetimos los cálculos por otro camino, sin usar el paquete, y compruebas a mano los hogares 1, 13 y 40 | Los números coinciden o sabemos por qué no; los errores están arreglados | Después |
 | **4. Cerrar la primera versión** | Todas las comprobaciones, instalación desde cero, número de versión y sitio web | Decides publicarla | Después |
@@ -28,6 +36,9 @@ sección 1, «Veredicto», y anotar tus dudas.
 5. **Cambiar un cálculo exige** una fuente, una prueba y comparar los números antes
    y después.
 6. **Al hablar contigo no se usan códigos sueltos:** se dice qué es la cosa.
+7. **Puedes preguntar cualquier cosa.** Se responde y se vuelve al punto donde
+   estábamos. Si te dispersas, el agente te lo recuerda.
+8. **La referencia para hacer el paquete es** [*R Packages*](https://r-pkgs.org/).
 
 ### Qué significan los códigos
 
@@ -60,7 +71,9 @@ sección 1, «Veredicto», y anotar tus dudas.
 | Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
 | Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
 
-### Propuestas del revisor, sin aprobar
+### Propuestas del revisor
+
+Dijiste que son importantes (23 de diciembre). Cada una se decide al llegar a su paso.
 
 1. **Usar el código público del equipo MIMI**, con funciones de ingesta aparente e
    inadecuación de hierro, como comparación independiente

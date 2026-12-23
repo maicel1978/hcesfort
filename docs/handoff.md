@@ -137,19 +137,47 @@ the ones above.*
 - *The microdata render exists. On his laptop (core at `cf81725`, adapter at `ff797b0`,
   both microdata files `verified` by md5) both Spanish reports rendered without an
   error in the output he pasted.*
-- *Comparison with the report of 2026-11-21. Readiness: 11 tables in both, 0 numbers
-  that differ in 1,019 rows, no visible `NA`. Results: **pending**; he has not pasted
-  the `TOTAL` line of `bash /c/trabajo/compara.sh`. Both report folders must be kept
-  until then: `/c/trabajo/informe-engih2018` and `/c/trabajo/informe-engih2018-nuevo`.*
-- *He is reading the reports section by section, starting with section 1 of
-  `readiness.html`. The template and the code stay frozen until the comparison ends.*
+- *Comparison with the report of 2026-11-21, **closed** (his output of
+  `bash /c/trabajo/compara.sh`). No number differs: readiness 0 in 1,019 rows, results
+  0 in 535 rows. Tables 11 and 27 in both; 2 and 23 figures, all identical by md5; no
+  visible `NA`; no warning in the logs. `<figcaption>` 2 and 23 -> 0 and `alt` 0 -> 2
+  and 23 are the intended change of `2897cbb` (the title of a figure was printed
+  twice). The text differences (21 and 34 lines) were counted, not read. Keep both
+  folders, `/c/trabajo/informe-engih2018` and `/c/trabajo/informe-engih2018-nuevo`:
+  the next render is compared with them.*
+- *That render is **not** the final one. Fourteen editorial changes that he approved on
+  2026-12-19 were never applied: none of their texts is in `inst/report/`. The template
+  can change again, one authorised batch at a time; he has been asked for one yes.*
+
+| # | Approved change | Record in `docs/report-review-notes.md` |
+|---|---|---|
+| 1 | Ladder: what the two percentages are taken over | §50.5 |
+| 2 | Stopping rule: a minimum of 0% is not a quality assessment | §§52.2, 53 |
+| 3 | Unlinked share: yes/no comes from the unrounded limits | §43 |
+| 4 | Energy: weighted percentage against unweighted count | §§45, 46 |
+| 5 | Energy note without the internal name `energy_action` | §42 |
+| 6 | Energy range: inherited choice, no published source | §70.5 |
+| 7 | Decisions table: title and introductory note | §§52.3, 53 |
+| 8 | `composition_id`: "Composition identifier" | §44 |
+| 9 | AFE / EMA expanded at first visible use | §48 |
+| 10 | R1.4: axis from 0 to the largest upper limit plus a margin | §47 |
+| 11 | RT2: "Value" instead of "Value (%)", criteria and note | §57 |
+| 12 | `above_ul_full`: "Above UL at 100% compliance (%)" | §44 |
+| 13 | Technical note: wording of S1 and S3 | §41 |
+| 14 | Quintile label "Survey-provided quintile" (adapter) | §64, `DECISIONS.md` D-011 |
+
+- *Texts 1, 2, 4 and 6 quote figures or choices of ENGIH 2018. The template is generic:
+  only the general sentence goes there; what is specific goes in the adapter, which this
+  session cannot read. The section names fixed by D-015 do not change.*
 - *He now works from `/c/trabajo/repos/hcesfor`, not `/d/repos/hcesfort`.*
 - *The glossary is dropped, by his decision of 2026-12-22. Drafts of the Spanish README,
   the paired vignettes and the logo are on `arena/f9ed814f-hcesfort`, and three beginner
   guides on `arena/b94782c0-hcesfort`. They are input for step 2: rescue single files,
   never merge those branches.*
 
-**Single next action:** his reading of section 1 of the readiness report, and his doubts.
+**Single next action:** his yes or no to the fourteen changes. Then apply them, run the
+tests, render and compare again, and only then his section-by-section reading, so that
+he reads the reports once.
 
 ### Boundaries, unchanged
 
