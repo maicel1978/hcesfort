@@ -75,6 +75,14 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
 - He wants a README in Spanish and in English and two guides (vignettes or articles),
   one per report; each calculation with a small example that he can check by hand.
   Documenting and understanding are the same step for him.
+- He asked whether that example could be the one of the README. Recommendation, to be
+  decided in step 2: yes, the same `hces_example`, following one household through the
+  chain. Today the README shows the code and no intermediate number. The README stays
+  short and the steps go in the guides. The weighted percentage needs several
+  households, and its interval is checked in step 3, not by hand.
+- The limits are already written in English, in the README ("What the figures are and
+  are not") and in section 5 of `vignettes/getting-started.Rmd`. Pending: his reading
+  and the Spanish version. Do not list them as missing.
 - Help, minor: `audit_log()` and `restore_audit()` have no example;
   `estimate_households()` (Parker et al. 2017) and `vehicle_coverage()` (Aaron et al.
   2017, WHO 2009) cite in the text and have no reference section.
