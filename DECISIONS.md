@@ -206,3 +206,12 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Known risk and its mitigation:** documenting before verifying may explain a wrong calculation. Each calculation explained in step 2 therefore carries a small example that can be checked by hand.
 - **Boundary:** approves an order and rules of work. It changes no code, number, method or report text. The reviewer's proposals in the guide are not approved by this entry.
 - **Status:** approved by the maintainer on 2026-12-23 ("si, ese flujo me sirve").
+
+## D-019 — Version 0.1.0 does not need ENGIH reports in any language
+
+- **Date:** 2026-12-23
+- **Type:** scope decision.
+- **Decision/principle:** the package ships report templates in Spanish and in English, checked on its example data. Reports of ENGIH 2018, in either language, are not a condition for publishing `hcesfort` 0.1.0.
+- **What changes:** the check of the same ENGIH analysis in both languages, which D-014 left for the publication stage, no longer applies to 0.1.0. The equivalence of the two templates required by D-014 stays. This completes D-010, which already kept the ENGIH adapter separate.
+- **What does not change:** the ENGIH reports he is reading remain his way of reviewing the templates, and the manual checks of households 1, 13 and 40 required by D-010 remain pending.
+- **Status:** decided by the maintainer on 2026-12-23 ("para el paquete no hace falta tener informes de ENGIH en español o inglés"; spelling corrected).

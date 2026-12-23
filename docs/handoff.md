@@ -94,8 +94,11 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
 
 ### Critical review of the flow, 2026-12-23
 
-He asked for a hostile review of the steps up to 0.1.0. Six improvements are in the
-guide of `ROADMAP.md`, **proposed and not approved**. Facts checked in the code:
+He asked for a hostile review of the steps up to 0.1.0. Four improvements are in the
+guide of `ROADMAP.md`, **proposed and not approved**. A fifth, that ENGIH reports do not
+hold back 0.1.0, he decided himself (`DECISIONS.md` D-019). A sixth, fixing an acceptable
+difference beforehand, was dropped as a separate item: he did not recognise it. Facts
+checked in the code:
 
 - **RV2 is live, and the documents are wrong about it.** `docs/spec-not-assessable.md`
   §§5 and 7 and `docs/review-report-v3.md` say that the patch was reverted and that the

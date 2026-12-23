@@ -106,19 +106,19 @@ solo cuenta la nota que va debajo de la figura de energía.
 | Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
 | Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
 
-### Mejoras del flujo propuestas el 23 de diciembre, sin aprobar
+### Mejoras del flujo propuestas el 23 de diciembre
 
-Los cinco pasos se quedan. Cambia lo que hay dentro:
+**Decidido por ti:** la versión 0.1.0 no necesita informes de ENGIH, ni en español ni en
+inglés. Los que lees ahora sirven para revisar las plantillas.
+
+**Sin aprobar.** Los cinco pasos se quedan; cambia lo que hay dentro:
 
 1. **Comprobar mientras entiendes.** En el paso 2, primero cada cálculo con sus números,
-   a mano y con tus hogares 1, 13 y 40; después se escriben el README y las guías.
+   a mano; después se escriben el README y las guías.
 2. **El paso 1 cierra los textos, no los números.** Si después falla un cálculo, los
    informes se vuelven a generar.
-3. **Congelar las funciones antes del paso 3**, no después.
-4. **Lo de ENGIH, aparte.** Los informes de ENGIH en inglés no frenan la 0.1.0.
-5. **Finales que se puedan comprobar**, con la diferencia aceptable fijada antes de
-   comparar.
-6. **Repasar la lista de asuntos abiertos antes de publicar:** se arregla, se declara como
+3. **Dejar de añadir funciones antes del paso 3**, no después.
+4. **Repasar la lista de asuntos abiertos antes de publicar:** se arregla, se declara como
    límite o se deja para después.
 
 ### Propuestas del revisor
@@ -154,7 +154,7 @@ This is the operational source of truth for what happens next. Update it wheneve
 
 ## Release objective
 
-Prepare a coherent, reproducible and scientifically defensible **HCESfort v0.1.0 release candidate**. The release candidate must have a stable core/API, defensible calculations, meaningful tests, usable documentation, and working reports demonstrated on the agreed real-data workflow. External acceptance by CRAN, rOpenSci or WFP is not implied.
+Prepare a coherent, reproducible and scientifically defensible **HCESfort v0.1.0 release candidate**. The release candidate must have a stable core/API, defensible calculations, meaningful tests, usable documentation, and working report templates in Spanish and English, demonstrated on the example data (`DECISIONS.md` D-019). External acceptance by CRAN, rOpenSci or WFP is not implied.
 
 ## Status vocabulary
 
