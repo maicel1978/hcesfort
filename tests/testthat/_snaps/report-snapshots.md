@@ -100,6 +100,7 @@
       Converted to grams | 44394 | 1964 |  99.3 | 100.0 |  99.2
       Matched to composition | 44224 | 1964 |  98.9 | 100.0 |  99.1
       Linked (validated match, edible portion) | 42743 | 1964 |  95.6 |  96.6 |  97.6
+      “Records (%)” shows the unweighted proportion of records reaching each step, relative to the records included at the first step. “Grams (%)” shows the proportion of acquired grams per day, weighted by household survey weights, relative to the total convertible grams among included records; it therefore has a different denominator, and 100% corresponds to “Converted to grams”. “Matched” includes records with a composition match, whether or not it is validated and even when edible portion is missing; “Linked” requires a validated match and an available edible portion.
       Records left out by the inclusion rule of the adapter: 234.
       Included records without expenditure, left out of the expenditure shares: 0.
 
@@ -236,6 +237,7 @@
       Rural | Expenditure |  870 | 2.4 | 2.1 | 2.7 | 2.5 | -0.1 | -0.4 |  0.3 | no
       Urban | Expenditure | 1130 | 2.5 | 2.3 | 2.7 | 2.4 |  0.1 | -0.3 |  0.4 | no
       A value differs when the 95% CI of the difference excludes zero, without adjustment for multiple comparisons.
+      The “yes/no” indicator is determined from the unrounded 95% confidence interval limits; the displayed limits are rounded to one decimal place. Therefore, a displayed endpoint of 0.0 may differ from zero before rounding.
 
 ---
 
@@ -258,6 +260,8 @@
       Q5 (highest expenditure) | Expenditure | 434 | 2.6 | 2.3 | 3.0 | 2.4 |  0.3 | -0.1 | 0.6 | no
       No data | Expenditure |  31 |  NA |  NA |  NA | 2.4 |   NA |   NA |  NA | NA
       A value differs when the 95% CI of the difference excludes zero, without adjustment for multiple comparisons.
+      The “yes/no” indicator is determined from the unrounded 95% confidence interval limits; the displayed limits are rounded to one decimal place. Therefore, a displayed endpoint of 0.0 may differ from zero before rounding.
+      — Not compared: that value of the domain, or the other households, has no grams or expenditure.
 
 ---
 
@@ -272,14 +276,16 @@
       n = 1,928 households
       Dashed lines: the plausible range; solid line: the energy of the reference person.
       9 households above 6,000 kcal, not shown.
-      The 33 households outside the plausible range are left out of the results report (choice `energy_action`, Table D10).
+      Households whose apparent energy intake fell outside the specified plausible range were excluded from the results report, as recorded in Table D10.
+      The percentage of households outside the range and its 95% confidence interval are estimates weighted according to the survey design. The count of 33 households outside the range is an unweighted count. The value n is the household count used for the median estimate and should not be interpreted as the direct denominator of the weighted percentage.
+      The range of 500 to 6,000 kcal is an analytical choice of this application, not a universal threshold; its origin is recorded in Table D10.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [D10] Table D10. Decisions taken with the data
+      [D10] Table D10. Application decisions, assumptions and pending sources
       
       decision | choice | evidence
       Source of the unit conversion factors | Unit factors of hces_example, invented for the example | Linkage ladder: records converted to grams
@@ -287,7 +293,9 @@
       Outlier rule | No rule applied in this example | No acquisition was flagged or excluded
       Day divisor | period_days of each record, the reference period of its module | Variable inventory: period_days present
       Imputation | None | Records without quantity, unit or grams are left out and counted in the linkage ladder
+      Plausible energy range | 500 to 6,000 kcal per adult female equivalent per day | Carried over from the original ENGIH 2018 analysis, with no published source or independent validation identified
       Households with implausible apparent energy | Left out of the results (energy_action = "exclude"): an apparent energy outside the plausible range points to recording errors, such as stored purchases or food given away, and such households can drive an estimate above the upper level | Readiness report, section 7 (Figure D9): households outside the range
+      This table documents the choices applied in this run, the associated assumptions and the available evidence. The fact that a choice is applied does not mean that its rationale has been externally validated. Phrases such as “no published source”, “documentation pending” and “until the source is checked” identify unresolved items. The “Evidence” column points to the available references but does not represent a uniform validation scale.
 
 ---
 
@@ -436,6 +444,7 @@
       Convertidos a gramos | 44394 | 1964 |  99.3 | 100.0 |  99.2
       Emparejados con la composición | 44224 | 1964 |  98.9 | 100.0 |  99.1
       Vinculados (emparejamiento validado, porción comestible) | 42743 | 1964 |  95.6 |  96.6 |  97.6
+      «Registros (%)» muestra la proporción no ponderada de registros que alcanza cada etapa, respecto de los registros incluidos en la primera etapa. «Gramos (%)» muestra la proporción de gramos diarios adquiridos, ponderados por el peso del hogar, respecto del total de gramos convertibles de los registros incluidos; por eso su denominador es distinto y el 100% corresponde a «Convertidos a gramos». «Emparejados» incluye registros con una coincidencia de composición, esté o no validada y aunque falte la porción comestible; «Vinculados» requiere una coincidencia validada y porción comestible disponible.
       Registros excluidos por la regla de inclusión del adaptador: 234.
       Registros incluidos sin gasto, excluidos de las proporciones de gasto: 0.
 
@@ -572,6 +581,7 @@
       Rural | Gasto |  870 | 2.4 | 2.1 | 2.7 | 2.5 | -0.1 | -0.4 |  0.3 | no
       Urbana | Gasto | 1130 | 2.5 | 2.3 | 2.7 | 2.4 |  0.1 | -0.3 |  0.4 | no
       Un valor difiere cuando el IC 95% de la diferencia excluye el cero, sin ajuste por comparaciones múltiples.
+      La marca «sí/no» se determina a partir de los límites del intervalo de confianza del 95% sin redondear; los límites mostrados se redondean a una cifra decimal. Por ello, un extremo mostrado como 0.0 puede ser distinto de cero antes del redondeo.
 
 ---
 
@@ -594,6 +604,8 @@
       Q5 (mayor gasto) | Gasto | 434 | 2.6 | 2.3 | 3.0 | 2.4 |  0.3 | -0.1 | 0.6 | no
       Sin dato | Gasto |  31 |  NA |  NA |  NA | 2.4 |   NA |   NA |  NA | NA
       Un valor difiere cuando el IC 95% de la diferencia excluye el cero, sin ajuste por comparaciones múltiples.
+      La marca «sí/no» se determina a partir de los límites del intervalo de confianza del 95% sin redondear; los límites mostrados se redondean a una cifra decimal. Por ello, un extremo mostrado como 0.0 puede ser distinto de cero antes del redondeo.
+      — Sin comparación: no hay gramos o gasto en ese valor del dominio o en el resto de los hogares.
 
 ---
 
@@ -608,14 +620,16 @@
       n = 1,928 hogares
       Líneas discontinuas: el rango plausible; línea continua: la energía de la persona de referencia.
       9 hogares por encima de 6,000 kcal, no representados.
-      Los 33 hogares fuera del rango plausible quedan fuera del informe de resultados (elección `energy_action`, tabla D10).
+      Los hogares cuya ingesta aparente de energía quedó fuera del rango plausible especificado se excluyeron del informe de resultados, según la decisión registrada en el Cuadro D10.
+      El porcentaje de hogares fuera del rango y su intervalo de confianza del 95% son estimaciones ponderadas según el diseño de la encuesta. El recuento de 33 hogares fuera del rango es un conteo no ponderado. El valor n corresponde al recuento de hogares utilizado en la estimación de la mediana y no debe interpretarse como el denominador directo del porcentaje ponderado.
+      El rango de 500 a 6,000 kcal es una elección analítica de esta aplicación, no un umbral universal; su procedencia consta en el Cuadro D10.
 
 ---
 
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [D10] Cuadro D10. Decisiones tomadas con los datos
+      [D10] Cuadro D10. Decisiones, supuestos y fuentes pendientes de esta aplicación
       
       decision | choice | evidence
       Fuente de los factores de conversión de unidades | Factores de unidad de hces_example, inventados para el ejemplo | Escalera de vinculación: registros convertidos a gramos
@@ -623,7 +637,9 @@
       Regla de valores extremos | No se aplica ninguna regla en este ejemplo | Ninguna adquisición se marcó ni se excluyó
       Divisor de días | period_days de cada registro, el período de referencia de su módulo | Inventario de variables: period_days presente
       Imputación | Ninguna | Los registros sin cantidad, unidad o gramos quedan fuera y se cuentan en la escalera de vinculación
+      Rango de energía plausible | De 500 a 6,000 kcal por equivalente de mujer adulta por día | Heredado del análisis original de ENGIH 2018, sin fuente publicada ni validación independiente identificada
       Hogares con energía aparente implausible | Fuera de los resultados (energy_action = "exclude"): una energía aparente fuera del rango plausible apunta a errores de registro, como compras almacenadas o alimentos regalados, y esos hogares pueden determinar una estimación por encima del nivel superior | Informe de preparación, sección 7 (figura D9): hogares fuera del rango
+      Este cuadro documenta las opciones aplicadas en esta ejecución, los supuestos asociados y la evidencia disponible. Que una opción figure como aplicada no significa que su fundamento esté validado externamente. Las expresiones «sin fuente publicada», «pendiente de documentación» y «hasta consultar la fuente» identifican aspectos todavía no resueltos. La columna «Evidencia» señala las referencias disponibles, pero no representa una escala uniforme de validación.
 
 ---
 
@@ -740,7 +756,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R1.3] Figure R1.3. Quantity of each vehicle among the households that acquire it, median g per adult female equivalent per day (95% CI)
+      [R1.3] Figure R1.3. Quantity of each vehicle among the households that acquire it, median g per adult female equivalent (AFE) per day (95% CI)
       
       vehicle | n | median_g | ci_low | ci_high | mark
       Wheat flour | 1217 |  35 |  33 |  37 | NA
@@ -762,6 +778,7 @@
       domain_value | n | none | ci_low | ci_high | mark
       Central | 676 | 0.2 | 0 | 0.9 | NA
       South | 577 | 0.2 | 0 | 0.9 | NA
+      The figure uses an expanded percentage-axis scale to improve the readability of small estimates. The estimated values and their 95% confidence intervals remain unchanged.
 
 ---
 
@@ -773,6 +790,7 @@
       domain_value | n | none | ci_low | ci_high | mark
       Urban | 1081 | 0.2 | 0 | 0.8 | NA
       n = 1,081 households
+      The figure uses an expanded percentage-axis scale to improve the readability of small estimates. The estimated values and their 95% confidence intervals remain unchanged.
 
 ---
 
@@ -785,6 +803,7 @@
       Q1 (lowest expenditure) | 325 | 0.6 | 0.1 | 2.1 | NA
       No data |   0 |  NA |  NA |  NA | NA
       — No data: no household with an estimate.
+      The figure uses an expanded percentage-axis scale to improve the readability of small estimates. The estimated values and their 95% confidence intervals remain unchanged.
 
 ---
 
@@ -1057,8 +1076,8 @@
       Vitamin A: The upper level applies to preformed vitamin A from food, fortified food and supplements. Only the retinol added by the scenario is compared; preformed vitamin A of the diet and of supplements is not counted, so the share is a lower bound (IOM 2001, pp. 126, 142).
       The adult upper level is applied to intake per adult female equivalent; children have lower upper levels.
       Compliance model: average content; every gram of the vehicle carries the compliance times the level.
-      At compliance 1: the same levels with every compliance set to 1 (hollow point in the figure), the upper bound of the share above the upper level under either compliance model.
-      Under average content with a compliance below 1, every gram of the vehicle carries part of the level and no household receives the full level. The figure is not a lower bound: if part of the product carried the full level and the rest none, the share could be larger or smaller. The column at compliance 1 is its upper bound under either assumption.
+      At 100% compliance: the same levels with every compliance set to 100% (hollow point in the figure), the upper bound of the share above the upper level under either compliance model.
+      Under average content with a compliance below 1, every gram of the vehicle carries part of the level and no household receives the full level. The figure is not a lower bound: if part of the product carried the full level and the rest none, the share could be larger or smaller. The column at 100% compliance is its upper bound under either assumption.
 
 ---
 
@@ -1288,16 +1307,17 @@
       [RT2] Table RT2. Presentation standard used
       
       criterion | value | source | location
-      Confidence level of the interval |  0.95 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (a 95% two-sided confidence interval, Clopper-Pearson, or Korn-Graubard for complex surveys); p. 3
-      Fewest households of an estimate (suppressed below) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum denominator sample size of 30; below 30, suppress); p. 3
-      Smallest effective sample size (suppressed below) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum effective denominator sample size of 30; below 30, suppress); p. 3 (effective sample size: n divided by the design effect; when it is above n, or undefined because there are 0 events or n events, n is used)
-      Interval width presented without the relative check (at most) |  0.05 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width above 0 and at most 0.05: present if there are events and the degrees of freedom criterion is met, otherwise flag for statistical review); p. 4
-      Interval width suppressed (at least) |  0.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width 0.30 or more: suppress); p. 4
-      Largest relative width of the interval (suppressed above, when the width lies between the two widths) |  1.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width between 0.05 and 0.30 and relative width more than 130%: suppress); p. 3 (relative width: absolute width divided by the proportion); p. 4
+      Confidence level of the interval (proportion) |  0.95 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (a 95% two-sided confidence interval, Clopper-Pearson, or Korn-Graubard for complex surveys); p. 3
+      Fewest households of an estimate (count; suppressed below) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum denominator sample size of 30; below 30, suppress); p. 3
+      Smallest effective sample size (count; suppressed below) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum effective denominator sample size of 30; below 30, suppress); p. 3 (effective sample size: n divided by the design effect; when it is above n, or undefined because there are 0 events or n events, n is used)
+      Interval width presented without the relative check (proportion; at most) |  0.05 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width above 0 and at most 0.05: present if there are events and the degrees of freedom criterion is met, otherwise flag for statistical review); p. 4
+      Interval width suppressed (proportion; at least) |  0.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width 0.30 or more: suppress); p. 4
+      Largest relative width of the interval (ratio; suppressed above, when the width lies between the two widths) |  1.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width between 0.05 and 0.30 and relative width more than 130%: suppress); p. 3 (relative width: absolute width divided by the proportion); p. 4
       Fewest degrees of freedom (flagged for review below) |  8.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (fewer than 8 degrees of freedom: flag for statistical review); p. 4 (degrees of freedom: PSUs minus strata as a rule of thumb, computed directly for a subgroup present in a subset of PSUs)
-      Departure S1. Estimates other than proportions (medians, paired differences, shares of food groups) are judged only by their number of households and degrees of freedom, and their interval is always shown: the standard gives no thresholds for them (p. 5).
+      The values do not share a unit. The confidence level and the absolute interval widths are proportions, from 0 to 1 (a width of 0.05 is 5 percentage points); the sample sizes are counts; the relative width is a ratio (1.30 is 130%), and the last criterion is in degrees of freedom.
+      Departure S1. The cited NCHS standard applies to proportions and does not establish confidence-interval width thresholds for other estimates (medians, paired differences, and food-group contributions). In HCESfort templates, these estimates are suppressed when the number of households falls below the specified minimum and flagged for review when the degrees of freedom fall below the corresponding threshold. The interval-width thresholds established specifically for proportions are not applied to these estimates. The interval is displayed when it is defined and the estimate is not suppressed.
       Departure S2. Where inadequacy is a probability (iron), the proportion is the mean probability, and the standard is applied to it. Its variance is at most that of a yes-or-no outcome, so the width criteria are conservative; its effective sample size is the number of households divided by the design effect, computed from the variance of the probabilities themselves, as the standard defines it. Zero events means a mean of exactly 0 or 1.
-      Departure S3. In this report, estimates flagged for statistical review are printed with the mark † and the reason. The standard allows them to be shown after review or suppressed (pp. 2, 5).
+      Departure S3. For proportions, the NCHS standard distinguishes estimates identified as unreliable, which are suppressed, from estimates flagged for statistical review, which may be presented or suppressed depending on the outcome of the review. When an estimate is flagged or suppressed, the reason must be indicated in a footnote. In HCESfort templates, estimates flagged for review can be displayed with the † mark and a note giving the reason, or suppressed, depending on the selected presentation setting. In this report they are printed with the mark † and the reason.
       Departure S4. A proportion with no household, or every household, in the sample is reported in a sentence with its n and the limit of its Clopper-Pearson interval, not as a row of a table or a point of a figure.
       Strata with a single primary sampling unit: their contribution to the variance is centred at the overall mean.
 
@@ -1385,7 +1405,7 @@
     Code
       cat(r$env$exhibit_text(key), sep = "\n")
     Output
-      [R1.3] Figura R1.3. Cantidad de cada vehículo en los hogares que lo adquieren, mediana en g por equivalente de mujer adulta por día (IC 95%)
+      [R1.3] Figura R1.3. Cantidad de cada vehículo en los hogares que lo adquieren, mediana en g por equivalente de mujer adulta (EMA) por día (IC 95%)
       
       vehicle | n | median_g | ci_low | ci_high | mark
       Harina de trigo | 1217 |  35 |  33 |  37 | NA
@@ -1407,6 +1427,7 @@
       domain_value | n | none | ci_low | ci_high | mark
       Centro | 676 | 0.2 | 0 | 0.9 | NA
       Sur | 577 | 0.2 | 0 | 0.9 | NA
+      La figura utiliza una escala ampliada del eje porcentual para facilitar la lectura de estimaciones pequeñas. Los valores estimados y sus intervalos de confianza del 95% se mantienen sin modificación.
 
 ---
 
@@ -1418,6 +1439,7 @@
       domain_value | n | none | ci_low | ci_high | mark
       Urbana | 1081 | 0.2 | 0 | 0.8 | NA
       n = 1,081 hogares
+      La figura utiliza una escala ampliada del eje porcentual para facilitar la lectura de estimaciones pequeñas. Los valores estimados y sus intervalos de confianza del 95% se mantienen sin modificación.
 
 ---
 
@@ -1430,6 +1452,7 @@
       Q1 (menor gasto) | 325 | 0.6 | 0.1 | 2.1 | NA
       Sin dato |   0 |  NA |  NA |  NA | NA
       — Sin dato: ningún hogar con estimación.
+      La figura utiliza una escala ampliada del eje porcentual para facilitar la lectura de estimaciones pequeñas. Los valores estimados y sus intervalos de confianza del 95% se mantienen sin modificación.
 
 ---
 
@@ -1702,8 +1725,8 @@
       Vitamina A: El nivel máximo se aplica a la vitamina A preformada de alimentos, alimentos fortificados y suplementos. Solo se compara el retinol añadido por el escenario; no se cuenta la vitamina A preformada de la dieta ni la de suplementos, de modo que la proporción es una cota inferior (IOM 2001, pp. 126, 142).
       El nivel máximo de los adultos se aplica a la ingesta por equivalente de mujer adulta; los niños tienen niveles máximos más bajos.
       Modelo de cumplimiento: contenido medio; cada gramo del vehículo lleva el cumplimiento multiplicado por el nivel.
-      Con cumplimiento 1: los mismos niveles con todo cumplimiento igual a 1 (punto hueco en la figura), la cota superior de la proporción por encima del nivel máximo con cualquiera de los dos modelos de cumplimiento.
-      Con contenido medio y un cumplimiento menor que 1, cada gramo del vehículo lleva una parte del nivel y ningún hogar recibe el nivel completo. La cifra no es una cota inferior: si una parte del producto llevara el nivel completo y el resto ninguno, la proporción podría ser mayor o menor. La columna con cumplimiento 1 es su cota superior con cualquiera de los dos supuestos.
+      Con cumplimiento del 100%: los mismos niveles con todo cumplimiento igual al 100% (punto hueco en la figura), la cota superior de la proporción por encima del nivel máximo con cualquiera de los dos modelos de cumplimiento.
+      Con contenido medio y un cumplimiento menor que 1, cada gramo del vehículo lleva una parte del nivel y ningún hogar recibe el nivel completo. La cifra no es una cota inferior: si una parte del producto llevara el nivel completo y el resto ninguno, la proporción podría ser mayor o menor. La columna con cumplimiento del 100% es su cota superior con cualquiera de los dos supuestos.
 
 ---
 
@@ -1933,16 +1956,17 @@
       [RT2] Cuadro RT2. Norma de presentación utilizada
       
       criterion | value | source | location
-      Nivel de confianza del intervalo |  0.95 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (a 95% two-sided confidence interval, Clopper-Pearson, or Korn-Graubard for complex surveys); p. 3
-      Mínimo de hogares de una estimación (se suprime por debajo) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum denominator sample size of 30; below 30, suppress); p. 3
-      Tamaño de muestra efectivo mínimo (se suprime por debajo) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum effective denominator sample size of 30; below 30, suppress); p. 3 (effective sample size: n divided by the design effect; when it is above n, or undefined because there are 0 events or n events, n is used)
-      Ancho del intervalo que se presenta sin el control relativo (como máximo) |  0.05 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width above 0 and at most 0.05: present if there are events and the degrees of freedom criterion is met, otherwise flag for statistical review); p. 4
-      Ancho del intervalo que se suprime (como mínimo) |  0.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width 0.30 or more: suppress); p. 4
-      Ancho relativo máximo del intervalo (se suprime por encima, cuando el ancho está entre los dos anchos) |  1.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width between 0.05 and 0.30 and relative width more than 130%: suppress); p. 3 (relative width: absolute width divided by the proportion); p. 4
+      Nivel de confianza del intervalo (proporción) |  0.95 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (a 95% two-sided confidence interval, Clopper-Pearson, or Korn-Graubard for complex surveys); p. 3
+      Mínimo de hogares de una estimación (recuento; se suprime por debajo) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum denominator sample size of 30; below 30, suppress); p. 3
+      Tamaño de muestra efectivo mínimo (recuento; se suprime por debajo) | 30.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (minimum effective denominator sample size of 30; below 30, suppress); p. 3 (effective sample size: n divided by the design effect; when it is above n, or undefined because there are 0 events or n events, n is used)
+      Ancho del intervalo que se presenta sin el control relativo (proporción; como máximo) |  0.05 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width above 0 and at most 0.05: present if there are events and the degrees of freedom criterion is met, otherwise flag for statistical review); p. 4
+      Ancho del intervalo que se suprime (proporción; como mínimo) |  0.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width 0.30 or more: suppress); p. 4
+      Ancho relativo máximo del intervalo (razón; se suprime por encima, cuando el ancho está entre los dos anchos) |  1.30 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (absolute width between 0.05 and 0.30 and relative width more than 130%: suppress); p. 3 (relative width: absolute width divided by the proportion); p. 4
       Mínimo de grados de libertad (se señala para revisión por debajo) |  8.00 | Parker JD, Talih M, Malec DJ, et al. 2017. National Center for Health Statistics Data Presentation Standards for Proportions. Vital Health Stat 2(175) | Table, p. 2 (fewer than 8 degrees of freedom: flag for statistical review); p. 4 (degrees of freedom: PSUs minus strata as a rule of thumb, computed directly for a subgroup present in a subset of PSUs)
-      Desviación S1. Las estimaciones que no son proporciones (medianas, diferencias pareadas, aportes de los grupos de alimentos) se juzgan solo por su número de hogares y sus grados de libertad, y su intervalo se muestra siempre: la norma no da umbrales para ellas (p. 5).
+      Los valores no comparten una unidad. El nivel de confianza y los anchos absolutos del intervalo son proporciones, de 0 a 1 (un ancho de 0.05 equivale a 5 puntos porcentuales); los tamaños de muestra son recuentos; el ancho relativo es una razón (1.30 equivale a 130%), y el último criterio se expresa en grados de libertad.
+      Desviación S1. La norma NCHS citada se aplica a proporciones y no establece umbrales de amplitud de los intervalos para otras estimaciones (medianas, diferencias pareadas y aportes de grupos de alimentos). En las plantillas HCESfort, estas estimaciones se suprimen cuando el número de hogares no alcanza el mínimo establecido y se señalan para revisión cuando los grados de libertad están por debajo del umbral correspondiente. No se les aplican los umbrales de amplitud de intervalo establecidos específicamente para proporciones. El intervalo se muestra cuando está definido y la estimación no se suprime.
       Desviación S2. Donde la inadecuación es una probabilidad (hierro), la proporción es la probabilidad media, y la norma se aplica a ella. Su varianza es a lo sumo la de un resultado de sí o no, de modo que los criterios de amplitud son conservadores; su tamaño efectivo de muestra es el número de hogares dividido por el efecto de diseño, calculado con la varianza de las propias probabilidades, como lo define la norma. Cero eventos significa una media de exactamente 0 o 1.
-      Desviación S3. En este informe, las estimaciones señaladas para revisión estadística se muestran con la marca † y el motivo. La norma permite mostrarlas tras la revisión o suprimirlas (pp. 2, 5).
+      Desviación S3. En el ámbito de las proporciones, la norma NCHS distingue las estimaciones identificadas como no fiables, que se suprimen, de las estimaciones señaladas para revisión estadística, que pueden presentarse o suprimirse según el resultado de la revisión. Cuando una estimación se señala o se suprime, debe indicarse el motivo mediante una nota. En las plantillas HCESfort, las estimaciones señaladas para revisión pueden mostrarse con la marca † y la nota del motivo, o suprimirse, según la configuración de presentación seleccionada. En este informe se muestran con la marca † y el motivo.
       Desviación S4. Una proporción con ningún hogar, o con todos los hogares, de la muestra se informa en una frase con su n y el límite de su intervalo de Clopper-Pearson, no como fila de una tabla ni como punto de una figura.
       Estratos con una sola unidad primaria de muestreo: su aporte a la varianza se centra en la media general.
 

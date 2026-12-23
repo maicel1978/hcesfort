@@ -115,10 +115,11 @@ effect_by_domain <- function(instance) {
   effect_exhibit(instance[[1]], instance[[2]])
 }
 
-# R3.2 for each nutrient a scenario adds; with `equity`, R3.4 for each
-# equity domain and nutrient.
+# R3.2 for each nutrient a scenario adds and `risk` assesses; with `equity`,
+# R3.4 for each equity domain and nutrient.
 show_effects <- function(equity = FALSE) {
   added <- intersect(choices$nutrients, scenarios$nutrient)
+  added <- intersect(added, risk$nutrient)
   if (!equity) {
     for (n in added) show_exhibit("R3.2", n)
     return(invisible(NULL))
@@ -190,13 +191,15 @@ requirements_table <- function(instance) {
   ))
 }
 
-# The rows of the presentation standard, the departures S1 to S4 and the
-# choice for strata with one PSU.
+# The rows of the presentation standard, each in its own unit, the
+# departures S1 to S4 and the choice for strata with one PSU.
 standard_table <- function(instance) {
   st <- as.data.frame(presentation_standard)
   list(table = data.frame(criterion = term(st$criterion, "criterion"),
                           value = st$value, source = st$source,
                           location = st$location),
+       headers = c(value = term("criterion_value", "header")),
+       note = term("standard_units", "note"),
        after = c(term(c("s1", "s2"), "sentence"),
                  fill(term("s3", "sentence"),
                       review = term(choices$review, "review")),

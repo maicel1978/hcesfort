@@ -9,6 +9,7 @@ header,,check,Comprobación
 header,,detail,Detalle
 header,,n,n
 header,,value,Valor (%)
+header,,criterion_value,Valor
 header,,threshold,Umbral (%)
 header,,met,Cumplido
 header,,step,Paso
@@ -24,7 +25,7 @@ header,,units_no_grams,Unidades sin gramos
 header,,n_not_linked,Registros no vinculados
 header,,cum_share_grams,Gramos vinculados al resolverlo (%)
 header,,cum_share_expenditure,Gasto vinculado al resolverlo (%)
-header,,composition_id,Filas de composición
+header,,composition_id,Identificador de composición
 header,,share_grams_no_value,Gramos sin el valor (%)
 header,,cum_share_grams_value,Gramos con valor al completarlo (%)
 header,,measure,Medida
@@ -60,7 +61,7 @@ header,,form,Forma
 header,,compliance,Cumplimiento (%)
 header,,source,Fuente
 header,,above_ul,Por encima del nivel máximo (%)
-header,,above_ul_full,Con cumplimiento 1 (%)
+header,,above_ul_full,Por encima del UL con cumplimiento del 100% (%)
 header,,food_group,Grupo de alimentos
 header,,share,Proporción de la ingesta (%)
 header,,ear,EAR
@@ -156,15 +157,17 @@ sentence,,rule_expenditure,y del gasto incluido
 sentence,,met,se cumple
 sentence,,not_met,no se cumple
 sentence,,no_domain_differs,"En la proporción no vinculada, ningún valor de estas variables de dominio difiere del resto de los hogares: {domains}."
+sentence,,domain_partly_compared,"{domain}: de los valores que se pudieron comparar, ninguno difiere del resto de los hogares en la proporción no vinculada. Sin comparación, porque no hay gramos o gasto en uno de los dos lados: {values}."
+sentence,,domain_not_compared,"{domain}: ningún valor se puede comparar con el resto de los hogares en la proporción no vinculada, porque no hay gramos o gasto en uno de los dos lados. Esto no indica que no haya diferencias."
 sentence,,domain_absent,{domain}: la variable no está en la tabla de hogares.
 sentence,,energy,"Mediana de la ingesta aparente de energía: {median} kcal por equivalente de mujer adulta por día (IC {level}% {low} a {high}), el {pct}% de la energía de la persona de referencia ({reference} kcal). Hogares fuera del rango plausible ({lower} a {upper} kcal): {outside}% (IC {level}% {outside_low} a {outside_high})."
 sentence,,no_energy,La energía no se evalúa: la encuesta no tiene ingesta de energía.
 sentence,,population_exclude,"Los resultados dejan fuera los {n} hogares, de {total} con energía aparente estimada, cuya energía aparente está fuera del rango plausible de {lower} a {upper} kcal por equivalente de mujer adulta por día; siguen en el diseño muestral, fuera de toda estimación (informe de preparación de los datos, sección 7)."
 sentence,,population_keep,"Los resultados incluyen los {n} hogares, de {total} con energía aparente estimada, cuya energía aparente está fuera del rango plausible de {lower} a {upper} kcal por equivalente de mujer adulta por día (informe de preparación de los datos, sección 7)."
 sentence,,ul_zero,"En la muestra (n = {n}), ningún hogar supera el nivel máximo de {nutrients} con ningún escenario (límite superior del IC {level}%: {limits} de los hogares)."
-sentence,,s1,"Desviación S1. Las estimaciones que no son proporciones (medianas, diferencias pareadas, aportes de los grupos de alimentos) se juzgan solo por su número de hogares y sus grados de libertad, y su intervalo se muestra siempre: la norma no da umbrales para ellas (p. 5)."
+sentence,,s1,"Desviación S1. La norma NCHS citada se aplica a proporciones y no establece umbrales de amplitud de los intervalos para otras estimaciones (medianas, diferencias pareadas y aportes de grupos de alimentos). En las plantillas HCESfort, estas estimaciones se suprimen cuando el número de hogares no alcanza el mínimo establecido y se señalan para revisión cuando los grados de libertad están por debajo del umbral correspondiente. No se les aplican los umbrales de amplitud de intervalo establecidos específicamente para proporciones. El intervalo se muestra cuando está definido y la estimación no se suprime."
 sentence,,s2,"Desviación S2. Donde la inadecuación es una probabilidad (hierro), la proporción es la probabilidad media, y la norma se aplica a ella. Su varianza es a lo sumo la de un resultado de sí o no, de modo que los criterios de amplitud son conservadores; su tamaño efectivo de muestra es el número de hogares dividido por el efecto de diseño, calculado con la varianza de las propias probabilidades, como lo define la norma. Cero eventos significa una media de exactamente 0 o 1."
-sentence,,s3,"Desviación S3. En este informe, las estimaciones señaladas para revisión estadística se {review}. La norma permite mostrarlas tras la revisión o suprimirlas (pp. 2, 5)."
+sentence,,s3,"Desviación S3. En el ámbito de las proporciones, la norma NCHS distingue las estimaciones identificadas como no fiables, que se suprimen, de las estimaciones señaladas para revisión estadística, que pueden presentarse o suprimirse según el resultado de la revisión. Cuando una estimación se señala o se suprime, debe indicarse el motivo mediante una nota. En las plantillas HCESfort, las estimaciones señaladas para revisión pueden mostrarse con la marca † y la nota del motivo, o suprimirse, según la configuración de presentación seleccionada. En este informe se {review}."
 sentence,,s4,"Desviación S4. Una proporción con ningún hogar, o con todos los hogares, de la muestra se informa en una frase con su n y el límite de su intervalo de Clopper-Pearson, no como fila de una tabla ni como punto de una figura."
 sentence,,lonely_psu,Estratos con una sola unidad primaria de muestreo: {choice}.
 axis,,queue_x,"Alimentos resueltos, en orden de prioridad"
@@ -186,12 +189,12 @@ title,,D6,"Proporción vinculada a medida que se resuelven los alimentos de la c
 title,,D7,"Regla de parada y proporción no vinculada, % (IC {level}%)"
 title,,D8,"Proporción no vinculada por {instance}, % (IC {level}%)"
 title,,D9,"Ingesta aparente de energía por equivalente de mujer adulta, kcal por día"
-title,,D10,Decisiones tomadas con los datos
+title,,D10,"Decisiones, supuestos y fuentes pendientes de esta aplicación"
 title,,DA1,Inventario de variables
 title,,R0,"Hogares con ingesta aparente inadecuada, sin fortificación y con cada escenario, % (IC {level}%)"
 title,,R1.1,"Hogares que adquieren cada vehículo de fortificación, % (IC {level}%)"
 title,,R1.2,"Hogares que adquieren cada grupo de vehículos o algún vehículo, % (IC {level}%)"
-title,,R1.3,"Cantidad de cada vehículo en los hogares que lo adquieren, mediana en g por equivalente de mujer adulta por día (IC {level}%)"
+title,,R1.3,"Cantidad de cada vehículo en los hogares que lo adquieren, mediana en g por equivalente de mujer adulta (EMA) por día (IC {level}%)"
 title,,R1.4,"Hogares que no adquieren ningún vehículo, por {instance}, % (IC {level}%)"
 title,,R2.1,"Hogares con ingesta aparente inadecuada sin fortificación, por nutriente, % (IC {level}%)"
 title,,R2.2,"Hogares con ingesta aparente inadecuada sin fortificación, por {instance}, % (IC {level}%)"
@@ -213,27 +216,37 @@ note,,review,† Señalada para revisión estadística
 note,,complement,‡ El complemento de la estimación puede no ser fiable.
 note,,inventory,Las variables opcionales presentes y completas solo aparecen en el Cuadro DA1.
 note,,queue,Línea discontinua: la proporción de la regla de parada.
+note,,ladder,"«Registros (%)» muestra la proporción no ponderada de registros que alcanza cada etapa, respecto de los registros incluidos en la primera etapa. «Gramos (%)» muestra la proporción de gramos diarios adquiridos, ponderados por el peso del hogar, respecto del total de gramos convertibles de los registros incluidos; por eso su denominador es distinto y el 100% corresponde a «Convertidos a gramos». «Emparejados» incluye registros con una coincidencia de composición, esté o no validada y aunque falte la porción comestible; «Vinculados» requiere una coincidencia validada y porción comestible disponible."
+note,,rule_zero,No se estableció un umbral mínimo de gramos vinculados. La regla se muestra como cumplida cuando la proporción observada alcanza el mínimo configurado (0%); esto no constituye una evaluación de calidad ni garantiza que todos los gramos estén vinculados.
 note,,missing_values,"Un registro vinculado sin valor suma cero a la ingesta del nutriente. Proporciones de los gramos comestibles ponderados de los registros incluidos y vinculados. El umbral de cobertura de los resultados cuenta gramos y no ve un nutriente concentrado en pocos alimentos: complete estos valores con `fill_composition()` antes de leer cualquier cifra."
 note,,differs,"Un valor difiere cuando el IC {level}% de la diferencia excluye el cero, sin ajuste por comparaciones múltiples."
+note,,differs_rounding,"La marca «sí/no» se determina a partir de los límites del intervalo de confianza del {level}% sin redondear; los límites mostrados se redondean a una cifra decimal. Por ello, un extremo mostrado como 0.0 puede ser distinto de cero antes del redondeo."
+note,,not_compared,— Sin comparación: no hay gramos o gasto en ese valor del dominio o en el resto de los hogares.
 note,,energy_lines,Líneas discontinuas: el rango plausible; línea continua: la energía de la persona de referencia.
 note,,energy_hidden,"{n} hogares por encima de {upper} kcal, no representados."
-note,,energy_exclude,"Los {n} hogares fuera del rango plausible quedan fuera del informe de resultados (elección `energy_action`, tabla D10)."
-note,,energy_keep,"Los {n} hogares fuera del rango plausible siguen en el informe de resultados (elección `energy_action`, tabla D10)."
+note,,energy_exclude,"Los hogares cuya ingesta aparente de energía quedó fuera del rango plausible especificado se excluyeron del informe de resultados, según la decisión registrada en el Cuadro D10."
+note,,energy_keep,"Los hogares cuya ingesta aparente de energía quedó fuera del rango plausible especificado se mantuvieron en el informe de resultados, según la decisión registrada en el Cuadro D10."
+note,,energy_counts,El porcentaje de hogares fuera del rango y su intervalo de confianza del {level}% son estimaciones ponderadas según el diseño de la encuesta. El recuento de {n} hogares fuera del rango es un conteo no ponderado. El valor n corresponde al recuento de hogares utilizado en la estimación de la mediana y no debe interpretarse como el denominador directo del porcentaje ponderado.
+note,,energy_source,"El rango de {lower} a {upper} kcal es una elección analítica de esta aplicación, no un umbral universal; su procedencia consta en el Cuadro D10."
+note,,decisions,"Este cuadro documenta las opciones aplicadas en esta ejecución, los supuestos asociados y la evidencia disponible. Que una opción figure como aplicada no significa que su fundamento esté validado externamente. Las expresiones «sin fuente publicada», «pendiente de documentación» y «hasta consultar la fuente» identifican aspectos todavía no resueltos. La columna «Evidencia» señala las referencias disponibles, pero no representa una escala uniforme de validación."
 note,,method,Método: {methods}.
 note,,bioavailability,biodisponibilidad del {nutrient}
+note,,not_assessable,No evaluable: {nutrients}. Los insumos del informe no tienen un requerimiento de referencia con el que estimar la inadecuación.
 note,,groups,Grupos. {groups}.
 note,,not_proportion,"No es una proporción: se juzga solo por el número de hogares y los grados de libertad (nota técnica, desviación S1)."
+note,,expanded_axis,La figura utiliza una escala ampliada del eje porcentual para facilitar la lectura de estimaciones pequeñas. Los valores estimados y sus intervalos de confianza del {level}% se mantienen sin modificación.
 note,,national_line,Línea discontinua: la estimación nacional.
 note,,effect,"Panel izquierdo: punto hueco, el escenario de comparación ({comparators}); punto lleno, el escenario. Panel derecho: diferencia pareada en puntos porcentuales, con su IC {level}%."
 note,,usual_intake,"Ingesta aparente, no ingesta habitual: la proporción de hogares cuyas adquisiciones en el período de referencia, por equivalente de mujer adulta, quedan por debajo del requerimiento. El punto de corte y el enfoque probabilístico se definen sobre la ingesta habitual (IOM 2000b, pp. 73 y 99; IOM 2001, p. 703); es una cifra para comparar escenarios sobre los mismos datos, no una prevalencia de inadecuación."
 note,,ul_adult,El nivel máximo de los adultos se aplica a la ingesta por equivalente de mujer adulta; los niños tienen niveles máximos más bajos.
-note,,ul_compliance_1,"Con cumplimiento 1: los mismos niveles con todo cumplimiento igual a 1 (punto hueco en la figura), la cota superior de la proporción por encima del nivel máximo con cualquiera de los dos modelos de cumplimiento."
-note,,ul_average_content,"Con contenido medio y un cumplimiento menor que 1, cada gramo del vehículo lleva una parte del nivel y ningún hogar recibe el nivel completo. La cifra no es una cota inferior: si una parte del producto llevara el nivel completo y el resto ninguno, la proporción podría ser mayor o menor. La columna con cumplimiento 1 es su cota superior con cualquiera de los dos supuestos."
+note,,ul_compliance_1,"Con cumplimiento del 100%: los mismos niveles con todo cumplimiento igual al 100% (punto hueco en la figura), la cota superior de la proporción por encima del nivel máximo con cualquiera de los dos modelos de cumplimiento."
+note,,ul_average_content,"Con contenido medio y un cumplimiento menor que 1, cada gramo del vehículo lleva una parte del nivel y ningún hogar recibe el nivel completo. La cifra no es una cota inferior: si una parte del producto llevara el nivel completo y el resto ninguno, la proporción podría ser mayor o menor. La columna con cumplimiento del 100% es su cota superior con cualquiera de los dos supuestos."
 note,,ul_model_average_content,"Modelo de cumplimiento: contenido medio; cada gramo del vehículo lleva el cumplimiento multiplicado por el nivel."
 note,,ul_model_all_or_nothing,"Modelo de cumplimiento: todo o nada; una parte del vehículo igual al cumplimiento lleva el nivel completo y el resto ninguno, cada hogar recibe uno u otro, y se supone que los vehículos son independientes. Las proporciones por encima del nivel máximo son valores esperados sobre estas combinaciones."
 note,,no_content,Sin aporte de {nutrient}: {groups}.
 note,,unclassified,Aporte de los alimentos sin grupo asignado: {shares}.
 note,,sensitivity,Las demás exhibiciones usan una biodisponibilidad del hierro del {pct}%.
+note,,standard_units,"Los valores no comparten una unidad. El nivel de confianza y los anchos absolutos del intervalo son proporciones, de 0 a 1 (un ancho de 0.05 equivale a 5 puntos porcentuales); los tamaños de muestra son recuentos; el ancho relativo es una razón (1.30 equivale a 130%), y el último criterio se expresa en grados de libertad."
 ul_statement,,total.total_intake,"Se compara la ingesta total con el escenario. No se cuentan los suplementos ni el agua, y los registros o valores de composición que faltan la reducen (IOM 2001, resumen, pp. 26-27)."
 ul_statement,,folic_acid.form_added_only,"El nivel máximo se aplica al folato de alimentos fortificados o suplementos, no al folato de los alimentos, de modo que el ácido fólico añadido por el escenario es la cantidad que se debe comparar. La encuesta no registra el ácido fólico de alimentos fortificados fuera de los escenarios ni el de suplementos: donde existan, la proporción es una cota inferior (IOM 1998, pp. 13, 280)."
 ul_statement,,folic_acid.form_diet_and_added,"El nivel máximo se aplica al folato de alimentos fortificados o suplementos, no al folato de los alimentos. Se comparan el ácido fólico de la dieta y el añadido por el escenario; la encuesta no registra el ácido fólico de suplementos (IOM 1998, pp. 13, 280)."
@@ -247,12 +260,12 @@ lonely_psu,,average,reciben el aporte medio a la varianza de los demás estratos
 lonely_psu,,certainty,se tratan como seleccionadas con certeza y no aportan varianza
 lonely_psu,,remove,se dejan fuera de la varianza
 lonely_psu,,fail,no se admiten
-criterion,,conf_level,Nivel de confianza del intervalo
-criterion,,min_n,Mínimo de hogares de una estimación (se suprime por debajo)
-criterion,,min_n_effective,Tamaño de muestra efectivo mínimo (se suprime por debajo)
-criterion,,small_absolute_width,Ancho del intervalo que se presenta sin el control relativo (como máximo)
-criterion,,large_absolute_width,Ancho del intervalo que se suprime (como mínimo)
-criterion,,max_relative_width,"Ancho relativo máximo del intervalo (se suprime por encima, cuando el ancho está entre los dos anchos)"
+criterion,,conf_level,Nivel de confianza del intervalo (proporción)
+criterion,,min_n,Mínimo de hogares de una estimación (recuento; se suprime por debajo)
+criterion,,min_n_effective,Tamaño de muestra efectivo mínimo (recuento; se suprime por debajo)
+criterion,,small_absolute_width,Ancho del intervalo que se presenta sin el control relativo (proporción; como máximo)
+criterion,,large_absolute_width,Ancho del intervalo que se suprime (proporción; como mínimo)
+criterion,,max_relative_width,"Ancho relativo máximo del intervalo (razón; se suprime por encima, cuando el ancho está entre los dos anchos)"
 criterion,,min_df,Mínimo de grados de libertad (se señala para revisión por debajo)
 format,,big_mark,","
 format,,and,y

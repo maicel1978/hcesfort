@@ -144,10 +144,16 @@ call does not.
 
 | Finding | Where | State |
 |---|---|---|
-| RV1 | `_results.R:152` | reverted; specified in §4 |
-| RV2 | `_readiness.R:198` | reverted; specified in §5 |
+| RV1 | `_results.R`, `method_note()` | **fixed** 2026-12-23, note `not_assessable` |
+| RV2 | `_tables.R`, `contrast_state()` | **fixed** 2026-12-23, three states |
 | RV17 | `_results.R:160` | **fixed** (`vapply`) |
 | RV4 | `_scenarios.R` | **fixed** (a missing `compliance` is 100 %) |
 
-The tests that pinned RV1 and RV2 were removed with them; the tests of §4
-and §5 replace them when the specification is implemented.
+The tests are in `test-report-exhibits.R` (one builder at a time) and in
+`test-report-readiness.R` and `test-report-results.R` (the whole report).
+
+Two corrections to what this document said. The reverted patch of RV2 had in
+fact stayed in the code, as `any_differs()` with `%in%`: the report did not
+stop, it printed "no value differs". And a contrast can be missing in one row
+only; a domain with a difference in another row keeps its exhibit, with a
+note that explains the dash.
