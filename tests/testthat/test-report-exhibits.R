@@ -325,6 +325,52 @@ test_that("each nutrient of the note carries its own bioavailability (RV17)", {
   expect_false(grepl("vitamin A bioavailability", note, fixed = TRUE))
 })
 
+# RV1: `match()` gave a row of missing values for a nutrient without a
+# requirement, and the note printed "NA: NA".
+test_that("assessed and not assessable are all the nutrients (RV1)", {
+  env <- exhibit_env()
+  env$method_note <- template_function(env, "_results.R", "method_note")
+  env$choices$nutrients <- c("iron", "folate", "zinc")
+  env$risk <- data.frame(nutrient = "iron", method = "probability",
+                         bioavailability = 0.10)
+  note <- env$method_note()
+  expect_identical(note[1:2], c(
+    "Method: Iron: probability approach, iron bioavailability 10%.",
+    paste("Not assessable: Folate and Zinc. The inputs of the report have no",
+          "reference requirement with which to estimate inadequacy.")
+  ))
+  expect_false(any(grepl("\\bNA\\b", note)))
+  # Every nutrient assessed: no sentence.
+  env$choices$nutrients <- "iron"
+  expect_false(any(grepl("Not assessable", env$method_note())))
+})
+
+# RV2: a missing contrast is a third state, neither a difference nor its
+# absence.
+test_that("contrast_state() tells equal from not compared (RV2)", {
+  env <- exhibit_env()
+  state <- function(...) env$contrast_state(data.frame(differs = c(...)))
+  expect_identical(state("no", "no"), "same")
+  expect_identical(state("no", NA), "not_compared")
+  expect_identical(state(NA_character_), "not_compared")
+  # A difference is shown whatever the other rows say.
+  expect_identical(state("yes", NA), "differs")
+  expect_identical(state("yes", "no"), "differs")
+  # The sentence names the value, and the measure where only one is missing.
+  env$not_compared_sentence <- template_function(env, "_readiness.R",
+                                                 "not_compared_sentence")
+  d <- data.frame(domain_value = c("North", "South", "North", "South"),
+                  measure = c("Grams", "Grams", "Expenditure", "Expenditure"),
+                  differs = c("no", "no", "no", NA))
+  expect_match(env$not_compared_sentence(d, "region"),
+               "^Region: of the values .*: South \\(expenditure\\)\\.$")
+  d$differs[2] <- NA
+  expect_match(env$not_compared_sentence(d, "region"), ": South\\.$")
+  d$differs <- NA_character_
+  expect_match(env$not_compared_sentence(d, "region"),
+               "^Region: no value can be compared")
+})
+
 # The guard that makes RV17 a class of error instead of a defect: the 28
 # other call sites of fill() pass one value by construction (collapse(),
 # format_n(), a scalar of choices, or vapply() per element).

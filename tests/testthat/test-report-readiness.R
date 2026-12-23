@@ -64,7 +64,8 @@ test_that("terms.csv labels the whole vocabulary the reports print (U10)", {
       "left_foods", "left_expenditure", "left_checks", "left_none",
       "not_ready", "not_included", "no_expenditure_records",
       "no_expenditure", "queue_empty", "rule", "rule_expenditure", "met",
-      "not_met", "no_domain_differs", "domain_absent", "energy", "no_energy"
+      "not_met", "no_domain_differs", "domain_partly_compared",
+      "domain_not_compared", "domain_absent", "energy", "no_energy"
     ),
     axis = c("queue_x", "queue_y", "energy_x", "energy_y"),
     kind = c("figure", "table"),
@@ -72,7 +73,9 @@ test_that("terms.csv labels the whole vocabulary the reports print (U10)", {
                                         package = "hcesfort"))$id,
     note = c("n", "suppressed", "empty", "cumulative", "review",
              "complement", "inventory",
-             "queue", "differs", "energy_lines"),
+             "queue", "ladder", "rule_zero", "differs", "differs_rounding",
+             "not_compared", "energy_lines", "energy_exclude", "energy_keep",
+             "energy_counts", "energy_source", "decisions"),
     format = "big_mark"
   )
   for (lang in report_langs) {
@@ -258,14 +261,17 @@ test_that("energy_action is checked and stated under D9 (P148, V-D26)", {
   # 33 of the 1,928 households with an estimate are outside 500 to 6,000
   # kcal (counted by hand with flag_energy_plausibility()).
   r <- knit_report("en", "readiness")
-  expect_match(r$md, paste("The 33 households outside the plausible range",
-                           "are left out of the results report"),
-               fixed = TRUE)
+  expect_match(r$md, paste("outside the specified plausible range were",
+                           "excluded from the results report"), fixed = TRUE)
+  expect_match(r$md, paste("The count of 33 households outside the range is",
+                           "an unweighted count"), fixed = TRUE)
   keep <- knit_report("es", "readiness",
                       append = "choices$energy_action <- 'keep'")
-  expect_match(keep$md, paste("Los 33 hogares fuera del rango plausible",
-                              "siguen en el informe de resultados"),
+  expect_match(keep$md, paste("fuera del rango plausible especificado se",
+                              "mantuvieron en el informe de resultados"),
                fixed = TRUE)
+  expect_match(keep$md, paste("El recuento de 33 hogares fuera del rango es",
+                              "un conteo no ponderado"), fixed = TRUE)
 })
 
 test_that("the report opens with the verdict and its summary (K17, DR9)", {
@@ -320,6 +326,51 @@ test_that("energy is national only, and D8 only where a domain differs (K18)", {
     expect_match(strip_comments(r$md), domain_says[[lang]], fixed = TRUE)
     expect_identical(lengths(regmatches(r$md, gregexpr("\\*\\*Figur[ea] D9\\.",
                                                        r$md))), 1L)
+  }
+})
+
+# RV2: `differs` is missing where one side of the contrast has no grams or
+# expenditure. The report used to read that as "no value differs".
+test_that("a value that cannot be compared is not one that is equal (RV2)", {
+  skip_if_no_knit()
+  only_region <- c("choices$domains <- 'region'",
+                   "choices$equity_domains <- 'region'")
+  equal <- c(en = "no value of these domain variables differs",
+             es = "ningún valor de estas variables de dominio difiere")
+  # One region: no other households to compare it with.
+  none <- c(en = "Region: no value can be compared with the other households",
+            es = "Región: ningún valor se puede comparar con el resto")
+  # The households without a record in no region: that cell has no grams.
+  some <- c(en = "Region: of the values that could be compared, none differs",
+            es = "Región: de los valores que se pudieron comparar, ninguno")
+  value <- c(en = "one of the two sides has no grams or expenditure: No data.",
+             es = "gramos o gasto en uno de los dos lados: Sin dato.")
+  for (lang in report_langs) {
+    r <- knit_report(lang, "readiness", append = c(
+      only_region, "households$region <- 'north'"
+    ))
+    expect_match(r$md, none[[lang]], fixed = TRUE)
+    expect_false(grepl(equal[[lang]], r$md, fixed = TRUE), info = lang)
+    r <- knit_report(lang, "readiness", append = c(
+      only_region, paste0("households$region[!households$household_id %in% ",
+                          "acquisitions$household_id] <- NA")
+    ))
+    expect_match(r$md, some[[lang]], fixed = TRUE)
+    expect_match(r$md, value[[lang]], fixed = TRUE)
+    expect_false(grepl(equal[[lang]], r$md, fixed = TRUE), info = lang)
+  }
+})
+
+test_that("a stopping rule of 0% is not a judgement of quality (D7)", {
+  skip_if_no_knit()
+  says <- c(en = "this is not a quality assessment",
+            es = "esto no constituye una evaluación de calidad")
+  for (lang in report_langs) {
+    r <- knit_report(lang, "readiness",
+                     append = "choices$min_linked_share <- 0")
+    expect_match(r$md, says[[lang]], fixed = TRUE)
+    r <- knit_report(lang, "readiness")
+    expect_false(grepl(says[[lang]], r$md, fixed = TRUE), info = lang)
   }
 })
 
