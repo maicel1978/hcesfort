@@ -105,7 +105,7 @@ if (is.null(energy_column)) {
 }
 ```
 
-## 8. Decisions taken with the data
+## 8. Decisions, assumptions and pending sources
 
 ```{r decisions}
 show_exhibit("D10")

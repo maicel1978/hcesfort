@@ -69,7 +69,9 @@ quantity_vehicle <- function(instance) {
 
 # Households acquiring no vehicle, one domain variable (the national
 # figure is the complement of R1.2). The proportion is estimated as such,
-# so the standard judges the estimate that is printed.
+# so the standard judges the estimate that is printed. The shares are
+# usually small: the axis starts at 0 and ends at the largest upper limit,
+# and the note says so.
 no_vehicle_by_domain <- function(instance) {
   x <- use[use$vehicle == "any_vehicle", ]
   x$no_vehicle <- !x$acquired
@@ -77,9 +79,12 @@ no_vehicle_by_domain <- function(instance) {
                   "none")
   g <- fig_interval(p$data, "none", "domain_value",
                     xlab = term("none", "header"),
-                    ylab = as.character(lab(instance, "domain")),
-                    percent = TRUE)
-  list(table = p$table, figure = g, headers = value_header(instance))
+                    ylab = as.character(lab(instance, "domain"))) +
+    expand_limits(x = 0)
+  list(table = p$table, figure = g, headers = value_header(instance),
+       note = if (!all(is.na(p$data$none))) {
+         fill(term("expanded_axis", "note"), level = 100 * level)
+       })
 }
 
 # ---- The fortifiable vehicle (P159, P210) ----------------------------

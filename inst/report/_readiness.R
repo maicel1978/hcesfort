@@ -101,7 +101,7 @@ ladder_table <- function(instance) {
     out$share_expenditure <- NULL
     after <- c(after, term("no_expenditure", "sentence"))
   }
-  list(table = out, after = after)
+  list(table = out, note = term("ladder", "note"), after = after)
 }
 
 # The work queue, in rank order.
@@ -165,6 +165,7 @@ unlinked_table <- function(by = NULL) {
   }))
 }
 
+# A minimum of 0% is met by any data: the note says so.
 stopping_table <- function(instance) {
   rule <- checks[checks$check %in% c("linked_grams", "linked_expenditure"), ]
   met <- all(rule$met %in% TRUE | is.na(rule$value))
@@ -176,29 +177,60 @@ stopping_table <- function(instance) {
                  ""
                },
                status = term(if (met) "met" else "not_met", "sentence"))
-  list(table = unlinked_table(), lead = lead)
+  list(table = unlinked_table(), lead = lead,
+       note = if (choices$min_linked_share == 0) term("rule_zero", "note"))
 }
 
 # The tables by domain, computed once by show_unlinked_domains().
 unlinked_by <- new.env()
 
 unlinked_by_domain <- function(instance) {
-  list(table = unlinked_by[[instance]],
+  d <- unlinked_by[[instance]]
+  list(table = d,
        headers = c(domain_value = as.character(lab(instance, "domain"))),
-       note = fill(term("differs", "note"), level = 100 * level))
+       note = c(fill(term("differs", "note"), level = 100 * level),
+                fill(term("differs_rounding", "note"), level = 100 * level),
+                if (anyNA(d$differs)) term("not_compared", "note")))
+}
+
+# The sentence of the domain variable `domain`, whose table `d` has rows
+# without a comparison and none that differs. It names the values not
+# compared, with the measure where only one of them lacks the comparison.
+not_compared_sentence <- function(d, domain) {
+  absent <- is.na(d$differs)
+  name <- as.character(lab(domain, "domain"))
+  if (all(absent)) {
+    return(fill(term("domain_not_compared", "sentence"), domain = name))
+  }
+  value <- as.character(d$domain_value)
+  values <- vapply(unique(value[absent]), function(v) {
+    m <- d$measure[absent & value == v]
+    if (length(m) == sum(value == v)) {
+      return(v)
+    }
+    paste0(v, " (", collapse(lower_first(m)), ")")
+  }, character(1), USE.NAMES = FALSE)
+  fill(term("domain_partly_compared", "sentence"), domain = name,
+       values = collapse(values))
 }
 
 # Table D8 for each domain variable with a value that differs from the
-# other households (DR10); one sentence naming the others, and one
-# for each domain variable absent from the households table.
+# other households (DR10); one sentence naming those where every value was
+# compared and none differs, one for each with values that could not be
+# compared, and one for each absent from the households table.
 show_unlinked_domains <- function() {
   same <- character(0)
+  not_compared <- character(0)
   for (d in domains) {
     unlinked_by[[d]] <- unlinked_table(d)
-    if (any_differs(unlinked_by[[d]])) {
+    state <- contrast_state(unlinked_by[[d]])
+    if (state == "differs") {
       show_exhibit("D8", d)
-    } else {
+    } else if (state == "same") {
       same <- c(same, d)
+    } else {
+      not_compared <- c(not_compared,
+                        not_compared_sentence(unlinked_by[[d]], d))
     }
   }
   print_sentences(c(
@@ -206,6 +238,7 @@ show_unlinked_domains <- function() {
       fill(term("no_domain_differs", "sentence"),
            domains = collapse(tolower(lab(same, "domain"))))
     },
+    not_compared,
     vapply(setdiff(choices$domains, domains), function(d) {
       fill(term("domain_absent", "sentence"),
            domain = as.character(lab(d, "domain")))
@@ -262,19 +295,24 @@ energy_histogram <- function(instance) {
          upper = format_n(choices$energy_upper))
   }
   list(table = e, figure = g, rows = 10, lead = lead,
-       note = c(term("energy_lines", "note"), hidden, energy_action_note()))
+       note = c(term("energy_lines", "note"), hidden, energy_notes()))
 }
 
-# What the results do with the households outside the range (P148).
-energy_action_note <- function() {
-  fill(term(paste0("energy_", choices$energy_action), "note"),
-       n = format_n(sum(flagged$energy_outside %in% TRUE)))
+# What the results do with the households outside the range (P148), which
+# figures are weighted and which are counts, and where the range comes from.
+energy_notes <- function() {
+  c(term(paste0("energy_", choices$energy_action), "note"),
+    fill(term("energy_counts", "note"), level = 100 * level,
+         n = format_n(sum(flagged$energy_outside %in% TRUE))),
+    fill(term("energy_source", "note"),
+         lower = format_n(choices$energy_lower),
+         upper = format_n(choices$energy_upper)))
 }
 
 # ---- D10. Decisions --------------------------------------------------
 
 decisions_table <- function(instance) {
-  list(table = as.data.frame(decisions))
+  list(table = as.data.frame(decisions), note = term("decisions", "note"))
 }
 
 if (ready) {
