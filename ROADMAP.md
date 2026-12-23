@@ -106,20 +106,24 @@ solo cuenta la nota que va debajo de la figura de energía.
 | Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
 | Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
 
-### Mejoras del flujo propuestas el 23 de diciembre
+### Camino más corto, propuesto el 23 de diciembre y sin aprobar
 
-**Decidido por ti:** la versión 0.1.0 no necesita informes de ENGIH, ni en español ni en
-inglés. Los que lees ahora sirven para revisar las plantillas.
+**Decidido por ti:** la versión 0.1.0 no necesita informes de ENGIH en ningún idioma.
 
-**Sin aprobar.** Los cinco pasos se quedan; cambia lo que hay dentro:
+Si lo apruebas, sustituye a la tabla de cinco pasos:
 
-1. **Comprobar mientras entiendes.** En el paso 2, primero cada cálculo con sus números,
-   a mano; después se escriben el README y las guías.
-2. **El paso 1 cierra los textos, no los números.** Si después falla un cálculo, los
-   informes se vuelven a generar.
-3. **Dejar de añadir funciones antes del paso 3**, no después.
-4. **Repasar la lista de asuntos abiertos antes de publicar:** se arregla, se declara como
-   límite o se deja para después.
+1. **Plantillas, de una vez.** El agente aplica los 14 textos ya aprobados y arregla los
+   dos fallos. Tú lees el resultado una sola vez.
+2. **Un hogar, de principio a fin.** Cada cálculo a mano, primero con el ejemplo y después
+   con tus hogares 1, 13 y 40. Así se entiende y se comprueba a la vez.
+3. **Contarlo.** README y dos guías, hechos a partir del paso 2.
+4. **Probarlo a fondo y publicar la 0.1.0 como experimental**, con sus límites escritos y
+   `main` al día.
+
+Después, con la 0.1.0 publicada: personas de fuera, sitio web, correo para CRAN,
+rOpenSci, CRAN y artículo.
+
+Hasta la 0.1.0 no se escriben más documentos sobre cómo trabajar.
 
 ### Propuestas del revisor
 
