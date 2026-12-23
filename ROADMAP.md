@@ -63,7 +63,7 @@ y dices cuáles ya están, cuáles faltan y cuáles no quieres.
 | Cualidad | Hoy | Se cierra en |
 |---|---|---|
 | Ejemplos en la ayuda | 49 de 51 funciones; faltan `audit_log()` y `restore_audit()` | Paso 2 |
-| Bibliografía en la ayuda | 6 páginas la tienen; revisar qué otras aplican un método publicado | Paso 2 |
+| Bibliografía en la ayuda | **Hecho y aprobado por ti el 22 de diciembre:** las 6 funciones que usan tablas publicadas y las 8 tablas de referencia. No se repite. Dos páginas más citan un artículo dentro del texto, sin lista al final | Detalle para el paso 2 |
 | README en español y guías de uso | Una guía, en inglés; hay borradores del 15 de diciembre | Paso 2 |
 | Pruebas automáticas | 3,904 superadas, 0 fallos (tu máquina, 21 de diciembre) | Se mantiene siempre |
 | Funciona en Windows, Linux y Mac | Los tres en verde el 22 de diciembre; en el último cambio, solo de textos y una prueba, Mac no llegó a ejecutarse | Paso 4 |

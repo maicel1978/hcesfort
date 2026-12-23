@@ -185,6 +185,14 @@ the ones above.*
 - *Change 6 may be partly present: the decisions table of the adapter was described in
   §52.3 as saying that the energy range has no published source.*
 
+- *Function references: **done and approved on 2026-12-22**, do not list them as
+  pending (review sheet §10; `65558d8`; `R/` and `man/` unchanged since). Six functions
+  carry `@references`, thirteen entries; the eight `ref_*` tables carry their source.
+  Verified on 2026-12-23 across all remote branches: nothing was lost and no branch has
+  more. Minor, for step 2: `estimate_households()` (Parker et al. 2017) and
+  `vehicle_coverage()` (Aaron et al. 2017, WHO 2009) cite in the text with no
+  reference section.*
+
 **Single next action:** he checks the fourteen texts in the rendered reports and says
 which are present, missing or unwanted; nothing changes before that. Then apply them, run the
 tests, render and compare again, and only then his section-by-section reading, so that
