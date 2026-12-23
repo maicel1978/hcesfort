@@ -195,3 +195,14 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Evidence:** `docs/review-2026-12-21.md` §6.1 (critique of the flow) and §7 (classification of T3–T14, plain-words summary, inputs only the maintainer can supply); `ROADMAP.md` milestones M0–M5 as the standard skeleton this feeds.
 - **Boundary:** this decision approves the classification and this record only. It does not approve any Tier A answer (the `quantity` decision, the truth of the reference entries, the verdicts on D-015/D-016, keeping or deleting `docs/spec-not-assessable.md`), changes no code, number or report text, and publishes nothing. The template and code stay frozen until the microdata comparison in `docs/handoff.md` §0 exists.
 - **Status:** adopted by the maintainer on 2026-12-21 ("lo haremos así"; batch approval after the plain-words summary in the review sheet §7). The classification of T3–T14 is approved in the same batch; the individual task verdicts remain pending per tier.
+
+## D-018 — One sequence of five steps, and only the maintainer closes a step
+
+- **Date:** 2026-12-23
+- **Type:** working-method decision; changes the order of the milestones.
+- **Decision/principle:** the work follows five steps: (1) finish the two reports; (2) document the package, which is also how the maintainer comes to understand it; (3) try to break it, including a check of the calculations that does not use the package; (4) close the first version and build the website; (5) rOpenSci, then CRAN, then the paper. The guide at the top of `ROADMAP.md` is the single statement of this order.
+- **Rules:** one task at a time; a task ends only when the maintainer says so; a defect is fixed and a new idea is recorded for the next version; when talking to him, things are named by what they are, not by their code.
+- **What changes:** M4 (documentation) now comes before M2 (verification of the calculations), and the website moves from v1.0 to step 4. This replaces the return to M2.2 set by D-012, the order of `docs/recovery-map.md` §6 and that of `docs/roadmap.md`.
+- **Known risk and its mitigation:** documenting before verifying may explain a wrong calculation. Each calculation explained in step 2 therefore carries a small example that can be checked by hand.
+- **Boundary:** approves an order and rules of work. It changes no code, number, method or report text. The reviewer's proposals in the guide are not approved by this entry.
+- **Status:** approved by the maintainer on 2026-12-23 ("si, ese flujo me sirve").

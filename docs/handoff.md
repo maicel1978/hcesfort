@@ -129,6 +129,28 @@ in the headings of the results report and in the verdict and inventory tables of
 readiness report; no number and none of the six counts may move because of them.
 Next conversational task: T11, keep or delete `docs/spec-not-assessable.md`.*
 
+*Addendum 2026-12-23 (the render, and one sequence of work). This addendum wins over
+the ones above.*
+
+- *Order of work: the guide at the top of `ROADMAP.md` (`DECISIONS.md` D-018). T11 is
+  not the next task; it is decided within step 1.*
+- *The microdata render exists. On his laptop (core at `cf81725`, adapter at `ff797b0`,
+  both microdata files `verified` by md5) both Spanish reports rendered without an
+  error in the output he pasted.*
+- *Comparison with the report of 2026-11-21. Readiness: 11 tables in both, 0 numbers
+  that differ in 1,019 rows, no visible `NA`. Results: **pending**; he has not pasted
+  the `TOTAL` line of `bash /c/trabajo/compara.sh`. Both report folders must be kept
+  until then: `/c/trabajo/informe-engih2018` and `/c/trabajo/informe-engih2018-nuevo`.*
+- *He is reading the reports section by section, starting with section 1 of
+  `readiness.html`. The template and the code stay frozen until the comparison ends.*
+- *He now works from `/c/trabajo/repos/hcesfor`, not `/d/repos/hcesfort`.*
+- *The glossary is dropped, by his decision of 2026-12-22. Drafts of the Spanish README,
+  the paired vignettes and the logo are on `arena/f9ed814f-hcesfort`, and three beginner
+  guides on `arena/b94782c0-hcesfort`. They are input for step 2: rescue single files,
+  never merge those branches.*
+
+**Single next action:** his reading of section 1 of the readiness report, and his doubts.
+
 ### Boundaries, unchanged
 
 - `desarrollo-v0.1` only; `main` stays read-only and unprotected.

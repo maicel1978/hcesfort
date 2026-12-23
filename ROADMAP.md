@@ -1,5 +1,86 @@
 # HCESfort — living roadmap
 
+## Guía en español — la parte que lees tú
+
+**Lee solo esta sección.** Lo que viene después, en inglés, es el detalle técnico
+para los agentes.
+
+### Estás aquí: paso 1, terminar los dos informes
+
+**Lo siguiente:** leer el informe de preparación de los datos (`readiness.html`),
+sección 1, «Veredicto», y anotar tus dudas.
+
+| Paso | Qué hacemos | Termina cuando | Estado |
+|---|---|---|---|
+| **1. Terminar los dos informes** | Lees el de preparación de los datos y el de resultados. Resolvemos tus dudas, hacemos los cambios que apruebes y terminamos de comparar los números con los de noviembre | Dices que los dos se quedan como están | **Aquí** |
+| **2. Documentar y entender** | README en español y en inglés, y dos guías de uso: una por informe. Cada cálculo se explica con un ejemplo pequeño que puedas comprobar a mano | Puedes explicar cada cálculo con tus palabras | Después |
+| **3. Intentar romperlo** | Lo usas a fondo, preguntas, cambias cosas. Repetimos los cálculos por otro camino, sin usar el paquete, y compruebas a mano los hogares 1, 13 y 40 | Los números coinciden o sabemos por qué no; los errores están arreglados | Después |
+| **4. Cerrar la primera versión** | Todas las comprobaciones, instalación desde cero, número de versión y sitio web | Decides publicarla | Después |
+| **5. Llevarlo fuera** | Revisión de rOpenSci, después CRAN y después el artículo | Cada uno lo acepta o decides parar | Después |
+
+### Reglas
+
+1. **Una tarea a la vez.** Antes de empezar: qué es, por qué se hace, qué te toca a
+   ti y cuándo termina.
+2. **Solo tú la cierras:** «ok, terminamos, pasamos a la siguiente».
+3. **Un error se arregla. Una idea nueva se anota** para la versión siguiente.
+4. **Si no puedes explicarlo, no entra.**
+5. **Cambiar un cálculo exige** una fuente, una prueba y comparar los números antes
+   y después.
+6. **Al hablar contigo no se usan códigos sueltos:** se dice qué es la cosa.
+
+### Qué significan los códigos
+
+| Si ves… | Es… | En esta guía |
+|---|---|---|
+| M0, M1 | Preparar el repositorio y entender lo que había | Hecho |
+| M2 | Comprobar los cálculos | Paso 3; los ejemplos a mano, en el paso 2 |
+| M3 | Revisar los dos informes. M3.5 son tus decisiones y los cambios | Paso 1 |
+| M4 | Documentación | Paso 2 |
+| M5 | Control final antes de publicar | Paso 4 |
+| T1 a T14 | Filas de la hoja de revisión del 21 de diciembre: cambios de un agente que tú apruebas o rechazas | Ninguna pendiente frena el paso 1 |
+| T11 | Decidir si se guarda o se borra una nota sobre dos fallos pequeños de los informes | Se decide en el paso 1 |
+| D-001, D-002… | Decisiones tuyas ya aprobadas, en `DECISIONS.md` | Consulta |
+| P1, P2… | Propuestas de mejora, en `docs/improvements.md` | Consulta |
+| RV1, RV2… | Fallos encontrados al revisar el código de los informes | Paso 1 |
+| E1, E2… | Errores del análisis original que el paquete no repite. En otros documentos, E1 a E5 son etapas de un plan antiguo | Consulta |
+
+### Qué le falta para ser un buen paquete (medido el 2026-12-23)
+
+| Cualidad | Hoy | Se cierra en |
+|---|---|---|
+| Ejemplos en la ayuda | 49 de 51 funciones; faltan `audit_log()` y `restore_audit()` | Paso 2 |
+| Bibliografía en la ayuda | 6 páginas la tienen; revisar qué otras aplican un método publicado | Paso 2 |
+| README en español y guías de uso | Una guía, en inglés; hay borradores del 15 de diciembre | Paso 2 |
+| Pruebas automáticas | 3,904 superadas, 0 fallos (tu máquina, 21 de diciembre) | Se mantiene siempre |
+| Funciona en Windows, Linux y Mac | Los tres en verde el 22 de diciembre; en el último cambio, solo de textos y una prueba, Mac no llegó a ejecutarse | Paso 4 |
+| Cálculos comprobados por otro camino | Coinciden con tu análisis original; falta una comprobación independiente | Paso 3 |
+| Correo de contacto | Dirección de GitHub que no recibe correo; CRAN exige una que funcione | Paso 4 |
+| Versión publicada y sitio web | No hay | Paso 4 |
+| Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
+| Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
+
+### Propuestas del revisor, sin aprobar
+
+1. **Usar el código público del equipo MIMI**, con funciones de ingesta aparente e
+   inadecuación de hierro, como comparación independiente
+   (`wfp-MIMI/MIMI-R-functions`). Solo comparar resultados: su licencia, GPL-3, no
+   permite copiarlo aquí sin cambiar la nuestra.
+2. **Que una persona de nutrición o de encuestas**, que no seas tú ni una IA, lo
+   pruebe antes del paso 4.
+3. **Preguntar a rOpenSci si el paquete les encaja** al terminar el paso 2, antes de
+   preparar el envío.
+4. **Llevar la cuenta de lo que decides y compruebas tú.** rOpenSci y la revista JOSS
+   piden declarar el uso de IA y que el autor haya revisado el resultado.
+
+---
+
+## Technical roadmap
+
+The order of work is the Spanish guide above (`DECISIONS.md` D-018). The milestones
+below keep the technical detail, not the order. When they disagree, the guide wins.
+Update the guide in the same commit as any change of step.
+
 **Operational status:** bootstrap version, established 2026-12-16.  
 **Repository:** `maicel1978/hcesfort`  
 **Working branch:** `desarrollo-v0.1`  
@@ -76,7 +157,7 @@ No package-code changes were made during this milestone.
 **Status: PAUSED — temporarily reprioritised by the maintainer on 2026-12-16 while the report-review track is active. M2 remains in the v0.1.0 plan and is not cancelled.**
 
 - [x] M2.1 Prioritise calculations by scientific consequence and dependency order. Deliverable: [`docs/core-verification-priorities.md`](docs/core-verification-priorities.md). Establishes the risk/dependency order, existing evidence and directed gaps; no code or tests changed.
-- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour. **PAUSED — next core task after the maintainer-directed report-review stage, unless the maintainer reorders work again.** Begin with cross-table validation and carrier/key integrity.
+- [ ] M2.2 Verify data contracts, keys, joins, units, missingness and audit-log behaviour. **PAUSED — resumes in step 3 of the guide (D-018), after the documentation.** Begin with cross-table validation and carrier/key integrity.
 - [ ] M2.3 Verify adult-equivalent calculations and apparent-intake transformations.
 - [ ] M2.4 Verify baseline composition, fortification vehicles, scenarios and compliance models.
 - [ ] M2.5 Verify inadequacy and upper-level screening calculations, including stated limitations.
@@ -135,13 +216,13 @@ No package-code changes were made during this milestone.
 
 ## Current task queue
 
-**Only active task:** M3.5 — editorial decisions and controlled changes. M3.3 was closed on 2026-12-19 with bounded limitations; M3.4 was completed on 2026-12-19 as a safe-copy editing prerequisite (§45 of `docs/handoff.md`). M3.6 remains pending. M2.2 remains paused under D-012 until the report-review stage is completed or the maintainer explicitly changes priorities.
+**Only active task:** M3.5 — editorial decisions and controlled changes. M3.3 was closed on 2026-12-19 with bounded limitations; M3.4 was completed on 2026-12-19 as a safe-copy editing prerequisite (§45 of `docs/handoff.md`). M3.6 remains pending. M2.2 remains paused under D-012 and resumes in step 3 of the guide (D-018).
 
 M3.0 and M3.1 were completed on 2026-12-18. M3.2 is now **DONE with a bounded limitation**: the original script's zero-fill behavior and the current core's unknown/no-record behavior are documented in `docs/report-review-notes.md` §17; questionnaire-level eligibility/response semantics for R1 remain **Not determinable**. No code, method, adapter, template, data or report output was changed. Do not reopen this denominator reconciliation without new documentary evidence.
 
 M3.3 is closed with bounded limitations as recorded in `docs/report-review-notes.md` §§58–61. Do not reopen completed reviews or compare numerical outputs between Spanish ENGIH reports and English synthetic examples. D-014's same-analysis bilingual rendering check remains a publication-stage gate. M3.4 is complete as recorded in `docs/handoff.md` §45; do not repeat generic editing exercises. M3.5 continues from the reconciled decision matrix in `docs/report-review-notes.md` §72. The D1/D3 explanation of “supported”/“enabled” and small domains is accepted, implemented and verified in the bilingual readiness sources and terms resources; the same-configuration synthetic EN/ES render and the maintainer's visual review are recorded in `docs/report-review-notes.md` §74 and `docs/handoff.md` §51. Do not repeat D1/D3 deliberation. D2's bilingual optional-input note is now implemented after D2 in both readiness QMD sources; its same-configuration synthetic EN/ES render and visual review remain the immediate verification gate, as recorded in `docs/report-review-notes.md` §75. After that gate, continue with the unresolved D9/D10 editorial item; do not begin it before D2 verification. M3.3-19 remains conditional on an already-existing safe aggregate output; do not run the pipeline or request microdata.
 
-M2.2 remains **PAUSED**, not cancelled, until the report-review stage is closed or the maintainer explicitly changes priorities. Then resume using `docs/core-verification-priorities.md`, `docs/technical-architecture-map.md` and `docs/test-evidence-map.md`. The first technical question remains whether the contracts required by `validate_survey()` are covered by the real report/shared chain, including orphan household references and key integrity; this is an open question, not a confirmed defect.
+M2.2 remains **PAUSED**, not cancelled. Since D-018 (2026-12-23) it resumes in step 3 of the guide, after the documentation. Then resume using `docs/core-verification-priorities.md`, `docs/technical-architecture-map.md` and `docs/test-evidence-map.md`. The first technical question remains whether the contracts required by `validate_survey()` are covered by the real report/shared chain, including orphan household references and key integrity; this is an open question, not a confirmed defect.
 
 The maintainer's manual checks of ENGIH households 1, 13 and 40 remain pending and separate from M2.2.
 
