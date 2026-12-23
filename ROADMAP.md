@@ -8,7 +8,7 @@ para los agentes.
 ### Estás aquí: paso 1, terminar los dos informes
 
 **Lo siguiente:** revisas en los informes los 14 textos que aprobaste el 19 de diciembre
-y dices cuáles ya están, cuáles faltan y cuáles no quieres.
+y dices cuáles ya están, cuáles faltan y cuáles no quieres. La lista está más abajo.
 
 | Parte del paso 1 | Estado |
 |---|---|
@@ -25,6 +25,39 @@ y dices cuáles ya están, cuáles faltan y cuáles no quieres.
 | **3. Intentar romperlo** | Lo usas a fondo, preguntas, cambias cosas. Repetimos los cálculos por otro camino, sin usar el paquete, y compruebas a mano los hogares 1, 13 y 40 | Los números coinciden o sabemos por qué no; los errores están arreglados | Después |
 | **4. Cerrar la primera versión** | Todas las comprobaciones, instalación desde cero, número de versión y sitio web | Decides publicarla | Después |
 | **5. Llevarlo fuera** | Revisión de rOpenSci, después CRAN y después el artículo | Cada uno lo acepta o decides parar | Después |
+
+### Tu lista: los 14 textos
+
+Abre los dos informes de `C:\trabajo\informe-engih2018-nuevo\` y busca con Ctrl+F.
+Responde el número con **«está»**, **«falta»** o **«no lo quiero»**. Puedes hacerlo por
+partes. Anota también cualquier otra cosa que te parezca rara.
+
+**En `readiness.html`, los datos:**
+
+| Nº | Busca | Lo que aprobaste |
+|---|---|---|
+| 1 | `Escalera de vinculación` | Una nota que diga sobre qué total se calcula «Registros (%)» y sobre cuál «Gramos (%)» |
+| 2 | `Regla de parada` | Una nota que diga que cumplir un mínimo del 0 % no es una evaluación de calidad |
+| 3 | `Difiere del resto` | Una nota que diga que el Sí o No se decide antes de redondear |
+| 4 | `Ingesta aparente de energía` | Una nota que distinga el porcentaje ponderado del número de hogares, que no lo es |
+| 5 | `energy_action` | En la nota de la figura de energía, una frase normal en vez de ese nombre interno |
+| 6 | `6.000` o `6 000` | Que el rango de 500 a 6.000 kcal viene del análisis original y no tiene fuente publicada |
+| 7 | `Decisiones tomadas con los datos` | El título «Decisiones, supuestos y fuentes pendientes de esta aplicación», con una nota |
+| 8 | `Filas de composición` | «Identificador de composición» |
+
+**En `results.html`, los resultados:**
+
+| Nº | Busca | Lo que aprobaste |
+|---|---|---|
+| 9 | `EMA` (en los dos informes) | La primera vez, «equivalente de mujer adulta (EMA)» |
+| 10 | `Hogares que no adquieren ningún vehículo` | Un eje que empiece en 0 y termine cerca del valor más alto, no en 100, y una nota que lo diga |
+| 11 | `Norma de presentación utilizada` | La columna «Valor», no «Valor (%)», y qué unidad usa cada criterio |
+| 12 | `Con cumplimiento 1` | «Por encima del UL con cumplimiento del 100 % (%)» |
+| 13 | `Desviación S1` y `Desviación S3` | Un texto nuevo que separe lo que dice la norma de lo que hace el paquete |
+| 14 | `Quintil` (en los dos informes) | «Quintil suministrado por la encuesta» |
+
+En los números 7, 8 y 12, si encuentras el texto de «Busca», falta el cambio. En el 5
+solo cuenta la nota que va debajo de la figura de energía.
 
 ### Reglas
 

@@ -1,19 +1,114 @@
-# Current handoff — M3.5 editorial decisions and controlled changes
+# Current handoff
 
-- **Updated:** 2026-12-21
-- **Repository:** `maicel1978/hcesfort`
-- **Working branch:** `desarrollo-v0.1`
-- **Latest checkpoint:** 2026-12-21, §0 below. It supersedes this header and §3: the report template, its four rendered reports and the two-report consistency are closed with the evidence quoted there. The single next action is the microdata render.
-- **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
-- **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
-- **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
-- **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
+## 0. State on 2026-12-23 — read this first
 
-## 0. Checkpoint 2026-12-21 — read this first
+This section wins over every other document. Everything below it is history.
 
-Supersedes the header and §3 of this document. Sections 1–5 are the
-2026-12-20 checkpoint and are kept as history; where they disagree with
-this section, this section wins.
+**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md`
+(`DECISIONS.md` D-018): finish the two reports. T11 and the other open rows of the
+review sheet are not the next task.
+
+**Whose turn it is.** His. He checks fourteen texts in the two reports rendered from
+ENGIH 2018 data and answers, for each number, «está», «falta» or «no lo quiero». The
+list he uses is in the guide of `ROADMAP.md`. Until he answers, do not change
+templates, tests or code.
+
+**When he answers, in this order:**
+
+1. Apply only what he approves, in Spanish and in English, with the wording of
+   `docs/report-review-notes.md`.
+2. If a stored text of a test must follow an approved wording, show him the lines
+   before and after, first. No number may move. If a calculation test fails, the change
+   is wrong: never edit a test to let a change pass.
+3. CI, then he installs, renders into a **new** folder and compares again: 0 numbers
+   may differ.
+4. He reads both reports calmly and his doubts are resolved.
+5. Only his «ok, terminamos» closes the step. Then step 2, the documentation.
+
+### The fourteen approved changes
+
+He approved them on 2026-12-19. None of their texts was found in `inst/report/` on
+2026-12-23.
+
+| # | Approved change | Record in `docs/report-review-notes.md` |
+|---|---|---|
+| 1 | Ladder: what the two percentages are taken over | §50.5 |
+| 2 | Stopping rule: a minimum of 0% is not a quality assessment | §§52.2, 53 |
+| 3 | Unlinked share: yes/no comes from the unrounded limits | §43 |
+| 4 | Energy: weighted percentage against unweighted count | §§45, 46 |
+| 5 | Energy note without the internal name `energy_action` | §42 |
+| 6 | Energy range: inherited choice, no published source | §70.5 |
+| 7 | Decisions table: title and introductory note | §§52.3, 53 |
+| 8 | `composition_id`: "Composition identifier" | §44 |
+| 9 | AFE / EMA expanded at first visible use | §48 |
+| 10 | R1.4: axis from 0 to the largest upper limit plus a margin | §47 |
+| 11 | RT2: "Value" instead of "Value (%)", criteria and note | §57 |
+| 12 | `above_ul_full`: "Above UL at 100% compliance (%)" | §44 |
+| 13 | Technical note: wording of S1 and S3 | §41 |
+| 14 | Quintile label "Survey-provided quintile" (adapter) | §64, `DECISIONS.md` D-011 |
+
+- Texts 1, 2, 4 and 6 quote figures or choices of ENGIH 2018. The template is generic:
+  only the general sentence goes there; what is specific goes in the adapter,
+  `hcesfort.engih2018`, which the last session could not read (404).
+- The section names fixed by D-015 do not change.
+- Change 6 may be partly present: §52.3 describes the decisions table of the adapter as
+  saying that the energy range has no published source.
+- Trap in change 11: the header `value` is shared by D3, where "Value (%)" is right, and
+  RT2, where it is wrong. RT2 needs a header of its own.
+- Trap in change 10: `test-report-exhibits.R` line 270 fixes percent axes at 0 to 100.
+  Change R1.4 only; that test stays as it is.
+- Tests that hold these texts, wording only: `_snaps/report-snapshots.md` and the two
+  literals of `test-report-results.R` lines 477-479 (change 12).
+
+### Closed: do not repeat or list as pending
+
+| Item | Evidence |
+|---|---|
+| Function references | Approved by him on 2026-12-22 (review sheet §10, `65558d8`). Six functions with `@references`, thirteen entries; the eight `ref_*` tables carry their source. On 2026-12-23 no remote branch had more, and he confirmed that the help shows them after installing |
+| `quantity`, D-015, D-016, the Spanish review sheet | Review sheet §§9 and 11, `f7b6987`, `cf81725`, `0aff47d` |
+| Render from microdata | Both Spanish reports, without errors, core at `cf81725`, adapter at `ff797b0`, both data files `verified` by md5 |
+| Comparison with the report of 2026-11-21 | 0 numbers differ: readiness 1,019 rows, results 535 rows; tables 11 and 27; 2 and 23 figures identical by md5; no visible `NA`; no warnings. `<figcaption>` to 0 is the intended change of `2897cbb`. The text differences (21 and 34 lines) were counted, not read |
+| Glossary | Dropped by him on 2026-12-22 |
+
+### For step 2, not before
+
+- He wants a README in Spanish and in English and two guides (vignettes or articles),
+  one per report; each calculation with a small example that he can check by hand.
+  Documenting and understanding are the same step for him.
+- Help, minor: `audit_log()` and `restore_audit()` have no example;
+  `estimate_households()` (Parker et al. 2017) and `vehicle_coverage()` (Aaron et al.
+  2017, WHO 2009) cite in the text and have no reference section.
+- Drafts to use as input: the Spanish README, paired vignettes and logo on
+  `arena/f9ed814f-hcesfort`; three beginner guides on `arena/b94782c0-hcesfort`. Rescue
+  single files. **Never merge those branches:** the first one also changes the report
+  templates and deletes `vignettes/getting-started.Rmd`.
+- Recommendation he has not answered: publish 0.1.0 first and leave 1.0.0 for later.
+
+### His machine and practical notes
+
+- Laptop: package in `/c/trabajo/repos/hcesfor`, adapter in
+  `/c/trabajo/repos/hcesfort.engih2018`. Older documents name `/d/repos/hcesfort`, the
+  other computer.
+- Reports: `/c/trabajo/informe-engih2018` (November, the reference) and
+  `/c/trabajo/informe-engih2018-nuevo` (the one he reviews). Keep both, never overwrite
+  them. The comparator is `/c/trabajo/compara.sh`, only on the laptop; it accepts the old
+  and the new folder as arguments.
+- Install: the Install button of RStudio, or
+  `install.packages("C:/trabajo/repos/hcesfor", repos = NULL, type = "source")`.
+  `devtools::install(..., upgrade = "never")` fails there. Install before rendering:
+  Quarto uses the installed package, not the checkout.
+- An agent's branch may share no history with `desarrollo-v0.1`; `git merge` then fails.
+  Give him files by path (`git checkout origin/<branch> -- <files>`), never a merge.
+- The last sessions had no R or Quarto: CI is the check, and it runs only on a push to
+  `desarrollo-v0.1` or `main`, or on a pull request. Do not declare green what was not
+  seen.
+- Talk to him in plain Spanish, name things by what they are and not by their code, one
+  task at a time, and check the repository before calling anything pending.
+
+## 0a. Checkpoint 2026-12-21 (history)
+
+Kept as evidence of what was closed on that date. §0 wins over it. Its "single next
+action", the microdata render, is done.
 
 - **Remote HEAD:** `6483579` ("Accept the label of the risk section"),
   pushed to `desarrollo-v0.1`. The maintainer's local tree is clean and
@@ -91,7 +186,7 @@ preparation.
 treat absent household–vehicle records equivalently (M3.2, §1 below). It
 still requires documentary evidence and must not be reopened without it.
 
-### Single next action
+### Single next action (done 2026-12-23)
 
 Render the readiness and results reports from the maintainer's survey data
 with the current template, and compare against the previous microdata run.
@@ -128,75 +223,6 @@ render is compared with the previous run, those three names are expected to diff
 in the headings of the results report and in the verdict and inventory tables of the
 readiness report; no number and none of the six counts may move because of them.
 Next conversational task: T11, keep or delete `docs/spec-not-assessable.md`.*
-
-*Addendum 2026-12-23 (the render, and one sequence of work). This addendum wins over
-the ones above.*
-
-- *Order of work: the guide at the top of `ROADMAP.md` (`DECISIONS.md` D-018). T11 is
-  not the next task; it is decided within step 1.*
-- *The microdata render exists. On his laptop (core at `cf81725`, adapter at `ff797b0`,
-  both microdata files `verified` by md5) both Spanish reports rendered without an
-  error in the output he pasted.*
-- *Comparison with the report of 2026-11-21, **closed** (his output of
-  `bash /c/trabajo/compara.sh`). No number differs: readiness 0 in 1,019 rows, results
-  0 in 535 rows. Tables 11 and 27 in both; 2 and 23 figures, all identical by md5; no
-  visible `NA`; no warning in the logs. `<figcaption>` 2 and 23 -> 0 and `alt` 0 -> 2
-  and 23 are the intended change of `2897cbb` (the title of a figure was printed
-  twice). The text differences (21 and 34 lines) were counted, not read. Keep both
-  folders, `/c/trabajo/informe-engih2018` and `/c/trabajo/informe-engih2018-nuevo`:
-  the next render is compared with them.*
-- *That render is **not** the final one. Fourteen editorial changes that he approved on
-  2026-12-19 were never applied: none of their texts is in `inst/report/`. The template
-  can change again, one authorised batch at a time; he has been asked for one yes.*
-
-| # | Approved change | Record in `docs/report-review-notes.md` |
-|---|---|---|
-| 1 | Ladder: what the two percentages are taken over | §50.5 |
-| 2 | Stopping rule: a minimum of 0% is not a quality assessment | §§52.2, 53 |
-| 3 | Unlinked share: yes/no comes from the unrounded limits | §43 |
-| 4 | Energy: weighted percentage against unweighted count | §§45, 46 |
-| 5 | Energy note without the internal name `energy_action` | §42 |
-| 6 | Energy range: inherited choice, no published source | §70.5 |
-| 7 | Decisions table: title and introductory note | §§52.3, 53 |
-| 8 | `composition_id`: "Composition identifier" | §44 |
-| 9 | AFE / EMA expanded at first visible use | §48 |
-| 10 | R1.4: axis from 0 to the largest upper limit plus a margin | §47 |
-| 11 | RT2: "Value" instead of "Value (%)", criteria and note | §57 |
-| 12 | `above_ul_full`: "Above UL at 100% compliance (%)" | §44 |
-| 13 | Technical note: wording of S1 and S3 | §41 |
-| 14 | Quintile label "Survey-provided quintile" (adapter) | §64, `DECISIONS.md` D-011 |
-
-- *Texts 1, 2, 4 and 6 quote figures or choices of ENGIH 2018. The template is generic:
-  only the general sentence goes there; what is specific goes in the adapter, which this
-  session cannot read. The section names fixed by D-015 do not change.*
-- *He now works from `/c/trabajo/repos/hcesfor`, not `/d/repos/hcesfort`.*
-- *The glossary is dropped, by his decision of 2026-12-22. Drafts of the Spanish README,
-  the paired vignettes and the logo are on `arena/f9ed814f-hcesfort`, and three beginner
-  guides on `arena/b94782c0-hcesfort`. They are input for step 2: rescue single files,
-  never merge those branches.*
-
-- *Tests that touch these texts, read on 2026-12-23. Wording only:
-  `_snaps/report-snapshots.md` and the two literals of `test-report-results.R` lines
-  477-479 (change 12). They may follow an approved wording, in a list shown to him
-  first, and no number in them may move. Two traps: (a) the header `value` is shared
-  by D3, where "Value (%)" is right, and RT2, where it is wrong, so change 11 needs a
-  header of its own; (b) `test-report-exhibits.R` line 270 fixes percent axes at 0 to
-  100, so change 10 is made in R1.4 only and that test stays as it is.*
-- *Change 6 may be partly present: the decisions table of the adapter was described in
-  §52.3 as saying that the energy range has no published source.*
-
-- *Function references: **done and approved on 2026-12-22**, do not list them as
-  pending (review sheet §10; `65558d8`; `R/` and `man/` unchanged since). Six functions
-  carry `@references`, thirteen entries; the eight `ref_*` tables carry their source.
-  Verified on 2026-12-23 across all remote branches: nothing was lost and no branch has
-  more. Minor, for step 2: `estimate_households()` (Parker et al. 2017) and
-  `vehicle_coverage()` (Aaron et al. 2017, WHO 2009) cite in the text with no
-  reference section.*
-
-**Single next action:** he checks the fourteen texts in the rendered reports and says
-which are present, missing or unwanted; nothing changes before that. Then apply them, run the
-tests, render and compare again, and only then his section-by-section reading, so that
-he reads the reports once.
 
 ### Boundaries, unchanged
 
