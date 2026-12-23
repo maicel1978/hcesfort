@@ -627,6 +627,19 @@
   unless otherwise specified, the UL represents total intake from food,
   water and supplements; vitamin D carries no footnote). The row was
   pending until the intake its UL applies to was read in the report.
+* Report templates: wording approved by the maintainer after his reading of
+  both reports. New notes say what the percentages of the linkage ladder are
+  relative to, that the "yes/no" of a contrast is decided before rounding,
+  which figures of the energy section are weighted, that the plausible
+  energy range is a choice of the application, what the decisions table does
+  and does not claim, and the unit of each criterion of the presentation
+  standard. The axis of R1.4 starts at 0 and ends at the largest interval
+  limit. No estimate changed.
+* Report templates, two corrections. A contrast that cannot be estimated,
+  because one side has no grams or expenditure, was counted among those that
+  do not differ; it is now reported as not compared. A nutrient of
+  `choices$nutrients` without a row in `requirements` was printed as
+  `"NA: NA"` in the method note; it is now named as not assessable.
 * Corrections to the original ENGIH 2018 analysis will be recorded in this
   file, with the figures before and after, as each function is written.
   Errors of the original analysis are not ported; the list of those found is
