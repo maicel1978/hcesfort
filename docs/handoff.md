@@ -92,6 +92,33 @@ He approved them on 2026-12-19. None of their texts was found in `inst/report/` 
   templates and deletes `vignettes/getting-started.Rmd`.
 - Recommendation he has not answered: publish 0.1.0 first and leave 1.0.0 for later.
 
+### Critical review of the flow, 2026-12-23
+
+He asked for a hostile review of the steps up to 0.1.0. Six improvements are in the
+guide of `ROADMAP.md`, **proposed and not approved**. Facts checked in the code:
+
+- **RV2 is live, and the documents are wrong about it.** `docs/spec-not-assessable.md`
+  §§5 and 7 and `docs/review-report-v3.md` say that the patch was reverted and that the
+  render stops. In fact `inst/report/_tables.R::any_differs()` uses `%in%`, so a contrast
+  that is all `NA` goes to the sentence "no value differs", which the same document calls
+  the worst answer. No test covers it. The ENGIH report has households on both sides of
+  every contrast, so it is not affected. RV1 (`method_note()`, `match()`) is live too.
+- **An independent recalculation exists.** `data-raw/golden_example.R` uses base R and
+  `survey` only and is compared at 1e-8. It covers national means, folate and iron
+  inadequacy with interval, one difference and two food-group shares, under average
+  content. It does not cover medians, domains or all or nothing. It was written by the
+  same kind of agent as the package.
+- **Iron against MIMI** (`wfp-MIMI/MIMI-R-functions`, `iron_inad_prev.R`, read only).
+  Their bands for 5, 10 and 15% against the formula of `p_inadequate_probability()`
+  rewritten in Python with our percentiles: at the middle of each band ours is 0.004 to
+  0.055 higher; on invented lognormal intakes the prevalence is 0.6 to 2.5 points higher.
+  Their cut-offs are 4 to 6% lower than IOM Table I-4 rescaled; the source of their
+  cut-offs is unknown. Ours agrees with IOM Table I-7 within 0.01
+  (`test-anchors.R`). R was not run.
+- They apply it to intake per AFE, so there is a public precedent for what
+  `docs/review-v0.2.md` finding 19 calls the package's own extension. Its proposed
+  sentence was not found in `?inadequacy`, the README or the vignette.
+
 ### His machine and practical notes
 
 - Laptop: package in `/c/trabajo/repos/hcesfor`, adapter in

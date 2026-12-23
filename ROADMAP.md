@@ -85,7 +85,7 @@ solo cuenta la nota que va debajo de la figura de energía.
 | M4 | Documentación | Paso 2 |
 | M5 | Control final antes de publicar | Paso 4 |
 | T1 a T14 | Filas de la hoja de revisión del 21 de diciembre: cambios de un agente que tú apruebas o rechazas | Ninguna pendiente frena el paso 1 |
-| T11 | Decidir si se guarda o se borra una nota sobre dos fallos pequeños de los informes | Se decide en el paso 1 |
+| T11 | Una nota sobre dos fallos de los informes. Uno puede imprimir una frase falsa: «ningún valor difiere» cuando no hay datos para comparar. No afecta a tu informe de ENGIH, pero hay que arreglarlo | Paso 1, cuando lo autorices |
 | D-001, D-002… | Decisiones tuyas ya aprobadas, en `DECISIONS.md` | Consulta |
 | P1, P2… | Propuestas de mejora, en `docs/improvements.md` | Consulta |
 | RV1, RV2… | Fallos encontrados al revisar el código de los informes | Paso 1 |
@@ -100,11 +100,26 @@ solo cuenta la nota que va debajo de la figura de energía.
 | README en español y guías de uso | Una guía, en inglés; hay borradores del 15 de diciembre | Paso 2 |
 | Pruebas automáticas | 3,904 superadas, 0 fallos (tu máquina, 21 de diciembre) | Se mantiene siempre |
 | Funciona en Windows, Linux y Mac | Los tres en verde el 22 de diciembre; en el último cambio, solo de textos y una prueba, Mac no llegó a ejecutarse | Paso 4 |
-| Cálculos comprobados por otro camino | Coinciden con tu análisis original; falta una comprobación independiente | Paso 3 |
+| Cálculos comprobados por otro camino | Hay un recálculo sin el paquete (`data-raw/golden_example.R`) que coincide, pero lo escribió la misma IA y no cubre medianas ni resultados por grupo. Falta lo que no depende de ella: tus hogares 1, 13 y 40, y comparar con otros | Paso 3 |
 | Correo de contacto | Dirección de GitHub que no recibe correo; CRAN exige una que funcione | Paso 4 |
 | Versión publicada y sitio web | No hay | Paso 4 |
 | Rama principal `main` | Atrasada desde noviembre y sin proteger | Paso 4 |
 | Uso de IA declarado | Dos líneas en el README, que dan por hecha tu validación | Pasos 2 y 3 |
+
+### Mejoras del flujo propuestas el 23 de diciembre, sin aprobar
+
+Los cinco pasos se quedan. Cambia lo que hay dentro:
+
+1. **Comprobar mientras entiendes.** En el paso 2, primero cada cálculo con sus números,
+   a mano y con tus hogares 1, 13 y 40; después se escriben el README y las guías.
+2. **El paso 1 cierra los textos, no los números.** Si después falla un cálculo, los
+   informes se vuelven a generar.
+3. **Congelar las funciones antes del paso 3**, no después.
+4. **Lo de ENGIH, aparte.** Los informes de ENGIH en inglés no frenan la 0.1.0.
+5. **Finales que se puedan comprobar**, con la diferencia aceptable fijada antes de
+   comparar.
+6. **Repasar la lista de asuntos abiertos antes de publicar:** se arregla, se declara como
+   límite o se deja para después.
 
 ### Propuestas del revisor
 
