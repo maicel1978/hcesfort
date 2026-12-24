@@ -1,5 +1,6 @@
 ---
-title: "Informe de preparación de los datos"
+title: "Informe de preparación de los datos (HCES)"
+subtitle: "Diagnóstico de factibilidad"
 lang: es
 format:
   html:
@@ -42,7 +43,7 @@ source("_verdict.R", local = TRUE)
 knitr::opts_chunk$set(results = "asis")
 ```
 
-## 1. Veredicto
+## 1. Veredicto: disponibilidad por sección y dominio
 
 ```{r verdict}
 show_exhibit("D1")
@@ -50,7 +51,7 @@ show_exhibit("D1")
 
 Una sección queda habilitada cuando están disponibles los insumos que requiere y no incumple ninguno de los controles de preparación aplicables. Este estado indica que la sección puede calcularse con los datos suministrados y los umbrales configurados; no constituye una evaluación global de la calidad de la encuesta ni garantiza, por sí solo, la precisión o validez de cada estimación.
 
-## 2. Variables
+## 2. Disponibilidad de variables y datos de entrada
 
 ```{r variables}
 show_exhibit("D2")
@@ -83,14 +84,16 @@ El control de dominios pequeños evalúa la proporción de categorías del domin
 show_exhibit("D4")
 ```
 
-## 5. Cola de trabajo
+## 5. Alimentos por resolver, en orden de prioridad (cola de trabajo)
 
 ```{r queue}
 show_exhibit("D5")
 if (nrow(queue) > 0) show_exhibit("D6")
 ```
 
-## 6. Regla de parada y su costo
+## 6. Regla de parada: cuándo basta lo vinculado
+
+La regla fija cuánto hay que vincular antes de dejar de resolver alimentos. Lo que queda sin vincular no aporta nutrientes al cálculo.
 
 ```{r stopping}
 show_exhibit("D7")
@@ -107,7 +110,7 @@ if (is.null(energy_column)) {
 }
 ```
 
-## 8. Decisiones, supuestos y fuentes pendientes
+## 8. Decisiones tomadas con los datos
 
 ```{r decisions}
 show_exhibit("D10")

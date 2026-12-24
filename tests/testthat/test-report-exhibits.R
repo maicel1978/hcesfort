@@ -345,6 +345,38 @@ test_that("assessed and not assessable are all the nutrients (RV1)", {
   expect_false(any(grepl("Not assessable", env$method_note())))
 })
 
+test_that("R1.4 widens its axis only where every limit is small", {
+  skip_if_no_knit()
+  env <- exhibit_env()
+  for (f in c("no_vehicle_limit", "no_vehicle_by_domain")) {
+    env[[f]] <- template_function(env, "_coverage.R", f)
+  }
+  env$choices$domains <- c("region", "area")
+  env$enabled <- function(...) TRUE
+  env$value_header <- function(d) NULL
+  env$level <- 0.95
+  use_limits <- function(region, area) {
+    env$no_vehicle_share <- function(instance) {
+      d <- data.frame(domain_value = "x", none = 1, ci_low = 0,
+                      ci_high = c(region = region, area = area)[[instance]],
+                      mark = NA_character_)
+      list(table = d, data = d)
+    }
+  }
+  axis <- function(x) {
+    ggplot2::ggplot_build(x$figure)$layout$panel_params[[1]]$x$limits
+  }
+  # The larger limit of the two figures is the end of both axes.
+  use_limits(region = 1, area = 2)
+  expect_equal(axis(env$no_vehicle_by_domain("region")), c(0, 2))
+  expect_equal(axis(env$no_vehicle_by_domain("area")), c(0, 2))
+  expect_match(env$no_vehicle_by_domain("area")$after, "expanded")
+  # One large limit: the axis from 0 to 100, and no sentence.
+  use_limits(region = 1, area = 11)
+  expect_equal(axis(env$no_vehicle_by_domain("region")), c(0, 100))
+  expect_null(env$no_vehicle_by_domain("region")$after)
+})
+
 # RV2: a missing contrast is a third state, neither a difference nor its
 # absence.
 test_that("contrast_state() tells equal from not compared (RV2)", {

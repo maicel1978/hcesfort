@@ -69,20 +69,40 @@ quantity_vehicle <- function(instance) {
 
 # Households acquiring no vehicle, one domain variable (the national
 # figure is the complement of R1.2). The proportion is estimated as such,
-# so the standard judges the estimate that is printed. The shares are
-# usually small: the axis starts at 0 and ends at the largest upper limit,
-# and the note says so.
-no_vehicle_by_domain <- function(instance) {
+# so the standard judges the estimate that is printed.
+no_vehicle_share <- function(instance) {
   x <- use[use$vehicle == "any_vehicle", ]
   x$no_vehicle <- !x$acquired
-  p <- shown_pair(est(x, "no_vehicle", by = instance), list(), instance,
-                  "none")
+  shown_pair(est(x, "no_vehicle", by = instance), list(), instance, "none")
+}
+
+# The largest upper limit drawn, over every domain variable of the report,
+# or `NA` when no figure has a point.
+no_vehicle_limit <- function() {
+  on <- vapply(choices$domains, function(d) enabled("coverage", d),
+               logical(1))
+  high <- unlist(lapply(choices$domains[on], function(d) {
+    p <- no_vehicle_share(d)$data
+    p$ci_high[!is.na(p$none)]
+  }))
+  if (all(is.na(high))) NA_real_ else max(high, na.rm = TRUE)
+}
+
+# Where no limit passes 10%, an axis up to 100 would leave the points on
+# its edge: the figures share an axis from 0 to the largest limit, and a
+# sentence says so. The sentence is about the figure, so it goes in `after`,
+# which the appendix of tables does not print.
+no_vehicle_by_domain <- function(instance) {
+  p <- no_vehicle_share(instance)
+  top <- no_vehicle_limit()
+  small <- !is.na(top) && top <= 10
   g <- fig_interval(p$data, "none", "domain_value",
                     xlab = term("none", "header"),
-                    ylab = as.character(lab(instance, "domain"))) +
-    expand_limits(x = 0)
+                    ylab = as.character(lab(instance, "domain")),
+                    percent = !small)
+  if (small) g <- g + expand_limits(x = c(0, top))
   list(table = p$table, figure = g, headers = value_header(instance),
-       note = if (!all(is.na(p$data$none))) {
+       after = if (small && !all(is.na(p$data$none))) {
          fill(term("expanded_axis", "note"), level = 100 * level)
        })
 }

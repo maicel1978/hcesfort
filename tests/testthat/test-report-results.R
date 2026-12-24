@@ -349,7 +349,15 @@ test_that("the presentation standard marks every estimate (R17, R19)", {
     "presentation_standard$value[presentation_standard$criterion ==",
     "'min_n'] <- 450"
   ), "choices$max_small_cells <- 1")
-  r <- knit_report("en", "results", append = big_n)
+  # No rural household without a vehicle: an estimate of exactly 0%.
+  rural_zero <- c(
+    "buyers <- acquisitions$household_id[acquisitions$food_code %in%",
+    "                                      vehicles$food_code]",
+    "rural <- households$household_id[households$area == 'rural']",
+    "acquisitions <- acquisitions[acquisitions$household_id %in% buyers |",
+    "                               !acquisitions$household_id %in% rural, ]"
+  )
+  r <- knit_report("en", "results", append = c(big_n, rural_zero))
   small <- 0
   for (key in names(r$tables)) {
     d <- r$tables[[key]]
@@ -504,7 +512,7 @@ test_that("the upper-level exhibit has the column at compliance 1 (V3.1)", {
   expect_false(grepl(note[["en"]], strip_comments(r$md), fixed = TRUE))
 })
 
-test_that("the axis of R1.4 starts at 0 and ends at the largest limit", {
+test_that("the figures of R1.4 share an axis from 0 to the largest limit", {
   skip_if_no_knit()
   axis <- function(g) {
     ggplot2::ggplot_build(g)$layout$panel_params[[1]]$x$limits
@@ -514,15 +522,18 @@ test_that("the axis of R1.4 starts at 0 and ends at the largest limit", {
   for (lang in results_langs) {
     r <- shipped_results(lang)
     keys <- grep("^R1\\.4", names(r$figures), value = TRUE)
-    expect_gt(length(keys), 0)
+    expect_gt(length(keys), 1)
+    top <- max(vapply(r$figures[keys], function(g) {
+      max(g$data$ci_high, na.rm = TRUE)
+    }, numeric(1)))
     for (key in keys) {
-      g <- r$figures[[key]]
-      expect_equal(axis(g), c(0, max(g$data$ci_high, na.rm = TRUE)),
-                   info = key)
+      expect_equal(axis(r$figures[[key]]), c(0, top), info = key)
     }
     # The other shares keep the axis from 0 to 100.
     expect_identical(axis(r$figures$R1.1), c(0, 100))
-    expect_match(r$md, says[[lang]], fixed = TRUE)
+    # Once under each figure, and not under the tables of the appendix.
+    said <- gregexpr(says[[lang]], strip_comments(r$md), fixed = TRUE)[[1]]
+    expect_length(said, length(keys))
   }
 })
 

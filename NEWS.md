@@ -627,14 +627,21 @@
   unless otherwise specified, the UL represents total intake from food,
   water and supplements; vitamin D carries no footnote). The row was
   pending until the intake its UL applies to was read in the report.
-* Report templates: wording approved by the maintainer after his reading of
-  both reports. New notes say what the percentages of the linkage ladder are
-  relative to, that the "yes/no" of a contrast is decided before rounding,
+* Report templates: wording revised. New notes say what the percentages of
+  the linkage ladder are relative to, that the "yes/no" of a contrast is decided before rounding,
   which figures of the energy section are weighted, that the plausible
   energy range is a choice of the application, what the decisions table does
   and does not claim, and the unit of each criterion of the presentation
   standard. The axis of R1.4 starts at 0 and ends at the largest interval
-  limit. No estimate changed.
+  limit where every limit is 10% or less. No estimate changed.
+* Report templates: new titles and section headings, the same in both
+  languages. The exhibit of the households that acquire no vehicle has a
+  heading of its own.
+* `hces_example` gains 33 households that eat enough and buy no vehicle, more
+  often in rural areas, in the south and at low expenditure (acquisitions:
+  44,942 to 44,770). Before, that exhibit read 0% in nearly every group. The
+  records of every other household are the same, but the results of the
+  example change.
 * Report templates, two corrections. A contrast that cannot be estimated,
   because one side has no grams or expenditure, was counted among those that
   do not differ; it is now reported as not compared. A nutrient of

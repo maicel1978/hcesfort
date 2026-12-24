@@ -1,5 +1,6 @@
 ---
-title: "Data readiness report"
+title: "Data readiness report (HCES)"
+subtitle: "Feasibility assessment"
 format:
   html:
     toc: true
@@ -40,7 +41,7 @@ source("_verdict.R", local = TRUE)
 knitr::opts_chunk$set(results = "asis")
 ```
 
-## 1. Verdict
+## 1. Verdict: availability by section and domain
 
 ```{r verdict}
 show_exhibit("D1")
@@ -48,7 +49,7 @@ show_exhibit("D1")
 
 A section is enabled when its required inputs are available and it does not fail any applicable readiness check. This status indicates that the section can be computed with the supplied data and configured thresholds; it is not an overall assessment of survey quality and does not, by itself, guarantee the precision or validity of every estimate.
 
-## 2. Variables
+## 2. Availability of variables and input data
 
 ```{r variables}
 show_exhibit("D2")
@@ -81,14 +82,16 @@ The small-domain check evaluates the proportion of domain categories with fewer 
 show_exhibit("D4")
 ```
 
-## 5. Work queue
+## 5. Foods to resolve, in order of priority (work queue)
 
 ```{r queue}
 show_exhibit("D5")
 if (nrow(queue) > 0) show_exhibit("D6")
 ```
 
-## 6. Stopping rule and its cost
+## 6. Stopping rule: when enough is linked
+
+The rule sets how much must be linked before the work of resolving foods can stop. What stays unlinked adds no nutrients to the calculation.
 
 ```{r stopping}
 show_exhibit("D7")
@@ -105,7 +108,7 @@ if (is.null(energy_column)) {
 }
 ```
 
-## 8. Decisions, assumptions and pending sources
+## 8. Decisions taken with the data
 
 ```{r decisions}
 show_exhibit("D10")

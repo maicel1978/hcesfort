@@ -252,6 +252,47 @@ acquisitions$record_id <- seq_len(nrow(acquisitions))
 rownames(acquisitions) <- NULL
 stopifnot(all(short_list %in% acquisitions$household_id))
 
+# Households that acquire no vehicle and eat enough. The short lists above
+# hold so little energy that the plausible range leaves nearly all of them
+# out of the results, and exhibit R1.4 showed one or two groups only. A few
+# more households live on plantain, cassava and beans: they buy no flour,
+# rice, sugar, oil or biscuit, but three times as much plantain and cassava
+# and two and a half times as much beans (with three times, one household of
+# plausible energy passes the iron upper level).
+# They are likelier in rural areas, in the south and at low wealth, so that
+# the example shows whom fortification does not reach (invented, as
+# everything here). Only households that already bought the three foods can
+# be drawn, after everything else and with a seed of their own: no record of
+# any other household changes.
+times_more <- c(plantain = 3, cassava = 3, red_beans = 2.5)
+bought <- vapply(names(times_more), function(food) {
+  households$household_id %in%
+    acquisitions$household_id[acquisitions$food_code == food]
+}, logical(n_households))
+candidates <- rowSums(bought) == length(times_more) &
+  !households$household_id %in% short_list
+set.seed(20261224)
+p_no_vehicle <- stats::plogis(-3.2 + 1.1 * (households$area == "rural") +
+                                0.5 * (households$region == "south") -
+                                0.5 * households$wealth)
+no_vehicle <- households$household_id[
+  candidates & stats::runif(n_households) < p_no_vehicle
+]
+vehicle_foods <- foods$food_code[!is.na(foods$vehicle) |
+                                   !is.na(foods$vehicle_2)]
+theirs <- acquisitions$household_id %in% no_vehicle
+more <- theirs & acquisitions$food_code %in% names(times_more)
+times <- times_more[acquisitions$food_code[more]]
+acquisitions$quantity[more] <-
+  round(acquisitions$quantity[more] * times, 2)
+acquisitions$expenditure_lcu[more] <-
+  round(acquisitions$expenditure_lcu[more] * times, 2)
+acquisitions <- acquisitions[
+  !(theirs & acquisitions$food_code %in% vehicle_foods),
+]
+acquisitions$record_id <- seq_len(nrow(acquisitions))
+rownames(acquisitions) <- NULL
+
 # Expenditure groups ------------------------------------------------------
 
 # Weighted quintiles (household weights) of food expenditure per member and
