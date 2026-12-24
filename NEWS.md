@@ -642,6 +642,11 @@
   44,942 to 44,770). Before, that exhibit read 0% in nearly every group. The
   records of every other household are the same, but the results of the
   example change.
+* Report templates: the value of a point at the edge of a panel is printed
+  whole; the scenario without fortification has one name in tables and
+  figures; the coverage section says how many households without adult female
+  equivalents it counts, which the intake sections leave out. No estimate
+  changed.
 * Report templates, two corrections. A contrast that cannot be estimated,
   because one side has no grams or expenditure, was counted among those that
   do not differ; it is now reported as not compared. A nutrient of

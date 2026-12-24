@@ -209,6 +209,7 @@ title,,RT3,"Households with inadequate apparent intake of iron, by iron bioavail
 note,,n,n = {n} households
 note,,suppressed,— Suppressed under the presentation standard
 note,,cumulative,"A scenario lists every vehicle it fortifies, so cumulative scenarios repeat the vehicles of the one before."
+note,,coverage_no_afe,"It also includes {n} households whose adult female equivalent could not be computed, because it is not needed here."
 note,,fortifiable_coverage,"Hollow point: households acquiring the vehicle in a form that could be fortified (not own production or home processing), the coverage of the fortifiable vehicle; the filled point counts the vehicle in any form."
 note,,fortifiable_share,"Only the fortifiable grams get the fortificant in the scenarios; own production and home processing get nothing. Fortifiable share of the grams of each vehicle (weighted): {shares}."
 note,,empty,— No data: no household with an estimate.

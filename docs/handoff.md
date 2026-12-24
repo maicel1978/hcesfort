@@ -4,26 +4,34 @@
 
 This section wins over every other document. Everything below it is history.
 
-**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md`. On 2026-12-24
+**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md` is **closed** by
+the maintainer on 2026-12-24, after reading both reports: «implementa tu sugerencia, y
+cierra la tarea, si aparece algo luego lo tomamos». Next is step 2, one household from
+start to finish, calculated by hand.
+
+**What step 1 changed.** On 2026-12-24
 the maintainer answered the numbered list of changes: 1 to 46, with 30 reworded and
 without 8, 29 and 36. They are applied, in Spanish and in English. He also approved 33
 new households in `hces_example` (D-022) and, line by line, the two tests this forced.
-No code of `R/` changed; `hces_example` and its stored results did.
+No code of `R/` changed; `hces_example` and its stored results did. On closing, three
+suggestions he accepted: labels at the edge of a figure are printed whole, the baseline
+scenario has one name, and section 1 says how many households without adult female
+equivalent it counts (1,931 = 1,895 + 36 in the example). The last one added one line
+per language to `_snaps/report-snapshots.md`; he saw both lines and said yes.
 
-**Checked.** Full suite 3,960 passed, 0 failed, and CI at `fea620a`: lint, coverage,
-Windows and three Linux jobs passed. The percentages of households without vehicle by
+**Checked.** Full suite 3,960 passed, 0 failed, on the closing change too. CI at `8701106`:
+lint, coverage, Windows and three Linux jobs passed; see pull request 2 for the last one. The percentages of households without vehicle by
 region, area and quintile were computed again without the package: the ten agree. Pull
 request 2 exists only to run the checks: do not merge it, and do not close it while the
 branch is in use.
 
-**Whose turn it is.** His: bring the files to his laptop **by path, never by merge**,
-install, render both reports of the example into a new folder and read them. Only his
-«ok, terminamos» closes the step. Then step 2, one household from start to finish.
+**Whose turn it is.** His: bring the closing change to his laptop **by path, never by
+merge**, and say when step 2 starts.
 
 **Noted, not touched.** In the example, zinc inadequacy goes from about 90% in the lowest
-quintile to 0% in the highest, which is steeper than a real survey. The exhibit of
-households without vehicle counts 1,931 households (it needs no adult female equivalent)
-and the rest of the report 1,895; the report does not explain the difference.
+quintile to 0% in the highest, which is steeper than a real survey. For step 3: the note «Ingesta aparente, no ingesta
+habitual…» is printed 13 times in the results report; it could be full the first time and
+short afterwards, at the risk that a figure copied alone loses its warning.
 
 **Rules.** `DECISIONS.md` D-021: core frozen, nothing without his yes, every test after
 a change, no test changed for convenience. Before changing a stored text of a test, show

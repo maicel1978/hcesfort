@@ -20,7 +20,9 @@ coverage_vehicle <- function(instance) {
   x <- use[use$level == "vehicle", ]
   e <- est(x, "acquired")
   if (!fortifiable_used()) {
-    return(coverage_exhibit(e, "vehicle"))
+    out <- coverage_exhibit(e, "vehicle")
+    out$note <- no_afe_note()
+    return(out)
   }
   f <- est(x, "acquired_fortifiable")
   e$acquired_fortifiable <- shown_value(f)[match(e$vehicle, f$vehicle)]
@@ -29,8 +31,17 @@ coverage_vehicle <- function(instance) {
   out$figure <- out$figure +
     geom_point(aes(x = .data$acquired_fortifiable), shape = 1, size = 2.5,
                na.rm = TRUE)
-  out$note <- c(term("fortifiable_coverage", "note"), fortifiable_note())
+  out$note <- c(no_afe_note(), term("fortifiable_coverage", "note"),
+                fortifiable_note())
   out
+}
+
+# Whether a household acquires a vehicle needs no adult female equivalent,
+# so section 1 counts more households than the intake sections: how many.
+no_afe_note <- function() {
+  x <- use[use$vehicle == "any_vehicle", ]
+  n <- sum(!is.na(x$acquired) & x$use_status == "no_afe")
+  if (n > 0) fill(term("coverage_no_afe", "note"), n = format_n(n))
 }
 
 coverage_group <- function(instance) {

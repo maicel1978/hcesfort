@@ -18,7 +18,7 @@ vehicle,,sugar,Azúcar,
 vehicle,,oil,Aceite vegetal,Aceite
 vehicle_group,,wheat_flour,"Harina de trigo (cualquier forma)",Harina de trigo
 vehicle_group,,any_vehicle,Cualquier vehículo,
-scenario,,baseline,Sin fortificación,Línea de base
+scenario,,baseline,Sin fortificación,
 scenario,,wheat_flour,"Harina de trigo con hierro, zinc y ácido fólico",Harina de trigo
 scenario,,plus_maize,"Harinas de trigo y de maíz con hierro, zinc y ácido fólico",+ harina de maíz
 scenario,,plus_rice,"Harinas de trigo y de maíz, y arroz con hierro y ácido fólico",+ arroz
