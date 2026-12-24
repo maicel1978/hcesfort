@@ -7,21 +7,21 @@ para los agentes.
 
 ### Estás aquí: paso 1, las plantillas
 
-**Lo siguiente:** generas los dos informes en una carpeta nueva y los lees una vez, con
-los cambios ya puestos.
+**Lo siguiente:** copias la versión nueva a tu portátil, generas los dos informes del
+ejemplo y los lees.
 
 | Parte del paso 1 | Estado |
 |---|---|
 | a. Comparar los números con los de noviembre | **Hecho** el 23 de diciembre: 0 distintos |
-| b. Aplicar los textos aprobados y arreglar los dos fallos | **Hecho**, en español y en inglés |
-| c. Pasar las pruebas del paquete | **Hecho** en Windows y en tres versiones de Linux; Mac se canceló y queda para el paso 4 |
-| d. Instalar, generar los informes y comparar los números: tienen que salir 0 distintos | **Aquí:** te toca a ti |
-| e. Leerlos con calma; se resuelven tus dudas y lo que salga | Después |
+| b. Decidir cada texto y cada arreglo, uno a uno | **Hecho** el 24 de diciembre: 46 vistos; 3 se quedaron fuera (8, 29 y 36) |
+| c. Mejorar los datos de ejemplo: hogares que no compran ningún vehículo | **Hecho** el 24 de diciembre, con los números antes y después (`DECISIONS.md` D-022) |
+| d. Pasar las pruebas del paquete | **Hecho** en Windows y en tres versiones de Linux; Mac queda para el paso 4 |
+| e. Copiar, instalar, generar los informes y leerlos con calma | **Aquí:** te toca a ti |
 | f. Tu «ok, terminamos» | Después |
 
 | Paso | Qué hacemos | Termina cuando | Estado |
 |---|---|---|---|
-| **1. Plantillas** | Los textos que aprobaste y los dos fallos, de una vez | Dices que los dos informes se quedan como están | **Aquí** |
+| **1. Plantillas** | Los textos nuevos, uno a uno, y los dos fallos | Dices que los dos informes se quedan como están | **Aquí** |
 | **2. Un hogar, de principio a fin** | Cada cálculo a mano, primero con el ejemplo y después con tus hogares 1, 13 y 40 | Los números coinciden y puedes explicar cada cálculo con tus palabras | Después |
 | **3. Contarlo** | README en español y en inglés que enseñe y venda lo que hay, dos guías (una por informe), sitio web, logo e iconos | Una persona que no lo conoce entiende qué hace y cómo empezar | Después |
 | **4. Probarlo a fondo y publicar la 0.1.0** | Intentar romperlo, límites escritos, instalación desde cero, `main` al día. Sale marcada como experimental | Decides publicarla | Después |
@@ -49,11 +49,16 @@ Hasta la 0.1.0 no se escriben más documentos sobre cómo trabajar.
 | Nº | Dónde | Qué verás |
 |---|---|---|
 | 9 | Primera mención, en los dos informes | «equivalente de mujer adulta (EMA)» |
-| 10 | Hogares que no adquieren ningún vehículo | Un eje que empieza en 0 y termina en el límite más alto, y una nota que lo dice |
+| 10 | Hogares que no adquieren ningún vehículo | Si todos los límites son del 10 % o menos, un eje que empieza en 0 y termina en el más alto, y una nota que lo dice |
 | 11 | Norma de presentación utilizada | La columna «Valor» y la unidad de cada criterio |
 | 12 | Nivel máximo tolerable (UL) | «Por encima del UL con cumplimiento del 100% (%)» |
 | 13 | Desviaciones S1 y S3 | Un texto que separa lo que dice la norma de lo que hace el paquete |
 | 14 | Quintil | **Todavía no lo verás:** ese nombre se cambia en el otro repositorio, `hcesfort.engih2018` |
+
+**Desde el 24 de diciembre, en los dos informes:** títulos nuevos con «(HCES)» y un
+subtítulo, y encabezados que dicen qué hay en cada sección. «Hogares que no adquieren
+ningún vehículo» tiene su propio encabezado. En el ejemplo, esa figura ya no sale casi
+vacía. El título de la sección 8 vuelve a ser «Decisiones tomadas con los datos».
 
 Los dos fallos: el informe decía «ningún valor difiere» cuando no había datos para
 comparar, y escribía «NA: NA» en un nutriente sin requerimiento. En tu informe no
@@ -69,7 +74,7 @@ aparecía ninguno de los dos.
 5. **Cambiar un cálculo exige** una fuente, una prueba y comparar los números antes
    y después.
    **Una prueba no se cambia para que un cambio pase:** si falla y no lo esperábamos,
-   el cambio está mal.
+   el cambio está mal. **Nada se cambia sin tu «sí»** (`DECISIONS.md` D-021).
 6. **Al hablar contigo no se usan códigos sueltos:** se dice qué es la cosa.
 7. **Puedes preguntar cualquier cosa.** Se responde y se vuelve al punto donde
    estábamos. Si te dispersas, el agente te lo recuerda.

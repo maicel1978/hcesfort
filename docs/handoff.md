@@ -1,26 +1,37 @@
 # Current handoff
 
-## 0. State on 2026-12-23 — read this first
+## 0. State on 2026-12-24 — read this first
 
 This section wins over every other document. Everything below it is history.
 
-**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md`
-(`DECISIONS.md` D-020). The approved wording and the two defects (RV1, RV2) are in
-the templates, in Spanish and in English, with their tests. CI at
-`5e1aa09`: lint, coverage, Windows and three Linux jobs passed; the macOS job was
-cancelled. Pull request 2 exists only to run the checks: do not merge it, and do not
-close it while the branch is in use.
+**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md`. On 2026-12-24
+the maintainer answered the numbered list of changes: 1 to 46, with 30 reworded and
+without 8, 29 and 36. They are applied, in Spanish and in English. He also approved 33
+new households in `hces_example` (D-022) and, line by line, the two tests this forced.
+No code of `R/` changed; `hces_example` and its stored results did.
 
-**Whose turn it is.** His: install, render into a **new** folder, run `compara.sh`
-(0 numbers may differ), read both reports once. Only his «ok, terminamos» closes the
-step. Then step 2, one household from start to finish.
+**Checked.** Full suite 3,960 passed, 0 failed, and CI at `fea620a`: lint, coverage,
+Windows and three Linux jobs passed. The percentages of households without vehicle by
+region, area and quintile were computed again without the package: the ten agree. Pull
+request 2 exists only to run the checks: do not merge it, and do not close it while the
+branch is in use.
+
+**Whose turn it is.** His: bring the files to his laptop **by path, never by merge**,
+install, render both reports of the example into a new folder and read them. Only his
+«ok, terminamos» closes the step. Then step 2, one household from start to finish.
+
+**Noted, not touched.** In the example, zinc inadequacy goes from about 90% in the lowest
+quintile to 0% in the highest, which is steeper than a real survey. The exhibit of
+households without vehicle counts 1,931 households (it needs no adult female equivalent)
+and the rest of the report 1,895; the report does not explain the difference.
+
+**Rules.** `DECISIONS.md` D-021: core frozen, nothing without his yes, every test after
+a change, no test changed for convenience. Before changing a stored text of a test, show
+him the lines before and after.
 
 **Not in the core.** The wording "Survey-provided quintile" (D-011) and what the
-approved texts say about ENGIH figures belong in the `labels.csv` and `decisions.csv`
+texts say about ENGIH figures belong in the `labels.csv` and `decisions.csv`
 of the adapter, `hcesfort.engih2018`, which this session could not read (404).
-
-**Never** edit a test to let a change pass. The stored texts that moved are wording
-only; the one count they hold (33 households) is the same.
 
 ### Closed: do not repeat or list as pending
 
