@@ -299,7 +299,7 @@ energy_histogram <- function(instance) {
 }
 
 # What the results do with the households outside the range (P148), which
-# figures are weighted and which are counts, and where the range comes from.
+# figures are weighted and which are counts, and what the range is.
 energy_notes <- function() {
   c(term(paste0("energy_", choices$energy_action), "note"),
     fill(term("energy_counts", "note"), level = 100 * level,
@@ -312,7 +312,7 @@ energy_notes <- function() {
 # ---- D10. Decisions --------------------------------------------------
 
 decisions_table <- function(instance) {
-  list(table = as.data.frame(decisions), note = term("decisions", "note"))
+  list(table = as.data.frame(decisions), lead = term("decisions", "note"))
 }
 
 if (ready) {

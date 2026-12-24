@@ -1,5 +1,6 @@
 ---
-title: "Fortificación de alimentos básicos: resultados"
+title: "Informe de resultados (HCES)"
+subtitle: "Cobertura, ingesta aparente y escenarios de fortificación"
 lang: es
 format:
   html:
@@ -76,7 +77,16 @@ if (show_exhibit("R1.1")) show_exhibit("R1.2")
 
 ```{r quantity}
 show_exhibit("R1.3")
-if (enabled("coverage")) show_domains("R1.4")
+```
+
+### Hogares que no adquieren ningún vehículo
+
+```{r no-vehicle}
+if (enabled("coverage")) {
+  show_domains("R1.4")
+} else {
+  print_sentences(disabled_sentence("coverage"))
+}
 ```
 
 ## 2. Ingesta aparente inadecuada
