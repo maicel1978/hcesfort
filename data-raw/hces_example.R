@@ -252,6 +252,43 @@ acquisitions$record_id <- seq_len(nrow(acquisitions))
 rownames(acquisitions) <- NULL
 stopifnot(all(short_list %in% acquisitions$household_id))
 
+# Households that acquire no vehicle and eat enough. The short lists above
+# hold so little energy that the plausible range leaves nearly all of them
+# out of the results, and exhibit R1.4 showed one or two groups only. A few
+# more households live on plantain, cassava and beans: they buy no flour,
+# rice, sugar, oil or biscuit, and three times as much of those three foods.
+# They are likelier in rural areas, in the south and at low wealth, so that
+# the example shows whom fortification does not reach (invented, as
+# everything here). Only households that already bought the three foods can
+# be drawn, after everything else and with a seed of their own: no record of
+# any other household changes.
+root_foods <- c("plantain", "cassava", "red_beans")
+bought <- vapply(root_foods, function(food) {
+  households$household_id %in%
+    acquisitions$household_id[acquisitions$food_code == food]
+}, logical(n_households))
+candidates <- rowSums(bought) == length(root_foods) &
+  !households$household_id %in% short_list
+set.seed(20261224)
+p_no_vehicle <- stats::plogis(-3.2 + 1.1 * (households$area == "rural") +
+                                0.5 * (households$region == "south") -
+                                0.5 * households$wealth)
+no_vehicle <- households$household_id[
+  candidates & stats::runif(n_households) < p_no_vehicle
+]
+vehicle_foods <- foods$food_code[!is.na(foods$vehicle) |
+                                   !is.na(foods$vehicle_2)]
+theirs <- acquisitions$household_id %in% no_vehicle
+more <- theirs & acquisitions$food_code %in% root_foods
+acquisitions$quantity[more] <- round(acquisitions$quantity[more] * 3, 2)
+acquisitions$expenditure_lcu[more] <-
+  round(acquisitions$expenditure_lcu[more] * 3, 2)
+acquisitions <- acquisitions[
+  !(theirs & acquisitions$food_code %in% vehicle_foods),
+]
+acquisitions$record_id <- seq_len(nrow(acquisitions))
+rownames(acquisitions) <- NULL
+
 # Expenditure groups ------------------------------------------------------
 
 # Weighted quintiles (household weights) of food expenditure per member and
