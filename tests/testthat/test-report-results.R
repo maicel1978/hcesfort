@@ -349,7 +349,15 @@ test_that("the presentation standard marks every estimate (R17, R19)", {
     "presentation_standard$value[presentation_standard$criterion ==",
     "'min_n'] <- 450"
   ), "choices$max_small_cells <- 1")
-  r <- knit_report("en", "results", append = big_n)
+  # No rural household without a vehicle: an estimate of exactly 0%.
+  rural_zero <- c(
+    "buyers <- acquisitions$household_id[acquisitions$food_code %in%",
+    "                                      vehicles$food_code]",
+    "rural <- households$household_id[households$area == 'rural']",
+    "acquisitions <- acquisitions[acquisitions$household_id %in% buyers |",
+    "                               !acquisitions$household_id %in% rural, ]"
+  )
+  r <- knit_report("en", "results", append = c(big_n, rural_zero))
   small <- 0
   for (key in names(r$tables)) {
     d <- r$tables[[key]]
