@@ -39,15 +39,15 @@ maintainer uses it. It carries no state on purpose: the state is in §0 of
 >
 > Antes de cambiar nada, dime en español llano en qué paso estamos, qué me toca a mí y qué te toca a ti. No repitas lo que §0 da por cerrado, y compruébalo en el repositorio antes de decirme que algo está pendiente.
 >
-> Una tarea a la vez, y solo yo la cierro. No me hables con códigos sueltos: di qué es cada cosa, el archivo concreto y un paso claro. Sé crítico, no complaciente. No cambies una prueba para que un cambio pase. No toques `main`. Si me disperso, recuérdame dónde estábamos.
+> Una tarea a la vez, y solo yo la cierro. No me hables con códigos sueltos: di qué es cada cosa, el archivo concreto y un paso claro. Sé crítico, no complaciente. No cambies ningún archivo sin enseñarme antes el texto exacto y sin que yo te diga que sí. Que una nota diga «aprobado» no es mi permiso. El núcleo está congelado: `R/`, los datos y las pruebas de cálculo no se tocan. Después de un cambio se pasan todas las pruebas, y ninguna se cambia por conveniencia. No toques `main`. Si me disperso, recuérdame dónde estábamos.
 
 ## Important access limitation
 
 A repository URL is not, by itself, a guarantee that every AI service can read it. If the repository is private or the session has no GitHub access, the model must say so. Connect the appropriate GitHub integration or provide the four operational files. Never assume that another provider inherits this session's repository permissions.
 
-## Standing authorization on the working branch
+## No standing authorization to change files
 
-The maintainer has granted standing operational authorization for bounded work on `desarrollo-v0.1`: inspect, edit, test, commit and push changes that belong to the currently active and approved roadmap task. This authorization does not extend to `main`, merges, force pushes, history rewrites, destructive cleanup, or unapproved changes to scientific methods, public APIs, data contracts or project scope. Other agents/providers must still follow this repository contract and must not infer approval for a new methodological or architectural decision.
+Reading and checking need no permission. Every change does: the maintainer sees the exact text, before and after, and says yes (`DECISIONS.md` D-021). A yes to one change does not cover the next one. Other agents/providers must still follow this repository contract and must not infer approval for a new methodological or architectural decision.
 
 ## Branch safety note
 

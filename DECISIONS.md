@@ -220,8 +220,30 @@ An approved principle is not proof of implementation. Verify current code, tests
 
 - **Date:** 2026-12-23
 - **Type:** working-method and scope decision; supersedes the order of D-018.
-- **Decision/principle:** (1) templates, in one go: the wording approved on 2026-12-19 and the two defects of `docs/spec-not-assessable.md` (RV1, RV2) are applied together and he reads the result once; (2) one household from start to finish, every calculation by hand, first in the example and then in his households 1, 13 and 40; (3) tell it: README in Spanish and in English, two guides, website, logo and icons; (4) test hard and publish 0.1.0 as experimental, with its limits written and `main` up to date.
+- **Decision/principle:** (1) templates, in one go: the wording recorded in `docs/report-review-notes.md` on 2026-12-19 and the two defects of `docs/spec-not-assessable.md` (RV1, RV2) are applied together and he reads the result once; (2) one household from start to finish, every calculation by hand, first in the example and then in his households 1, 13 and 40; (3) tell it: README in Spanish and in English, two guides, website, logo and icons; (4) test hard and publish 0.1.0 as experimental, with its limits written and `main` up to date.
 - **What changes:** the calculations are verified while they are explained, before the README is written. The website, the logo and the icons are part of 0.1.0. Outside testers, the CRAN email, rOpenSci, CRAN and the paper come after it.
 - **What does not change:** the rules of D-018: one task at a time, only he closes a step, a test is never edited to let a change pass. Step 2 is never skipped.
 - **Boundary:** authorises the changes of step 1. It approves no change of a calculation and publishes nothing.
+- **Correction (2026-12-23):** this entry said that the wording was approved. An agent had written that; the notes quote the maintainer accepting the idea of some texts, never their final wording. Each text counts as approved only after he has read it and said yes.
 - **Status:** approved by the maintainer on 2026-12-23 ("lo apruebo, pero con toda la pacotilla, sitio web, iconos, todo lo que [lleva] un paquete de altura, de calidad").
+
+## D-021 — The core is frozen, and nothing changes without his explicit yes
+
+- **Date:** 2026-12-24
+- **Type:** working-method decision; replaces the standing authorization of `START-HERE.md` and `AGENTS.md`.
+- **Rules:**
+  1. **Core frozen.** `R/`, `data/`, `data-raw/` and the calculation tests are not touched without an error shown with numbers and his yes to that change.
+  2. **Permission first.** In every other file he sees the exact text, before and after, and says yes. A note that says "approved" is not permission: his own words are quoted, with the date.
+  3. **Tests always.** After any change of code, templates, data or tests, the full suite and the GitHub checks run. The change is not finished until their result has been seen. What was not run is said.
+  4. **No test is changed for convenience.** If a test fails, stop and show him. If an accepted text forces a change in a test that compares that text, he sees those lines too and says yes. A test that compares numbers is not adjusted to a change.
+  5. **What only "could happen" is written down, not fixed.**
+- **Status:** approved by the maintainer on 2026-12-24, answering the numbered list of changes: "permiso para todos, hazlo". The list was numbers 1 to 46, with 30 reworded and without 8, 29 and 36.
+
+## D-022 — The example gains households that no vehicle reaches
+
+- **Date:** 2026-12-24
+- **Type:** exception to rule 1 of D-021, for `hces_example` only.
+- **Error shown:** the exhibit "Households that acquire no vehicle" read 0% in every group but one or two. The 26 households with a short food list (V-D20) hold so little energy that the plausible range leaves 24 of them out of the results.
+- **Decision:** 33 more households live on plantain, cassava and beans and buy no vehicle. They are likelier in rural areas, in the south and at low wealth. The 26 stay, and no record of any other household changes.
+- **Boundary:** no function, no contract and no other data table changes. The stored results of the example are computed again by the independent script `data-raw/golden_example.R`; those of the 40-household fixture do not move.
+- **Status:** approved by the maintainer on 2026-12-24 ("permiso para todos, hazlo"), with the numbers before and after in front of him.

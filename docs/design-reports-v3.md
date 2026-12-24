@@ -148,12 +148,12 @@ stop using it, and `max_half_width` leaves `choices`.
 
 | # | Section | ID | Content |
 |---|---|---|---|
-| 1 | Verdict (DR9) | D1 | The verdict matrix, then one paragraph of three sentences built from the verdict and the checks: what the data support (sections and domains enabled), what they do not (each with its reason), what is left (foods pending, the share of grams and expenditure they hold, thresholds not met). Sentence patterns live in `terms.csv`; they state counts and statuses, never a judgement |
-| 2 | Variables | D2 | Essential variables, and the optional ones that are absent or partly missing (DR13) |
+| 1 | Verdict: availability by section and domain (DR9) | D1 | The verdict matrix, then one paragraph of three sentences built from the verdict and the checks: what the data support (sections and domains enabled), what they do not (each with its reason), what is left (foods pending, the share of grams and expenditure they hold, thresholds not met). Sentence patterns live in `terms.csv`; they state counts and statuses, never a judgement |
+| 2 | Availability of variables and input data | D2 | Essential variables, and the optional ones that are absent or partly missing (DR13) |
 | 3 | Minimum quantity and quality | D3 | The checks with their thresholds, `domain_cells` included (4.3) |
 | 4 | Linkage ladder | D4 | As today |
-| 5 | Work queue | D5, D6 | Table and coverage curve, as today |
-| 6 | Stopping rule and its cost | D7, D8 | The rule and the national unlinked share. By domain (DR10): one sentence naming the domain variables in which no value differs from the rest of the population; table D8 only for a domain variable with at least one value that differs, with all its values |
+| 5 | Foods to resolve, in order of priority (work queue) | D5, D6 | Table and coverage curve, as today |
+| 6 | Stopping rule: when enough is linked | D7, D8 | The rule and the national unlinked share. By domain (DR10): one sentence naming the domain variables in which no value differs from the rest of the population; table D8 only for a domain variable with at least one value that differs, with all its values |
 | 7 | Energy plausibility | D9 | National only (DR10): one sentence (median per AFE, its share of the reference energy, share of households outside the bounds, with intervals) and one figure, a weighted histogram of energy per AFE with the bounds and the reference energy. No by-domain exhibit |
 | 8 | Decisions taken with the data | D10 | `decisions.csv` |
 | A | Appendix | DA1 | The full inventory |
