@@ -5,10 +5,13 @@
 **Lee solo esta sección.** Lo que viene después, en inglés, es el detalle técnico
 para los agentes.
 
-### Estás aquí: paso 1, las plantillas
+### Estás aquí: paso 2, un hogar de principio a fin
 
-**Lo siguiente:** copias la versión nueva a tu portátil, generas los dos informes del
-ejemplo y los lees.
+**Lo siguiente:** elegimos un hogar del ejemplo y calculas a mano, con calculadora, cada
+número: de los alimentos que compró hasta su ingesta aparente. Después, tus hogares 1,
+13 y 40.
+
+El paso 1 está cerrado. Así quedó:
 
 | Parte del paso 1 | Estado |
 |---|---|
@@ -16,13 +19,13 @@ ejemplo y los lees.
 | b. Decidir cada texto y cada arreglo, uno a uno | **Hecho** el 24 de diciembre: 46 vistos; 3 se quedaron fuera (8, 29 y 36) |
 | c. Mejorar los datos de ejemplo: hogares que no compran ningún vehículo | **Hecho** el 24 de diciembre, con los números antes y después (`DECISIONS.md` D-022) |
 | d. Pasar las pruebas del paquete | **Hecho** en Windows y en tres versiones de Linux; Mac queda para el paso 4 |
-| e. Copiar, instalar, generar los informes y leerlos con calma | **Aquí:** te toca a ti |
-| f. Tu «ok, terminamos» | Después |
+| e. Copiar, instalar, generar los informes y leerlos con calma | **Hecho** el 24 de diciembre |
+| f. Tu «ok, terminamos» | **Hecho** el 24 de diciembre: «implementa tu sugerencia, y cierra la tarea, si aparece algo luego lo tomamos» |
 
 | Paso | Qué hacemos | Termina cuando | Estado |
 |---|---|---|---|
-| **1. Plantillas** | Los textos nuevos, uno a uno, y los dos fallos | Dices que los dos informes se quedan como están | **Aquí** |
-| **2. Un hogar, de principio a fin** | Cada cálculo a mano, primero con el ejemplo y después con tus hogares 1, 13 y 40 | Los números coinciden y puedes explicar cada cálculo con tus palabras | Después |
+| **1. Plantillas** | Los textos nuevos, uno a uno, y los dos fallos | Dices que los dos informes se quedan como están | **Cerrado** el 24 de diciembre |
+| **2. Un hogar, de principio a fin** | Cada cálculo a mano, primero con el ejemplo y después con tus hogares 1, 13 y 40 | Los números coinciden y puedes explicar cada cálculo con tus palabras | **Aquí** |
 | **3. Contarlo** | README en español y en inglés que enseñe y venda lo que hay, dos guías (una por informe), sitio web, logo e iconos | Una persona que no lo conoce entiende qué hace y cómo empezar | Después |
 | **4. Probarlo a fondo y publicar la 0.1.0** | Intentar romperlo, límites escritos, instalación desde cero, `main` al día. Sale marcada como experimental | Decides publicarla | Después |
 
@@ -59,6 +62,11 @@ Hasta la 0.1.0 no se escriben más documentos sobre cómo trabajar.
 subtítulo, y encabezados que dicen qué hay en cada sección. «Hogares que no adquieren
 ningún vehículo» tiene su propio encabezado. En el ejemplo, esa figura ya no sale casi
 vacía. El título de la sección 8 vuelve a ser «Decisiones tomadas con los datos».
+
+**Tres retoques al cerrar, en `results.html`:** los números de la figura del nivel
+máximo ya no salen cortados; el escenario de partida se llama «Sin fortificación» en
+todas partes; y la sección 1 dice que cuenta también los hogares sin equivalente de
+mujer adulta, por eso su total es mayor que el de las demás secciones.
 
 Los dos fallos: el informe decía «ningún valor difiere» cuando no había datos para
 comparar, y escribía «NA: NA» en un nutriente sin requerimiento. En tu informe no

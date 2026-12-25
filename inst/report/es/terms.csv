@@ -209,6 +209,7 @@ title,,RT3,"Hogares con ingesta aparente inadecuada de hierro, por biodisponibil
 note,,n,n = {n} hogares
 note,,suppressed,— Suprimida según la norma de presentación
 note,,cumulative,"Un escenario enumera todos los vehículos que fortifica, por lo que los escenarios acumulativos repiten los vehículos del anterior."
+note,,coverage_no_afe,"Incluye también {n} hogares en los que no se pudo calcular el equivalente de mujer adulta, porque aquí no hace falta."
 note,,fortifiable_coverage,"Punto hueco: hogares que adquieren el vehículo en una forma que podría fortificarse (no de producción propia ni de elaboración casera), la cobertura del vehículo fortificable; el punto lleno cuenta el vehículo en cualquier forma."
 note,,fortifiable_share,"En los escenarios solo los gramos fortificables reciben el fortificante; la producción propia y la elaboración casera no reciben nada. Proporción fortificable de los gramos de cada vehículo (ponderada): {shares}."
 note,,empty,— Sin dato: ningún hogar con estimación.

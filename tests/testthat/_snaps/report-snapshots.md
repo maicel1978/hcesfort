@@ -735,6 +735,7 @@
       Sugar | 1931 | 94.3 | 93.0 | 95.4 | NA | 90.1
       Vegetable oil | 1931 | 91.8 | 90.2 | 93.2 | NA | 85.0
       n = 1,931 households
+      It also includes 36 households whose adult female equivalent could not be computed, because it is not needed here.
       Hollow point: households acquiring the vehicle in a form that could be fortified (not own production or home processing), the coverage of the fortifiable vehicle; the filled point counts the vehicle in any form.
       Only the fortifiable grams get the fortificant in the scenarios; own production and home processing get nothing. Fortifiable share of the grams of each vehicle (weighted): Wheat flour 93.9%, Bread 92.7%, Pasta 92.8%, Maize flour 91.9%, Rice 92.7%, Sugar 93.9% and Vegetable oil 92.8%.
 
@@ -1389,6 +1390,7 @@
       Azúcar | 1931 | 94.3 | 93.0 | 95.4 | NA | 90.1
       Aceite vegetal | 1931 | 91.8 | 90.2 | 93.2 | NA | 85.0
       n = 1,931 hogares
+      Incluye también 36 hogares en los que no se pudo calcular el equivalente de mujer adulta, porque aquí no hace falta.
       Punto hueco: hogares que adquieren el vehículo en una forma que podría fortificarse (no de producción propia ni de elaboración casera), la cobertura del vehículo fortificable; el punto lleno cuenta el vehículo en cualquier forma.
       En los escenarios solo los gramos fortificables reciben el fortificante; la producción propia y la elaboración casera no reciben nada. Proporción fortificable de los gramos de cada vehículo (ponderada): Harina de trigo 93.9%, Pan 92.7%, Pastas 92.8%, Harina de maíz 91.9%, Arroz 92.7%, Azúcar 93.9% y Aceite vegetal 92.8%.
 
