@@ -1,0 +1,134 @@
+# hcesfort
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml)
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+<!-- badges: end -->
+
+**[Leer en inglés](README.md)**
+
+Paquete de R para estimar la ingesta aparente de micronutrientes y modelar
+escenarios de fortificación de alimentos a partir de encuestas de hogares de
+consumo y gasto (HCES, por sus siglas en inglés).
+
+**Estado: experimental, antes de su primera versión.** La cadena, desde las
+tablas estándar hasta las estimaciones con diseño muestral, funciona y está
+probada; las interfaces aún pueden cambiar y el método no ha sido revisado
+por expertos externos. El plan está en [`docs/roadmap.md`](docs/roadmap.md)
+y el diseño, en [`docs/specification.md`](docs/specification.md).
+
+## La cadena
+
+Desde tres tablas estándar (hogares, miembros y adquisiciones de alimentos)
+y las tablas que aporta el analista (factores de unidad, composición de
+alimentos y escenarios de fortificación), sobre el ejemplo sintético
+`hces_example`:
+
+```r
+library(hcesfort)
+ex <- hces_example
+nutrients <- nutrient_registry(ex$nutrients)
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+content <- link_composition(grams, ex$crosswalk, baseline)
+afe <- adult_equivalents(ex$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+intake <- apparent_intake(content, afe, ex$households)
+use <- vehicle_coverage(grams, ex$vehicles, afe, ex$households,
+                        fortifiable = "use")
+scenarios <- apply_scenario(intake, use, ex$scenarios,
+                            compliance_model = "average_content")
+folate <- ref_requirements[ref_requirements$nutrient == "folate", ]
+risk <- inadequacy(scenarios, folate, min_coverage = 0.8,
+                   min_records_used = 0.8)
+design <- as_hces_design(ex$households, lonely_psu = "adjust")
+estimate_households(design, risk, "p_inadequate",
+                    ci_method = "korn_graubard")
+audit_log(risk)  # cada exclusión, marca y supuesto de la cadena
+```
+
+La viñeta `vignette("getting-started", package = "hcesfort")` recorre la
+cadena paso a paso, con el enfoque de probabilidad para el hierro y los
+niveles superiores; `use_report_template()` escribe los informes de
+preparación de datos y de resultados. Las guías detalladas de cada informe
+llegarán con el sitio web del paquete.
+
+El hogar 416 del ejemplo —dos personas, 15 alimentos— fue recalculado a mano
+desde los datos crudos, con fórmulas escritas fuera del paquete, y sus
+totales coinciden con los del paquete de principio a fin. Esa hoja de
+cálculo es la misma que usarán las guías para mostrar el camino completo.
+
+## Qué son y qué no son las cifras
+
+El punto de corte EAR y el enfoque de probabilidad para el hierro están
+definidos sobre la ingesta *habitual* de las personas (IOM 2000b; IOM 2001).
+Una HCES registra lo que un hogar adquirió durante un periodo, no lo que
+cada persona suele comer. `hcesfort` aplica los métodos a esa ingesta
+aparente, por equivalente de mujer adulta, sin ajuste:
+
+- las cifras describen **hogares, no personas**: se supone que el alimento
+  se comparte en proporción a los requerimientos de energía;
+- la frecuencia de compra y las existencias añaden varianza que la ingesta
+  habitual no tiene, así que la proporción bajo el requerimiento se acerca
+  al 50 % y la proporción sobre un nivel superior sube;
+- los niveles superiores son los de adultos; los niños, los más expuestos
+  al exceso por alimentos fortificados básicos, no se evalúan;
+- bajo el modelo de cumplimiento por contenido promedio, la proporción
+  sobre un nivel superior queda subestimada; los mismos niveles con
+  cumplimiento 1 dan su cota superior.
+
+Los resultados son cifras de cribado para comparar escenarios sobre los
+mismos datos, no prevalencias de inadecuación. Cada uno de estos límites
+queda escrito en el registro de auditoría del resultado.
+
+## Principios de diseño
+
+- **Independiente de la encuesta.** Una encuesta nueva necesita un adaptador
+  que produzca las tablas estándar; el núcleo no cambia.
+- **Sin datos dentro.** Los microdatos, las tablas de composición y las
+  normas nacionales se quedan con sus dueños. El paquete trae solo tablas
+  de referencia pequeñas, con su fuente, cada una reemplazable por
+  argumento, y un ejemplo sintético.
+- **Conecta, no reemplaza.** Tablas ordenadas (tibble) de entrada y salida,
+  estimación de varianza a través de `survey` y `srvyr`, resultados listos
+  para `ggplot2`.
+
+## Instalación
+
+```r
+# install.packages("pak")
+pak::pak("maicel1978/hcesfort")
+```
+
+## Origen del método
+
+El método viene de un análisis de la encuesta ENGIH 2018 de la República
+Dominicana (<https://github.com/maicel1978/analisis_ENGIH2018>).
+[`docs/analysis-map.md`](docs/analysis-map.md) mapea ese análisis a este
+paquete y enumera los errores que se corrigen en lugar de portarlos.
+
+## Referencias clave
+
+- Institute of Medicine. 2000b. *Dietary Reference Intakes: Applications in
+  Dietary Assessment.* Washington, DC: The National Academies Press.
+  doi:10.17226/9956.
+- Institute of Medicine. 2001. *Dietary Reference Intakes for Vitamin A,
+  Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese,
+  Molybdenum, Nickel, Silicon, Vanadium, and Zinc.* Washington, DC: The
+  National Academies Press. doi:10.17226/10026.
+
+La lista completa de fuentes está en la ayuda del paquete (por ejemplo,
+`inadequacy()`) y en [`data-raw/SOURCES.md`](data-raw/SOURCES.md).
+
+## Uso de herramientas de IA
+
+Desarrollado con ayuda de herramientas de IA bajo la supervisión del autor;
+las decisiones metodológicas y la validación son del autor.
+
+## Código de conducta
+
+El proyecto hcesfort se acoge al
+[Código de conducta para contribuyentes](CODE_OF_CONDUCT.md). Al
+contribuir, aceptas participarte en él.
