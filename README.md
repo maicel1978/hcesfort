@@ -5,6 +5,8 @@
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
+**[Read this document in Spanish](README-ES.md)**
+
 R package to estimate apparent micronutrient intake and to model food
 fortification scenarios from Household Consumption and Expenditure Surveys
 (HCES).
@@ -97,6 +99,19 @@ The method comes from an analysis of the ENGIH 2018 survey of the Dominican
 Republic (<https://github.com/maicel1978/analisis_ENGIH2018>).
 [`docs/analysis-map.md`](docs/analysis-map.md) maps that analysis to this
 package and lists the errors that are corrected rather than ported.
+
+## Key references
+
+- Institute of Medicine. 2000b. *Dietary Reference Intakes: Applications in
+  Dietary Assessment.* Washington, DC: The National Academies Press.
+  doi:10.17226/9956.
+- Institute of Medicine. 2001. *Dietary Reference Intakes for Vitamin A,
+  Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese,
+  Molybdenum, Nickel, Silicon, Vanadium, and Zinc.* Washington, DC: The
+  National Academies Press. doi:10.17226/10026.
+
+The full list of sources is in the package help (for example,
+`inadequacy()`) and in [`data-raw/SOURCES.md`](data-raw/SOURCES.md).
 
 ## Use of AI tools
 
