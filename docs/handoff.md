@@ -67,7 +67,10 @@ NEVER run `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the s
 destination is `site/`.
 
 **Next session opens with:** (1) his block-by-block review findings from the complete
-version — he reviews during his medical guard day, figures and tables in; (2) debate
+version — he reviews during his medical guard day, figures and tables in, plus his markings for the visual-polish block:
+vignette figures/tables up to the reports' presentation standard (axes,
+titles, terminology) and better explanations — reports and vignettes
+equally or more polished than the documents; (2) debate
 the three-agent exercise and the short-glossary question (raised
 2026-12-27; proposal recorded in PROGRESO) before starting anything; (3) refresh the stale step-3 status
 lines in `ROADMAP.md` (opening paragraph and ledger rows) with exact text and his ok —
