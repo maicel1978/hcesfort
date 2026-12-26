@@ -48,7 +48,8 @@ inventory reacts:
 
 ```{r inventory-missing}
 inv2 <- readiness_inventory(
-                            e[!names(e) %in% c("nutrients", "vehicles")], domains = "region")
+                            e[!names(e) %in% c("nutrients", "vehicles")],
+                            domains = "region")
 inv2[!inv2$present & inv2$role == "essential", ]
 ```
 
@@ -66,11 +67,12 @@ nutrients <- nutrient_registry(e$nutrients)
 baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
 grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
 content <- link_composition(grams, e$crosswalk, baseline)
+ref <- reference_energy("female", 25, 55, pal = 1.76)
 afe <- adult_equivalents(
-                         e$members,
-                         reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
-                         weight_kg = c(female = 55, male = 65), pal = 1.76,
-                         infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+                         e$members, reference_kcal = ref,
+                         weight_kg = c(female = 55, male = 65),
+                         pal = 1.76, infant_food_share = 1,
+                         pregnancy_kcal = 0, lactation_kcal = 0)
 intake <- apparent_intake(content, afe, e$households)
 ladder <- linkage_ladder(content, e$households)
 ladder
@@ -104,9 +106,10 @@ prints with its threshold next to it:
 ```{r checks}
 checks <- readiness_checks(
                            intake, ladder, c("iron", "folate", "vitamin_a"),
-                           min_records_used = 0.8, min_coverage = 0.9, min_linked_share = 0.9,
-                           households = e$households, domains = "region",
-                           min_n = 30, max_small_cells = 0.5)
+                           min_records_used = 0.8, min_coverage = 0.9,
+                           min_linked_share = 0.9, households = e$households,
+                           domains = "region", min_n = 30,
+                           max_small_cells = 0.5)
 checks
 ```
 
