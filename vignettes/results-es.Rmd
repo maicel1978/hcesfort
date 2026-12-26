@@ -1,0 +1,202 @@
+---
+title: "De las estimaciones al informe de resultados"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{De las estimaciones al informe de resultados}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+La viñeta `getting-started` corre la cadena de cálculo una vez, de
+principio a fin. Esta guía da el paso siguiente: convertir resultados
+por hogar en **estimaciones poblacionales con incertidumbre**, comparar
+escenarios de fortificación contra la línea base y leer el informe de
+resultados que el paquete escribe desde esas estimaciones. Supone que el
+veredicto de preparación ya habilitó las secciones correspondientes
+(véase la viñeta `readiness`). Cada sección siguiente es autónoma y
+puede leerse por sí sola, partiendo de los objetos que nombra; comparten
+una viñeta para montar la cadena una sola vez, no repetirla en cada
+archivo.
+
+Todo corre sobre `hces_example`, una encuesta sintética: todos los
+valores son inventados y no describen a ningún país.
+
+```{r library}
+library(hcesfort)
+e <- hces_example
+```
+
+```{r chain}
+nutrients <- nutrient_registry(e$nutrients)
+baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
+grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
+content <- link_composition(grams, e$crosswalk, baseline)
+ref <- reference_energy("female", 25, 55, pal = 1.76)
+afe <- adult_equivalents(
+                         e$members, reference_kcal = ref,
+                         weight_kg = c(female = 55, male = 65),
+                         pal = 1.76, infant_food_share = 1,
+                         pregnancy_kcal = 0, lactation_kcal = 0)
+intake <- apparent_intake(content, afe, e$households)
+```
+
+## 1. Cobertura de vehículos: quién adquiere los alimentos fortificados
+
+Los escenarios actúan sobre vehículos, así que primero se mide la
+cobertura: cuánto de cada vehículo adquiere cada hogar, y si adquiere
+alguno:
+
+```{r coverage}
+use <- vehicle_coverage(grams, e$vehicles, afe, e$households,
+                        fortifiable = "use")
+table(use$vehicle, use$acquired, useNA = "ifany")
+acq <- split(use$acquired, use$household_id)
+known <- vapply(acq, function(z) any(!is.na(z)), logical(1))
+any_acq <- vapply(acq, function(z) any(z, na.rm = TRUE), logical(1))
+sum(!any_acq & known)
+sum(!known)
+```
+
+El primer conteo son los hogares con al menos un registro observado de
+vehículo que no adquieren ninguno: un escenario de fortificación no
+puede llegar a ellos a través de estos alimentos, por bien diseñado que
+esté. El segundo cuenta los hogares sin ningún registro observado de
+vehículo, cuya cobertura la tabla no puede juzgar. En el informe de
+resultados esto se convierte en la sección sobre hogares que no
+adquieren ningún vehículo, con su propia figura por dominio.
+
+## 2. Escenarios: qué agregaría la fortificación
+
+`apply_scenario()` agrega, a la ingesta aparente de cada hogar, los
+nutrientes que un escenario pondría en los vehículos que adquiere:
+
+```{r scenarios}
+scenarios <- apply_scenario(intake, use, e$scenarios,
+                            compliance_model = "average_content")
+unique(scenarios$scenario)
+```
+
+La línea base es una de las filas, sin modificar. Bajo
+`"average_content"` solo se acredita el contenido agregado promedio. El
+modelo alternativo `"all_or_nothing"` está disponible en
+`apply_scenario()`; esta guía se mantiene en el modelo de contenido
+promedio, y la nota técnica del informe declara qué modelo usa cada
+figura.
+
+## 3. Riesgo de inadecuación, por hogar y escenario
+
+`inadequacy()` da a cada hogar, nutriente y escenario un valor entre 0 y
+1: para el folato (punto de corte EAR), 1 cuando la ingesta aparente
+está bajo el EAR; para el hierro, cuya distribución de requerimientos es
+sesgada, la probabilidad de inadecuación desde la distribución de
+requerimientos de hierro (véase también `getting-started`, sección 3,
+para el mismo cálculo en el recorrido rápido):
+
+```{r risk}
+iron <- ref_iron_requirements
+iron <- iron[iron$group == "females_menstruating_adult", ]
+risk <- inadequacy(
+                   scenarios, ref_requirements,
+                   distribution = list(iron = iron),
+                   bioavailability = list(iron = 0.10),
+                   min_coverage = 0.8, min_records_used = 0.8)
+head(risk[risk$nutrient == "iron",
+          c("household_id", "scenario", "p_inadequate")], 5)
+```
+
+Los hogares cuyos registros son demasiado delgados conservan un estado
+faltante en vez de un número, y el registro de auditoría los cuenta. Un
+valor faltante nunca se lee como ingesta cero ni como adecuado.
+
+## 4. Estimaciones poblacionales, con el diseño muestral
+
+La proporción de hogares bajo un requerimiento es una estimación
+muestral, así que se calcula bajo el diseño complejo, con intervalo de
+confianza, y se juzga contra el estándar de presentación antes de
+mostrarse en cualquier parte:
+
+```{r estimates}
+design <- as_hces_design(e$households, lonely_psu = "adjust")
+folate <- risk[risk$nutrient == "folate", ]
+est <- estimate_households(
+                           design, folate, "p_inadequate",
+                           by = "expenditure_group",
+                           ci_method = "korn_graubard")
+est <- flag_presentation(est)
+head(est[c("scenario", "expenditure_group", "estimate", "ci_low", "ci_high",
+           "n", "presentation")], 5)
+```
+
+Tres cosas para leer aquí. La estimación es una proporción de
+**hogares**, no de personas: el alimento se reparte por equivalentes de
+mujer adulta, así que la unidad en todo momento es el hogar. El
+intervalo usa el método de Korn–Graubard para proporciones bajo diseños
+complejos. Y `presentation` puede suprimir una celda cuyo intervalo es
+demasiado ancho para imprimirla con honestidad: lo suprimido se reporta
+como suprimido, nunca como cero.
+
+## 5. Diferencias contra la línea base
+
+Los efectos de los escenarios se leen como diferencias contra la línea
+base, estimadas bajo el mismo diseño en vez de restar dos porcentajes
+impresos:
+
+```{r difference}
+diff <- estimate_difference(design, folate, "p_inadequate",
+                            reference = "baseline",
+                            by = "expenditure_group")
+head(diff[c("scenario", "expenditure_group", "estimate",
+            "ci_low", "ci_high")], 5)
+```
+
+La diferencia de la línea base es cero por construcción y no se muestra
+disfrazada de hallazgo. En el informe estas diferencias están junto a la
+figura de inadecuación, para que el lector vea tanto el nivel como el
+efecto del escenario con su incertidumbre.
+
+## 6. Qué grupos de alimentos aportan a la ingesta aparente
+
+Antes de modelar la fortificación, ayuda saber de dónde vienen hoy los
+nutrientes. `food_group_intake()` atribuye los nutrientes aparentes de
+cada hogar a grupos de alimentos, y `food_group_shares()` estima la
+participación de cada grupo en el total bajo el diseño:
+
+```{r groups}
+groups <- food_group_intake(content, e$food_groups, afe, e$households)
+shares <- food_group_shares(design, groups)
+head(subset(shares, variable == "iron_mg"), 5)
+```
+
+Un vehículo que aporta poco a la ingesta aparente de un nutriente no
+puede mover mucho su inadecuación, por completa que sea su cobertura.
+
+## 7. Generar el informe de resultados
+
+```{r template}
+dir <- file.path(tempdir(), "my-report")
+files <- use_report_template(dir, lang = "en")
+basename(files)
+unlink(dir, recursive = TRUE)
+```
+
+La plantilla se comparte con el informe de preparación: la encuesta
+entra una sola vez, en `_inputs.R`, y `results.qmd` solo muestra las
+secciones que el veredicto de preparación habilitó. Al renderizar (con
+Quarto) dentro de la carpeta copiada se produce `results.html`:
+
+```sh
+quarto render results.qmd
+```
+
+Lea el informe en su propio orden: hallazgos principales primero, luego
+cobertura, después inadecuación y escenarios, siempre con la nota
+técnica adjunta. Las cifras comparan escenarios sobre los mismos datos;
+son resultados de cribado sobre ingesta aparente, no prevalencias de
+inadecuación en personas. La viñeta `getting-started` detalla cada
+límite, y cada objeto de resultado lleva su registro de auditoría, donde
+queda escrita cada exclusión y supuesto.

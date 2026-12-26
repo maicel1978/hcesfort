@@ -1,0 +1,211 @@
+---
+title: "¿Puede esta encuesta sostener el análisis?"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{¿Puede esta encuesta sostener el análisis?}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+`hcesfort` estima la ingesta aparente de micronutrientes a partir de una
+encuesta de hogares de consumo y gasto (HCES) y modela qué cambiaría
+fortificar un alimento. Esta viñeta no estima nada para publicar:
+responde a la pregunta que va primero: **¿puede esta encuesta sostener
+el análisis, y qué falta antes de que pueda?** La respuesta toma la
+forma de un informe de preparación de datos, generado desde las tablas
+estándar que el analista ya tiene.
+
+La viñeta `getting-started` recorre la cadena completa de cálculo. Aquí
+solo corremos el mínimo necesario para llegar al diagnóstico, sobre
+`hces_example`, una encuesta sintética: todos los valores son inventados
+y no describen a ningún país.
+
+```{r library}
+library(hcesfort)
+e <- hces_example
+```
+
+## 1. Inventario: qué está presente y qué es esencial
+
+`readiness_inventory()` revisa cada tabla y columna requerida de los
+contratos de datos, más las tablas que aporta el usuario, y dice qué
+dominios están disponibles:
+
+```{r inventory}
+inv <- readiness_inventory(e[names(e) != "nutrients"],
+                           domains = c("region", "expenditure_group"))
+inv[!inv$present, ]
+```
+
+Las filas con `present = FALSE` son los huecos. La columna `role` separa
+lo que el análisis no puede correr sin (`essential`) de lo que solo
+necesitan algunas secciones (`optional`, o un dominio específico).
+Quitar una tabla muestra cómo reacciona el inventario:
+
+```{r inventory-missing}
+inv2 <- readiness_inventory(
+                            e[!names(e) %in% c("nutrients", "vehicles")],
+                            domains = "region")
+inv2[!inv2$present & inv2$role == "essential", ]
+```
+
+Nada de esto se arregla editando la salida del inventario: un insumo
+esencial faltante deshabilita las secciones que lo necesitan en el
+veredicto (sección 5), y el informe lo dice con palabras.
+
+## 2. La cadena mínima para llegar al diagnóstico
+
+Los chequeos necesitan un objeto de ingesta y la escalera de
+vinculación, así que corremos la cadena de `getting-started` hasta la
+ingesta aparente:
+
+```{r chain}
+nutrients <- nutrient_registry(e$nutrients)
+baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
+grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
+content <- link_composition(grams, e$crosswalk, baseline)
+ref <- reference_energy("female", 25, 55, pal = 1.76)
+afe <- adult_equivalents(
+                         e$members, reference_kcal = ref,
+                         weight_kg = c(female = 55, male = 65),
+                         pal = 1.76, infant_food_share = 1,
+                         pregnancy_kcal = 0, lactation_kcal = 0)
+intake <- apparent_intake(content, afe, e$households)
+ladder <- linkage_ladder(content, e$households)
+ladder
+```
+
+## 3. Dónde se pierden los registros: la escalera de vinculación
+
+La escalera cuenta los registros en cada paso, desde las adquisiciones
+incluidas hasta el contenido validado y vinculado. Acercamiento a un
+hogar del ejemplo, el 416: sus 15 registros de adquisición están todos
+incluidos, todos vinculados y validados, y la cadena llega a 3390,32
+kcal/día para el hogar —la misma energía obtenida a mano desde los
+registros crudos fuera del paquete:
+
+```{r household-416}
+hh416 <- e$acquisitions[e$acquisitions$household_id == 416, ]
+nrow(hh416)
+all(hh416$include)
+hh_intake <- intake[intake$household_id == 416, ]
+hh_intake$energy_kcal * hh_intake$afe
+```
+
+A la mayoría de los hogares en una encuesta real no les pasa eso. La
+escalera se toma sobre todos los registros precisamente para mostrar
+dónde se concentran las pérdidas: sin cantidad, sin gramos, sin
+vincular, o vinculados pero sin valor de composición para un nutriente
+evaluado.
+
+## 4. Umbrales: cantidad y calidad, a la vista
+
+`readiness_checks()` confronta los datos con mínimos explícitos. Cada
+umbral es un argumento, y cada resultado cae en una fila que el informe
+imprime con su umbral al lado:
+
+```{r checks}
+checks <- readiness_checks(
+                           intake, ladder, c("iron", "folate", "vitamin_a"),
+                           min_records_used = 0.8, min_coverage = 0.9,
+                           min_linked_share = 0.9, households = e$households,
+                           domains = "region", min_n = 30,
+                           max_small_cells = 0.5)
+checks
+```
+
+Léalo por filas: registros usados, valor de composición, proporción
+vinculada de gramos y de gasto, más los chequeos de celdas por dominio
+que deshabilitan un desglose cuando demasiadas celdas son pequeñas.
+Exigir aquí 0,9 de proporción vinculada es una elección del analista, y
+queda registrada como tal: cambiarla cambia el veredicto siguiente, y el
+informe muestra tanto el valor como el umbral que no se alcanzó.
+
+## 5. Veredicto: qué secciones quedan habilitadas
+
+`readiness_verdict()` combina el inventario (lo que falta) con los
+chequeos (lo que no alcanzó un umbral) en una fila por sección del
+informe, a nivel nacional y por dominio:
+
+```{r verdict}
+verdict <- readiness_verdict(inv, checks, domains = "region")
+verdict
+```
+
+Una sección deshabilitada lleva su motivo (`missing_input`,
+`threshold_not_met`, o celdas pequeñas en ese dominio). Este veredicto
+es un contrato: el informe de resultados solo muestra las secciones que
+este habilita. Nada se omite en silencio, y nada sin respaldo se imprime
+como si estuviera estimado.
+
+## 6. Cola de trabajo: alimentos por resolver primero
+
+Los alimentos incluidos sin vincular se listan con `unmatched_foods()`,
+ordenados por gramos por defecto, para que el trabajo de resolución
+empiece por donde más crece la proporción vinculada:
+
+```{r unmatched}
+head(unmatched_foods(content, e$households), 5)
+```
+
+Resolver un alimento significa darle un enlace de composición y, cuando
+la unidad es una pieza, un peso por pieza con fuente declarada en la
+propia tabla de factores del adaptador. El paquete universal
+deliberadamente no trae tales pesos: varían por alimento, lugar y
+mercado. Cada resolución se vuelve a correr por la escalera anterior,
+así que su efecto sobre la proporción vinculada se ve antes de tocar el
+siguiente alimento. La proporción vinculada actual es la línea base de
+esa comparación:
+
+```{r queue-baseline}
+ladder$share_grams[ladder$step == "validated"]
+```
+
+## 7. Plausibilidad de la energía
+
+El informe también cuenta los hogares cuya energía aparente cae fuera
+del rango plausible. Se excluyen de las estimaciones de ingesta pero
+nunca se ocultan: se imprimen el conteo y el rango, y el registro de
+auditoría de cada resultado los deja asentados. El hogar 416, con
+1814,25 kcal por equivalente de mujer adulta al día, cae dentro del
+rango: un hogar bien formado en el ejemplo, útil como referencia cuando
+un hogar real se ve raro.
+
+## 8. Decisiones tomadas con los datos
+
+Cada elección anterior —un umbral cambiado, un alimento resuelto, un
+dominio descartado por celdas pequeñas— se escribe en `decisions.csv` en
+la carpeta del informe, con su evidencia. Ese archivo es la diferencia
+entre un diagnóstico repetible y una opinión. El informe imprime las
+decisiones junto a las exhibiciones que afectan.
+
+## Generar el informe de preparación de datos
+
+```{r template}
+dir <- file.path(tempdir(), "my-report")
+files <- use_report_template(dir, lang = "en")
+basename(files)
+head(read.csv(file.path(dir, "decisions.csv")))
+unlink(dir, recursive = TRUE)
+```
+
+`use_report_template()` copia la plantilla del informe (código y textos,
+en el idioma elegido) sin sobrescribir nada que ya exista. La encuesta
+entra en un solo lugar, `_inputs.R`, dentro de la carpeta copiada; las
+etiquetas viven en `labels.csv` y las decisiones en `decisions.csv`. Al
+renderizar (con Quarto) dentro de esa carpeta se produce
+`readiness.html`:
+
+```sh
+quarto render readiness.qmd
+```
+
+Con el veredicto en mano —qué está habilitado, qué falta y la cola de
+trabajo en orden de prioridad— la encuesta está lista para la pregunta
+que este paquete existe para responder. La viñeta de resultados continúa
+desde ahí.
