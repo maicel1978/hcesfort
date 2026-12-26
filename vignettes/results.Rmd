@@ -60,6 +60,21 @@ sum(!any_acq & known)
 sum(!known)
 ```
 
+The three groups, as counts of households:
+
+```{r coverage-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+status <- data.frame(
+                     status = c("acquires a vehicle", "acquires none",
+                                "no observed record"),
+                     households = c(sum(any_acq), sum(!any_acq & known),
+                                    sum(!known)))
+ggplot(status, aes(status, households)) + geom_col() +
+  labs(x = NULL, y = "Households") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 20, hjust = 1))
+```
+
 The first count is households with at least one observed vehicle record
 that acquire no vehicle: a fortification scenario cannot reach them through
 these foods, however well designed it is. The second counts households
@@ -122,8 +137,21 @@ est <- estimate_households(
                            by = "expenditure_group",
                            ci_method = "korn_graubard")
 est <- flag_presentation(est)
-head(est[c("scenario", "expenditure_group", "estimate", "ci_low", "ci_high",
-           "n", "presentation")], 5)
+knitr::kable(head(est[c("scenario", "expenditure_group", "estimate",
+                        "ci_low", "ci_high", "n", "presentation")], 10))
+```
+
+The same estimates, plotted with their intervals:
+
+```{r estimates-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+est_plot <- est[!is.na(est$estimate) & !is.na(est$expenditure_group), ]
+ggplot(est_plot, aes(expenditure_group, estimate, colour = scenario)) +
+  geom_pointrange(aes(ymin = ci_low, ymax = ci_high),
+                  position = position_dodge(width = 0.4)) +
+  labs(x = "Expenditure group", y = "Households below the EAR (folate)",
+       colour = "Scenario") +
+  theme_minimal()
 ```
 
 Three things to read here. The estimate is a proportion of **households**,
@@ -142,8 +170,22 @@ under the same design rather than by subtracting two printed percentages:
 diff <- estimate_difference(design, folate, "p_inadequate",
                             reference = "baseline",
                             by = "expenditure_group")
-head(diff[c("scenario", "expenditure_group", "estimate",
-            "ci_low", "ci_high")], 5)
+knitr::kable(head(diff[c("scenario", "expenditure_group", "estimate",
+                         "ci_low", "ci_high")], 10))
+```
+
+The differences, plotted against zero:
+
+```{r difference-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+diff_plot <- diff[!is.na(diff$estimate) & !is.na(diff$expenditure_group), ]
+ggplot(diff_plot, aes(expenditure_group, estimate, colour = scenario)) +
+  geom_hline(yintercept = 0, linetype = "dotted") +
+  geom_pointrange(aes(ymin = ci_low, ymax = ci_high),
+                  position = position_dodge(width = 0.4)) +
+  labs(x = "Expenditure group", y = "Difference from baseline (folate)",
+       colour = "Scenario") +
+  theme_minimal()
 ```
 
 The baseline difference is zero by construction and is not shown pretended
@@ -161,7 +203,20 @@ share of the total under the design:
 ```{r groups}
 groups <- food_group_intake(content, e$food_groups, afe, e$households)
 shares <- food_group_shares(design, groups)
-head(subset(shares, variable == "iron_mg"), 5)
+iron_shares <- subset(shares, variable == "iron_mg")
+knitr::kable(head(iron_shares[c("food_group", "estimate", "ci_low",
+                                "ci_high")], 10))
+```
+
+All five nutrients, as stacked shares by food group:
+
+```{r shares-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+ggplot(shares, aes(estimate, variable, fill = food_group)) +
+  geom_col(position = "stack") +
+  labs(x = "Share of the nutrient total", y = NULL,
+       fill = "Food group") +
+  theme_minimal()
 ```
 
 A vehicle that contributes little to a nutrient's apparent intake cannot

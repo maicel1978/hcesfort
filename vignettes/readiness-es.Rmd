@@ -97,6 +97,17 @@ hh_intake <- intake[intake$household_id == 416, ]
 hh_intake$energy_kcal * hh_intake$afe
 ```
 
+La misma escalera sobre todos los registros, como conteos por paso:
+
+```{r ladder-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+lad <- ladder
+lad$step <- factor(lad$step, levels = rev(lad$step))
+ggplot(lad, aes(n_records, step)) + geom_col() +
+  labs(x = "Registros", y = NULL) +
+  theme_minimal()
+```
+
 A la mayoría de los hogares en una encuesta real no les pasa eso. La
 escalera se toma sobre todos los registros precisamente para mostrar
 dónde se concentran las pérdidas: sin cantidad, sin gramos, sin
@@ -116,7 +127,7 @@ checks <- readiness_checks(
                            min_linked_share = 0.9, households = e$households,
                            domains = "region", min_n = 30,
                            max_small_cells = 0.5)
-checks
+knitr::kable(checks)
 ```
 
 Léalo por filas: registros usados, valor de composición, proporción
@@ -134,7 +145,7 @@ informe, a nivel nacional y por dominio:
 
 ```{r verdict}
 verdict <- readiness_verdict(inv, checks, domains = "region")
-verdict
+knitr::kable(verdict)
 ```
 
 Una sección deshabilitada lleva su motivo (`missing_input`,

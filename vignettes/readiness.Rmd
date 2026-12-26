@@ -94,6 +94,17 @@ hh_intake <- intake[intake$household_id == 416, ]
 hh_intake$energy_kcal * hh_intake$afe
 ```
 
+The same ladder over all records, as counts per step:
+
+```{r ladder-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+lad <- ladder
+lad$step <- factor(lad$step, levels = rev(lad$step))
+ggplot(lad, aes(n_records, step)) + geom_col() +
+  labs(x = "Records", y = NULL) +
+  theme_minimal()
+```
+
 Most households in a real survey do not look like that. The ladder is taken
 over all records precisely to show where the losses concentrate: without
 quantity, without grams, unlinked, or linked but without a composition
@@ -112,7 +123,7 @@ checks <- readiness_checks(
                            min_linked_share = 0.9, households = e$households,
                            domains = "region", min_n = 30,
                            max_small_cells = 0.5)
-checks
+knitr::kable(checks)
 ```
 
 Read it by rows: records used, composition value, linked share of grams and
@@ -129,7 +140,7 @@ and per domain:
 
 ```{r verdict}
 verdict <- readiness_verdict(inv, checks, domains = "region")
-verdict
+knitr::kable(verdict)
 ```
 
 A disabled section carries its reason (`missing_input`,
