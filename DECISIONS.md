@@ -259,3 +259,12 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Result of (a):** household 416 (15 records) recalculated by the maintainer in his own workbook matches the package: household energy 3390.3197 kcal/day and iron 16.581479 mg/day; per adult female equivalent 1814.250392 kcal and 8.873191 mg, with AFE 1.86871651.
 - **What does not change:** the manual household checks of D-010 and D-019 (part b); the core freeze (D-021).
 - **Status:** option (a) chosen by the maintainer on 2026-12-25 ("hago tu sugerencia, que es a"); part (a) closed on 2026-12-26 ("ok, terminamos, seguimos").
+
+## D-024 — Before publishing 0.1.0, three checks must pass
+
+- **Date:** 2026-12-26.
+- **Type:** scope decision; publication gate for step 4 (D-020).
+- **Decision/principle:** the 0.1.0 release is not published until three checks pass: (1) the worked example of the step-3 guides is household 416 of `hces_example`, recalculated by hand by the maintainer in his own workbook and matching the package (D-023, part a); (2) his ENGIH households 1, 13 and 40 calculated by hand by him (D-023, part b); (3) the population estimates on the example checked against `survey` and published tables in step 4, not by hand in a spreadsheet.
+- **What changes:** step 4 gains an explicit pre-publication gate. The "experimental" label of 0.1.0 does not waive these checks.
+- **What does not change:** the core freeze (D-021); D-023; and the step-4 duty to write the package limits before publishing (D-020).
+- **Status:** proposed by the agent and accepted in principle by the maintainer on 2026-12-26 ("si"); this entry is written only after he approves this exact text.
