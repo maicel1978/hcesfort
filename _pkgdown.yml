@@ -1,5 +1,26 @@
 url: https://maicel1978.github.io/hcesfort/
 title: hcesfort
+destination: site
 template:
   bootstrap: 5
-destination: site
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [email, orcid, web, linkedin]
+  components:
+    email:
+      icon: fa-solid fa-envelope
+      text: Email
+      href: mailto:maicel.monzon@gmail.com
+    orcid:
+      icon: fab fa-orcid
+      text: ORCID
+      href: https://orcid.org/0000-0003-2117-9145
+    web:
+      icon: fa-solid fa-globe
+      text: Web
+      href: https://bioestadisticaedu.com/
+    linkedin:
+      icon: fab fa-linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/maicel-monzon/
