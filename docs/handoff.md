@@ -22,10 +22,10 @@ mature the texts: imagine a human newcomer facing this process today; one agent 
 the questions such a person would ask, another answers, a third finds the simplest way
 to explain each answer. He finds the current prose «muy de máquina» (too machine-like).
 Do NOT start it before his review findings are in and the idea is debated with him
-(session of 2026-12-27). Website publication stays deferred until he closes step 3:
+(next session, after his findings are in). Website publication stays deferred until he closes step 3:
 sync `desarrollo-v0.1`, then his GitHub Pages click. `main` untouched until step 4.
 
-**What step 3 produced (HEAD `6dd27b0`, pushed).** README in English (`README.md`) and
+**What step 3 produced (HEAD `7399a79`, pushed; latest adds figures and formatted tables to both guides, English and Spanish).** README in English (`README.md`) and
 Spanish (`README-ES.md`, excluded from the tarball); vignettes `getting-started`
 (English only), `readiness` + `readiness-es`, `results` + `results-es` (Spanish pairs:
 identical code chunks, translated prose — scoped option A applied at his «a todo»,
@@ -41,7 +41,7 @@ review at repo root (`revision-critica-paso3.md`): S1-S5, M1, M2, M3, M4, M5, M6
 minors m1-m3 fixed and CI-verified; m4 (logo downward ambiguity) left as is. Review
 blocks for his lupa pass, by commit: `acade43`+`6169246` (CI/lint S1-S2b, then
 S3/S4/M1/M3/M4), `5baa795` (S5/D-025), `d6fc42b` (M2/M5/M6, m1-m3), `07be140` (Spanish
-guides), `6dd27b0` (navbar).
+guides), `6dd27b0` (navbar), `7399a79` (figures/tables).
 
 **Correction that matters (D-025).** The step-2 workbook and sealed envelope used RAW
 composition (enriched pasta C04: iron 3.3 mg/100g); the package chain links the
@@ -54,8 +54,7 @@ Not a package bug: baseline linking is by design, and scenarios add enrichment b
 **Checked.** Core frozen since the step-1 closing (suite then: 3,960 passed / 0 failed /
 1 skipped). 2026-12-26: lint (indentation + line_length 80) = 0 findings on all five
 vignettes; full `R CMD build` knitting all five, exit 0. CI on GitHub: `5baa795`
-lint/pkgdown/test-coverage success; `07be140` lint/pkgdown success; `6dd27b0` was still
-running at salva time — recheck there, and recheck R-CMD-check before claiming it.
+lint/pkgdown/test-coverage success; `07be140` lint/pkgdown success; `7399a79` lint/pkgdown success; recheck R-CMD-check before claiming it.
 
 **His machines (prepared 2026-12-26 for the calm review).** PC `/d/repos/hcesfort`,
 branch `revision-local` (LOCAL-ONLY, never push), pkgdown 2.2.1: `git status --short`
@@ -67,8 +66,10 @@ clean status, `git switch arena/ddbec2bf-hcesfort`; back afterwards with
 NEVER run `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site
 destination is `site/`.
 
-**Tomorrow (2026-12-27) opens with:** (1) his block-by-block review findings; (2) debate
-the three-agent exercise before starting anything; (3) refresh the stale step-3 status
+**Next session opens with:** (1) his block-by-block review findings from the complete
+version — he reviews during his medical guard day, figures and tables in; (2) debate
+the three-agent exercise and the short-glossary question (raised
+2026-12-27; proposal recorded in PROGRESO) before starting anything; (3) refresh the stale step-3 status
 lines in `ROADMAP.md` (opening paragraph and ledger rows) with exact text and his ok —
 deliberately not touched in this salva; (4) website publication only after he closes
 step 3 (sync `desarrollo-v0.1` + his Pages click).
