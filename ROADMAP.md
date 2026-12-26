@@ -5,11 +5,11 @@
 **Lee solo esta sección.** Lo que viene después, en inglés, es el detalle técnico
 para los agentes.
 
-### Estás aquí: paso 2, un hogar de principio a fin
+### Estás aquí: paso 3, contarlo
 
-**Lo siguiente:** elegimos un hogar del ejemplo y calculas a mano, con calculadora, cada
-número: de los alimentos que compró hasta su ingesta aparente. Después, tus hogares 1,
-13 y 40.
+**Lo siguiente:** el paso 3, contarlo: el README en español y en inglés, las dos guías,
+el sitio web y el logo. Tus hogares 1, 13 y 40 se calculan a mano en el paso 4, como
+puerta antes de publicar.
 
 El paso 1 está cerrado. Así quedó:
 
@@ -25,8 +25,8 @@ El paso 1 está cerrado. Así quedó:
 | Paso | Qué hacemos | Termina cuando | Estado |
 |---|---|---|---|
 | **1. Plantillas** | Los textos nuevos, uno a uno, y los dos fallos | Dices que los dos informes se quedan como están | **Cerrado** el 24 de diciembre |
-| **2. Un hogar, de principio a fin** | Cada cálculo a mano, primero con el ejemplo y después con tus hogares 1, 13 y 40 | Los números coinciden y puedes explicar cada cálculo con tus palabras | **Aquí** |
-| **3. Contarlo** | README en español y en inglés que enseñe y venda lo que hay, dos guías (una por informe), sitio web, logo e iconos | Una persona que no lo conoce entiende qué hace y cómo empezar | Después |
+| **2. Un hogar, de principio a fin** | Cada cálculo a mano: primero el hogar 416 del ejemplo (2a, hecho el 26 de diciembre: tus números coinciden con el paquete) y después tus hogares 1, 13 y 40 (2b, en el paso 4) | 2a coincide, y la puerta 2b en el paso 4 | **2a hecho; 2b al paso 4** |
+| **3. Contarlo** | README en español y en inglés que enseñe y venda lo que hay, dos guías (una por informe), sitio web, logo e iconos | Una persona que no lo conoce entiende qué hace y cómo empezar | **Aquí** |
 | **4. Probarlo a fondo y publicar la 0.1.0** | Intentar romperlo, límites escritos, instalación desde cero, `main` al día. Sale marcada como experimental | Decides publicarla | Después |
 
 Después de la 0.1.0: personas de fuera, correo para CRAN, rOpenSci, CRAN y artículo.

@@ -249,3 +249,13 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Found by the tests:** with three times as much beans, one household of plausible energy passed the iron upper level. The example was corrected (two and a half times), not the test.
 - **Tests changed, seen by him first:** the bound on households without vehicle in `test-example-data.R` goes from 2% to 4% of the sample; the test of the presentation standard in `test-report-results.R` prepares its own group at exactly 0%, which the old example gave by chance. What each test requires is the same otherwise.
 - **Status:** approved by the maintainer on 2026-12-24 ("permiso para todos, hazlo"), with the numbers before and after in front of him; the two test lines, on the same day, by his answers "Sí, cambia esa línea" and "Sí, añade ese caso a la prueba".
+
+## D-023 — Step 2 is split: the example household now, ENGIH households 1, 13 and 40 in step 4
+
+- **Date:** 2026-12-25, closed 2026-12-26.
+- **Type:** scope decision; refines D-020 step 2 without removing it.
+- **Decision/principle:** (a) one household of `hces_example` (household 416) calculated by hand by the maintainer first; (b) his ENGIH households 1, 13 and 40 are calculated by hand in step 4, as a gate before publishing 0.1.0.
+- **What changes:** the order inside step 2. The manual check is not dropped: part (a) is done and part (b) blocks publication.
+- **Result of (a):** household 416 (15 records) recalculated by the maintainer in his own workbook matches the package: household energy 3390.3197 kcal/day and iron 16.581479 mg/day; per adult female equivalent 1814.250392 kcal and 8.873191 mg, with AFE 1.86871651.
+- **What does not change:** the manual household checks of D-010 and D-019 (part b); the core freeze (D-021).
+- **Status:** option (a) chosen by the maintainer on 2026-12-25 ("hago tu sugerencia, que es a"); part (a) closed on 2026-12-26 ("ok, terminamos, seguimos").
