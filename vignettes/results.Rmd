@@ -36,10 +36,10 @@ baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
 grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
 content <- link_composition(grams, e$crosswalk, baseline)
 afe <- adult_equivalents(
-  e$members,
-  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
-  weight_kg = c(female = 55, male = 65), pal = 1.76,
-  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+                         e$members,
+                         reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+                         weight_kg = c(female = 55, male = 65), pal = 1.76,
+                         infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
 intake <- apparent_intake(content, afe, e$households)
 ```
 
@@ -90,9 +90,9 @@ inadequacy from the iron requirement distribution:
 iron <- ref_iron_requirements
 iron <- iron[iron$group == "females_menstruating_adult", ]
 risk <- inadequacy(
-  scenarios, ref_requirements, distribution = list(iron = iron),
-  bioavailability = list(iron = 0.10), min_coverage = 0.8,
-  min_records_used = 0.8)
+                   scenarios, ref_requirements, distribution = list(iron = iron),
+                   bioavailability = list(iron = 0.10), min_coverage = 0.8,
+                   min_records_used = 0.8)
 head(risk[risk$nutrient == "iron",
           c("household_id", "scenario", "p_inadequate")], 5)
 ```
@@ -111,8 +111,8 @@ against the presentation standard before it is shown anywhere:
 design <- as_hces_design(e$households, lonely_psu = "adjust")
 folate <- risk[risk$nutrient == "folate", ]
 est <- estimate_households(
-  design, folate, "p_inadequate", by = "expenditure_group",
-  ci_method = "korn_graubard")
+                           design, folate, "p_inadequate", by = "expenditure_group",
+                           ci_method = "korn_graubard")
 est <- flag_presentation(est)
 head(est[c("scenario", "expenditure_group", "estimate", "ci_low", "ci_high",
            "n", "presentation")], 5)
