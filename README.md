@@ -48,9 +48,12 @@ estimate_households(design, risk, "p_inadequate",
 audit_log(risk)  # every exclusion, flag and assumption of the chain
 ```
 
-The vignette `vignette("getting-started", package = "hcesfort")` runs the
-chain step by step, with the probability approach for iron and the upper
-levels; `use_report_template()` writes data-readiness and results reports.
+The vignette `getting-started` runs the chain step by step, with the
+probability approach for iron and the upper levels. Two companion
+vignettes build on it: `readiness` diagnoses whether a survey can
+support the analysis before anything is estimated, and `results` turns
+estimates and scenarios into the results report. `use_report_template()`
+writes both reports from the analyst's own tables.
 
 ## What the figures are and are not
 
@@ -90,7 +93,7 @@ log of the result.
 
 ```r
 # install.packages("pak")
-pak::pak("maicel1978/hcesfort")
+pak::pak("maicel1978/hcesfort@desarrollo-v0.1")
 ```
 
 ## Origin of the method

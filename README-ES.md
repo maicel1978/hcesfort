@@ -49,11 +49,13 @@ estimate_households(design, risk, "p_inadequate",
 audit_log(risk)  # cada exclusión, marca y supuesto de la cadena
 ```
 
-La viñeta `vignette("getting-started", package = "hcesfort")` recorre la
-cadena paso a paso, con el enfoque de probabilidad para el hierro y los
-niveles superiores; `use_report_template()` escribe los informes de
-preparación de datos y de resultados. Las guías detalladas de cada informe
-llegarán con el sitio web del paquete.
+La viñeta `getting-started` recorre la cadena paso a paso, con el
+enfoque de probabilidad para el hierro y los niveles superiores. Dos
+viñetas compañeras continúan ese recorrido: `readiness` diagnostica si
+una encuesta puede sostener el análisis antes de estimar nada, y
+`results` convierte las estimaciones y los escenarios en el informe de
+resultados. `use_report_template()` escribe ambos informes desde las
+tablas propias del analista.
 
 El hogar 416 del ejemplo —dos personas, 15 alimentos— fue recalculado a mano
 desde los datos crudos, con fórmulas escritas fuera del paquete, y sus
@@ -99,7 +101,7 @@ queda escrito en el registro de auditoría del resultado.
 
 ```r
 # install.packages("pak")
-pak::pak("maicel1978/hcesfort")
+pak::pak("maicel1978/hcesfort@desarrollo-v0.1")
 ```
 
 ## Origen del método

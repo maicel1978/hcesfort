@@ -82,14 +82,16 @@ ladder
 
 The ladder counts records at each step, from included acquisitions to
 validated, linked content. Zoom in on one household of the example,
-household 416: its 15 acquisition records are all included, and a hand
-calculation from the raw quantities (outside the package) shows all 15
-linked and validated, reaching 3390.32 kcal/day for the household:
+household 416: its 15 acquisition records are all included, all linked
+and validated, and the chain reaches 3390.32 kcal/day for the household —
+the same energy obtained by hand from the raw records outside the package:
 
 ```{r household-416}
 hh416 <- e$acquisitions[e$acquisitions$household_id == 416, ]
 nrow(hh416)
 all(hh416$include)
+hh_intake <- intake[intake$household_id == 416, ]
+hh_intake$energy_kcal * hh_intake$afe
 ```
 
 Most households in a real survey do not look like that. The ladder is taken

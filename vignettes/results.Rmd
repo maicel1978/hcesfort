@@ -53,15 +53,19 @@ vehicle each household acquires, and whether it acquires any at all:
 use <- vehicle_coverage(grams, e$vehicles, afe, e$households,
                         fortifiable = "use")
 table(use$vehicle, use$acquired, useNA = "ifany")
-any_vehicle <- tapply(use$acquired, use$household_id,
-                      function(z) any(z, na.rm = TRUE))
-sum(!any_vehicle)
+acq <- split(use$acquired, use$household_id)
+known <- vapply(acq, function(z) any(!is.na(z)), logical(1))
+any_acq <- vapply(acq, function(z) any(z, na.rm = TRUE), logical(1))
+sum(!any_acq & known)
+sum(!known)
 ```
 
-The last number counts households in the coverage table that acquire no
-vehicle: a fortification scenario cannot reach them through these foods,
-however well designed it is. In the results report this becomes the section
-on households acquiring no vehicle, with its own figure by domain.
+The first count is households with at least one observed vehicle record
+that acquire no vehicle: a fortification scenario cannot reach them through
+these foods, however well designed it is. The second counts households
+with no observed vehicle record, whose coverage the table cannot judge. In
+the results report this becomes the section on households acquiring no
+vehicle, with its own figure by domain.
 
 ## 2. Scenarios: what fortification would add
 
@@ -137,7 +141,8 @@ under the same design rather than by subtracting two printed percentages:
 diff <- estimate_difference(design, folate, "p_inadequate",
                             reference = "baseline",
                             by = "expenditure_group")
-head(diff, 5)
+head(diff[c("scenario", "expenditure_group", "estimate",
+            "ci_low", "ci_high")], 5)
 ```
 
 The baseline difference is zero by construction and is not shown pretended
