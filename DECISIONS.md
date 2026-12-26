@@ -268,3 +268,11 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **What changes:** step 4 gains an explicit pre-publication gate. The "experimental" label of 0.1.0 does not waive these checks.
 - **What does not change:** the core freeze (D-021); D-023; and the step-4 duty to write the package limits before publishing (D-020).
 - **Status:** proposed by the agent and accepted in principle by the maintainer on 2026-12-26 ("si"); this entry is written only after he approves this exact text.
+
+## D-025 — Correction to D-023: household 416 iron is baseline, not raw composition
+
+- **Date:** 2026-12-26.
+- **Type:** correction; D-023 is not rewritten.
+- **Finding:** the step-2 workbook and sealed envelope used the raw composition values (pasta C04, enriched: iron 3.3 mg/100g). The package chain links to the unfortified baseline (pasta iron 1.2 mg/100g), so household 416 on the baseline is 15.741480 mg/day of iron (8.423685 mg per AFE), not 16.581479 (8.873191) as recorded in D-023. Energy is unchanged (371 kcal/100g in both), so 3390.3197 kcal/day and 1814.250392 kcal per AFE stand.
+- **What changes:** D-023's iron figures are raw-composition sums; the README household-416 claim is qualified to energy. The guides cite only household 416 energy and are unaffected. No package code changes: baseline linking is by design, and scenarios add enrichment back.
+- **Status:** proposed after the step-3 critical review; written only after the maintainer approves this exact text.

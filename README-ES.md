@@ -57,10 +57,11 @@ una encuesta puede sostener el análisis antes de estimar nada, y
 resultados. `use_report_template()` escribe ambos informes desde las
 tablas propias del analista.
 
-El hogar 416 del ejemplo —dos personas, 15 alimentos— fue recalculado a mano
-desde los datos crudos, con fórmulas escritas fuera del paquete, y sus
-totales coinciden con los del paquete de principio a fin. Esa hoja de
-cálculo es la misma que usarán las guías para mostrar el camino completo.
+El hogar 416 del ejemplo —dos personas, 15 alimentos— fue recalculado a
+mano desde los datos crudos, con fórmulas escritas fuera del paquete, y
+su energía coincide con la del paquete de principio a fin. Esa hoja de
+cálculo es la misma que usarán las guías para mostrar el camino
+completo.
 
 ## Qué son y qué no son las cifras
 
