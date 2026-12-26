@@ -1,170 +1,86 @@
 # Current handoff
 
-## 0. State on 2026-12-25 — read this first
+## 0. State on 2026-12-26 (evening) — read this first
 
 This section wins over every other document. Everything below it is history.
 
-**Where the work is.** Step 1 of the guide at the top of `ROADMAP.md` is **closed** by
-the maintainer on 2026-12-24, after reading both reports: «implementa tu sugerencia, y
-cierra la tarea, si aparece algo luego lo tomamos». Step 2 is split, by his choice on
-2026-12-25 («hago tu sugerencia, que es a»): **2a**, one household of `hces_example`
-calculated by hand now, in batches; **2b**, his ENGIH households 1, 13 and 40 move to
-step 4, before publishing 0.1.0. The exact `ROADMAP.md`/`DECISIONS.md` lines for the
-split are not yet rewritten: show them to him before editing (D-021).
+**Where the work is.** Step 1 closed 2026-12-24. Step 2a closed 2026-12-26: household
+416 of `hces_example` calculated by hand in his own workbook (Excel/LibreOffice, local
+only on his machines, never committed); energy matches the package end to end
+(3390.3197 kcal/day; 1814.250392 per AFE). Step 2b — his ENGIH households 1, 13 and 40
+by hand, plus population estimates checked against `survey`/published tables — is the
+step-4 gate before publishing 0.1.0 (D-024). Step 3 content is DONE but NOT closed: he
+is reviewing it calmly, block by block («con lupa»), before anything is published. His
+judgement on 2026-12-26: he liked the report templates more than today's documentation;
+the guides, READMEs and site are to be matured calmly through an idea he wants to debate
+first (below). A step closes only when he says so. The open pull request from this
+branch is check-only: do not merge or close it while the branch is in use; publication
+later goes by syncing `desarrollo-v0.1` at launch, with his go-ahead.
 
-**What step 1 changed.** On 2026-12-24
-the maintainer answered the numbered list of changes: 1 to 46, with 30 reworded and
-without 8, 29 and 36. They are applied, in Spanish and in English. He also approved 33
-new households in `hces_example` (D-022) and, line by line, the two tests this forced.
-No code of `R/` changed; `hces_example` and its stored results did. On closing, three
-suggestions he accepted: labels at the edge of a figure are printed whole, the baseline
-scenario has one name, and section 1 says how many households without adult female
-equivalent it counts (1,931 = 1,895 + 36 in the example). The last one added one line
-per language to `_snaps/report-snapshots.md`; he saw both lines and said yes.
+**Tonight's idea — parked until after his review.** He wants a three-agent exercise to
+mature the texts: imagine a human newcomer facing this process today; one agent asks
+the questions such a person would ask, another answers, a third finds the simplest way
+to explain each answer. He finds the current prose «muy de máquina» (too machine-like).
+Do NOT start it before his review findings are in and the idea is debated with him
+(session of 2026-12-27). Website publication stays deferred until he closes step 3:
+sync `desarrollo-v0.1`, then his GitHub Pages click. `main` untouched until step 4.
 
-**Step 2a in progress (household 416, `hces_example`).** A worksheet was prepared
-for household 416 (2 members: woman 49, girl 10; 15 records), first batch of 6 records.
-He calculated Part A (adult equivalents) by hand and the first grams columns. Review
-found his method sound and three localised slips: an addition error in the reference
-BMR (his 1303.59 for 1301.59, which propagated to the reference and the AFE), the rice
-per-day cell dividing by 78 instead of 7, and the oil grams multiplied by 10 (density
-0.92 read as 9.2); plantain and egg edible-per-day values were correct but placed in
-the purchased-per-day column. Correcting A1 only was agreed for Part A; the sealed
-expected values stay in `prueba_informe/paso2/sobre-sellado-416-tanda1.md` (local,
-ignored) and are compared only after he sends his totals.
+**What step 3 produced (HEAD `6dd27b0`, pushed).** README in English (`README.md`) and
+Spanish (`README-ES.md`, excluded from the tarball); vignettes `getting-started`
+(English only), `readiness` + `readiness-es`, `results` + `results-es` (Spanish pairs:
+identical code chunks, translated prose — scoped option A applied at his «a todo»,
+2026-12-26); logo A (teal hexagon) in `pkgdown/` with favicons, recipe recorded in
+`_pkgdown.yml` comments; pkgdown scaffold unpublished (`destination: site`,
+topic-grouped reference index, navbar ORCID/Web/LinkedIn — a `mailto:` item was removed
+2026-12-26 because pkgdown treats non-http(s) hrefs as internal links and prefixes
+`../`, breaking the address on inner pages; the email stays in `DESCRIPTION` as person
+metadata); workflow builds with `dest_dir='site'` and deploys folder `site` to
+`gh-pages` on merge to `desarrollo-v0.1` (in PR mode it only builds); author identity
+from his own data only (ORCID 0000-0003-2117-9145, Gmail, web, LinkedIn). Critical
+review at repo root (`revision-critica-paso3.md`): S1-S5, M1, M2, M3, M4, M5, M6 and
+minors m1-m3 fixed and CI-verified; m4 (logo downward ambiguity) left as is. Review
+blocks for his lupa pass, by commit: `acade43`+`6169246` (CI/lint S1-S2b, then
+S3/S4/M1/M3/M4), `5baa795` (S5/D-025), `d6fc42b` (M2/M5/M6, m1-m3), `07be140` (Spanish
+guides), `6dd27b0` (navbar).
 
-**Excel, not the R script.** A base-R script (data only, no package functions) was
-prepared, tested and shown, but he rejected it as too close to circular validation.
-The current route is an Excel/LibreOffice workbook he fills himself: data in yellow,
-blank blue formula cells, all 15 records in one matrix on sheet `Calculo_Hogar416`,
-plus `AFE`, `Factores` and `Notas_Dudas` sheets. Local copies (untracked, not package
-files): `tarea-paso2-hogar416.xlsx`, `tarea-paso2-hogar416.pdf`, `ficha-paso2-tanda1.md`,
-`paso2-hogar416.R` in the workspace root, with copies under `prueba_informe/paso2/`.
-Formulae he must write (no argument commas, so Calc locale does not matter): AFE sheet
-from its column D; matrix per record `=D*F`, `=M/G`, `=N*H`, `=O*I/100`, `=O*J/100`
-(adjust row numbers to the sheet), totals with SUMA/SUM, then `=P18/AFE!C18` and
-`=Q18/AFE!C18` if totals sit on row 18. If the workbook does not open for him, rebuild
-it from `prueba_informe/paso2/ficha-hogar-416-tanda1.md` and these formulae.
+**Correction that matters (D-025).** The step-2 workbook and sealed envelope used RAW
+composition (enriched pasta C04: iron 3.3 mg/100g); the package chain links the
+unfortified baseline (pasta iron 1.2), so HH416 baseline iron is 15.741480 mg/day
+(8.423685 per AFE), not D-023's 16.581479 (8.873191). Energy is identical either way
+(371 kcal/100g), so every energy figure in the guides stands and the README-ES
+household-416 claim now says energy only. D-023 is NOT rewritten; D-025 is the errata.
+Not a package bug: baseline linking is by design, and scenarios add enrichment back.
 
-**Parked debate (his request, end of step 2 / step 3 or a second version).**
-Conversion factors are a bottleneck: a universal package must not leave a user in a
-new country (his example: Peru) with no reference for piece weights. Dominican
-field-weighed plantain weights (fruit vs cooking plantain types) belong in an adapter
-or project table with a declared source, not in the universal core; what the core can
-give is the reusable table mechanism, guidance and templates, and possibly updatable
-per-context reference values. Nothing is implemented; the core stays frozen.
+**Checked.** Core frozen since the step-1 closing (suite then: 3,960 passed / 0 failed /
+1 skipped). 2026-12-26: lint (indentation + line_length 80) = 0 findings on all five
+vignettes; full `R CMD build` knitting all five, exit 0. CI on GitHub: `5baa795`
+lint/pkgdown/test-coverage success; `07be140` lint/pkgdown success; `6dd27b0` was still
+running at salva time — recheck there, and recheck R-CMD-check before claiming it.
 
-**Pending his decision.** The agent proposed skipping today's repetitive energy/iron
-columns and keeping a three-block gate before publishing: (1) one clean spreadsheet
-with household 416 complete (15 records) before the step-3 guides close their example;
-(2) ENGIH households 1, 13, 40 in step 4; (3) population estimates checked against
-`survey` and published tables in step 4, not by hand in a spreadsheet. He has not yet
-confirmed this gate; do not record it as agreed.
+**His machines (prepared 2026-12-26 for the calm review).** PC `/d/repos/hcesfort`,
+branch `revision-local` (LOCAL-ONLY, never push), pkgdown 2.2.1: `git status --short`
+must be clean, then `git pull --ff-only`; rebuild the reviewed site with `rm -rf site` +
+`pkgdown::build_site()` and open `site/index.html`. Laptop `/c/trabajo/repos/hcesfor`
+sits on `desarrollo-v0.1` (`e64288d`): to read the latest texts, `git fetch origin`,
+clean status, `git switch arena/ddbec2bf-hcesfort`; back afterwards with
+`git switch desarrollo-v0.1`. Never force; if status shows changes, stop and paste them.
+NEVER run `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site
+destination is `site/`.
 
-**Checked.** Full suite 3,960 passed, 0 failed, on the closing change too. CI at `8701106`:
-lint, coverage, Windows and three Linux jobs passed; see pull request 2 for the last one. The percentages of households without vehicle by
-region, area and quintile were computed again without the package: the ten agree. Pull
-request 2 exists only to run the checks: do not merge it, and do not close it while the
-branch is in use.
+**Tomorrow (2026-12-27) opens with:** (1) his block-by-block review findings; (2) debate
+the three-agent exercise before starting anything; (3) refresh the stale step-3 status
+lines in `ROADMAP.md` (opening paragraph and ledger rows) with exact text and his ok —
+deliberately not touched in this salva; (4) website publication only after he closes
+step 3 (sync `desarrollo-v0.1` + his Pages click).
 
-**Whose turn it is.** His: bring the step-1 closing change to his laptop **by path,
-never by merge** (still pending), and for step 2a open the Excel workbook, write the
-AFE and matrix formulae himself, and send the totals (home energy/iron and per AFE)
-plus any doubt line. Then compare against the sealed values and decide together
-whether batch 2 (the remaining 9 records) follows to complete household 416.
-
-**Noted, not touched.** In the example, zinc inadequacy goes from about 90% in the lowest
-quintile to 0% in the highest, which is steeper than a real survey. For step 3: the note «Ingesta aparente, no ingesta
-habitual…» is printed 13 times in the results report; it could be full the first time and
-short afterwards, at the risk that a figure copied alone loses its warning.
-
-**Rules.** `DECISIONS.md` D-021: core frozen, nothing without his yes, every test after
-a change, no test changed for convenience. Before changing a stored text of a test, show
-him the lines before and after.
-
-**Not in the core.** The wording "Survey-provided quintile" (D-011) and what the
-texts say about ENGIH figures belong in the `labels.csv` and `decisions.csv`
-of the adapter, `hcesfort.engih2018`, which this session could not read (404).
-
-### Closed: do not repeat or list as pending
-
-| Item | Evidence |
-|---|---|
-| Function references | Approved by him on 2026-12-22 (review sheet §10, `65558d8`). Six functions with `@references`, thirteen entries; the eight `ref_*` tables carry their source. On 2026-12-23 no remote branch had more, and he confirmed that the help shows them after installing |
-| `quantity`, D-015, D-016, the Spanish review sheet | Review sheet §§9 and 11, `f7b6987`, `cf81725`, `0aff47d` |
-| Render from microdata | Both Spanish reports, without errors, core at `cf81725`, adapter at `ff797b0`, both data files `verified` by md5 |
-| Comparison with the report of 2026-11-21 | 0 numbers differ: readiness 1,019 rows, results 535 rows; tables 11 and 27; 2 and 23 figures identical by md5; no visible `NA`; no warnings. `<figcaption>` to 0 is the intended change of `2897cbb`. The text differences (21 and 34 lines) were counted, not read |
-| Glossary | Dropped by him on 2026-12-22 |
-
-### For steps 2 and 3, not before
-
-- He wants a README in Spanish and in English and two guides (vignettes or articles),
-  one per report; each calculation with a small example that he can check by hand.
-  Documenting and understanding are the same step for him.
-- He asked whether that example could be the one of the README. Recommendation, to be
-  decided in step 2: yes, the same `hces_example`, following one household through the
-  chain. Today the README shows the code and no intermediate number. The README stays
-  short and the steps go in the guides. The weighted percentage needs several
-  households, and its interval is checked in step 4, not by hand.
-- The limits are already written in English, in the README ("What the figures are and
-  are not") and in section 5 of `vignettes/getting-started.Rmd`. Pending: his reading
-  and the Spanish version. Do not list them as missing.
-- Help, minor: `audit_log()` and `restore_audit()` have no example;
-  `estimate_households()` (Parker et al. 2017) and `vehicle_coverage()` (Aaron et al.
-  2017, WHO 2009) cite in the text and have no reference section.
-- Drafts to use as input: the Spanish README, paired vignettes and logo on
-  `arena/f9ed814f-hcesfort`; three beginner guides on `arena/b94782c0-hcesfort`. Rescue
-  single files. **Never merge those branches:** the first one also changes the report
-  templates and deletes `vignettes/getting-started.Rmd`.
-- Recommendation he has not answered: publish 0.1.0 first and leave 1.0.0 for later.
-
-### Critical review of the flow, 2026-12-23
-
-Facts behind the four steps of `DECISIONS.md` D-020:
-
-- From `main` (2026-11-21) to `b7f0b85` no line of code changed in `R/`, only comments;
-  `docs/` grew by about 9,300 lines.
-- `main` is an ancestor of `desarrollo-v0.1`, 289 commits behind, and the README installs
-  from `main`. It still has the wrong nutrient in the bioavailability note (RV17).
-
-Facts checked in the code:
-
-- **An independent recalculation exists.** `data-raw/golden_example.R` uses base R and
-  `survey` only and is compared at 1e-8. It covers national means, folate and iron
-  inadequacy with interval, one difference and two food-group shares, under average
-  content. It does not cover medians, domains or all or nothing. It was written by the
-  same kind of agent as the package.
-- **Iron against MIMI** (`wfp-MIMI/MIMI-R-functions`, `iron_inad_prev.R`, read only).
-  Their bands for 5, 10 and 15% against the formula of `p_inadequate_probability()`
-  rewritten in Python with our percentiles: at the middle of each band ours is 0.004 to
-  0.055 higher; on invented lognormal intakes the prevalence is 0.6 to 2.5 points higher.
-  Their cut-offs are 4 to 6% lower than IOM Table I-4 rescaled; the source of their
-  cut-offs is unknown. Ours agrees with IOM Table I-7 within 0.01
-  (`test-anchors.R`). R was not run.
-- They apply it to intake per AFE, so there is a public precedent for what
-  `docs/review-v0.2.md` finding 19 calls the package's own extension. Its proposed
-  sentence was not found in `?inadequacy`, the README or the vignette.
-
-### His machine and practical notes
-
-- Laptop: package in `/c/trabajo/repos/hcesfor`, adapter in
-  `/c/trabajo/repos/hcesfort.engih2018`. Older documents name `/d/repos/hcesfort`, the
-  other computer.
-- Reports: `/c/trabajo/informe-engih2018` (November, the reference) and
-  `/c/trabajo/informe-engih2018-nuevo` (the one he reviews). Keep both, never overwrite
-  them. The comparator is `/c/trabajo/compara.sh`, only on the laptop; it accepts the old
-  and the new folder as arguments.
-- Install: the Install button of RStudio, or
-  `install.packages("C:/trabajo/repos/hcesfor", repos = NULL, type = "source")`.
-  `devtools::install(..., upgrade = "never")` fails there. Install before rendering:
-  Quarto uses the installed package, not the checkout.
-- An agent's branch may share no history with `desarrollo-v0.1`; `git merge` then fails.
-  Give him files by path (`git checkout origin/<branch> -- <files>`), never a merge.
-- The last sessions had no R or Quarto: CI is the check, and it runs only on a push to
-  `desarrollo-v0.1` or `main`, or on a pull request. Do not declare green what was not
-  seen.
-- Talk to him in plain Spanish, name things by what they are and not by their code, one
-  task at a time, and check the repository before calling anything pending.
+**Standing rules (unchanged).** Core frozen (D-021: nothing in `R/`, `data/`,
+`data-raw/` or the calculation tests without a demonstrated numeric error and his
+explicit yes on the exact before/after text). Plain Spanish, one task at a time, no
+unexplained codes; show exact texts before editing; he closes each stage with his word —
+do not list closed work as pending. `prueba_informe/` is invisible in his viewer: use
+repo-root copies, pasted text or exact commands, never placeholder paths.
+Conversion-factor debate parked, nothing implemented. The step-2 workbook and sealed
+envelope live in `prueba_informe/paso2/` and on his machines only, never committed.
 
 ## 0a. Checkpoint 2026-12-21 (history)
 
