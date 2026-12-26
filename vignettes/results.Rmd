@@ -1,0 +1,185 @@
+---
+title: "From estimates to the results report"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From estimates to the results report}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+The vignette `getting-started` runs the calculation chain once, end to end.
+This guide takes the next step: turning household-level results into
+**population estimates with uncertainty**, comparing fortification
+scenarios against the baseline, and reading the results report that the
+package writes from those estimates. It assumes the data-readiness verdict
+has already enabled the relevant sections (see the readiness vignette).
+Each section below is self-contained and can be read on its own, starting
+from the objects it names; they share one vignette so that the chain is set
+up once, not repeated in every file.
+
+Everything runs on `hces_example`, a synthetic survey: every value is
+invented and it describes no country.
+
+```{r library}
+library(hcesfort)
+e <- hces_example
+```
+
+```{r chain}
+nutrients <- nutrient_registry(e$nutrients)
+baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
+grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
+content <- link_composition(grams, e$crosswalk, baseline)
+afe <- adult_equivalents(
+  e$members,
+  reference_kcal = reference_energy("female", 25, 55, pal = 1.76),
+  weight_kg = c(female = 55, male = 65), pal = 1.76,
+  infant_food_share = 1, pregnancy_kcal = 0, lactation_kcal = 0)
+intake <- apparent_intake(content, afe, e$households)
+```
+
+## 1. Vehicle coverage: who acquires the fortified foods
+
+Scenarios act on vehicles, so first measure coverage: how much of each
+vehicle each household acquires, and whether it acquires any at all:
+
+```{r coverage}
+use <- vehicle_coverage(grams, e$vehicles, afe, e$households,
+                        fortifiable = "use")
+table(use$vehicle, use$acquired, useNA = "ifany")
+any_vehicle <- tapply(use$acquired, use$household_id,
+                      function(z) any(z, na.rm = TRUE))
+sum(!any_vehicle)
+```
+
+The last number counts households in the coverage table that acquire no
+vehicle: a fortification scenario cannot reach them through these foods,
+however well designed it is. In the results report this becomes the section
+on households acquiring no vehicle, with its own figure by domain.
+
+## 2. Scenarios: what fortification would add
+
+`apply_scenario()` adds, to each household's apparent intake, the nutrients
+a scenario would put in the vehicles it acquires:
+
+```{r scenarios}
+scenarios <- apply_scenario(intake, use, e$scenarios,
+                            compliance_model = "average_content")
+unique(scenarios$scenario)
+```
+
+The baseline scenario is one of the rows, unmodified. Under
+`"average_content"`, only the average added content is credited; the same
+scenarios at full compliance give the upper bound. The report shows both,
+because the gap between them is itself a finding about compliance
+uncertainty.
+
+## 3. Inadequacy risk, per household and scenario
+
+`inadequacy()` gives each household, nutrient and scenario a value between
+0 and 1: for folate (EAR cut-point), 1 when apparent intake is below the
+EAR; for iron, whose requirement distribution is skewed, the probability of
+inadequacy from the iron requirement distribution:
+
+```{r risk}
+iron <- ref_iron_requirements
+iron <- iron[iron$group == "females_menstruating_adult", ]
+risk <- inadequacy(
+  scenarios, ref_requirements, distribution = list(iron = iron),
+  bioavailability = list(iron = 0.10), min_coverage = 0.8,
+  min_records_used = 0.8)
+head(risk[risk$nutrient == "iron",
+          c("household_id", "scenario", "p_inadequate")], 5)
+```
+
+Households whose records are too thin keep a missing status instead of a
+number, and the audit log counts them. A missing value is never read as
+zero intake or as adequate.
+
+## 4. Population estimates, with the survey design
+
+The share of households below a requirement is a survey estimate, so it is
+computed under the complex design, with a confidence interval, and judged
+against the presentation standard before it is shown anywhere:
+
+```{r estimates}
+design <- as_hces_design(e$households, lonely_psu = "adjust")
+folate <- risk[risk$nutrient == "folate", ]
+est <- estimate_households(
+  design, folate, "p_inadequate", by = "expenditure_group",
+  ci_method = "korn_graubard")
+est <- flag_presentation(est)
+head(est[c("scenario", "expenditure_group", "estimate", "ci_low", "ci_high",
+           "n", "presentation")], 5)
+```
+
+Three things to read here. The estimate is a proportion of **households**,
+not of persons: food is apportioned by adult equivalents, so the unit
+throughout is the household. The interval uses the Korn–Graubard method for
+proportions under complex designs. And `presentation` can suppress a cell
+whose interval is too wide to print honestly: suppressed is reported as
+suppressed, never as zero.
+
+## 5. Differences against the baseline
+
+Scenario effects are read as differences against the baseline, estimated
+under the same design rather than by subtracting two printed percentages:
+
+```{r difference}
+diff <- estimate_difference(design, folate, "p_inadequate",
+                            reference = "baseline",
+                            by = "expenditure_group")
+head(diff, 5)
+```
+
+The baseline difference is zero by construction and is not shown pretended
+as a finding. In the report these differences sit next to the inadequacy
+figure, so the reader sees both the level and the scenario effect with
+their uncertainty.
+
+## 6. Which food groups contribute the apparent intake
+
+Before modelling fortification, it helps to know where today's nutrients
+come from. `food_group_intake()` attributes each household's apparent
+nutrients to food groups, and `food_group_shares()` estimates each group's
+share of the total under the design:
+
+```{r groups}
+groups <- food_group_intake(content, e$food_groups, afe, e$households)
+shares <- food_group_shares(design, groups)
+head(subset(shares, variable == "iron_mg"), 5)
+```
+
+A vehicle that contributes little to a nutrient's apparent intake cannot
+move its inadequacy much, however complete its coverage. This section is
+the reality check on the scenario list.
+
+## 7. Generating the results report
+
+```{r template}
+dir <- file.path(tempdir(), "my-report")
+files <- use_report_template(dir, lang = "en")
+basename(files)
+unlink(dir, recursive = TRUE)
+```
+
+The template is shared with the readiness report: the survey enters once,
+in `_inputs.R`, and `results.qmd` shows only the sections the readiness
+verdict enabled. Rendering (with Quarto) inside the copied folder produces
+`results.html`:
+
+```sh
+quarto render results.qmd
+```
+
+Read the report in its own order: main findings first, then coverage, then
+inadequacy and scenarios, always with the technical note attached. The
+figures compare scenarios on the same data; they are screening results on
+apparent intake, not prevalences of inadequacy in persons. The
+`getting-started` vignette spells out each limit, and every result object
+carries its audit log, where each exclusion and assumption is written down.
