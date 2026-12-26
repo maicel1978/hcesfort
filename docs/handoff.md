@@ -1,13 +1,16 @@
 # Current handoff
 
-## 0. State on 2026-12-24 — read this first
+## 0. State on 2026-12-25 — read this first
 
 This section wins over every other document. Everything below it is history.
 
 **Where the work is.** Step 1 of the guide at the top of `ROADMAP.md` is **closed** by
 the maintainer on 2026-12-24, after reading both reports: «implementa tu sugerencia, y
-cierra la tarea, si aparece algo luego lo tomamos». Next is step 2, one household from
-start to finish, calculated by hand.
+cierra la tarea, si aparece algo luego lo tomamos». Step 2 is split, by his choice on
+2026-12-25 («hago tu sugerencia, que es a»): **2a**, one household of `hces_example`
+calculated by hand now, in batches; **2b**, his ENGIH households 1, 13 and 40 move to
+step 4, before publishing 0.1.0. The exact `ROADMAP.md`/`DECISIONS.md` lines for the
+split are not yet rewritten: show them to him before editing (D-021).
 
 **What step 1 changed.** On 2026-12-24
 the maintainer answered the numbered list of changes: 1 to 46, with 30 reworded and
@@ -19,14 +22,56 @@ scenario has one name, and section 1 says how many households without adult fema
 equivalent it counts (1,931 = 1,895 + 36 in the example). The last one added one line
 per language to `_snaps/report-snapshots.md`; he saw both lines and said yes.
 
+**Step 2a in progress (household 416, `hces_example`).** A worksheet was prepared
+for household 416 (2 members: woman 49, girl 10; 15 records), first batch of 6 records.
+He calculated Part A (adult equivalents) by hand and the first grams columns. Review
+found his method sound and three localised slips: an addition error in the reference
+BMR (his 1303.59 for 1301.59, which propagated to the reference and the AFE), the rice
+per-day cell dividing by 78 instead of 7, and the oil grams multiplied by 10 (density
+0.92 read as 9.2); plantain and egg edible-per-day values were correct but placed in
+the purchased-per-day column. Correcting A1 only was agreed for Part A; the sealed
+expected values stay in `prueba_informe/paso2/sobre-sellado-416-tanda1.md` (local,
+ignored) and are compared only after he sends his totals.
+
+**Excel, not the R script.** A base-R script (data only, no package functions) was
+prepared, tested and shown, but he rejected it as too close to circular validation.
+The current route is an Excel/LibreOffice workbook he fills himself: data in yellow,
+blank blue formula cells, all 15 records in one matrix on sheet `Calculo_Hogar416`,
+plus `AFE`, `Factores` and `Notas_Dudas` sheets. Local copies (untracked, not package
+files): `tarea-paso2-hogar416.xlsx`, `tarea-paso2-hogar416.pdf`, `ficha-paso2-tanda1.md`,
+`paso2-hogar416.R` in the workspace root, with copies under `prueba_informe/paso2/`.
+Formulae he must write (no argument commas, so Calc locale does not matter): AFE sheet
+from its column D; matrix per record `=D*F`, `=M/G`, `=N*H`, `=O*I/100`, `=O*J/100`
+(adjust row numbers to the sheet), totals with SUMA/SUM, then `=P18/AFE!C18` and
+`=Q18/AFE!C18` if totals sit on row 18. If the workbook does not open for him, rebuild
+it from `prueba_informe/paso2/ficha-hogar-416-tanda1.md` and these formulae.
+
+**Parked debate (his request, end of step 2 / step 3 or a second version).**
+Conversion factors are a bottleneck: a universal package must not leave a user in a
+new country (his example: Peru) with no reference for piece weights. Dominican
+field-weighed plantain weights (fruit vs cooking plantain types) belong in an adapter
+or project table with a declared source, not in the universal core; what the core can
+give is the reusable table mechanism, guidance and templates, and possibly updatable
+per-context reference values. Nothing is implemented; the core stays frozen.
+
+**Pending his decision.** The agent proposed skipping today's repetitive energy/iron
+columns and keeping a three-block gate before publishing: (1) one clean spreadsheet
+with household 416 complete (15 records) before the step-3 guides close their example;
+(2) ENGIH households 1, 13, 40 in step 4; (3) population estimates checked against
+`survey` and published tables in step 4, not by hand in a spreadsheet. He has not yet
+confirmed this gate; do not record it as agreed.
+
 **Checked.** Full suite 3,960 passed, 0 failed, on the closing change too. CI at `8701106`:
 lint, coverage, Windows and three Linux jobs passed; see pull request 2 for the last one. The percentages of households without vehicle by
 region, area and quintile were computed again without the package: the ten agree. Pull
 request 2 exists only to run the checks: do not merge it, and do not close it while the
 branch is in use.
 
-**Whose turn it is.** His: bring the closing change to his laptop **by path, never by
-merge**, and say when step 2 starts.
+**Whose turn it is.** His: bring the step-1 closing change to his laptop **by path,
+never by merge** (still pending), and for step 2a open the Excel workbook, write the
+AFE and matrix formulae himself, and send the totals (home energy/iron and per AFE)
+plus any doubt line. Then compare against the sealed values and decide together
+whether batch 2 (the remaining 9 records) follows to complete household 416.
 
 **Noted, not touched.** In the example, zinc inadequacy goes from about 90% in the lowest
 quintile to 0% in the highest, which is steeper than a real survey. For step 3: the note «Ingesta aparente, no ingesta
