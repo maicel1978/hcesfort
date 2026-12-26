@@ -152,7 +152,11 @@ piece, a piece weight with a declared source in the adapter's own factor
 table. The universal package deliberately does not ship such weights: they
 vary by food, place and market. Each resolution is rerun through the ladder
 above, so its effect on the linked share is visible before the next food is
-touched.
+touched. The current linked share is the baseline for that comparison:
+
+```{r queue-baseline}
+ladder$share_grams[ladder$step == "validated"]
+```
 
 ## 7. Energy plausibility
 

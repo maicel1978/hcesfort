@@ -94,7 +94,7 @@ queda escrito en el registro de auditoría del resultado.
   normas nacionales se quedan con sus dueños. El paquete trae solo tablas
   de referencia pequeñas, con su fuente, cada una reemplazable por
   argumento, y un ejemplo sintético.
-- **Conecta, no reemplaza.** Tablas ordenadas (tibble) de entrada y salida,
+- **Conecta, no reemplaza.** Tibbles de entrada y salida,
   estimación de varianza a través de `survey` y `srvyr`, resultados listos
   para `ggplot2`.
 

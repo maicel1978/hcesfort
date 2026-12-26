@@ -79,17 +79,18 @@ unique(scenarios$scenario)
 ```
 
 The baseline scenario is one of the rows, unmodified. Under
-`"average_content"`, only the average added content is credited; the same
-scenarios at full compliance give the upper bound. The report shows both,
-because the gap between them is itself a finding about compliance
-uncertainty.
+`"average_content"`, only the average added content is credited. The
+alternative `"all_or_nothing"` model is available in `apply_scenario()`;
+this guide keeps to the average-content model, and the report's technical
+note states which model each figure uses.
 
 ## 3. Inadequacy risk, per household and scenario
 
 `inadequacy()` gives each household, nutrient and scenario a value between
 0 and 1: for folate (EAR cut-point), 1 when apparent intake is below the
 EAR; for iron, whose requirement distribution is skewed, the probability of
-inadequacy from the iron requirement distribution:
+inadequacy from the iron requirement distribution (see also
+`getting-started`, section 3, for the same calculation in the quick tour):
 
 ```{r risk}
 iron <- ref_iron_requirements

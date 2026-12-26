@@ -1,3 +1,7 @@
+# Logo: pkgdown/logo.svg is the vector source (teal hexagon, three white
+# chevrons). pkgdown/logo.png is its 1200px render; the favicons in
+# pkgdown/favicon/ are resized from that render. Regenerate the PNGs from
+# the SVG when the logo changes; do not edit the PNGs by hand.
 url: https://maicel1978.github.io/hcesfort/
 title: hcesfort
 destination: site
@@ -24,3 +28,31 @@ navbar:
       icon: fab fa-linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/maicel-monzon/
+reference:
+- title: Data contracts and validation
+  contents:
+  - matches("^(validate_|check_|hces_schema)")
+- title: Conversions and composition
+  contents:
+  - matches("^(convert_units|link_composition|unfortified_baseline|fill_composition|unmatched_foods|label_codes|missing_values)")
+- title: Intake and fortification
+  contents:
+  - matches("^(adult_equivalents|apparent_intake|apply_scenario|vehicle_coverage)")
+- title: Adequacy and upper levels
+  contents:
+  - matches("^(inadequacy|above_ul|nutrient_density|who2009_levels)")
+- title: Design-based estimation
+  contents:
+  - matches("^(as_hces_design|estimate_|flag_)")
+- title: Food groups
+  contents:
+  - matches("^food_group")
+- title: Readiness and reports
+  contents:
+  - matches("^(readiness_|linkage_ladder|use_report_template)")
+- title: Audit and utilities
+  contents:
+  - matches("^(audit_|restore_audit|read_|hcesfort_errors)")
+- title: Reference data
+  contents:
+  - matches("^(reference_energy|reference_tables|nutrient_registry|ref_|hces_example)")
