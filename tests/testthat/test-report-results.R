@@ -12,14 +12,16 @@ say_results <- list(
     exact = "In the sample, the same value in every household",
     ul_zero = "no household exceeds the upper level of",
     region_disabled = "Region: disabled: input absent",
-    food_groups_disabled = "Contribution of each food group: disabled",
+    food_groups_disabled =
+      "Contribution of each food group to apparent intake: disabled",
     no_data = "No data", no_content = "No zinc from: "
   ),
   es = list(
     exact = "En la muestra, el mismo valor en todos los hogares",
     ul_zero = "ningún hogar supera el nivel máximo de",
     region_disabled = "Región: deshabilitada: falta el insumo",
-    food_groups_disabled = "Aporte de cada grupo de alimentos: deshabilitada",
+    food_groups_disabled = paste0("Aporte de cada grupo de alimentos a la ",
+                                  "ingesta aparente: deshabilitada"),
     no_data = "Sin dato", no_content = "Sin aporte de zinc: "
   )
 )
@@ -347,7 +349,15 @@ test_that("the presentation standard marks every estimate (R17, R19)", {
     "presentation_standard$value[presentation_standard$criterion ==",
     "'min_n'] <- 450"
   ), "choices$max_small_cells <- 1")
-  r <- knit_report("en", "results", append = big_n)
+  # No rural household without a vehicle: an estimate of exactly 0%.
+  rural_zero <- c(
+    "buyers <- acquisitions$household_id[acquisitions$food_code %in%",
+    "                                      vehicles$food_code]",
+    "rural <- households$household_id[households$area == 'rural']",
+    "acquisitions <- acquisitions[acquisitions$household_id %in% buyers |",
+    "                               !acquisitions$household_id %in% rural, ]"
+  )
+  r <- knit_report("en", "results", append = c(big_n, rural_zero))
   small <- 0
   for (key in names(r$tables)) {
     d <- r$tables[[key]]
@@ -472,9 +482,10 @@ test_that("the upper-level exhibit has the column at compliance 1 (V3.1)", {
   skip_if_no_knit()
   # Maintainer's rule (2026-11-16): no report leaves without it. It bounds
   # the share under either model (P218).
-  head <- c(en = "At compliance 1 (%)", es = "Con cumplimiento 1 (%)")
-  note <- c(en = "At compliance 1: the same levels",
-            es = "Con cumplimiento 1: los mismos niveles")
+  head <- c(en = "Above UL at 100% compliance (%)",
+            es = "Por encima del UL con cumplimiento del 100% (%)")
+  note <- c(en = "At 100% compliance: the same levels",
+            es = "Con cumplimiento del 100%: los mismos niveles")
   for (lang in results_langs) {
     r <- shipped_results(lang)
     md <- strip_comments(r$md)
@@ -499,4 +510,75 @@ test_that("the upper-level exhibit has the column at compliance 1 (V3.1)", {
                    append = "scenarios$compliance <- 1")
   expect_null(r$figures$R3.3$data$above_ul_full)
   expect_false(grepl(note[["en"]], strip_comments(r$md), fixed = TRUE))
+})
+
+test_that("the figures of R1.4 share an axis from 0 to the largest limit", {
+  skip_if_no_knit()
+  axis <- function(g) {
+    ggplot2::ggplot_build(g)$layout$panel_params[[1]]$x$limits
+  }
+  says <- c(en = "expanded percentage-axis scale",
+            es = "escala ampliada del eje porcentual")
+  for (lang in results_langs) {
+    r <- shipped_results(lang)
+    keys <- grep("^R1\\.4", names(r$figures), value = TRUE)
+    expect_gt(length(keys), 1)
+    top <- max(vapply(r$figures[keys], function(g) {
+      max(g$data$ci_high, na.rm = TRUE)
+    }, numeric(1)))
+    for (key in keys) {
+      expect_equal(axis(r$figures[[key]]), c(0, top), info = key)
+    }
+    # The other shares keep the axis from 0 to 100.
+    expect_identical(axis(r$figures$R1.1), c(0, 100))
+    # Once under each figure, and not under the tables of the appendix.
+    said <- gregexpr(says[[lang]], strip_comments(r$md), fixed = TRUE)[[1]]
+    expect_length(said, length(keys))
+  }
+})
+
+test_that("the criteria of the standard say their unit (RT2)", {
+  skip_if_no_knit()
+  says <- list(en = c("The values do not share a unit", "(proportion)"),
+               es = c("Los valores no comparten una unidad", "(proporción)"))
+  percent <- c(en = "Value (%)", es = "Valor (%)")
+  for (lang in results_langs) {
+    r <- shipped_results(lang)
+    md <- strip_comments(r$md)
+    for (s in says[[lang]]) expect_match(md, s, fixed = TRUE)
+    expect_false(grepl(percent[[lang]], md, fixed = TRUE), info = lang)
+    # The values themselves are those of the standard.
+    expect_identical(r$tables$RT2$value, ref_presentation_standard$value)
+  }
+})
+
+test_that("the full name of the AFE comes with its abbreviation", {
+  skip_if_no_knit()
+  full <- c(en = "adult female equivalent (AFE)",
+            es = "equivalente de mujer adulta (EMA)")
+  for (lang in results_langs) {
+    md <- strip_comments(shipped_results(lang)$md)
+    short <- sub(".*\\((.*)\\)", "\\1", full[[lang]])
+    first <- regexpr(paste0("\\b", short, "\\b"), md)[[1]]
+    expect_identical(first, regexpr(full[[lang]], md, fixed = TRUE)[[1]] +
+                       nchar(full[[lang]]) - nchar(short) - 1L, info = lang)
+  }
+})
+
+# RV1: a nutrient without a requirement was printed as "NA: NA".
+test_that("a nutrient without a requirement is named, not assessed (RV1)", {
+  skip_if_no_knit()
+  says <- c(en = "Not assessable: Zinc.", es = "No evaluable: Zinc.")
+  for (lang in results_langs) {
+    expect_false(grepl(says[[lang]], shipped_results(lang)$md, fixed = TRUE),
+                 info = lang)
+    r <- knit_report(lang, "results", append = paste(
+      "requirements <- requirements[requirements$nutrient != 'zinc', ]"
+    ))
+    expect_match(r$md, says[[lang]], fixed = TRUE)
+    expect_false(grepl("NA: ", r$md, fixed = TRUE), info = lang)
+    expect_false("Zinc" %in% r$tables$R2.1$nutrient)
+    expect_false("R3.2_zinc" %in% names(r$tables))
+    expect_true("R3.2_iron" %in% names(r$tables))
+  }
 })

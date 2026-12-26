@@ -1,5 +1,6 @@
 ---
-title: "Fortificación de alimentos básicos: resultados"
+title: "Informe de resultados (HCES)"
+subtitle: "Cobertura, ingesta aparente y escenarios de fortificación"
 lang: es
 format:
   html:
@@ -66,17 +67,26 @@ Escriba aquí los hallazgos principales, a partir de las exhibiciones de
 este informe. La plantilla no escribe ninguno.
 -->
 
-## 1. Cobertura de los vehículos
+## 1. Cobertura de los vehículos de fortificación
 
 ```{r coverage}
 if (show_exhibit("R1.1")) show_exhibit("R1.2")
 ```
 
-### Cantidad entre quienes adquieren
+### Cantidad del vehículo en los hogares que lo adquieren
 
 ```{r quantity}
 show_exhibit("R1.3")
-if (enabled("coverage")) show_domains("R1.4")
+```
+
+### Hogares que no adquieren ningún vehículo
+
+```{r no-vehicle}
+if (enabled("coverage")) {
+  show_domains("R1.4")
+} else {
+  print_sentences(disabled_sentence("coverage"))
+}
 ```
 
 ## 2. Ingesta aparente inadecuada
@@ -95,7 +105,7 @@ if (show_exhibit("R3.1")) {
 }
 ```
 
-## 4. Aporte de cada grupo de alimentos
+## 4. Aporte de cada grupo de alimentos a la ingesta aparente
 
 ```{r food-groups}
 show_exhibit("R4.1")

@@ -5,7 +5,7 @@
 ## Read before working
 - `docs/specification.md`: purpose, architecture, principles.
 - `docs/analysis-map.md`: mapping from the ENGIH 2018 analysis to the package, with the errors found (E1–E26).
-- `docs/roadmap.md`: tasks in order; work only on the first open task.
+- `ROADMAP.md`: the guide at its top gives the order of work and the current step (`DECISIONS.md` D-018). `docs/roadmap.md` is the older task list, kept as history.
 - `docs/improvements.md`: proposals, their status and the decisions taken. It is long: do not read it whole. Read the items and sections that `docs/handoff.md` names (`grep -n` for their ids), and search it before adding an id so that none is repeated.
 - `docs/model-routing.md`: which model does which work and when to stop and hand off; `docs/handoff.md` (if present): state left by the previous session, continue from it.
 - `docs/coverage.md`: how to run and read a `covr::report()`, and what its missed lines mean; read it before adding tests to raise coverage.
@@ -18,6 +18,8 @@
 
 ## Language
 Code, identifiers, roxygen documentation, tests, commit messages and docs/ in English. A Spanish version of the main vignette is added in task 12. Talk to the maintainer in Spanish.
+
+Exception (maintainer-approved 2026-12-22): `docs/review-2026-12-21.md` alone is written in Spanish from its translation commit on — the last English version stays in Git history and is not maintained. No other file under `docs/` may be Spanish. The guide at the top of `ROADMAP.md` is also in Spanish, for the maintainer (2026-12-23): keep it short, in plain words, and do not translate it.
 
 ## Source of the method
 The repository `maicel1978/analisis_ENGIH2018` (branch `main`) is the origin of the method and the validation reference. Its code may be reused. When porting a function: generalise it (no ENGIH variable names or codes in the core), add tests, and state the source script and function in the commit message (`Ported from scripts/05_ingesta_micronutrientes.R::estimar()`).

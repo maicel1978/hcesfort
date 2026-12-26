@@ -109,8 +109,11 @@
 #' Expert Consultation, Rome, 17-24 October 2001. FAO Food and
 #' Nutrition Technical Report Series 1. Table 5.2 for the basal
 #' metabolic rate equations, Tables 3.2, 4.2 and 4.3 for the energy
-#' requirements of infants, boys and girls, and sections 6.3 and 7.2
-#' for the energy added by pregnancy and lactation.
+#' requirements of infants, boys and girls, sections 6.3 and 7.2
+#' for the energy added by pregnancy and lactation, and section 3.4
+#' for the infant requirements, consistent with a healthy woman
+#' producing enough milk for an exclusively breastfed infant up to
+#' six months.
 #' @seealso [ref_energy_requirements], [ref_bmr_equations], [audit_log()].
 #' @examples
 #' # Reference: woman of 18-30 years, 55 kg, physical activity level 1.76.

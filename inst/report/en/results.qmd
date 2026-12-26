@@ -1,5 +1,6 @@
 ---
-title: "Fortification of staple foods: results"
+title: "Results report (HCES)"
+subtitle: "Coverage, apparent intake and fortification scenarios"
 format:
   html:
     toc: true
@@ -64,17 +65,26 @@ Write the main findings here, from the exhibits of this report. The
 template writes none.
 -->
 
-## 1. Coverage of the vehicles
+## 1. Coverage of the fortification vehicles
 
 ```{r coverage}
 if (show_exhibit("R1.1")) show_exhibit("R1.2")
 ```
 
-### Quantity among acquirers
+### Quantity of the vehicle among the households that acquire it
 
 ```{r quantity}
 show_exhibit("R1.3")
-if (enabled("coverage")) show_domains("R1.4")
+```
+
+### Households that acquire no vehicle
+
+```{r no-vehicle}
+if (enabled("coverage")) {
+  show_domains("R1.4")
+} else {
+  print_sentences(disabled_sentence("coverage"))
+}
 ```
 
 ## 2. Inadequate apparent intake
@@ -93,7 +103,7 @@ if (show_exhibit("R3.1")) {
 }
 ```
 
-## 4. Contribution of each food group
+## 4. Contribution of each food group to apparent intake
 
 ```{r food-groups}
 show_exhibit("R4.1")

@@ -70,7 +70,9 @@ unique(scenarios$scenario)
 for iron, whose requirement is skewed, a probability. The mean of that value
 over households, with the survey design, is the share of households below
 the requirement. Estimates come with an interval and are judged by the
-presentation standard before they are shown.
+presentation standard before they are shown. The `results` vignette
+takes these household values to population estimates under the design
+and into the results report.
 
 ```{r risk}
 iron <- ref_iron_requirements

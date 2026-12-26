@@ -1,19 +1,95 @@
-# Current handoff — M3.5 editorial decisions and controlled changes
+# Current handoff
 
-- **Updated:** 2026-12-21
-- **Repository:** `maicel1978/hcesfort`
-- **Working branch:** `desarrollo-v0.1`
-- **Latest checkpoint:** 2026-12-21, §0 below. It supersedes this header and §3: the report template, its four rendered reports and the two-report consistency are closed with the evidence quoted there. The single next action is the microdata render.
-- **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
-- **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
-- **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
-- **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
+## 0. State on 2026-12-26 (evening) — read this first
 
-## 0. Checkpoint 2026-12-21 — read this first
+This section wins over every other document. Everything below it is history.
 
-Supersedes the header and §3 of this document. Sections 1–5 are the
-2026-12-20 checkpoint and are kept as history; where they disagree with
-this section, this section wins.
+**Where the work is.** Step 1 closed 2026-12-24. Step 2a closed 2026-12-26: household
+416 of `hces_example` calculated by hand in his own workbook (Excel/LibreOffice, local
+only on his machines, never committed); energy matches the package end to end
+(3390.3197 kcal/day; 1814.250392 per AFE). Step 2b — his ENGIH households 1, 13 and 40
+by hand, plus population estimates checked against `survey`/published tables — is the
+step-4 gate before publishing 0.1.0 (D-024). Step 3 content is DONE but NOT closed: he
+is reviewing it calmly, block by block («con lupa»), before anything is published. His
+judgement on 2026-12-26: he liked the report templates more than today's documentation;
+the guides, READMEs and site are to be matured calmly through an idea he wants to debate
+first (below). A step closes only when he says so. The open pull request from this
+branch is check-only: do not merge or close it while the branch is in use; publication
+later goes by syncing `desarrollo-v0.1` at launch, with his go-ahead.
+
+**Tonight's idea — parked until after his review.** He wants a three-agent exercise to
+mature the texts: imagine a human newcomer facing this process today; one agent asks
+the questions such a person would ask, another answers, a third finds the simplest way
+to explain each answer. He finds the current prose «muy de máquina» (too machine-like).
+Do NOT start it before his review findings are in and the idea is debated with him
+(next session, after his findings are in). Website publication stays deferred until he closes step 3:
+sync `desarrollo-v0.1`, then his GitHub Pages click. `main` untouched until step 4.
+
+**What step 3 produced (HEAD `7399a79`, pushed; latest adds figures and formatted tables to both guides, English and Spanish).** README in English (`README.md`) and
+Spanish (`README-ES.md`, excluded from the tarball); vignettes `getting-started`
+(English only), `readiness` + `readiness-es`, `results` + `results-es` (Spanish pairs:
+identical code chunks, translated prose — scoped option A applied at his «a todo»,
+2026-12-26); logo A (teal hexagon) in `pkgdown/` with favicons, recipe recorded in
+`_pkgdown.yml` comments; pkgdown scaffold unpublished (`destination: site`,
+topic-grouped reference index, navbar ORCID/Web/LinkedIn — a `mailto:` item was removed
+2026-12-26 because pkgdown treats non-http(s) hrefs as internal links and prefixes
+`../`, breaking the address on inner pages; the email stays in `DESCRIPTION` as person
+metadata); workflow builds with `dest_dir='site'` and deploys folder `site` to
+`gh-pages` on merge to `desarrollo-v0.1` (in PR mode it only builds); author identity
+from his own data only (ORCID 0000-0003-2117-9145, Gmail, web, LinkedIn). Critical
+review at repo root (`revision-critica-paso3.md`): S1-S5, M1, M2, M3, M4, M5, M6 and
+minors m1-m3 fixed and CI-verified; m4 (logo downward ambiguity) left as is. Review
+blocks for his lupa pass, by commit: `acade43`+`6169246` (CI/lint S1-S2b, then
+S3/S4/M1/M3/M4), `5baa795` (S5/D-025), `d6fc42b` (M2/M5/M6, m1-m3), `07be140` (Spanish
+guides), `6dd27b0` (navbar), `7399a79` (figures/tables).
+
+**Correction that matters (D-025).** The step-2 workbook and sealed envelope used RAW
+composition (enriched pasta C04: iron 3.3 mg/100g); the package chain links the
+unfortified baseline (pasta iron 1.2), so HH416 baseline iron is 15.741480 mg/day
+(8.423685 per AFE), not D-023's 16.581479 (8.873191). Energy is identical either way
+(371 kcal/100g), so every energy figure in the guides stands and the README-ES
+household-416 claim now says energy only. D-023 is NOT rewritten; D-025 is the errata.
+Not a package bug: baseline linking is by design, and scenarios add enrichment back.
+
+**Checked.** Core frozen since the step-1 closing (suite then: 3,960 passed / 0 failed /
+1 skipped). 2026-12-26: lint (indentation + line_length 80) = 0 findings on all five
+vignettes; full `R CMD build` knitting all five, exit 0. CI on GitHub: `5baa795`
+lint/pkgdown/test-coverage success; `07be140` lint/pkgdown success; `7399a79` lint/pkgdown success; recheck R-CMD-check before claiming it.
+
+**His machines (prepared 2026-12-26 for the calm review).** PC `/d/repos/hcesfort`,
+branch `revision-local` (LOCAL-ONLY, never push), pkgdown 2.2.1: `git status --short`
+must be clean, then `git pull --ff-only`; rebuild the reviewed site with `rm -rf site` +
+`pkgdown::build_site()` and open `site/index.html`. Laptop `/c/trabajo/repos/hcesfor`
+sits on `desarrollo-v0.1` (`e64288d`): to read the latest texts, `git fetch origin`,
+clean status, `git switch arena/ddbec2bf-hcesfort`; back afterwards with
+`git switch desarrollo-v0.1`. Never force; if status shows changes, stop and paste them.
+NEVER run `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site
+destination is `site/`.
+
+**Next session opens with:** (1) his block-by-block review findings from the complete
+version — he reviews during his medical guard day, figures and tables in, plus his markings for the visual-polish block:
+vignette figures/tables up to the reports' presentation standard (axes,
+titles, terminology) and better explanations — reports and vignettes
+equally or more polished than the documents; (2) debate
+the three-agent exercise and the short-glossary question (raised
+2026-12-27; proposal recorded in PROGRESO) before starting anything; (3) refresh the stale step-3 status
+lines in `ROADMAP.md` (opening paragraph and ledger rows) with exact text and his ok —
+deliberately not touched in this salva; (4) website publication only after he closes
+step 3 (sync `desarrollo-v0.1` + his Pages click).
+
+**Standing rules (unchanged).** Core frozen (D-021: nothing in `R/`, `data/`,
+`data-raw/` or the calculation tests without a demonstrated numeric error and his
+explicit yes on the exact before/after text). Plain Spanish, one task at a time, no
+unexplained codes; show exact texts before editing; he closes each stage with his word —
+do not list closed work as pending. `prueba_informe/` is invisible in his viewer: use
+repo-root copies, pasted text or exact commands, never placeholder paths.
+Conversion-factor debate parked, nothing implemented. The step-2 workbook and sealed
+envelope live in `prueba_informe/paso2/` and on his machines only, never committed.
+
+## 0a. Checkpoint 2026-12-21 (history)
+
+Kept as evidence of what was closed on that date. §0 wins over it. Its "single next
+action", the microdata render, is done.
 
 - **Remote HEAD:** `6483579` ("Accept the label of the risk section"),
   pushed to `desarrollo-v0.1`. The maintainer's local tree is clean and
@@ -91,7 +167,7 @@ preparation.
 treat absent household–vehicle records equivalently (M3.2, §1 below). It
 still requires documentary evidence and must not be reopened without it.
 
-### Single next action
+### Single next action (done 2026-12-23)
 
 Render the readiness and results reports from the maintainer's survey data
 with the current template, and compare against the previous microdata run.
@@ -108,6 +184,26 @@ Tier B/C review rows are batched without changing template or code (review
 sheet §7). Tier A sections — `quantity`, reference truth, verdicts on
 D-015/D-016, spec keep/delete — open one at a time. Each review-sheet section
 carries a live Tracking line, updated in the turn its state changes.*
+
+*Addendum 2026-12-22 (session handoff). Closed since this checkpoint, do not
+reopen: pending item (c), `quantity`, is a subsection of Coverage (`f7b6987`,
+review sheet §9), so all five labels of the verdict are headings; pending item
+(e), the references, are present and checked against their sources (`0947aa8`,
+`65558d8`, review sheet §10); of item (b), R-CMD-check (macOS included), lint and
+coverage are green on `65558d8`, `f71271c` and `8be668a`. The review sheet
+`docs/review-2026-12-21.md` is in Spanish since `0aff47d`. The next
+conversational task is T10, the maintainer's yes or no on D-015 and D-016: start a
+session from `desarrollo-v0.1` and read review sheet §§8 and 11; the prompt is
+in §8. The microdata render above is still the single evidence bottleneck, and
+the freeze stands.*
+
+*Addendum 2026-12-22 (T10 closed). The maintainer approved D-015 and D-016 (review
+sheet §11) and authorised one exception to the template freeze: three section names
+changed in both languages, text only (`DECISIONS.md` D-015). When the microdata
+render is compared with the previous run, those three names are expected to differ,
+in the headings of the results report and in the verdict and inventory tables of the
+readiness report; no number and none of the six counts may move because of them.
+Next conversational task: T11, keep or delete `docs/spec-not-assessable.md`.*
 
 ### Boundaries, unchanged
 

@@ -1199,6 +1199,12 @@ Adapter `10f77c2`: the expectations of S25 and E18 that failed on
 |---|---|---|---|---|
 | P254 | high | **Before the adapter repository is made public, review the small cells of the step 2 results and the INCAP licence.** `acceptance-results/step2/step2_missing_values.csv` and `step2_unmatched_foods.csv` (adapter, commit `c8fcd78`) have rows that count one or two households; they hold no identifier and are published as they are while the repository is private (maintainer's decision of 2026-11-21). The same review settles whether the INCAP composition rows shipped in `inst/extdata/` may be redistributed (P26). | Disclosure control of small cells; redistribution terms of the composition table not recorded. | before the adapter goes public |
 
+## Names of the report sections and glossary (2026-12-22, from T10)
+
+| Id | Priority | Item | Why | Task |
+|---|---|---|---|---|
+| P255 | medium | **Glossary in the documentation, and the place of R1.4.** The maintainer wants a glossary with the definition of each term. The section names were reviewed on 2026-12-22 and three changed in both languages (`DECISIONS.md` D-015). Open: (1) the glossary; it starts from the table of design v3 section 8, not from the old draft (`docs/report-review-notes.md` section 4). (2) R1.4, "households that acquire no vehicle", is a coverage figure printed under the subsection `quantity`; moving it before that subsection changes the order of the exhibits (R1.4 before R1.3), so it needs its own decision. | Asked by the maintainer on 2026-12-22. | M4, after the microdata render and before v0.1.0 |
+
 ## Quality review of the reports (2026-12-21)
 
 `inst/report/` read in full against the rules of `CLAUDE.md` (classed
