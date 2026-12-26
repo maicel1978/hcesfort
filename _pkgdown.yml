@@ -10,12 +10,12 @@ template:
 navbar:
   structure:
     left: [intro, reference, articles, news]
-    right: [email, orcid, web, linkedin]
+    right: [orcid, web, linkedin]
+  # No mailto: navbar component: pkgdown treats every href not starting
+  # with http(s) as an internal link and prefixes it with ../ on inner
+  # pages, which breaks the address (../mailto:...). The email stays in
+  # DESCRIPTION (person) as package metadata.
   components:
-    email:
-      icon: fa-solid fa-envelope
-      text: Email
-      href: mailto:maicel.monzon@gmail.com
     orcid:
       icon: fab fa-orcid
       text: ORCID
