@@ -53,9 +53,18 @@ inv2 <- readiness_inventory(
 inv2[!inv2$present & inv2$role == "essential", ]
 ```
 
-Nothing here is fixed by editing the inventory output: a missing essential
-input disables the sections that need it in the verdict (Section 4), and the
-report says so in words.
+Filling a gap means supplying the table, not editing this output: a missing
+essential input disables the sections that need it in the verdict (Section 5),
+and the report says so in words.
+
+Some inputs only refine the adult female equivalents (AFE), which apportion
+each household's food among its members. Two are optional: the age of infants
+in months and the individual weight of adults. When the first is missing, the
+calculation uses the mean monthly energy requirement for the first year of
+life, by sex. When the second is missing, it uses the sex-specific reference
+weights given in the inputs (here 55 kg for women and 65 kg for men). A missing
+optional input affects the AFE and the results that depend on it; it does not
+invalidate results whose required inputs are present.
 
 ## 2. The minimum chain to reach the diagnosis
 

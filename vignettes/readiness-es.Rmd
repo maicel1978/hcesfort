@@ -54,9 +54,19 @@ inv2 <- readiness_inventory(
 inv2[!inv2$present & inv2$role == "essential", ]
 ```
 
-Nada de esto se arregla editando la salida del inventario: un insumo
-esencial faltante deshabilita las secciones que lo necesitan en el
+Un hueco no se arregla editando esta salida, sino aportando la tabla: un
+insumo esencial faltante deshabilita las secciones que lo necesitan en el
 veredicto (sección 5), y el informe lo dice con palabras.
+
+Algunos insumos solo afinan los equivalentes adultos femeninos (AFE), que
+reparten los alimentos de cada hogar entre sus miembros. Dos son opcionales:
+la edad de los lactantes en meses y el peso individual de los adultos. Si
+falta la primera, el cálculo usa el requerimiento energético mensual medio
+del primer año de vida, por sexo. Si falta la segunda, usa los pesos de
+referencia por sexo indicados en los datos de entrada (en este ejemplo, 55 kg
+para mujeres y 65 kg para hombres). La ausencia de un insumo opcional afecta
+a los AFE y a los resultados que dependen de ellos; no invalida los
+resultados cuyos insumos obligatorios están presentes.
 
 ## 2. La cadena mínima para llegar al diagnóstico
 
