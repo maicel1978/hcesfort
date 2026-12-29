@@ -68,8 +68,13 @@ invalidate results whose required inputs are present.
 
 ## 2. The minimum chain to reach the diagnosis
 
-The checks need an intake object and the linkage ladder, so we run the chain
-from `getting-started` up to apparent intake:
+Apparent intake is the sum of the nutrients in each household's records,
+divided by its adult female equivalents (AFE): intake per AFE per day. The
+checks need that intake object and the linkage ladder, so we run the same
+functions as the report template, up to apparent intake. The reference values
+in the code (a woman of 25 years and 55 kg, physical activity level 1.76, and
+no pregnancy or lactation) belong to the example; in a real analysis, the
+analyst sets them.
 
 ```{r chain}
 nutrients <- nutrient_registry(e$nutrients)

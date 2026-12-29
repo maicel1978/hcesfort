@@ -70,9 +70,13 @@ resultados cuyos insumos obligatorios están presentes.
 
 ## 2. La cadena mínima para llegar al diagnóstico
 
-Los chequeos necesitan un objeto de ingesta y la escalera de
-vinculación, así que corremos la cadena de `getting-started` hasta la
-ingesta aparente:
+La ingesta aparente es la suma de los nutrientes de los registros de cada
+hogar, dividida entre sus AFE: ingesta aparente por AFE al día. Los chequeos
+necesitan ese objeto de ingesta y la escalera de vinculación, así que corremos
+las mismas funciones que usa la plantilla, hasta la ingesta aparente. Los
+valores de referencia del código (una mujer de 25 años y 55 kg, nivel de
+actividad física 1,76, sin embarazo ni lactancia) son los del ejemplo; en un
+análisis real los decide el analista.
 
 ```{r chain}
 nutrients <- nutrient_registry(e$nutrients)
