@@ -1,90 +1,71 @@
 # Current handoff
 
-## 0. State on 2026-12-26 (evening) — read this first
+## 0. State on 2026-12-28 — read this first
 
 This section wins over every other document. Everything below it is history.
 
-**Where the work is.** Step 1 closed 2026-12-24. Step 2a closed 2026-12-26: household
-416 of `hces_example` calculated by hand in his own workbook (Excel/LibreOffice, local
-only on his machines, never committed); energy matches the package end to end
-(3390.3197 kcal/day; 1814.250392 per AFE). Step 2b — his ENGIH households 1, 13 and 40
-by hand, plus population estimates checked against `survey`/published tables — is the
-step-4 gate before publishing 0.1.0 (D-024). Step 3 content is DONE but NOT closed: he
-is reviewing it calmly, block by block («con lupa»), before anything is published. His
-judgement on 2026-12-26: he liked the report templates more than today's documentation;
-the guides, READMEs and site are to be matured calmly through an idea he wants to debate
-first (below). A step closes only when he says so. The open pull request from this
-branch is check-only: do not merge or close it while the branch is in use; publication
-later goes by syncing `desarrollo-v0.1` at launch, with his go-ahead.
+**Verified clean on GitHub (audited 2026-12-28).** The maintainer feared another
+session had tangled things («creo que el anterior la lió»). Remote state is exactly as
+expected: `arena/ddbec2bf-hcesfort` at `6b0d329` (last commit before this salva),
+`desarrollo-v0.1` at `e64288d` (his earlier checkpoint sync; nothing new was pushed
+there), `main` at `d6d319f` (untouched), PR #2 open and check-only («no fusionar»).
+No other session pushed anything. The only unverified surface is his own machines: he
+tried working there with another session, so BEFORE trusting either clone collect
+`git branch --show-current`, `git log -1 --oneline` and `git status --short` from the PC
+(`/d/repos/hcesfort`, branch `revision-local`, LOCAL-ONLY, never push) and the laptop
+(`/c/trabajo/repos/hcesfor`) and compare; never force, and never pull over unexplained
+local changes — stop and paste instead.
 
-**Tonight's idea — parked until after his review.** He wants a three-agent exercise to
-mature the texts: imagine a human newcomer facing this process today; one agent asks
-the questions such a person would ask, another answers, a third finds the simplest way
-to explain each answer. He finds the current prose «muy de máquina» (too machine-like).
-Do NOT start it before his review findings are in and the idea is debated with him
-(next session, after his findings are in). Website publication stays deferred until he closes step 3:
-sync `desarrollo-v0.1`, then his GitHub Pages click. `main` untouched until step 4.
+**Incoming work order: his `informe-revision-2.md`.** After a calm guard-day review he
+filed a full review report (repo root, untracked for now; copy in
+`prueba_informe/paso3/informe-revision-2.md`). Read it before proposing anything; where
+it differs from older assistant advice, it rules. Core asks, in his terms: (1) vignettes
+must reach the templates' maturity — he explicitly allows pragmatically copying template
+figures/tables exactly into vignettes, or improving them; vignettes teach package use,
+site articles cover topics/integrations (field updating of conversion factors with other
+packages, sensitivity analyses, fortification discussions) — do not confuse them.
+(2) Remove the social/contact links from the site navbar (ORCID/Web/LinkedIn): he wants
+a clean bar like dplyr/tidyverse sites; the email item is already out. (3) Frame
+everything by the analyst's workflow and his two audiences: the data analyst who must
+structure the work (what is essential/optional, HCES-primary vs secondary sources,
+critical points — piece-weight conversion factors, the bridge/crosswalk to composition
+tables), and decision-makers (WFP regional nutrition officers, governments) who need
+evidence to justify spending without academic protest. (4) Put the apparent-intake
+equation explicitly in README and `getting-started`, tied to the estimates; consider a
+decision-facing example in README (his candidate: Figura R0, inadequate households by
+scenario, % with 95% CI). (5) Examples/code must feel easy, not intimidating; show the
+conversion-table and linkage bottlenecks being resolved gradually, re-running the
+readiness template to watch the diagnosis improve. (6) His Mermaid flow-diagram idea
+(essential/optional, primary/secondary, critical points) needs its own thinking session
+first — do not draw it uncritically. (7) Bilingual README policy: revisit before the
+final version with him; remove only if it harms the package, after he has understood it.
+(8) Closing check before v0.1.0: a hostile peer-review-style pass (rOpenSci lens, both
+audiences, and a fortification methodologist hunting for theory holes).
 
-**What step 3 produced (HEAD `7399a79`, pushed; latest adds figures and formatted tables to both guides, English and Spanish).** README in English (`README.md`) and
-Spanish (`README-ES.md`, excluded from the tarball); vignettes `getting-started`
-(English only), `readiness` + `readiness-es`, `results` + `results-es` (Spanish pairs:
-identical code chunks, translated prose — scoped option A applied at his «a todo»,
-2026-12-26); logo A (teal hexagon) in `pkgdown/` with favicons, recipe recorded in
-`_pkgdown.yml` comments; pkgdown scaffold unpublished (`destination: site`,
-topic-grouped reference index, navbar ORCID/Web/LinkedIn — a `mailto:` item was removed
-2026-12-26 because pkgdown treats non-http(s) hrefs as internal links and prefixes
-`../`, breaking the address on inner pages; the email stays in `DESCRIPTION` as person
-metadata); workflow builds with `dest_dir='site'` and deploys folder `site` to
-`gh-pages` on merge to `desarrollo-v0.1` (in PR mode it only builds); author identity
-from his own data only (ORCID 0000-0003-2117-9145, Gmail, web, LinkedIn). Critical
-review at repo root (`revision-critica-paso3.md`): S1-S5, M1, M2, M3, M4, M5, M6 and
-minors m1-m3 fixed and CI-verified; m4 (logo downward ambiguity) left as is. Review
-blocks for his lupa pass, by commit: `acade43`+`6169246` (CI/lint S1-S2b, then
-S3/S4/M1/M3/M4), `5baa795` (S5/D-025), `d6fc42b` (M2/M5/M6, m1-m3), `07be140` (Spanish
-guides), `6dd27b0` (navbar), `7399a79` (figures/tables).
+**Standing state.** Steps 1 and 2a closed; step 3 content done, NOT closed — this
+polish block is its remaining work. Publication deferred (sync `desarrollo-v0.1` + his
+Pages click at launch). Core frozen (D-021); D-024 gate (ENGIH 1/13/40 by hand +
+estimates vs `survey`) still stands before 0.1.0. Last verified code state: `7399a79`
+(figures/tables in both guides) lint clean, full build knitting five vignettes exit 0,
+CI lint/pkgdown success; suite 3,960/0/1 at step-1 closing, core unchanged since.
 
-**Correction that matters (D-025).** The step-2 workbook and sealed envelope used RAW
-composition (enriched pasta C04: iron 3.3 mg/100g); the package chain links the
-unfortified baseline (pasta iron 1.2), so HH416 baseline iron is 15.741480 mg/day
-(8.423685 per AFE), not D-023's 16.581479 (8.873191). Energy is identical either way
-(371 kcal/100g), so every energy figure in the guides stands and the README-ES
-household-416 claim now says energy only. D-023 is NOT rewritten; D-025 is the errata.
-Not a package bug: baseline linking is by design, and scenarios add enrichment back.
-
-**Checked.** Core frozen since the step-1 closing (suite then: 3,960 passed / 0 failed /
-1 skipped). 2026-12-26: lint (indentation + line_length 80) = 0 findings on all five
-vignettes; full `R CMD build` knitting all five, exit 0. CI on GitHub: `5baa795`
-lint/pkgdown/test-coverage success; `07be140` lint/pkgdown success; `7399a79` lint/pkgdown success; recheck R-CMD-check before claiming it.
-
-**His machines (prepared 2026-12-26 for the calm review).** PC `/d/repos/hcesfort`,
-branch `revision-local` (LOCAL-ONLY, never push), pkgdown 2.2.1: `git status --short`
-must be clean, then `git pull --ff-only`; rebuild the reviewed site with `rm -rf site` +
-`pkgdown::build_site()` and open `site/index.html`. Laptop `/c/trabajo/repos/hcesfor`
-sits on `desarrollo-v0.1` (`e64288d`): to read the latest texts, `git fetch origin`,
-clean status, `git switch arena/ddbec2bf-hcesfort`; back afterwards with
-`git switch desarrollo-v0.1`. Never force; if status shows changes, stop and paste them.
-NEVER run `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site
-destination is `site/`.
-
-**Next session opens with:** (1) his block-by-block review findings from the complete
-version — he reviews during his medical guard day, figures and tables in, plus his markings for the visual-polish block:
-vignette figures/tables up to the reports' presentation standard (axes,
-titles, terminology) and better explanations — reports and vignettes
-equally or more polished than the documents; (2) debate
-the three-agent exercise and the short-glossary question (raised
-2026-12-27; proposal recorded in PROGRESO) before starting anything; (3) refresh the stale step-3 status
-lines in `ROADMAP.md` (opening paragraph and ledger rows) with exact text and his ok —
-deliberately not touched in this salva; (4) website publication only after he closes
-step 3 (sync `desarrollo-v0.1` + his Pages click).
+**Next session opens with:** (1) his machine-verification outputs compared (above);
+(2) read `informe-revision-2.md` with him and take his markings figure by figure;
+(3) polish block with exact before/after texts and his ok — likely first wins: navbar
+links out, then template-standard figures/tables (exact copies where he approves);
+(4) queued behind findings: short references block, three-agent exercise, short
+glossary (P255; proposal in PROGRESO), `ROADMAP.md` step-3 status refresh with exact
+text; (5) publication only after he closes step 3.
 
 **Standing rules (unchanged).** Core frozen (D-021: nothing in `R/`, `data/`,
-`data-raw/` or the calculation tests without a demonstrated numeric error and his
-explicit yes on the exact before/after text). Plain Spanish, one task at a time, no
-unexplained codes; show exact texts before editing; he closes each stage with his word —
-do not list closed work as pending. `prueba_informe/` is invisible in his viewer: use
-repo-root copies, pasted text or exact commands, never placeholder paths.
-Conversion-factor debate parked, nothing implemented. The step-2 workbook and sealed
-envelope live in `prueba_informe/paso2/` and on his machines only, never committed.
+`data-raw/` or calculation tests without a demonstrated numeric error and his explicit
+yes on the exact before/after text). Plain Spanish, one task at a time, no unexplained
+codes; exact texts before editing; he closes each stage with his word — do not list
+closed work as pending. `prueba_informe/` is invisible in his viewer: repo-root copies,
+pasted text or exact commands only, never placeholder paths. NEVER run
+`pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site destination is
+`site/`. Conversion-factor feature work stays parked (documenting the bottleneck in
+vignettes/articles is welcome; implementing weights in the core is not).
 
 ## 0a. Checkpoint 2026-12-21 (history)
 
