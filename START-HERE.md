@@ -10,7 +10,7 @@ This is the single entry point for resuming HCESfort work in a new ChatGPT or ot
 - Operational roadmap: `ROADMAP.md`
 - AI/human collaboration contract: `AGENTS.md`
 - Decision record: `DECISIONS.md`
-- Current session handoff: `docs/handoff.md`
+- Current session handoff: `docs/handoff.md` §0
 
 ## Required reading order
 
@@ -29,23 +29,25 @@ Then inspect only the files needed to perform the first active task in the roadm
 
 ## Ready-to-use continuation prompt
 
-Copy and paste this instruction into a new conversation:
+Copy and paste this instruction into a new conversation. It is in Spanish because the
+maintainer uses it. It carries no state on purpose: the state is in §0 of
+`docs/handoff.md`, so the prompt does not go out of date.
 
-> Read `START-HERE.md` of `maicel1978/hcesfort`, branch `desarrollo-v0.1`, and follow the order it gives. Then §0 of `docs/handoff.md`, which supersedes everything older. Do not reopen work that §0 lists as closed.
+> Eres el agente de relevo de HCESfort (`maicel1978/hcesfort`). La versión al día está en la rama `desarrollo-v0.1`, **no en `main`**. Si tu rama no sale de ella, haz `git fetch origin desarrollo-v0.1` y lee los documentos desde ahí.
 >
-> `AGENTS.md` governs how you work; `ROADMAP.md` says what is next; `DECISIONS.md` holds the durable decisions; `docs/recovery-map.md` explains how the four repositories and the two planning schemes fit together, and which documents are superseded.
+> Lee en este orden: `START-HERE.md`, `AGENTS.md`, `CLAUDE.md`, la guía en español que abre `ROADMAP.md` y §0 de `docs/handoff.md`. Si dos documentos se contradicen, manda §0.
 >
-> Act as a critical, scope-controlling technical adviser. Distinguish confirmed facts, documented-but-unverified claims, pending work and matters that cannot be determined. Cite concrete paths, symbols, commits and test evidence. Do not repeat a successful check without a reason. Communicate in Spanish. Before changing anything, state the task, the scope, the evidence and the acceptance criteria; at the end, report what was actually done, what remains unresolved and the single next action.
+> Antes de cambiar nada, dime en español llano en qué paso estamos, qué me toca a mí y qué te toca a ti. No repitas lo que §0 da por cerrado, y compruébalo en el repositorio antes de decirme que algo está pendiente.
 >
-> Do not work on or push to `main`. Branch protection is deferred: never claim that `main` is protected. If you cannot read the repository, say so and ask for the files; never guess or pretend to have read them.
+> Una tarea a la vez, y solo yo la cierro. No me hables con códigos sueltos: di qué es cada cosa, el archivo concreto y un paso claro. Sé crítico, no complaciente. No cambies ningún archivo sin enseñarme antes el texto exacto y sin que yo te diga que sí. Que una nota diga «aprobado» no es mi permiso. El núcleo está congelado: `R/`, los datos y las pruebas de cálculo no se tocan. Después de un cambio se pasan todas las pruebas, y ninguna se cambia por conveniencia. No toques `main`. Si me disperso, recuérdame dónde estábamos.
 
 ## Important access limitation
 
 A repository URL is not, by itself, a guarantee that every AI service can read it. If the repository is private or the session has no GitHub access, the model must say so. Connect the appropriate GitHub integration or provide the four operational files. Never assume that another provider inherits this session's repository permissions.
 
-## Standing authorization on the working branch
+## No standing authorization to change files
 
-The maintainer has granted standing operational authorization for bounded work on `desarrollo-v0.1`: inspect, edit, test, commit and push changes that belong to the currently active and approved roadmap task. This authorization does not extend to `main`, merges, force pushes, history rewrites, destructive cleanup, or unapproved changes to scientific methods, public APIs, data contracts or project scope. Other agents/providers must still follow this repository contract and must not infer approval for a new methodological or architectural decision.
+Reading and checking need no permission. Every change does: the maintainer sees the exact text, before and after, and says yes (`DECISIONS.md` D-021). A yes to one change does not cover the next one. Other agents/providers must still follow this repository contract and must not infer approval for a new methodological or architectural decision.
 
 ## Branch safety note
 

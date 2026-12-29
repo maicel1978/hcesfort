@@ -21,7 +21,8 @@ axis_numbers <- function() {
 # (P9: one meaning per mark). `ref` adds a dashed vertical line at a
 # reference value, or at the values of the column it names (one per
 # panel); `facet` names a column of panels. `percent` draws a 0-100 axis.
-# Rows without an estimate (suppressed) are not drawn. Both axes have
+# Rows without an estimate (suppressed) are not drawn. The value of a point
+# at the edge of a panel is printed whole, over the margin. Both axes have
 # titles (R5).
 fig_interval <- function(d, x, y, xlab, ylab, ref = NULL, facet = NULL,
                          percent = FALSE) {
@@ -47,7 +48,8 @@ fig_interval <- function(d, x, y, xlab, ylab, ref = NULL, facet = NULL,
     g <- g + facet_wrap(facet, scales = "free_y")
   }
   limits <- if (percent) c(0, 100)
-  g + scale_x_continuous(limits = limits, labels = axis_numbers())
+  g + scale_x_continuous(limits = limits, labels = axis_numbers()) +
+    coord_cartesian(clip = "off")
 }
 
 # Effect of a scenario (section 6.3 of the design): two panels on shared

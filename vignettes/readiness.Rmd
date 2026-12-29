@@ -1,0 +1,211 @@
+---
+title: "Can this survey support the analysis?"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Can this survey support the analysis?}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+`hcesfort` estimates apparent micronutrient intake from a Household
+Consumption and Expenditure Survey (HCES) and models what fortifying a food
+would change. This vignette does not estimate anything for publication. It
+answers the question that comes first: **can this survey support the
+analysis, and what is missing before it can?** The answer takes the form of
+a data-readiness report, generated from the standard tables the analyst
+already has.
+
+The vignette `getting-started` runs the full calculation chain. Here we only
+run the minimum needed to reach the diagnosis, on `hces_example`, a synthetic
+survey: every value is invented and it describes no country.
+
+```{r library}
+library(hcesfort)
+e <- hces_example
+```
+
+## 1. Inventory: what is present, and what is essential
+
+`readiness_inventory()` checks every required table and column of the data
+contracts, plus the user-supplied tables, and says which domains are
+available:
+
+```{r inventory}
+inv <- readiness_inventory(e[names(e) != "nutrients"],
+                           domains = c("region", "expenditure_group"))
+inv[!inv$present, ]
+```
+
+Rows with `present = FALSE` are the gaps. The `role` column separates what
+the analysis cannot run without (`essential`) from what only some sections
+need (`optional`, or a specific domain). Removing one table shows how the
+inventory reacts:
+
+```{r inventory-missing}
+inv2 <- readiness_inventory(
+                            e[!names(e) %in% c("nutrients", "vehicles")],
+                            domains = "region")
+inv2[!inv2$present & inv2$role == "essential", ]
+```
+
+Nothing here is fixed by editing the inventory output: a missing essential
+input disables the sections that need it in the verdict (Section 4), and the
+report says so in words.
+
+## 2. The minimum chain to reach the diagnosis
+
+The checks need an intake object and the linkage ladder, so we run the chain
+from `getting-started` up to apparent intake:
+
+```{r chain}
+nutrients <- nutrient_registry(e$nutrients)
+baseline <- unfortified_baseline(e$composition, e$enrichment, nutrients)
+grams <- convert_units(e$acquisitions, e$unit_factors, priority = "food")
+content <- link_composition(grams, e$crosswalk, baseline)
+ref <- reference_energy("female", 25, 55, pal = 1.76)
+afe <- adult_equivalents(
+                         e$members, reference_kcal = ref,
+                         weight_kg = c(female = 55, male = 65),
+                         pal = 1.76, infant_food_share = 1,
+                         pregnancy_kcal = 0, lactation_kcal = 0)
+intake <- apparent_intake(content, afe, e$households)
+ladder <- linkage_ladder(content, e$households)
+ladder
+```
+
+## 3. Where records are lost: the linkage ladder
+
+The ladder counts records at each step, from included acquisitions to
+validated, linked content. Zoom in on one household of the example,
+household 416: its 15 acquisition records are all included, all linked
+and validated, and the chain reaches 3390.32 kcal/day for the household —
+the same energy obtained by hand from the raw records outside the package:
+
+```{r household-416}
+hh416 <- e$acquisitions[e$acquisitions$household_id == 416, ]
+nrow(hh416)
+all(hh416$include)
+hh_intake <- intake[intake$household_id == 416, ]
+hh_intake$energy_kcal * hh_intake$afe
+```
+
+The same ladder over all records, as counts per step:
+
+```{r ladder-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
+library(ggplot2)
+lad <- ladder
+lad$step <- factor(lad$step, levels = rev(lad$step))
+ggplot(lad, aes(n_records, step)) + geom_col() +
+  labs(x = "Records", y = NULL) +
+  theme_minimal()
+```
+
+Most households in a real survey do not look like that. The ladder is taken
+over all records precisely to show where the losses concentrate: without
+quantity, without grams, unlinked, or linked but without a composition
+value for an assessed nutrient.
+
+## 4. Thresholds: quantity and quality, in the open
+
+`readiness_checks()` confronts the data with explicit minimums. Every
+threshold is an argument, and every result lands in a row that the report
+prints with its threshold next to it:
+
+```{r checks}
+checks <- readiness_checks(
+                           intake, ladder, c("iron", "folate", "vitamin_a"),
+                           min_records_used = 0.8, min_coverage = 0.9,
+                           min_linked_share = 0.9, households = e$households,
+                           domains = "region", min_n = 30,
+                           max_small_cells = 0.5)
+knitr::kable(checks)
+```
+
+Read it by rows: records used, composition value, linked share of grams and
+of expenditure, plus the domain-cell checks that disable a breakdown when
+too many cells are small. Raising `min_linked_share` to 0.9 here is an
+analyst's choice, and it is recorded as one: changing it changes the verdict
+below, and the report shows both the value and the threshold it failed.
+
+## 5. Verdict: which sections are enabled
+
+`readiness_verdict()` combines the inventory (what is absent) with the
+checks (what failed a threshold) into one row per report section, nationally
+and per domain:
+
+```{r verdict}
+verdict <- readiness_verdict(inv, checks, domains = "region")
+knitr::kable(verdict)
+```
+
+A disabled section carries its reason (`missing_input`,
+`threshold_not_met`, or small cells in that domain). This verdict is a
+contract: the results report shows only the sections enabled here. Nothing
+is silently dropped, and nothing unsupported is printed as if it were
+estimated.
+
+## 6. Work queue: foods to resolve first
+
+Unlinked included foods are listed by `unmatched_foods()`, ordered by grams
+by default, so resolution work starts where the linked share grows fastest:
+
+```{r unmatched}
+head(unmatched_foods(content, e$households), 5)
+```
+
+Resolving a food means giving it a composition link and, when the unit is a
+piece, a piece weight with a declared source in the adapter's own factor
+table. The universal package deliberately does not ship such weights: they
+vary by food, place and market. Each resolution is rerun through the ladder
+above, so its effect on the linked share is visible before the next food is
+touched. The current linked share is the baseline for that comparison:
+
+```{r queue-baseline}
+ladder$share_grams[ladder$step == "validated"]
+```
+
+## 7. Energy plausibility
+
+The report also counts households whose apparent energy intake falls outside
+the plausible range. They are excluded from the intake estimates but never
+hidden: the count and the range are printed, and the audit log of every
+result records them. Household 416, at 1814.25 kcal per adult female
+equivalent a day, sits inside the range: a well-formed household in the
+example, useful as a reference when a real household looks off.
+
+## 8. Decisions taken with the data
+
+Every choice above — a threshold changed, a food resolved, a domain dropped
+for small cells — is written to `decisions.csv` in the report folder, with
+its evidence. That file is the difference between a diagnosis someone can
+repeat and an opinion. The report prints the decisions next to the exhibits
+they affect.
+
+## Generating the readiness report
+
+```{r template}
+dir <- file.path(tempdir(), "my-report")
+files <- use_report_template(dir, lang = "en")
+basename(files)
+head(read.csv(file.path(dir, "decisions.csv")))
+unlink(dir, recursive = TRUE)
+```
+
+`use_report_template()` copies the report template (code and texts, in the
+chosen language) without overwriting anything already there. The survey
+enters in exactly one place, `_inputs.R`, inside the copied folder; labels
+live in `labels.csv` and decisions in `decisions.csv`. Rendering (with
+Quarto) inside that folder produces `readiness.html`:
+
+```sh
+quarto render readiness.qmd
+```
+
+With the verdict in hand — what is enabled, what is missing, and the work
+queue in priority order — the survey is ready for the question this package
+exists to answer. The results vignette takes it from there.

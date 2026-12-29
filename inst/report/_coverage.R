@@ -20,7 +20,9 @@ coverage_vehicle <- function(instance) {
   x <- use[use$level == "vehicle", ]
   e <- est(x, "acquired")
   if (!fortifiable_used()) {
-    return(coverage_exhibit(e, "vehicle"))
+    out <- coverage_exhibit(e, "vehicle")
+    out$note <- no_afe_note()
+    return(out)
   }
   f <- est(x, "acquired_fortifiable")
   e$acquired_fortifiable <- shown_value(f)[match(e$vehicle, f$vehicle)]
@@ -29,8 +31,17 @@ coverage_vehicle <- function(instance) {
   out$figure <- out$figure +
     geom_point(aes(x = .data$acquired_fortifiable), shape = 1, size = 2.5,
                na.rm = TRUE)
-  out$note <- c(term("fortifiable_coverage", "note"), fortifiable_note())
+  out$note <- c(no_afe_note(), term("fortifiable_coverage", "note"),
+                fortifiable_note())
   out
+}
+
+# Whether a household acquires a vehicle needs no adult female equivalent,
+# so section 1 counts more households than the intake sections: how many.
+no_afe_note <- function() {
+  x <- use[use$vehicle == "any_vehicle", ]
+  n <- sum(!is.na(x$acquired) & x$use_status == "no_afe")
+  if (n > 0) fill(term("coverage_no_afe", "note"), n = format_n(n))
 }
 
 coverage_group <- function(instance) {
@@ -70,16 +81,41 @@ quantity_vehicle <- function(instance) {
 # Households acquiring no vehicle, one domain variable (the national
 # figure is the complement of R1.2). The proportion is estimated as such,
 # so the standard judges the estimate that is printed.
-no_vehicle_by_domain <- function(instance) {
+no_vehicle_share <- function(instance) {
   x <- use[use$vehicle == "any_vehicle", ]
   x$no_vehicle <- !x$acquired
-  p <- shown_pair(est(x, "no_vehicle", by = instance), list(), instance,
-                  "none")
+  shown_pair(est(x, "no_vehicle", by = instance), list(), instance, "none")
+}
+
+# The largest upper limit drawn, over every domain variable of the report,
+# or `NA` when no figure has a point.
+no_vehicle_limit <- function() {
+  on <- vapply(choices$domains, function(d) enabled("coverage", d),
+               logical(1))
+  high <- unlist(lapply(choices$domains[on], function(d) {
+    p <- no_vehicle_share(d)$data
+    p$ci_high[!is.na(p$none)]
+  }))
+  if (all(is.na(high))) NA_real_ else max(high, na.rm = TRUE)
+}
+
+# Where no limit passes 10%, an axis up to 100 would leave the points on
+# its edge: the figures share an axis from 0 to the largest limit, and a
+# sentence says so. The sentence is about the figure, so it goes in `after`,
+# which the appendix of tables does not print.
+no_vehicle_by_domain <- function(instance) {
+  p <- no_vehicle_share(instance)
+  top <- no_vehicle_limit()
+  small <- !is.na(top) && top <= 10
   g <- fig_interval(p$data, "none", "domain_value",
                     xlab = term("none", "header"),
                     ylab = as.character(lab(instance, "domain")),
-                    percent = TRUE)
-  list(table = p$table, figure = g, headers = value_header(instance))
+                    percent = !small)
+  if (small) g <- g + expand_limits(x = c(0, top))
+  list(table = p$table, figure = g, headers = value_header(instance),
+       after = if (small && !all(is.na(p$data$none))) {
+         fill(term("expanded_axis", "note"), level = 100 * level)
+       })
 }
 
 # ---- The fortifiable vehicle (P159, P210) ----------------------------

@@ -71,7 +71,9 @@ survey. Household size falls with wealth.
 The data contain, at rates of a real survey, the cases the package has
 to handle and count: households that did not answer the food module and
 households without acquisitions; about 1\% of households with a short
-food list that holds no fortification vehicle; members without age or
+food list that holds no fortification vehicle, most of them below any
+plausible energy, and nearly 2\% that eat enough and acquire none, more
+often rural, southern and of low wealth; members without age or
 sex (their households have no adult female equivalents); acquisitions
 without quantity or unit, left out by the section rule, with a quantity
 ten times too large, or in a unit without factor (\code{"sack"}); milk in

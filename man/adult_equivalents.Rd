@@ -142,9 +142,6 @@ exclude it is left to the caller. \code{missing_members = "zero"} reproduces
 the original analysis (the member counts zero AFE), and the log records
 it.
 }
-\references{
-FAO. 2004. Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation, Rome, 17-24 October 2001. FAO Food and Nutrition Technical Report Series 1. Table 5.2 for the basal metabolic rate equations, Tables 3.2, 4.2 and 4.3 for the energy requirements of infants, boys and girls, and sections 6.3 and 7.2 for the energy added by pregnancy and lactation.
-}
 \examples{
 # Reference: woman of 18-30 years, 55 kg, physical activity level 1.76.
 reference <- reference_energy("female", 25, weight_kg = 55, pal = 1.76)
@@ -171,6 +168,17 @@ adult_equivalents(
   weight_kg = c(female = 55, male = 65), pal = 1.76,
   infant_food_share = 1, pregnancy_kcal = 360, lactation_kcal = 505
 )
+}
+\references{
+FAO. 2004. Human energy requirements. Report of a Joint FAO/WHO/UNU
+Expert Consultation, Rome, 17-24 October 2001. FAO Food and
+Nutrition Technical Report Series 1. Table 5.2 for the basal
+metabolic rate equations, Tables 3.2, 4.2 and 4.3 for the energy
+requirements of infants, boys and girls, sections 6.3 and 7.2
+for the energy added by pregnancy and lactation, and section 3.4
+for the infant requirements, consistent with a healthy woman
+producing enough milk for an exclusively breastfed infant up to
+six months.
 }
 \seealso{
 \link{ref_energy_requirements}, \link{ref_bmr_equations}, \code{\link[=audit_log]{audit_log()}}.

@@ -281,7 +281,7 @@ test_that("a section the verdict does not know stops the render", {
   # The row it has still prints its sentence, with the label of the
   # section in terms.csv.
   expect_match(env$disabled_sentence("coverage"),
-               "^Coverage of the vehicles: ")
+               "^Coverage of the fortification vehicles: ")
 })
 
 test_that("a scenarios table without compliance is every level at 100%", {
@@ -323,6 +323,84 @@ test_that("each nutrient of the note carries its own bioavailability (RV17)", {
                fixed = TRUE)
   expect_match(note, "Vitamin A: probability approach", fixed = TRUE)
   expect_false(grepl("vitamin A bioavailability", note, fixed = TRUE))
+})
+
+# RV1: `match()` gave a row of missing values for a nutrient without a
+# requirement, and the note printed "NA: NA".
+test_that("assessed and not assessable are all the nutrients (RV1)", {
+  env <- exhibit_env()
+  env$method_note <- template_function(env, "_results.R", "method_note")
+  env$choices$nutrients <- c("iron", "folate", "zinc")
+  env$risk <- data.frame(nutrient = "iron", method = "probability",
+                         bioavailability = 0.10)
+  note <- env$method_note()
+  expect_identical(note[1:2], c(
+    "Method: Iron: probability approach, iron bioavailability 10%.",
+    paste("Not assessable: Folate and Zinc. The inputs of the report have no",
+          "reference requirement with which to estimate inadequacy.")
+  ))
+  expect_false(any(grepl("\\bNA\\b", note)))
+  # Every nutrient assessed: no sentence.
+  env$choices$nutrients <- "iron"
+  expect_false(any(grepl("Not assessable", env$method_note())))
+})
+
+test_that("R1.4 widens its axis only where every limit is small", {
+  skip_if_no_knit()
+  env <- exhibit_env()
+  for (f in c("no_vehicle_limit", "no_vehicle_by_domain")) {
+    env[[f]] <- template_function(env, "_coverage.R", f)
+  }
+  env$choices$domains <- c("region", "area")
+  env$enabled <- function(...) TRUE
+  env$value_header <- function(d) NULL
+  env$level <- 0.95
+  use_limits <- function(region, area) {
+    env$no_vehicle_share <- function(instance) {
+      d <- data.frame(domain_value = "x", none = 1, ci_low = 0,
+                      ci_high = c(region = region, area = area)[[instance]],
+                      mark = NA_character_)
+      list(table = d, data = d)
+    }
+  }
+  axis <- function(x) {
+    ggplot2::ggplot_build(x$figure)$layout$panel_params[[1]]$x$limits
+  }
+  # The larger limit of the two figures is the end of both axes.
+  use_limits(region = 1, area = 2)
+  expect_equal(axis(env$no_vehicle_by_domain("region")), c(0, 2))
+  expect_equal(axis(env$no_vehicle_by_domain("area")), c(0, 2))
+  expect_match(env$no_vehicle_by_domain("area")$after, "expanded")
+  # One large limit: the axis from 0 to 100, and no sentence.
+  use_limits(region = 1, area = 11)
+  expect_equal(axis(env$no_vehicle_by_domain("region")), c(0, 100))
+  expect_null(env$no_vehicle_by_domain("region")$after)
+})
+
+# RV2: a missing contrast is a third state, neither a difference nor its
+# absence.
+test_that("contrast_state() tells equal from not compared (RV2)", {
+  env <- exhibit_env()
+  state <- function(...) env$contrast_state(data.frame(differs = c(...)))
+  expect_identical(state("no", "no"), "same")
+  expect_identical(state("no", NA), "not_compared")
+  expect_identical(state(NA_character_), "not_compared")
+  # A difference is shown whatever the other rows say.
+  expect_identical(state("yes", NA), "differs")
+  expect_identical(state("yes", "no"), "differs")
+  # The sentence names the value, and the measure where only one is missing.
+  env$not_compared_sentence <- template_function(env, "_readiness.R",
+                                                 "not_compared_sentence")
+  d <- data.frame(domain_value = c("North", "South", "North", "South"),
+                  measure = c("Grams", "Grams", "Expenditure", "Expenditure"),
+                  differs = c("no", "no", "no", NA))
+  expect_match(env$not_compared_sentence(d, "region"),
+               "^Region: of the values .*: South \\(expenditure\\)\\.$")
+  d$differs[2] <- NA
+  expect_match(env$not_compared_sentence(d, "region"), ": South\\.$")
+  d$differs <- NA_character_
+  expect_match(env$not_compared_sentence(d, "region"),
+               "^Region: no value can be compared")
 })
 
 # The guard that makes RV17 a class of error instead of a defect: the 28

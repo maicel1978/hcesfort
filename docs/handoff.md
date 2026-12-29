@@ -1,19 +1,76 @@
-# Current handoff — M3.5 editorial decisions and controlled changes
+# Current handoff
 
-- **Updated:** 2026-12-21
-- **Repository:** `maicel1978/hcesfort`
-- **Working branch:** `desarrollo-v0.1`
-- **Latest checkpoint:** 2026-12-21, §0 below. It supersedes this header and §3: the report template, its four rendered reports and the two-report consistency are closed with the evidence quoted there. The single next action is the microdata render.
-- **Historical comparison:** comparison from the task-start HEAD 82c4cdb to the branch showed 16 intervening commits and changes in five documentation files at that time. The later protocol-consistency correction is recorded below.
-- **Canonical detailed review record:** `docs/report-review-notes.md`, especially §§17.2–17.4.
-- **Operational roadmap:** `ROADMAP.md`; M3.5 is the only ACTIVE task. M3.4 is completed as a prerequisite; M2.2 remains PAUSED under D-012.
-- **Local synchronization:** not checked. Before local work, inspect `git status --short --branch`; pull with `git pull --ff-only origin desarrollo-v0.1` only if the working tree is clean. Do not overwrite local changes.
+## 0. State on 2026-12-28 — read this first
 
-## 0. Checkpoint 2026-12-21 — read this first
+This section wins over every other document. Everything below it is history.
 
-Supersedes the header and §3 of this document. Sections 1–5 are the
-2026-12-20 checkpoint and are kept as history; where they disagree with
-this section, this section wins.
+**Verified clean on GitHub (audited 2026-12-28).** The maintainer feared another
+session had tangled things («creo que el anterior la lió»). Remote state is exactly as
+expected: `arena/ddbec2bf-hcesfort` at `6b0d329` (last commit before this salva),
+`desarrollo-v0.1` at `e64288d` (his earlier checkpoint sync; nothing new was pushed
+there), `main` at `d6d319f` (untouched), PR #2 open and check-only («no fusionar»).
+No other session pushed anything. The only unverified surface is his own machines: he
+tried working there with another session, so BEFORE trusting either clone collect
+`git branch --show-current`, `git log -1 --oneline` and `git status --short` from the PC
+(`/d/repos/hcesfort`, branch `revision-local`, LOCAL-ONLY, never push) and the laptop
+(`/c/trabajo/repos/hcesfor`) and compare; never force, and never pull over unexplained
+local changes — stop and paste instead.
+
+**Incoming work order: his `informe-revision-2.md`.** After a calm guard-day review he
+filed a full review report (repo root, untracked for now; copy in
+`prueba_informe/paso3/informe-revision-2.md`). Read it before proposing anything; where
+it differs from older assistant advice, it rules. Core asks, in his terms: (1) vignettes
+must reach the templates' maturity — he explicitly allows pragmatically copying template
+figures/tables exactly into vignettes, or improving them; vignettes teach package use,
+site articles cover topics/integrations (field updating of conversion factors with other
+packages, sensitivity analyses, fortification discussions) — do not confuse them.
+(2) Remove the social/contact links from the site navbar (ORCID/Web/LinkedIn): he wants
+a clean bar like dplyr/tidyverse sites; the email item is already out. (3) Frame
+everything by the analyst's workflow and his two audiences: the data analyst who must
+structure the work (what is essential/optional, HCES-primary vs secondary sources,
+critical points — piece-weight conversion factors, the bridge/crosswalk to composition
+tables), and decision-makers (WFP regional nutrition officers, governments) who need
+evidence to justify spending without academic protest. (4) Put the apparent-intake
+equation explicitly in README and `getting-started`, tied to the estimates; consider a
+decision-facing example in README (his candidate: Figura R0, inadequate households by
+scenario, % with 95% CI). (5) Examples/code must feel easy, not intimidating; show the
+conversion-table and linkage bottlenecks being resolved gradually, re-running the
+readiness template to watch the diagnosis improve. (6) His Mermaid flow-diagram idea
+(essential/optional, primary/secondary, critical points) needs its own thinking session
+first — do not draw it uncritically. (7) Bilingual README policy: revisit before the
+final version with him; remove only if it harms the package, after he has understood it.
+(8) Closing check before v0.1.0: a hostile peer-review-style pass (rOpenSci lens, both
+audiences, and a fortification methodologist hunting for theory holes).
+
+**Standing state.** Steps 1 and 2a closed; step 3 content done, NOT closed — this
+polish block is its remaining work. Publication deferred (sync `desarrollo-v0.1` + his
+Pages click at launch). Core frozen (D-021); D-024 gate (ENGIH 1/13/40 by hand +
+estimates vs `survey`) still stands before 0.1.0. Last verified code state: `7399a79`
+(figures/tables in both guides) lint clean, full build knitting five vignettes exit 0,
+CI lint/pkgdown success; suite 3,960/0/1 at step-1 closing, core unchanged since.
+
+**Next session opens with:** (1) his machine-verification outputs compared (above);
+(2) read `informe-revision-2.md` with him and take his markings figure by figure;
+(3) polish block with exact before/after texts and his ok — likely first wins: navbar
+links out, then template-standard figures/tables (exact copies where he approves);
+(4) queued behind findings: short references block, three-agent exercise, short
+glossary (P255; proposal in PROGRESO), `ROADMAP.md` step-3 status refresh with exact
+text; (5) publication only after he closes step 3.
+
+**Standing rules (unchanged).** Core frozen (D-021: nothing in `R/`, `data/`,
+`data-raw/` or calculation tests without a demonstrated numeric error and his explicit
+yes on the exact before/after text). Plain Spanish, one task at a time, no unexplained
+codes; exact texts before editing; he closes each stage with his word — do not list
+closed work as pending. `prueba_informe/` is invisible in his viewer: repo-root copies,
+pasted text or exact commands only, never placeholder paths. NEVER run
+`pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site destination is
+`site/`. Conversion-factor feature work stays parked (documenting the bottleneck in
+vignettes/articles is welcome; implementing weights in the core is not).
+
+## 0a. Checkpoint 2026-12-21 (history)
+
+Kept as evidence of what was closed on that date. §0 wins over it. Its "single next
+action", the microdata render, is done.
 
 - **Remote HEAD:** `6483579` ("Accept the label of the risk section"),
   pushed to `desarrollo-v0.1`. The maintainer's local tree is clean and
@@ -91,7 +148,7 @@ preparation.
 treat absent household–vehicle records equivalently (M3.2, §1 below). It
 still requires documentary evidence and must not be reopened without it.
 
-### Single next action
+### Single next action (done 2026-12-23)
 
 Render the readiness and results reports from the maintainer's survey data
 with the current template, and compare against the previous microdata run.
@@ -108,6 +165,26 @@ Tier B/C review rows are batched without changing template or code (review
 sheet §7). Tier A sections — `quantity`, reference truth, verdicts on
 D-015/D-016, spec keep/delete — open one at a time. Each review-sheet section
 carries a live Tracking line, updated in the turn its state changes.*
+
+*Addendum 2026-12-22 (session handoff). Closed since this checkpoint, do not
+reopen: pending item (c), `quantity`, is a subsection of Coverage (`f7b6987`,
+review sheet §9), so all five labels of the verdict are headings; pending item
+(e), the references, are present and checked against their sources (`0947aa8`,
+`65558d8`, review sheet §10); of item (b), R-CMD-check (macOS included), lint and
+coverage are green on `65558d8`, `f71271c` and `8be668a`. The review sheet
+`docs/review-2026-12-21.md` is in Spanish since `0aff47d`. The next
+conversational task is T10, the maintainer's yes or no on D-015 and D-016: start a
+session from `desarrollo-v0.1` and read review sheet §§8 and 11; the prompt is
+in §8. The microdata render above is still the single evidence bottleneck, and
+the freeze stands.*
+
+*Addendum 2026-12-22 (T10 closed). The maintainer approved D-015 and D-016 (review
+sheet §11) and authorised one exception to the template freeze: three section names
+changed in both languages, text only (`DECISIONS.md` D-015). When the microdata
+render is compared with the previous run, those three names are expected to differ,
+in the headings of the results report and in the verdict and inventory tables of the
+readiness report; no number and none of the six counts may move because of them.
+Next conversational task: T11, keep or delete `docs/spec-not-assessable.md`.*
 
 ### Boundaries, unchanged
 

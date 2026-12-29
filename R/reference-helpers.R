@@ -68,8 +68,9 @@ reference_energy <- function(sex, age_years, weight_kg, pal,
 #' The availability is per person: the ratio of the weighted totals of
 #' flour grams and household members over the households with an estimate
 #' (`survey::svyratio()`), not the mean of the households' grams per
-#' member, which weights households. WHO (2009, p. 1) sets its levels on
-#' "fortifiable" flour, so the example uses the fortifiable grams of
+#' member, which weights households. WHO (2009, p. 1) names the usual
+#' consumption profile of "fortifiable" flour as one of the factors for
+#' the amounts, so the example uses the fortifiable grams of
 #' [vehicle_coverage()] (`qty_fortifiable_g_d_pc`); see there for how
 #' household acquisitions differ from the figure WHO used.
 #'
@@ -82,9 +83,12 @@ reference_energy <- function(sex, age_years, weight_kg, pal,
 #'   and compound. A compound not recommended at that availability is kept
 #'   with `recommended = FALSE` and a missing level.
 #' @references
-#' World Health Organization. 2009. Recommendations on wheat and maize
+#' World Health Organization, Food and Agriculture Organization of the
+#' United Nations, United Nations Children's Fund, Global Alliance for
+#' Improved Nutrition, the Micronutrient Initiative and the Flour
+#' Fortification Initiative. 2009. Recommendations on wheat and maize
 #' flour fortification. Meeting report: interim consensus statement.
-#' WHO/NMH/NHD/MNM/09.1. Geneva. Table 1 and its footnotes.
+#' WHO/NMH/NHD/MNM/09.1. Geneva. p. 1 and Table 1 and its footnotes.
 #' @seealso [ref_who2009_flour], [vehicle_coverage()], [apply_scenario()].
 #' @examples
 #' who2009_levels(120, extraction = "low")

@@ -1,8 +1,6 @@
 # Design of step 12e.5: infants and lactation in the AFE, the fortifiable vehicle, missing composition values, all-or-nothing compliance
 
-Status: **written 2026-11-15 (Fable); waiting for approval** (nine decisions,
-section 7). No package code was changed. Implemented by Opus after
-approval, in the steps of section 6.
+Status: **approved 2026-11-15**. The maintainer approved all nine decisions in section 7 as recommended; R3-D1 and R3-D4 record amendments to the earlier R2-D3 and R2-D5 answers. See `docs/improvements.md`, “Decisions (2026-11-15, design of 12e.5)”. The implementation steps are recorded in the historical roadmap.
 
 Covers P158 (with P57), P159, P162 and P163 (with P69) of
 `docs/improvements.md`, with the maintainer's answers of 2026-11-15

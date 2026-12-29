@@ -18,7 +18,7 @@ vehicle,,sugar,Sugar,
 vehicle,,oil,Vegetable oil,Oil
 vehicle_group,,wheat_flour,"Wheat flour (any form)",Wheat flour
 vehicle_group,,any_vehicle,Any vehicle,
-scenario,,baseline,Without fortification,Baseline
+scenario,,baseline,Without fortification,
 scenario,,wheat_flour,"Wheat flour with iron, zinc and folic acid",Wheat flour
 scenario,,plus_maize,"Wheat and maize flour with iron, zinc and folic acid",+ maize flour
 scenario,,plus_rice,"Wheat and maize flour, and rice with iron and folic acid",+ rice

@@ -89,6 +89,9 @@ Use §7 instead.
 
 ## 6. Five stages from here
 
+> **Superseded on 2026-12-23.** The order of work is the guide at the top of
+> `ROADMAP.md` (`DECISIONS.md` D-018). These stages are kept as history.
+
 Each stage closes with evidence, not with an opinion. Stages 3 to 5 cannot
 start before stage 2, because everything after would rest on numbers that
 have not been verified.

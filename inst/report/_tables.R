@@ -182,12 +182,16 @@ exact_sentence <- function(d) {
   if (is.null(s)) "" else s
 }
 
-# Whether any row of a table of estimate_unlinked() differs from the rest
-# of the population. A missing `differs` — a cell with no households on one
-# side of the contrast — is not a difference, and `any()` over a missing
-# value would stop the render.
-any_differs <- function(d) {
-  any(d$differs %in% term("TRUE", "flag"))
+# What the contrasts of a table of estimate_unlinked() say: "differs" when a
+# value differs from the rest of the population, "same" when every value was
+# compared and none does, and "not_compared" when none does but `differs` is
+# missing in some row, because one side of that contrast has a zero total. A
+# missing comparison is not the absence of a difference (RV2).
+contrast_state <- function(d) {
+  if (any(d$differs %in% term("TRUE", "flag"))) {
+    return("differs")
+  }
+  if (anyNA(d$differs)) "not_compared" else "same"
 }
 
 # Text of each row of a verdict: "enabled", or the reason and its detail.

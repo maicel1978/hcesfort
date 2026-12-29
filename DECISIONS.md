@@ -142,18 +142,19 @@ An approved principle is not proof of implementation. Verify current code, tests
 ## D-015 — The section labels of the verdict are the headings of the results report
 
 - **Date:** 2026-12-21
-- **Type:** proposed design principle.
+- **Type:** approved design principle.
 - **Decision/principle:** each label of the `section` family of `inst/report/en/terms.csv` and `inst/report/es/terms.csv` is literally a heading — section or subsection — that `inst/report/<lang>/results.qmd` gives to that section. (Subsection level added 2026-12-21 for `quantity`, below.) The verdict table of the readiness report is headed "Section of the results report": its rows name what the reader will find in the other report, so a row that is not a heading there points at nothing. Renaming a section therefore takes both edits in the same commit — the row of `terms.csv` and the heading of `results.qmd` — and, because the reader sees it, an accepted snapshot.
 - **Evidence:** `R/readiness-map.R` (`readiness_sections()`, the five keys and the order of the table); the `section` rows of both `terms.csv` (lines 88–92); the headings of `results.qmd`; commit `57924d9`, which aligned `risk` ("Risk of inadequate apparent intake" to "Inadequate apparent intake"), leaving four of the five rows equal to their heading.
 - **Named, not hidden — resolved 2026-12-21:** `quantity` ("Quantity among acquirers" / "Cantidad entre quienes adquieren") is a section of the verdict whose only exhibit, R1.3 (median quantity among acquirers), sits under Coverage. On 2026-12-21 the maintainer decided (review sheet §9, option B refined) to title it as a **subsection inside Coverage** in both languages, keeping its label verbatim — no renumbering, no snapshot change — and to keep the guard test's exception list empty by reading subsection headings too. Removing `quantity` from the verdict was considered and **deferred until after v0.1.0**: the maintainer judges that eliminating it mid-way risks breaking the package for a coherence gain that does not justify it now, and any scientific restructuring of the results report (including how its many tables and appendices are ordered) is a separate, later decision. Until then the verdict announces five sections and the results report titles four sections plus this subsection.
 - **Also applied the same day, as an editorial convention rather than a separate decision:** the four templates open with a visible paragraph naming the other report and what it answers (commit `57924d9`). Before, that dependency was written only in an HTML comment that never reached the reader.
 - **Boundary:** this principle governs labels and headings. It does not authorize reordering the sections of either report, renumbering the exhibit identifiers, or changing their content; those require their own decision.
-- **Status:** proposed by the assistant on 2026-12-21; `quantity` resolved 2026-12-21 as above (subsection heading, review sheet §9); the principle as a whole still awaits maintainer approval (T10).
+- **Status:** approved by the maintainer on 2026-12-22 ("Quiero que las secciones se llamen siempre igual en los dos informes"; T10, review sheet §11). Proposed by the assistant on 2026-12-21; `quantity` resolved the same day as above (subsection heading, review sheet §9). In the same answer the maintainer asked whether the five names are the most precise ones and announced a glossary: the glossary is P255 in `docs/improvements.md`.
+- **Names changed under this principle, 2026-12-22:** the maintainer liked the names proposed and authorised them if safe ("si es facil es mejor asi que sea ese nombre en espaol e inles"). `coverage`: "Coverage of the fortification vehicles" / "Cobertura de los vehículos de fortificación". `quantity`: "Quantity of the vehicle among the households that acquire it" / "Cantidad del vehículo en los hogares que lo adquieren" (this replaces the label kept verbatim on 2026-12-21, above). `food_groups`: "Contribution of each food group to apparent intake" / "Aporte de cada grupo de alimentos a la ingesta aparente". `risk` and `scenarios` keep theirs. Text only: no key, number, exhibit, title of a table or figure, or order changes; it is a bounded exception to the template freeze of `docs/handoff.md` §0.
 
 ## D-016 — The report template is one route to a report, not the only one
 
 - **Date:** 2026-12-21
-- **Type:** proposed scope principle.
+- **Type:** approved scope principle.
 - **Decision/principle:** `use_report_template()` copies a working example, not a
   requirement. A user may build a report of their own from the outputs of the
   package, and the package must not assume that the template is the route.
@@ -179,9 +180,11 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Boundary:** this principle records a direction and names a gap. It does not
   authorise a second template, a report engine, a new export or a change of the
   public API before M4, and it changes no behaviour today.
-- **Status:** proposed by the assistant on 2026-12-21, in the maintainer's words
+- **Status:** approved by the maintainer on 2026-12-22 ("sí"; T10, review sheet
+  §11). Proposed by the assistant on 2026-12-21, in the maintainer's words
   of that date ("el paquete se puede usar no solo a partir de las plantillas
-  copiadas; eso se usa pero no es la única vía"); awaiting maintainer approval.
+  copiadas; eso se usa pero no es la única vía"). The gap named above stays
+  open: approving the principle does not schedule the accessors.
 
 ## D-017 — Risk-tiered review gates replace universal blocking
 
@@ -192,3 +195,84 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Evidence:** `docs/review-2026-12-21.md` §6.1 (critique of the flow) and §7 (classification of T3–T14, plain-words summary, inputs only the maintainer can supply); `ROADMAP.md` milestones M0–M5 as the standard skeleton this feeds.
 - **Boundary:** this decision approves the classification and this record only. It does not approve any Tier A answer (the `quantity` decision, the truth of the reference entries, the verdicts on D-015/D-016, keeping or deleting `docs/spec-not-assessable.md`), changes no code, number or report text, and publishes nothing. The template and code stay frozen until the microdata comparison in `docs/handoff.md` §0 exists.
 - **Status:** adopted by the maintainer on 2026-12-21 ("lo haremos así"; batch approval after the plain-words summary in the review sheet §7). The classification of T3–T14 is approved in the same batch; the individual task verdicts remain pending per tier.
+
+## D-018 — One sequence of five steps, and only the maintainer closes a step
+
+- **Date:** 2026-12-23
+- **Type:** working-method decision; changes the order of the milestones.
+- **Decision/principle:** the work follows five steps: (1) finish the two reports; (2) document the package, which is also how the maintainer comes to understand it; (3) try to break it, including a check of the calculations that does not use the package; (4) close the first version and build the website; (5) rOpenSci, then CRAN, then the paper. The guide at the top of `ROADMAP.md` is the single statement of this order.
+- **Rules:** one task at a time; a task ends only when the maintainer says so; a defect is fixed and a new idea is recorded for the next version; when talking to him, things are named by what they are, not by their code.
+- **What changes:** M4 (documentation) now comes before M2 (verification of the calculations), and the website moves from v1.0 to step 4. This replaces the return to M2.2 set by D-012, the order of `docs/recovery-map.md` §6 and that of `docs/roadmap.md`.
+- **Known risk and its mitigation:** documenting before verifying may explain a wrong calculation. Each calculation explained in step 2 therefore carries a small example that can be checked by hand.
+- **Boundary:** approves an order and rules of work. It changes no code, number, method or report text. The reviewer's proposals in the guide are not approved by this entry.
+- **Status:** approved by the maintainer on 2026-12-23 ("si, ese flujo me sirve"). The order was superseded the same day by D-020; the rules stay.
+
+## D-019 — Version 0.1.0 does not need ENGIH reports in any language
+
+- **Date:** 2026-12-23
+- **Type:** scope decision.
+- **Decision/principle:** the package ships report templates in Spanish and in English, checked on its example data. Reports of ENGIH 2018, in either language, are not a condition for publishing `hcesfort` 0.1.0.
+- **What changes:** the check of the same ENGIH analysis in both languages, which D-014 left for the publication stage, no longer applies to 0.1.0. The equivalence of the two templates required by D-014 stays. This completes D-010, which already kept the ENGIH adapter separate.
+- **What does not change:** the ENGIH reports he is reading remain his way of reviewing the templates, and the manual checks of households 1, 13 and 40 required by D-010 remain pending.
+- **Status:** decided by the maintainer on 2026-12-23 ("para el paquete no hace falta tener informes de ENGIH en español o inglés"; spelling corrected).
+
+## D-020 — Four steps to version 0.1.0, with the website and the identity inside it
+
+- **Date:** 2026-12-23
+- **Type:** working-method and scope decision; supersedes the order of D-018.
+- **Decision/principle:** (1) templates, in one go: the wording recorded in `docs/report-review-notes.md` on 2026-12-19 and the two defects of `docs/spec-not-assessable.md` (RV1, RV2) are applied together and he reads the result once; (2) one household from start to finish, every calculation by hand, first in the example and then in his households 1, 13 and 40; (3) tell it: README in Spanish and in English, two guides, website, logo and icons; (4) test hard and publish 0.1.0 as experimental, with its limits written and `main` up to date.
+- **What changes:** the calculations are verified while they are explained, before the README is written. The website, the logo and the icons are part of 0.1.0. Outside testers, the CRAN email, rOpenSci, CRAN and the paper come after it.
+- **What does not change:** the rules of D-018: one task at a time, only he closes a step, a test is never edited to let a change pass. Step 2 is never skipped.
+- **Boundary:** authorises the changes of step 1. It approves no change of a calculation and publishes nothing.
+- **Correction (2026-12-23):** this entry said that the wording was approved. An agent had written that; the notes quote the maintainer accepting the idea of some texts, never their final wording. Each text counts as approved only after he has read it and said yes.
+- **Status:** approved by the maintainer on 2026-12-23 ("lo apruebo, pero con toda la pacotilla, sitio web, iconos, todo lo que [lleva] un paquete de altura, de calidad").
+
+## D-021 — The core is frozen, and nothing changes without his explicit yes
+
+- **Date:** 2026-12-24
+- **Type:** working-method decision; replaces the standing authorization of `START-HERE.md` and `AGENTS.md`.
+- **Rules:**
+  1. **Core frozen.** `R/`, `data/`, `data-raw/` and the calculation tests are not touched without an error shown with numbers and his yes to that change.
+  2. **Permission first.** In every other file he sees the exact text, before and after, and says yes. A note that says "approved" is not permission: his own words are quoted, with the date.
+  3. **Tests always.** After any change of code, templates, data or tests, the full suite and the GitHub checks run. The change is not finished until their result has been seen. What was not run is said.
+  4. **No test is changed for convenience.** If a test fails, stop and show him. If an accepted text forces a change in a test that compares that text, he sees those lines too and says yes. A test that compares numbers is not adjusted to a change.
+  5. **What only "could happen" is written down, not fixed.**
+- **Status:** approved by the maintainer on 2026-12-24, answering the numbered list of changes: "permiso para todos, hazlo". The list was numbers 1 to 46, with 30 reworded and without 8, 29 and 36.
+
+## D-022 — The example gains households that no vehicle reaches
+
+- **Date:** 2026-12-24
+- **Type:** exception to rule 1 of D-021, for `hces_example` only.
+- **Error shown:** the exhibit "Households that acquire no vehicle" read 0% in every group but one or two. The 26 households with a short food list (V-D20) hold so little energy that the plausible range leaves 24 of them out of the results.
+- **Decision:** 33 more households live on plantain, cassava and beans and buy no vehicle. They are likelier in rural areas, in the south and at low wealth. The 26 stay, and no record of any other household changes.
+- **Boundary:** no function, no contract and no other data table changes. The stored results of the example are computed again by the independent script `data-raw/golden_example.R`; those of the 40-household fixture do not move.
+- **Found by the tests:** with three times as much beans, one household of plausible energy passed the iron upper level. The example was corrected (two and a half times), not the test.
+- **Tests changed, seen by him first:** the bound on households without vehicle in `test-example-data.R` goes from 2% to 4% of the sample; the test of the presentation standard in `test-report-results.R` prepares its own group at exactly 0%, which the old example gave by chance. What each test requires is the same otherwise.
+- **Status:** approved by the maintainer on 2026-12-24 ("permiso para todos, hazlo"), with the numbers before and after in front of him; the two test lines, on the same day, by his answers "Sí, cambia esa línea" and "Sí, añade ese caso a la prueba".
+
+## D-023 — Step 2 is split: the example household now, ENGIH households 1, 13 and 40 in step 4
+
+- **Date:** 2026-12-25, closed 2026-12-26.
+- **Type:** scope decision; refines D-020 step 2 without removing it.
+- **Decision/principle:** (a) one household of `hces_example` (household 416) calculated by hand by the maintainer first; (b) his ENGIH households 1, 13 and 40 are calculated by hand in step 4, as a gate before publishing 0.1.0.
+- **What changes:** the order inside step 2. The manual check is not dropped: part (a) is done and part (b) blocks publication.
+- **Result of (a):** household 416 (15 records) recalculated by the maintainer in his own workbook matches the package: household energy 3390.3197 kcal/day and iron 16.581479 mg/day; per adult female equivalent 1814.250392 kcal and 8.873191 mg, with AFE 1.86871651.
+- **What does not change:** the manual household checks of D-010 and D-019 (part b); the core freeze (D-021).
+- **Status:** option (a) chosen by the maintainer on 2026-12-25 ("hago tu sugerencia, que es a"); part (a) closed on 2026-12-26 ("ok, terminamos, seguimos").
+
+## D-024 — Before publishing 0.1.0, three checks must pass
+
+- **Date:** 2026-12-26.
+- **Type:** scope decision; publication gate for step 4 (D-020).
+- **Decision/principle:** the 0.1.0 release is not published until three checks pass: (1) the worked example of the step-3 guides is household 416 of `hces_example`, recalculated by hand by the maintainer in his own workbook and matching the package (D-023, part a); (2) his ENGIH households 1, 13 and 40 calculated by hand by him (D-023, part b); (3) the population estimates on the example checked against `survey` and published tables in step 4, not by hand in a spreadsheet.
+- **What changes:** step 4 gains an explicit pre-publication gate. The "experimental" label of 0.1.0 does not waive these checks.
+- **What does not change:** the core freeze (D-021); D-023; and the step-4 duty to write the package limits before publishing (D-020).
+- **Status:** proposed by the agent and accepted in principle by the maintainer on 2026-12-26 ("si"); this entry is written only after he approves this exact text.
+
+## D-025 — Correction to D-023: household 416 iron is baseline, not raw composition
+
+- **Date:** 2026-12-26.
+- **Type:** correction; D-023 is not rewritten.
+- **Finding:** the step-2 workbook and sealed envelope used the raw composition values (pasta C04, enriched: iron 3.3 mg/100g). The package chain links to the unfortified baseline (pasta iron 1.2 mg/100g), so household 416 on the baseline is 15.741480 mg/day of iron (8.423685 mg per AFE), not 16.581479 (8.873191) as recorded in D-023. Energy is unchanged (371 kcal/100g in both), so 3390.3197 kcal/day and 1814.250392 kcal per AFE stand.
+- **What changes:** D-023's iron figures are raw-composition sums; the README household-416 claim is qualified to energy. The guides cite only household 416 energy and are unaffected. No package code changes: baseline linking is by design, and scenarios add enrichment back.
+- **Status:** proposed after the step-3 critical review; written only after the maintainer approves this exact text.

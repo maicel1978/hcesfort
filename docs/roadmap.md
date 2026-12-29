@@ -1,5 +1,8 @@
 # Roadmap
 
+> **History, not the current plan.** The order of work is the guide at the top of
+> [`ROADMAP.md`](../ROADMAP.md) (`DECISIONS.md` D-018, 2026-12-23).
+
 Work only on the first open task. Each task ends with a clean `devtools::check()`, commit and push.
 
 ## v0.1: generic core, validated against ENGIH 2018

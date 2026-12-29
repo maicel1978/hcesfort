@@ -149,10 +149,13 @@ adds <- function(x) {
 
 # Method of each nutrient and its bioavailability, for the notes (R22:
 # "Iron: probability approach, iron bioavailability 10%"), followed by the
-# note that the shares are of apparent, not usual, intake (P183).
+# note that the shares are of apparent, not usual, intake (P183). A nutrient
+# of `choices$nutrients` without a reference requirement has no row in `risk`:
+# a sentence names it as not assessable (RV1).
 method_note <- function() {
   m <- unique(risk[c("nutrient", "method", "bioavailability")])
-  m <- m[match(choices$nutrients, m$nutrient), ]
+  absent <- setdiff(choices$nutrients, m$nutrient)
+  m <- m[match(setdiff(choices$nutrients, absent), m$nutrient), ]
   name <- as.character(lab(m$nutrient, "nutrient"))
   # One substitution per nutrient: `fill()` puts one string into the
   # pattern, so a vector of names would give every row the first name and
@@ -168,6 +171,10 @@ method_note <- function() {
   c(fill(term("method", "note"),
          methods = paste0(name, ": ", term(m$method, "method"), b,
                           collapse = "; ")),
+    if (length(absent) > 0) {
+      fill(term("not_assessable", "note"),
+           nutrients = collapse(as.character(lab(absent, "nutrient"))))
+    },
     term("usual_intake", "note"))
 }
 

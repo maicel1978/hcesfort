@@ -1,9 +1,6 @@
 # Design of the ENGIH 2018 adapter and of the acceptance test
 
-Status: **written 2026-11-16 (Fable); waiting for approval** (eight
-decisions, section 9). No package code was changed and no microdata were
-opened. Brief: `docs/adapter-design-brief.md`. Implemented in the companion
-repository `hcesfort.engih2018` (Opus), after approval.
+Status: **approved 2026-11-16**. The maintainer answered all eight decisions in section 9; A-D2 records an option different from the recommendation. See `docs/improvements.md`, “Decisions (2026-11-16, design of the ENGIH adapter)”. No package code was changed and no microdata were opened during the design session. Brief: `docs/adapter-design-brief.md`. Implementation is recorded in the companion repository `hcesfort.engih2018`.
 
 Inputs read: `docs/roadmap.md` (A1 to A4, 12e.5), `docs/analysis-map.md`,
 `docs/specification.md`, `docs/design-12e5.md`, section 5.5 of
