@@ -23,11 +23,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Maicel E. Monzón-Pérez \email{21109332+maicel1978@users.noreply.github.com} [copyright holder]
+\strong{Maintainer}: Maicel E. Monzón-Pérez \email{maicel.monzon@gmail.com} (\href{https://orcid.org/0000-0003-2117-9145}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item Maicel E. Monzón-Pérez \email{21109332+maicel1978@users.noreply.github.com} [copyright holder]
+  \item Maicel E. Monzón-Pérez \email{maicel.monzon@gmail.com} (\href{https://orcid.org/0000-0003-2117-9145}{ORCID}) [copyright holder]
 }
 
 }
