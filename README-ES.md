@@ -63,6 +63,20 @@ su energía coincide con la del paquete de principio a fin. Esa hoja de
 cálculo es la misma que usarán las guías para mostrar el camino
 completo.
 
+## La ecuación de la ingesta aparente
+
+Para el hogar $h$ y el nutriente $n$, sumando los registros $r$ del hogar que están incluidos y vinculados a la tabla de composición:
+
+$$\text{ingesta aparente}_{h,n} = \frac{\sum_{r \in h} \dfrac{g_r \cdot c_{r,n}}{100}}{\text{AFE}_h}$$
+
+- $g_r$: gramos comestibles del registro por día;
+- $c_{r,n}$: contenido del nutriente por 100 g de porción comestible, de la tabla de composición (línea base sin fortificar);
+- $\text{AFE}_h$: equivalentes adultos femeninos del hogar.
+
+Es la forma que usan los estudios de ingesta aparente: véase FAO, *Computing food consumption statistics*, y Tang et al. (2022), *Annals of the New York Academy of Sciences*.
+
+La inadecuación de cada hogar es un valor entre 0 y 1 a partir de esa ingesta: para el folato, 1 cuando está bajo el EAR; para el hierro, la probabilidad de inadecuación. La proporción de hogares bajo el requerimiento es el promedio ponderado por el diseño muestral de esos valores, con su intervalo. Un escenario suma al numerador los nutrientes de los vehículos fortificados, y la diferencia contra la línea base se estima bajo el mismo diseño. Esta es ingesta aparente: lo que el hogar adquirió, no lo que cada persona consume usualmente (véase más abajo).
+
 ## Qué son y qué no son las cifras
 
 El punto de corte EAR y el enfoque de probabilidad para el hierro están

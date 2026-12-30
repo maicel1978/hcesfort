@@ -55,6 +55,20 @@ support the analysis before anything is estimated, and `results` turns
 estimates and scenarios into the results report. `use_report_template()`
 writes both reports from the analyst's own tables.
 
+## The apparent intake equation
+
+For household $h$ and nutrient $n$, summed over the records $r$ of the household that are included and linked to the composition table:
+
+$$\text{apparent intake}_{h,n} = \frac{\sum_{r \in h} \dfrac{g_r \cdot c_{r,n}}{100}}{\text{AFE}_h}$$
+
+- $g_r$: edible grams of the record per day;
+- $c_{r,n}$: content of the nutrient per 100 g of edible portion, from the composition table (unfortified baseline);
+- $\text{AFE}_h$: adult female equivalents of the household.
+
+This is the form used in apparent-intake studies: see FAO, *Computing food consumption statistics*, and Tang et al. (2022), *Annals of the New York Academy of Sciences*.
+
+The inadequacy of each household is a value between 0 and 1 from that intake: for folate, 1 when it is below the EAR; for iron, the probability of inadequacy. The share of households below the requirement is the survey-weighted mean of those values, with its interval. A scenario adds the nutrients of the fortified vehicles to the numerator, and the difference against the baseline is estimated under the same design. This is apparent intake: what the household acquired, not what each person usually eats (see below).
+
 ## What the figures are and are not
 
 The EAR cut-point and the probability approach for iron are defined on the
