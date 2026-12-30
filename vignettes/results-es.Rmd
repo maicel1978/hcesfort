@@ -117,9 +117,9 @@ figura.
 
 `inadequacy()` da a cada hogar, nutriente y escenario un valor entre 0 y
 1: para el folato (punto de corte EAR), 1 cuando la ingesta aparente
-está bajo el EAR; para el hierro, cuya distribución de requerimientos es
-sesgada, la probabilidad de inadecuación desde la distribución de
-requerimientos de hierro (véase también `getting-started`, sección 3,
+está bajo el EAR, y 0 en otro caso; para el hierro, cuya distribución de
+requerimientos es sesgada, la probabilidad de inadecuación según la
+distribución de requerimientos de hierro (véase también `getting-started`, sección 3,
 para el mismo cálculo en el recorrido rápido):
 
 ```{r risk}
@@ -170,9 +170,9 @@ ggplot(est_plot, aes(expenditure_group, estimate, colour = scenario)) +
   theme_minimal()
 ```
 
-Tres cosas para leer aquí. La estimación es una proporción de
-**hogares**, no de personas: el alimento se reparte por equivalentes de
-mujer adulta, así que la unidad en todo momento es el hogar. El
+Tres cosas que tener en cuenta. La estimación es una proporción de
+**hogares**, no de personas: el alimento se reparte por equivalentes adultos
+femeninos (AFE), así que la unidad en todo momento es el hogar. El
 intervalo usa el método de Korn–Graubard para proporciones bajo diseños
 complejos. Y `presentation` puede suprimir una celda cuyo intervalo es
 demasiado ancho para imprimirla con honestidad: lo suprimido se reporta
@@ -206,8 +206,8 @@ ggplot(diff_plot, aes(expenditure_group, estimate, colour = scenario)) +
   theme_minimal()
 ```
 
-La diferencia de la línea base es cero por construcción y no se muestra
-disfrazada de hallazgo. En el informe estas diferencias están junto a la
+La línea base comparada consigo misma es cero por construcción, así que no
+se presenta como hallazgo. En el informe estas diferencias están junto a la
 figura de inadecuación, para que el lector vea tanto el nivel como el
 efecto del escenario con su incertidumbre.
 
@@ -238,8 +238,8 @@ ggplot(shares, aes(estimate, variable, fill = food_group)) +
   theme_minimal()
 ```
 
-Un vehículo que aporta poco a la ingesta aparente de un nutriente no
-puede mover mucho su inadecuación, por completa que sea su cobertura.
+Un vehículo que aporta poco a la ingesta aparente de un nutriente tiende a
+no mover mucho su inadecuación, por completa que sea su cobertura.
 
 ## 7. Nota técnica
 

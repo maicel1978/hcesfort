@@ -113,8 +113,8 @@ note states which model each figure uses.
 
 `inadequacy()` gives each household, nutrient and scenario a value between
 0 and 1: for folate (EAR cut-point), 1 when apparent intake is below the
-EAR; for iron, whose requirement distribution is skewed, the probability of
-inadequacy from the iron requirement distribution (see also
+EAR and 0 otherwise; for iron, whose requirement distribution is skewed, the
+probability of inadequacy under the iron requirement distribution (see also
 `getting-started`, section 3, for the same calculation in the quick tour):
 
 ```{r risk}
@@ -164,9 +164,9 @@ ggplot(est_plot, aes(expenditure_group, estimate, colour = scenario)) +
   theme_minimal()
 ```
 
-Three things to read here. The estimate is a proportion of **households**,
-not of persons: food is apportioned by adult equivalents, so the unit
-throughout is the household. The interval uses the Korn–Graubard method for
+Three things to keep in mind. The estimate is a proportion of **households**,
+not of persons: food is apportioned by adult female equivalents (AFE), so the
+unit throughout is the household. The interval uses the Korn–Graubard method for
 proportions under complex designs. And `presentation` can suppress a cell
 whose interval is too wide to print honestly: suppressed is reported as
 suppressed, never as zero.
@@ -198,8 +198,8 @@ ggplot(diff_plot, aes(expenditure_group, estimate, colour = scenario)) +
   theme_minimal()
 ```
 
-The baseline difference is zero by construction and is not shown pretended
-as a finding. In the report these differences sit next to the inadequacy
+The baseline compared with itself is zero by construction, so it is not
+presented as a finding. In the report these differences sit next to the inadequacy
 figure, so the reader sees both the level and the scenario effect with
 their uncertainty.
 
@@ -229,8 +229,8 @@ ggplot(shares, aes(estimate, variable, fill = food_group)) +
   theme_minimal()
 ```
 
-A vehicle that contributes little to a nutrient's apparent intake cannot
-move its inadequacy much, however complete its coverage. This section is
+A vehicle that contributes little to a nutrient's apparent intake tends not
+to move its inadequacy much, however complete its coverage. This section is
 the reality check on the scenario list.
 
 ## 7. Technical note
