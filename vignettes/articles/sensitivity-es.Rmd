@@ -28,3 +28,17 @@ supuesta. Los umbrales quedan registrados en el archivo de decisiones del
 informe de preparación. Este artículo muestra, para cada decisión, cuánto se
 mueve el resultado. Usa el conjunto de datos de ejemplo, cuyos valores son
 inventados, así que importa más el procedimiento que las cifras.
+
+## 2. La biodisponibilidad del hierro
+
+El hierro de los alimentos no se absorbe por completo. La fracción que el
+cuerpo absorbe es la biodisponibilidad, y depende de la dieta: el hierro de
+origen animal se absorbe más que el de origen vegetal, y otros componentes de
+la comida lo favorecen o lo frenan. Los valores que se usan son supuestos, no
+mediciones en la población que se estudia.
+
+Por eso la proporción con inadecuación de hierro depende de ese supuesto. La
+guía de resultados usa 10 %. Para ver cuánto depende el resultado, repita el
+cálculo con valores menores y mayores, y anote cuánto cambia la proporción. El
+informe de resultados incluye una tabla de sensibilidad del hierro (RT3) que
+muestra ese efecto.
