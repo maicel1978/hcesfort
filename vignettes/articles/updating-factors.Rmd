@@ -95,3 +95,22 @@ It does not ship piece weights. They vary by food, place and market, so the
 analyst documents each one with its source: a local survey, a market study or
 a published table. The factor table is where that documentation lives, and the
 choices are written to the decisions file of the readiness report.
+
+## 7. A worksheet to fill in
+
+Each factor you add should go into a worksheet, one row per food and unit, with
+its source. Download the empty template:
+[factor-worksheet.csv](../factor-worksheet.csv).
+
+Before a worksheet enters the analysis, check it. No row should be flagged:
+
+```r
+problems <- with(factors, data.frame(
+  unit = unit, food_code = food_code,
+  no_source = is.na(source) | source == "",
+  count_without_piece = factor_type == "count" & is.na(piece_weight_g)))
+problems[problems$no_source | problems$count_without_piece, ]
+```
+
+The example has no flagged rows once the sack factor above is added, and the
+check does not fix anything: it only says what is still missing.
