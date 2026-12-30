@@ -30,6 +30,9 @@ escenario la reduce más y con qué incertidumbre. Las figuras son resultados
 de cribado sobre la ingesta aparente, no prevalencias en personas; la sección
 5 de `getting-started` explica por qué.
 
+Las secciones siguen el orden del cálculo, no el del informe: el informe muestra
+primero el riesgo de la línea base y luego los escenarios.
+
 Todo corre sobre `hces_example`, una encuesta sintética: todos los
 valores son inventados y no describen a ningún país.
 

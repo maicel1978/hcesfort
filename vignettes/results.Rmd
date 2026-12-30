@@ -29,6 +29,9 @@ reduces it most, and with what uncertainty. The figures are screening results
 on apparent intake, not prevalences in persons; section 5 of `getting-started`
 explains why.
 
+The sections follow the order of the calculation, not the order of the report:
+the report shows the baseline risk first, then the scenarios.
+
 Everything runs on `hces_example`, a synthetic survey: every value is
 invented and it describes no country.
 
