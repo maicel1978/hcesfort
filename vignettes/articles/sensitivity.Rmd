@@ -25,3 +25,16 @@ requirement values and, for iron, the bioavailability assumed. The thresholds
 are recorded in the decisions file of the readiness report. This article shows,
 for each choice, how far the result moves. It uses the example dataset, whose
 values are invented, so the workflow matters more than the numbers.
+
+## 2. Iron bioavailability
+
+Iron in food is not fully absorbed. The fraction the body absorbs is the
+bioavailability, and it depends on the diet: iron from animal sources is
+absorbed better than iron from plant sources, and other components of the meal
+promote or inhibit it. The values used are assumptions, not measurements in the
+population studied.
+
+So the share with iron inadequacy depends on that assumption. The results guide
+uses 10%. To see how much the result depends on it, repeat the calculation with
+lower and higher values, and note how much the share changes. The results
+report includes an iron sensitivity table (RT3) that shows this effect.

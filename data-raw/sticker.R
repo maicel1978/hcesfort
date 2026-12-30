@@ -3,7 +3,7 @@
 library(hexSticker)
 
 sticker(
-  subplot = "pkgdown/logo.png",
+  subplot = "man/figures/logo.svg",
   package = "hcesfort",
   p_size = 22,
   p_color = "#0f766e",
