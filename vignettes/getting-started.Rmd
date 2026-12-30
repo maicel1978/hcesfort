@@ -69,7 +69,8 @@ unique(scenarios$scenario)
 (EAR cut-point) 1 when its apparent intake is below the EAR and 0 otherwise;
 for iron, whose requirement is skewed, a probability. The mean of that value
 over households, with the survey design, is the share of households below
-the requirement. Estimates come with an interval and are judged by the
+the requirement, by their apparent intake (section 5 explains what that means).
+Estimates come with an interval and are judged by the
 presentation standard before they are shown. The `results` vignette
 takes these household values to population estimates under the design
 and into the results report.
@@ -155,5 +156,6 @@ both <- dplyr::bind_rows(as_shipped = folic_acid(ul),
 both[c("levels", "scenario", "estimate", "ci_low", "ci_high")]
 ```
 
-Reports in the shape of the results of an analysis (readiness and results)
-are generated with `use_report_template()`.
+The two reports of an analysis, readiness first and results second, are
+generated with `use_report_template()`; the `readiness` and `results` vignettes
+read them step by step.
