@@ -17,6 +17,14 @@ probada; las interfaces aún pueden cambiar y el método no ha sido revisado
 por expertos externos. El plan está en [`docs/roadmap.md`](docs/roadmap.md)
 y el diseño, en [`docs/specification.md`](docs/specification.md).
 
+## Para quién es y dónde encaja en el análisis
+
+Los **analistas** usan el paquete para saber, antes de cualquier estimación, si una encuesta de hogares puede sostener un análisis de fortificación, y qué falta. El informe de preparación de datos lista las tablas y variables presentes, la proporción de alimentos adquiridos que se puede convertir a gramos y vincular a una tabla de composición, y una cola de alimentos por resolver primero. La mayor parte del trabajo está en dos pasos que siguen siendo del analista: los pesos por pieza de los alimentos que se venden por pieza o por manojo, y el emparejamiento entre los códigos de alimento de la encuesta y las tablas de composición. El paquete hace visibles esos huecos y registra cada elección; no aporta los pesos ni los emparejamientos.
+
+Los **decisores** usan el informe de resultados para ver dónde se concentra la inadecuación de la ingesta aparente, qué escenario de fortificación la reduciría más y con qué incertidumbre. Las cifras son resultados de cribado sobre la ingesta aparente, no prevalencias en personas (véase más abajo).
+
+El orden es el del análisis: primero el diagnóstico de preparación (viñeta `readiness`), luego las estimaciones, escenarios e informe de resultados (viñeta `results`).
+
 ## La cadena
 
 Desde tres tablas estándar (hogares, miembros y adquisiciones de alimentos)

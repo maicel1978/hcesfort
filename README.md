@@ -17,6 +17,14 @@ interfaces may still change, and the method has not yet been reviewed by
 outside experts. The plan is in [`docs/roadmap.md`](docs/roadmap.md) and
 the design in [`docs/specification.md`](docs/specification.md).
 
+## Who it is for, and where it fits in the analysis
+
+**Analysts** use the package to find out, before any estimate, whether a household survey can support a fortification analysis, and what is missing. The data readiness report lists the tables and variables present, the share of acquired food that can be converted to grams and linked to a composition table, and a queue of the foods to resolve first. Most of the work sits in two steps that remain the analyst's own: piece weights for foods sold by the piece or the bunch, and the match between survey food codes and composition tables. The package makes those gaps visible and records every choice; it does not supply the weights or the matches.
+
+**Decision-makers** use the results report to see where apparent inadequacy is concentrated, which fortification scenario would reduce it most, and with what uncertainty. The figures are screening results on apparent intake, not prevalences in persons (see below).
+
+The order is the one of an analysis: first the readiness diagnosis (`readiness` vignette), then the estimates, scenarios and results report (`results` vignette).
+
 ## The chain
 
 From three standard tables (households, members, food acquisitions) and the
