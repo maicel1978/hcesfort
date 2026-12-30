@@ -1,0 +1,30 @@
+---
+title: "Qué tan sensibles son las cifras"
+output: rmarkdown::html_vignette
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+## 1. Qué decisiones mueven las cifras
+
+Cuatro decisiones pueden cambiar las cifras en las que se apoya una decisión.
+Cada una es un juicio que los datos no pueden zanjar, así que conviene anotarla
+junto con el resultado que produce:
+
+- la biodisponibilidad del hierro: cuánto del hierro de los alimentos absorbe
+  el cuerpo;
+- el modelo de cumplimiento de la fortificación: contenido promedio o todo o
+  nada;
+- los umbrales que el veredicto de preparación usa para decidir si los datos
+  son lo bastante buenos;
+- el rango plausible de energía, que decide qué hogares se conservan.
+
+La nota técnica del informe de resultados explica la regla de energía, los
+valores de requerimiento y, en el caso del hierro, la biodisponibilidad
+supuesta. Los umbrales quedan registrados en el archivo de decisiones del
+informe de preparación. Este artículo muestra, para cada decisión, cuánto se
+mueve el resultado. Usa el conjunto de datos de ejemplo, cuyos valores son
+inventados, así que importa más el procedimiento que las cifras.
