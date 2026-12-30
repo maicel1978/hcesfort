@@ -1,0 +1,97 @@
+---
+title: "Updating conversion factors in the field"
+output: rmarkdown::html_vignette
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+Household surveys record quantities in units that are not grams: pounds,
+litres, cups, sacks, and counts such as bunches, heads or pieces. Each unit
+needs a factor before its food can enter the analysis. This article shows how
+to find the gaps, add a factor with its source, and watch the effect on the
+linked share. The factor values in the example are invented: the workflow is
+what matters.
+
+## 1. Where the gaps are
+
+```{r gaps}
+library(hcesfort)
+ex <- hces_example
+grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
+table(grams$grams_status, useNA = "ifany")
+```
+
+Every record is kept. A record that cannot be converted has no grams and a
+status that says why, so the unconverted records are the work list.
+
+## 2. Three kinds of factor
+
+A factor states what it measures, so that no factor is read as grams unless
+it is grams:
+
+- `mass_g`: grams per unit. A pound is 453.6 g.
+- `volume_ml`: millilitres per unit, times the density of the food. Without a
+  density, the record cannot be converted.
+- `count`: pieces per unit, times the weight of one piece. A bunch of beans is
+  a count: the missing number is the weight of one piece, and it needs a source.
+
+## 3. Adding a factor with its source
+
+The sacks in the example have no factor. Find the food of those records first:
+
+```{r sacks}
+sack_food <- unique(ex$acquisitions$food_code[ex$acquisitions$unit == "sack"])
+sack_food
+stopifnot(length(sack_food) == 1)
+```
+
+A new row gives the factor, its type and its source. The value below is
+illustrative, not measured:
+
+```{r new-factor}
+new_factor <- data.frame(
+  unit = "sack", food_code = sack_food, factor = 50000,
+  factor_type = "mass_g", density_g_ml = NA, piece_weight_g = NA,
+  source = "illustrative: 50 kg sack, not a measured value"
+)
+factors <- rbind(ex$unit_factors, new_factor)
+```
+
+## 4. Specific or generic: `priority`
+
+A factor with no food code is generic: it holds for every food in that unit.
+When a record has both a food factor and a generic one, `priority` decides
+which is used, and the audit log counts those records. The cup in the example
+is generic, but milk recorded in cups has no density, so those records stay
+unconverted. The package does not assume one silently.
+
+## 5. Watch the effect
+
+Each change is re-run through the linkage ladder. The linked share of grams is
+the measure of progress:
+
+```{r rerun}
+nutrients <- nutrient_registry(ex$nutrients)
+baseline <- unfortified_baseline(ex$composition, ex$enrichment, nutrients)
+ladder_for <- function(f) {
+  g <- convert_units(ex$acquisitions, f, priority = "food")
+  linkage_ladder(link_composition(g, ex$crosswalk, baseline), ex$households)
+}
+before <- ladder_for(ex$unit_factors)
+after <- ladder_for(factors)
+data.frame(step = before$step,
+           share_grams_before = before$share_grams,
+           share_grams_after = after$share_grams)
+```
+
+Then take the next food from the queue, `unmatched_foods()`, and repeat.
+
+## 6. What the package does not do
+
+It does not ship piece weights. They vary by food, place and market, so the
+analyst documents each one with its source: a local survey, a market study or
+a published table. The factor table is where that documentation lives, and the
+choices are written to the decisions file of the readiness report.
