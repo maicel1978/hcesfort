@@ -14,7 +14,7 @@ Description: Estimates apparent micronutrient intake per adult equivalent
     by the user as tables that satisfy documented data contracts, and
     every exclusion is counted in an audit log returned with the result.
 License: MIT + file LICENSE
-URL: https://github.com/maicel1978/hcesfort
+URL: https://github.com/maicel1978/hcesfort, https://maicel1978.github.io/hcesfort
 BugReports: https://github.com/maicel1978/hcesfort/issues
 Depends:
     R (>= 4.1.0)
