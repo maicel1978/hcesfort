@@ -23,6 +23,13 @@ puede leerse por sí sola, partiendo de los objetos que nombra; comparten
 una viñeta para montar la cadena una sola vez, no repetirla en cada
 archivo.
 
+Los resultados responden a dos preguntas. Para el analista: de qué grupos de
+alimentos depende la ingesta aparente, y cuánto movería cada escenario de
+fortificación. Para el decisor: dónde se concentra la inadecuación, qué
+escenario la reduce más y con qué incertidumbre. Las figuras son resultados
+de cribado sobre la ingesta aparente, no prevalencias en personas; la sección
+5 de `getting-started` explica por qué.
+
 Todo corre sobre `hces_example`, una encuesta sintética: todos los
 valores son inventados y no describen a ningún país.
 
