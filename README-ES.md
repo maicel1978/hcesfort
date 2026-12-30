@@ -81,7 +81,7 @@ $$\text{ingesta aparente}_{h,n} = \frac{\sum_{r \in h} \dfrac{g_r \cdot c_{r,n}}
 - $c_{r,n}$: contenido del nutriente por 100 g de porción comestible, de la tabla de composición (línea base sin fortificar);
 - $\text{AFE}_h$: equivalentes adultos femeninos del hogar.
 
-Es la forma que usan los estudios de ingesta aparente: véase FAO, *Computing food consumption statistics*, y Tang et al. (2022), *Annals of the New York Academy of Sciences*.
+Es la forma que usan los estudios de ingesta aparente: véase FAO, *Computing food consumption statistics*, y Tang et al. (2021), *Annals of the New York Academy of Sciences*.
 
 La inadecuación de cada hogar es un valor entre 0 y 1 a partir de esa ingesta: para el folato, 1 cuando está bajo el EAR; para el hierro, la probabilidad de inadecuación. La proporción de hogares bajo el requerimiento es el promedio ponderado por el diseño muestral de esos valores, con su intervalo. Un escenario suma al numerador los nutrientes de los vehículos fortificados, y la diferencia contra la línea base se estima bajo el mismo diseño. Esta es ingesta aparente: lo que el hogar adquirió, no lo que cada persona consume usualmente (véase más abajo).
 
@@ -162,9 +162,9 @@ paquete y enumera los errores que se corrigen en lugar de portarlos.
   Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese,
   Molybdenum, Nickel, Silicon, Vanadium, and Zinc.* Washington, DC: The
   National Academies Press. doi:10.17226/10026.
-- Tang et al. 2022. *Modeling food fortification contributions to micronutrient
+- Tang et al. 2021. *Modeling food fortification contributions to micronutrient
   requirements in Malawi using Household Consumption and Expenditure Surveys.*
-  Annals of the New York Academy of Sciences. doi:10.1111/nyas.14697.
+  Annals of the New York Academy of Sciences 1508: 105–122. doi:10.1111/nyas.14697.
 - FAO. *Computing food consumption statistics.*
   <https://www.fao.org/measuring-hunger/food-consumption/computing-food-consumption-statistics/en>.
 

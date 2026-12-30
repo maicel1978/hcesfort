@@ -73,7 +73,7 @@ $$\text{apparent intake}_{h,n} = \frac{\sum_{r \in h} \dfrac{g_r \cdot c_{r,n}}{
 - $c_{r,n}$: content of the nutrient per 100 g of edible portion, from the composition table (unfortified baseline);
 - $\text{AFE}_h$: adult female equivalents of the household.
 
-This is the form used in apparent-intake studies: see FAO, *Computing food consumption statistics*, and Tang et al. (2022), *Annals of the New York Academy of Sciences*.
+This is the form used in apparent-intake studies: see FAO, *Computing food consumption statistics*, and Tang et al. (2021), *Annals of the New York Academy of Sciences*.
 
 The inadequacy of each household is a value between 0 and 1 from that intake: for folate, 1 when it is below the EAR; for iron, the probability of inadequacy. The share of households below the requirement is the survey-weighted mean of those values, with its interval. A scenario adds the nutrients of the fortified vehicles to the numerator, and the difference against the baseline is estimated under the same design. This is apparent intake: what the household acquired, not what each person usually eats (see below).
 
@@ -153,9 +153,9 @@ package and lists the errors that are corrected rather than ported.
   Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese,
   Molybdenum, Nickel, Silicon, Vanadium, and Zinc.* Washington, DC: The
   National Academies Press. doi:10.17226/10026.
-- Tang et al. 2022. *Modeling food fortification contributions to micronutrient
+- Tang et al. 2021. *Modeling food fortification contributions to micronutrient
   requirements in Malawi using Household Consumption and Expenditure Surveys.*
-  Annals of the New York Academy of Sciences. doi:10.1111/nyas.14697.
+  Annals of the New York Academy of Sciences 1508: 105–122. doi:10.1111/nyas.14697.
 - FAO. *Computing food consumption statistics.*
   <https://www.fao.org/measuring-hunger/food-consumption/computing-food-consumption-statistics/en>.
 
