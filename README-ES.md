@@ -180,4 +180,4 @@ las decisiones metodológicas y la validación son del autor.
 
 El proyecto hcesfort se acoge al
 [Código de conducta para contribuyentes](CODE_OF_CONDUCT.md). Al
-contribuir, aceptas participarte en él.
+contribuir, aceptas participar en él.
