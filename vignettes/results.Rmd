@@ -233,7 +233,21 @@ A vehicle that contributes little to a nutrient's apparent intake cannot
 move its inadequacy much, however complete its coverage. This section is
 the reality check on the scenario list.
 
-## 7. Generating the results report
+## 7. Technical note
+
+Every results report includes a technical note: the rules behind the figures,
+so that they can be read without the code. It states what happens to
+households whose apparent energy falls outside the plausible range (they are
+left out or kept, as the analyst chose), the requirement values used and their
+source, and the presentation standard the estimates must meet. When iron is
+analysed, it also shows how the inadequacy moves with the bioavailability
+assumed.
+
+In this guide, iron is calculated with 10% bioavailability, as in section 3.
+The note's iron table shows the share at other values when they are set in
+`_inputs.R`, so the choice stays visible.
+
+## 8. Generating the results report
 
 ```{r template}
 dir <- file.path(tempdir(), "my-report")

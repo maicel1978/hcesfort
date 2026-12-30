@@ -241,7 +241,21 @@ ggplot(shares, aes(estimate, variable, fill = food_group)) +
 Un vehículo que aporta poco a la ingesta aparente de un nutriente no
 puede mover mucho su inadecuación, por completa que sea su cobertura.
 
-## 7. Generar el informe de resultados
+## 7. Nota técnica
+
+Todo informe de resultados incluye una nota técnica: las reglas detrás de las
+figuras, para leerlas sin el código. Dice qué pasa con los hogares cuya energía
+aparente cae fuera del rango plausible (se excluyen o se conservan, según
+eligió el analista), los valores de requerimiento usados y su fuente, y el
+estándar de presentación que deben cumplir las estimaciones. Cuando se analiza
+hierro, muestra además cuánto se mueve la inadecuación con la biodisponibilidad
+supuesta.
+
+En esta guía, el hierro se calcula con 10 % de biodisponibilidad, como en la
+sección 3. La tabla de hierro de la nota muestra la proporción con otros valores
+cuando se fijan en `_inputs.R`, así que la elección queda a la vista.
+
+## 8. Generar el informe de resultados
 
 ```{r template}
 dir <- file.path(tempdir(), "my-report")
