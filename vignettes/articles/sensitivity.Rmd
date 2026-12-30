@@ -1,0 +1,27 @@
+---
+title: "How sensitive the figures are"
+output: rmarkdown::html_vignette
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 3.5)
+```
+
+## 1. Which choices move the figures
+
+Four choices can change the figures a decision rests on. Each one is a
+judgement that the data cannot settle, so each should be written down together
+with the result it gives:
+
+- the bioavailability of iron: how much of the iron in food the body absorbs;
+- the compliance model for fortification: average content or all or nothing;
+- the thresholds that the readiness verdict uses to decide whether the data
+  are good enough;
+- the plausible range of energy, which decides which households are kept.
+
+The technical note of the results report states the energy rule, the
+requirement values and, for iron, the bioavailability assumed. The thresholds
+are recorded in the decisions file of the readiness report. This article shows,
+for each choice, how far the result moves. It uses the example dataset, whose
+values are invented, so the workflow matters more than the numbers.
