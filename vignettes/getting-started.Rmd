@@ -44,6 +44,8 @@ all contained in expenditure and consumption accounts: the calculation also
 uses unit factors, a crosswalk, composition and edible-portion tables, and
 member/reference tables for AFE.
 
+![Simplified analytical workflow from survey inputs to apparent intake, downstream results, and the audit log.](figures/getting-started-workflow.svg)
+
 ```{r intake}
 nutrients <- nutrient_registry(ex$nutrients)
 grams <- convert_units(ex$acquisitions, ex$unit_factors, priority = "food")
