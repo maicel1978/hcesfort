@@ -160,6 +160,14 @@ verdict <- readiness_verdict(inv, checks, domains = "region")
 knitr::kable(verdict)
 ```
 
+Which inputs a section needs decides what it depends on. Coverage and quantity
+need only the vehicle table. Inadequacy risk, scenarios and food groups depend
+on the checks: they are disabled when records used, linked grams or linked
+expenditure fall below their thresholds, or when no nutrient passes the
+composition check. A single nutrient that fails the coverage minimum, while
+the others pass, does not disable the section: the report leaves it out and
+names it.
+
 A disabled section carries its reason (`missing_input`,
 `threshold_not_met`, or small cells in that domain). This verdict is a
 contract: the results report shows only the sections enabled here. Nothing

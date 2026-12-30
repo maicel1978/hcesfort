@@ -166,6 +166,14 @@ verdict <- readiness_verdict(inv, checks, domains = "region")
 knitr::kable(verdict)
 ```
 
+Lo que necesita cada sección decide de qué depende. Cobertura y cantidad
+solo necesitan la tabla de vehículos. El riesgo de inadecuación, los
+escenarios y los grupos de alimentos dependen de los chequeos: quedan
+deshabilitados si los registros usados, los gramos vinculados o el gasto
+vinculado no alcanzan sus umbrales, o si ningún nutriente pasa el chequeo de
+composición. Un solo nutriente que no alcance la cobertura mínima, mientras
+los demás sí, no deshabilita la sección: el informe lo deja fuera y lo nombra.
+
 Una sección deshabilitada lleva su motivo (`missing_input`,
 `threshold_not_met`, o celdas pequeñas en ese dominio). Este veredicto
 es un contrato: el informe de resultados solo muestra las secciones que
