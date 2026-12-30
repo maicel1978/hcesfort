@@ -160,6 +160,11 @@ paquete y enumera los errores que se corrigen en lugar de portarlos.
   Vitamin K, Arsenic, Boron, Chromium, Copper, Iodine, Iron, Manganese,
   Molybdenum, Nickel, Silicon, Vanadium, and Zinc.* Washington, DC: The
   National Academies Press. doi:10.17226/10026.
+- Tang et al. 2022. *Modeling food fortification contributions to micronutrient
+  requirements in Malawi using Household Consumption and Expenditure Surveys.*
+  Annals of the New York Academy of Sciences. doi:10.1111/nyas.14697.
+- FAO. *Computing food consumption statistics.*
+  <https://www.fao.org/measuring-hunger/food-consumption/computing-food-consumption-statistics/en>.
 
 La lista completa de fuentes está en la ayuda del paquete (por ejemplo,
 `inadequacy()`) y en [`data-raw/SOURCES.md`](data-raw/SOURCES.md).
