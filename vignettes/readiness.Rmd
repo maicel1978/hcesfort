@@ -144,9 +144,10 @@ knitr::kable(checks)
 
 Read it by rows: records used, composition value, linked share of grams and
 of expenditure, plus the domain-cell checks that disable a breakdown when
-too many cells are small. Raising `min_linked_share` to 0.9 here is an
-analyst's choice, and it is recorded as one: changing it changes the verdict
-below, and the report shows both the value and the threshold it failed.
+too many cells are small. Setting `min_linked_share` to 0.9 here is an
+analyst's choice: no threshold has a default. Changing it changes the verdict
+below, and the choice is written in `decisions.csv` (section 8). The report
+shows both the value and the threshold it failed.
 
 ## 5. Verdict: which sections are enabled
 

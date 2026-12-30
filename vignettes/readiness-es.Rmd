@@ -150,8 +150,9 @@ knitr::kable(checks)
 Léalo por filas: registros usados, valor de composición, proporción
 vinculada de gramos y de gasto, más los chequeos de celdas por dominio
 que deshabilitan un desglose cuando demasiadas celdas son pequeñas.
-Exigir aquí 0,9 de proporción vinculada es una elección del analista, y
-queda registrada como tal: cambiarla cambia el veredicto siguiente, y el
+Exigir aquí 0,9 de proporción vinculada es una elección del analista, no un
+valor por defecto: ningún umbral tiene uno. Cambiarla cambia el veredicto
+siguiente, y la elección queda escrita en `decisions.csv` (sección 8). El
 informe muestra tanto el valor como el umbral que no se alcanzó.
 
 ## 5. Veredicto: qué secciones quedan habilitadas
