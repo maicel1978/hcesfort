@@ -85,6 +85,23 @@ Es la forma que usan los estudios de ingesta aparente: véase FAO, *Computing fo
 
 La inadecuación de cada hogar es un valor entre 0 y 1 a partir de esa ingesta: para el folato, 1 cuando está bajo el EAR; para el hierro, la probabilidad de inadecuación. La proporción de hogares bajo el requerimiento es el promedio ponderado por el diseño muestral de esos valores, con su intervalo. Un escenario suma al numerador los nutrientes de los vehículos fortificados, y la diferencia contra la línea base se estima bajo el mismo diseño. Esta es ingesta aparente: lo que el hogar adquirió, no lo que cada persona consume usualmente (véase más abajo).
 
+## Un ejemplo para decisores
+
+La pregunta de un decisor es cuántos hogares quedarían bajo el requerimiento de folato con cada escenario de fortificación, y qué tan seguros estamos de ese número. La cadena de arriba da la cifra en una tabla; aquí, en una figura:
+
+```r
+library(ggplot2)
+est <- estimate_households(design, risk, "p_inadequate",
+                           ci_method = "korn_graubard")
+ggplot(est, aes(scenario, estimate, ymin = ci_low, ymax = ci_high)) +
+  geom_pointrange() +
+  coord_flip() +
+  scale_y_continuous(labels = function(x) paste0(round(100 * x), "%")) +
+  labs(x = NULL, y = "Hogares bajo el requerimiento de folato (IC 95 %)")
+```
+
+La figura es una versión simplificada de la figura de hallazgos del informe de resultados: la proporción de hogares bajo el requerimiento en la línea base y en cada escenario, con su intervalo del 95 %. Compare los escenarios sobre los mismos datos. El nivel es una cifra de cribado sobre la ingesta aparente, no una prevalencia en personas.
+
 ## Qué son y qué no son las cifras
 
 El punto de corte EAR y el enfoque de probabilidad para el hierro están

@@ -77,6 +77,23 @@ This is the form used in apparent-intake studies: see FAO, *Computing food consu
 
 The inadequacy of each household is a value between 0 and 1 from that intake: for folate, 1 when it is below the EAR; for iron, the probability of inadequacy. The share of households below the requirement is the survey-weighted mean of those values, with its interval. A scenario adds the nutrients of the fortified vehicles to the numerator, and the difference against the baseline is estimated under the same design. This is apparent intake: what the household acquired, not what each person usually eats (see below).
 
+## A decision-facing example
+
+The question a decision-maker asks is how many households would fall below the folate requirement under each fortification scenario, and how sure we are of that number. The chain above gives it as a table; here it is as a figure:
+
+```r
+library(ggplot2)
+est <- estimate_households(design, risk, "p_inadequate",
+                           ci_method = "korn_graubard")
+ggplot(est, aes(scenario, estimate, ymin = ci_low, ymax = ci_high)) +
+  geom_pointrange() +
+  coord_flip() +
+  scale_y_continuous(labels = function(x) paste0(round(100 * x), "%")) +
+  labs(x = NULL, y = "Households below the folate requirement (95% CI)")
+```
+
+The figure is a simplified version of the findings figure of the results report: the share of households below the requirement under the baseline and under each scenario, with its 95% interval. Compare the scenarios on the same data. The level is a screening figure on apparent intake, not a prevalence in persons.
+
 ## What the figures are and are not
 
 The EAR cut-point and the probability approach for iron are defined on the
