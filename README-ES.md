@@ -139,6 +139,8 @@ queda escrito en el registro de auditoría del resultado.
 
 ## Instalación
 
+Todavía no hay versión publicada. Hasta la 0.1.0, instale la rama de desarrollo desde GitHub:
+
 ```r
 # install.packages("pak")
 pak::pak("maicel1978/hcesfort@desarrollo-v0.1")

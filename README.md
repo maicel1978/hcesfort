@@ -130,6 +130,8 @@ log of the result.
 
 ## Installation
 
+There is no released version yet. Until version 0.1.0, install the development branch from GitHub:
+
 ```r
 # install.packages("pak")
 pak::pak("maicel1978/hcesfort@desarrollo-v0.1")
