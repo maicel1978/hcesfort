@@ -177,7 +177,7 @@ estimated.
 ## 6. Work queue: foods to resolve first
 
 Unlinked included foods are listed by `unmatched_foods()`, ordered by grams
-by default, so resolution work starts where the linked share grows fastest:
+by default, so resolution work starts with the foods that hold the most grams:
 
 ```{r unmatched}
 head(unmatched_foods(content, e$households), 5)
@@ -186,7 +186,9 @@ head(unmatched_foods(content, e$households), 5)
 Resolving a food means giving it a composition link and, when the unit is a
 piece, a piece weight with a declared source in the adapter's own factor
 table. The universal package deliberately does not ship such weights: they
-vary by food, place and market. Each resolution is rerun through the ladder
+vary by food, place and market. Units such as three bunches of beans, a string
+of garlic or a hand of ripe plantains have no standard weight, so this is
+usually where the work slows down. Each resolution is rerun through the ladder
 above, so its effect on the linked share is visible before the next food is
 touched. The current linked share is the baseline for that comparison:
 

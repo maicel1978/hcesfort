@@ -184,7 +184,7 @@ como si estuviera estimado.
 
 Los alimentos incluidos sin vincular se listan con `unmatched_foods()`,
 ordenados por gramos por defecto, para que el trabajo de resolución
-empiece por donde más crece la proporción vinculada:
+empiece por los alimentos con más gramos:
 
 ```{r unmatched}
 head(unmatched_foods(content, e$households), 5)
@@ -194,7 +194,9 @@ Resolver un alimento significa darle un enlace de composición y, cuando
 la unidad es una pieza, un peso por pieza con fuente declarada en la
 propia tabla de factores del adaptador. El paquete universal
 deliberadamente no trae tales pesos: varían por alimento, lugar y
-mercado. Cada resolución se vuelve a correr por la escalera anterior,
+mercado. Unidades como tres manojos de habichuelas, una ristra de ajo o una
+mano de plátanos maduros no tienen peso estándar, así que aquí suele frenarse
+el trabajo. Cada resolución se vuelve a correr por la escalera anterior,
 así que su efecto sobre la proporción vinculada se ve antes de tocar el
 siguiente alimento. La proporción vinculada actual es la línea base de
 esa comparación:
@@ -209,7 +211,7 @@ El informe también cuenta los hogares cuya energía aparente cae fuera
 del rango plausible. Se excluyen de las estimaciones de ingesta pero
 nunca se ocultan: se imprimen el conteo y el rango, y el registro de
 auditoría de cada resultado los deja asentados. El hogar 416, con
-1814,25 kcal por equivalente de mujer adulta al día, cae dentro del
+1814,25 kcal por equivalente adulto femenino (AFE) al día, cae dentro del
 rango: un hogar bien formado en el ejemplo, útil como referencia cuando
 un hogar real se ve raro.
 
@@ -219,7 +221,7 @@ Cada elección anterior —un umbral cambiado, un alimento resuelto, un
 dominio descartado por celdas pequeñas— se escribe en `decisions.csv` en
 la carpeta del informe, con su evidencia. Ese archivo es la diferencia
 entre un diagnóstico repetible y una opinión. El informe imprime las
-decisiones junto a las exhibiciones que afectan.
+decisiones junto a las tablas y figuras que afectan.
 
 ## Generar el informe de preparación de datos
 
