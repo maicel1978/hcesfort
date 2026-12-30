@@ -251,7 +251,8 @@ verdict enabled. Rendering (with Quarto) inside the copied folder produces
 quarto render results.qmd
 ```
 
-Read the report in its own order: main findings first, then coverage, then
+Read the report in its own order: the analyst's main findings first (written
+in the marked place of `results.qmd`), then coverage, then
 inadequacy and scenarios, always with the technical note attached. The
 figures compare scenarios on the same data; they are screening results on
 apparent intake, not prevalences of inadequacy in persons. The

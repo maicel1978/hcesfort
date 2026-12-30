@@ -259,7 +259,8 @@ Quarto) dentro de la carpeta copiada se produce `results.html`:
 quarto render results.qmd
 ```
 
-Lea el informe en su propio orden: hallazgos principales primero, luego
+Lea el informe en su propio orden: primero los hallazgos principales que
+escribe el analista en el lugar marcado de `results.qmd`, luego
 cobertura, después inadecuación y escenarios, siempre con la nota
 técnica adjunta. Las cifras comparan escenarios sobre los mismos datos;
 son resultados de cribado sobre ingesta aparente, no prevalencias de
