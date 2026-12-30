@@ -100,8 +100,8 @@ La escalera cuenta los registros en cada paso, desde las adquisiciones
 incluidas hasta el contenido validado y vinculado. Acercamiento a un
 hogar del ejemplo, el 416: sus 15 registros de adquisición están todos
 incluidos, todos vinculados y validados, y la cadena llega a 3390,32
-kcal/día para el hogar —la misma energía obtenida a mano desde los
-registros crudos fuera del paquete:
+kcal/día para el hogar (la sección 7 da el mismo hogar por equivalente
+adulto femenino):
 
 ```{r household-416}
 hh416 <- e$acquisitions[e$acquisitions$household_id == 416, ]
@@ -111,15 +111,18 @@ hh_intake <- intake[intake$household_id == 416, ]
 hh_intake$energy_kcal * hh_intake$afe
 ```
 
-La misma escalera sobre todos los registros, como conteos por paso:
+La misma escalera sobre todos los registros, con la proporción que se
+conserva en cada paso:
 
-```{r ladder-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
-library(ggplot2)
+```{r ladder-table}
+labels <- c(records = "Registros incluidos",
+            with_quantity = "Con cantidad y unidad",
+            with_grams = "Convertidos a gramos",
+            matched = "Emparejados con la composición",
+            validated = "Vinculados (emparejamiento validado, porción comestible)")
 lad <- ladder
-lad$step <- factor(lad$step, levels = rev(lad$step))
-ggplot(lad, aes(n_records, step)) + geom_col() +
-  labs(x = "Registros", y = NULL) +
-  theme_minimal()
+lad$step <- labels[lad$step]
+knitr::kable(lad, digits = 3)
 ```
 
 A la mayoría de los hogares en una encuesta real no les pasa eso. La

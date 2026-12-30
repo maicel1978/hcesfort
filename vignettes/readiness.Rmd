@@ -97,8 +97,8 @@ ladder
 The ladder counts records at each step, from included acquisitions to
 validated, linked content. Zoom in on one household of the example,
 household 416: its 15 acquisition records are all included, all linked
-and validated, and the chain reaches 3390.32 kcal/day for the household —
-the same energy obtained by hand from the raw records outside the package:
+and validated, and the chain reaches 3390.32 kcal/day for the household
+(section 7 gives the same household per adult female equivalent):
 
 ```{r household-416}
 hh416 <- e$acquisitions[e$acquisitions$household_id == 416, ]
@@ -108,15 +108,17 @@ hh_intake <- intake[intake$household_id == 416, ]
 hh_intake$energy_kcal * hh_intake$afe
 ```
 
-The same ladder over all records, as counts per step:
+The same ladder over all records, with the share kept at each step:
 
-```{r ladder-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
-library(ggplot2)
+```{r ladder-table}
+labels <- c(records = "Included records",
+            with_quantity = "With quantity and unit",
+            with_grams = "Converted to grams",
+            matched = "Matched to composition",
+            validated = "Linked (validated match, edible portion)")
 lad <- ladder
-lad$step <- factor(lad$step, levels = rev(lad$step))
-ggplot(lad, aes(n_records, step)) + geom_col() +
-  labs(x = "Records", y = NULL) +
-  theme_minimal()
+lad$step <- labels[lad$step]
+knitr::kable(lad, digits = 3)
 ```
 
 Most households in a real survey do not look like that. The ladder is taken
