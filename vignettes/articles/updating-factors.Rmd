@@ -40,12 +40,11 @@ it is grams:
 
 ## 3. Adding a factor with its source
 
-The sacks in the example have no factor. Find the food of those records first:
+The sacks in the example have no factor. Find the foods of those records first:
 
 ```{r sacks}
-sack_food <- unique(ex$acquisitions$food_code[ex$acquisitions$unit == "sack"])
-sack_food
-stopifnot(length(sack_food) == 1)
+sack_foods <- unique(ex$acquisitions$food_code[ex$acquisitions$unit == "sack"])
+sack_foods
 ```
 
 A new row gives the factor, its type and its source. The value below is
@@ -53,7 +52,7 @@ illustrative, not measured:
 
 ```{r new-factor}
 new_factor <- data.frame(
-  unit = "sack", food_code = sack_food, factor = 50000,
+  unit = "sack", food_code = sack_foods, factor = 50000,
   factor_type = "mass_g", density_g_ml = NA, piece_weight_g = NA,
   source = "illustrative: 50 kg sack, not a measured value"
 )
