@@ -67,40 +67,13 @@ pasted text or exact commands only, never placeholder paths. NEVER run
 `site/`. Conversion-factor feature work stays parked (documenting the bottleneck in
 vignettes/articles is welcome; implementing weights in the core is not).
 
-**Current review checkpoint 2026-12-30 — live handoff.** This block supersedes the
-conflicting session-order guidance above; §0a and later sections remain history.
-Repository documents, not chat history or ignored `cache/`, are the durable source of
-truth.
+**Current review checkpoint 2026-12-30 — live handoff.** This block supersedes conflicting guidance above; §0a and later sections remain history. Repository documents, not chat history or ignored `cache/`, are the durable source of truth.
 
-**Branch and review state.** The documentation commit on `arena/a66ed774-hcesfort` is
-based on remote head `8b5804dfcde250b0dd75243a64b2c13ea46633bf`; PR #3 is the review
-vehicle. The Arena local worktree remains at
-`91cdf1d599abf6f2dfc01b64480daa9c70c52031` with its pre-existing tracked modifications
-and untracked entries; those changes were not included. Do not pull over them. The
-laptop state reported by the maintainer is `revision-v0.1` at
-`e64288dd2392c8706b9804b21b0a9ae042e21c5b`, with local modifications and `site/`; it is
-isolated and must not be force-updated, merged or pulled over unexplained work.
+**Current policy.** The package policy and review rules are in `docs/release-scope-proposal-v0.1.0.md`; approved decisions are in `DECISIONS.md` D-026 and D-027. The generic package does not require the ENGIH adapter or its manual household checks as first-version blockers. The current core includes `R/`, tests and the two reports generated from `inst/`; that part was reviewed according to the maintainer's indication.
 
-**Evidence and limits.** Arena has no R, Rscript or Quarto; no tests, R CMD check,
-pkgdown build or figures were run in Arena for this documentation checkpoint. CI status
-must be checked separately after publication. `urlchecker` confirmed that the pkgdown
-URL returns 404. No site deployment is claimed. Core remains frozen under D-021. The
-manual checks of households 1, 13 and 40 belong to the maintainer and remain pending.
+**Verified state and limits.** The remote review branch is `arena/a66ed774-hcesfort`; PR #3 is the review vehicle. The Arena local worktree retains its pre-existing changes and untracked entries; do not pull over them. Arena has no R, Rscript or Quarto; no tests, R CMD check, pkgdown build or figures were run there. The pkgdown URL was previously checked as 404; no site deployment is claimed.
 
-**Current task and authority.** The maintainer requested a documentation review, a
-minimal temporary cache and a written handoff for multi-model/multi-section work.
-`cache/` is temporary and ignored, not authority. `docs/intercambio/` is a temporary
-folder on the current branch, not `main`; `docs/` is already excluded from the compiled
-package by `.Rbuildignore`. Its inclusion requires maintainer review and must be
-reconsidered before release. `ROADMAP.md` remains the task-priority authority; this
-checkpoint does not reprioritize M3.5. `docs/handoff.md` §0 is the single live handoff;
-`docs/relevo-paso3.md` is step-specific history and must not override §0.
-
-**Next action.** The maintainer reviews the living package review in
-`docs/release-scope-proposal-v0.1.0.md`, section “Revisión viva del paquete”,
-including the site and publication status. No code change, merge, site deployment
-or release is authorized by this checkpoint. Core `R/`, `data/`, `data-raw/` and
-calculation tests remain untouched.
+**Next action.** The maintainer reviews the cleaned policy and decision records in PR #3. Function-by-function review follows the first version. No code change, branch creation, merge, site deployment or release is authorized by this checkpoint.
 
 ## 0a. Checkpoint 2026-12-21 (history)
 
