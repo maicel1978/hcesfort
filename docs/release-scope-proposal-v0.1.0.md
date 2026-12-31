@@ -164,3 +164,38 @@ Ninguno de estos puntos autoriza a presentar como terminado el informe ENGIH cor
 5. El mantenedor aprobó la etiqueta neutral para el campo ENGIH `quintil`; esta decisión queda registrada en `DECISIONS.md`, D-011. La implementación se realizará como tarea separada y acotada en el adaptador, no en el núcleo.
 
 **Resultado:** las decisiones de alcance de esta propuesta fueron aprobadas por el mantenedor el 2026-12-16. La aprobación no significa que se hayan cumplido los criterios G1–G5 ni que el release candidate esté aceptado. M2–M5 y la revisión de informes siguen pendientes.
+
+## 10. Plan de revisión en lenguaje sencillo
+
+### Qué vamos a hacer
+
+1. Revisar los documentos y decidir qué cambios son necesarios.
+2. Preparar una lista con el archivo, el texto actual, el cambio propuesto y el riesgo.
+3. Mostrar el texto exacto y la diferencia antes de editar. Tú puedes aprobar, cambiar o rechazar cada propuesta.
+4. Guardar el estado y el siguiente paso en `docs/handoff.md`.
+5. Ejecutar las pruebas de R en tu computadora y revisar los resultados.
+6. Revisar los cambios en GitHub antes de integrarlos. Pasar a `main` o publicar requiere tu decisión expresa.
+
+### Pendientes para revisar
+
+Esta lista es un punto de partida; todavía no autoriza ediciones.
+
+- Revisar los dos informes ya generados y anotar qué se comprobó.
+- Hacer la comprobación manual de los hogares 1, 13 y 40 en tu computadora.
+- Revisar el README, los ejemplos y las guías para que coincidan con el uso real del paquete.
+- Comprobar la instalación y el ejemplo sintético en un entorno limpio.
+- Ejecutar las pruebas completas y la revisión del paquete sobre la última versión que vayamos a publicar.
+- Revisar el sitio web, el logo y la dirección pública sin borrar el sitio existente.
+- Revisar la etiqueta del quintil en el adaptador, que está en otro repositorio.
+- Decidir si la carpeta temporal de intercambio debe entrar en la versión o quedar fuera.
+
+### Reglas de seguridad
+
+- No borrar archivos locales ni el sitio existente para limpiar la rama.
+- No cambiar el núcleo, los métodos ni los contratos de datos sin revisión y aprobación separadas.
+- No renombrar ramas para ocultar cambios.
+- Si tú subes un cambio, indica la rama y el cambio guardado en GitHub; lo revisaremos allí.
+
+### Dónde quedará guardado
+
+La propuesta queda incorporada en este documento y se enlaza desde `docs/handoff.md`, que guarda el estado actual y el siguiente paso. Así queda guardada en el repositorio y no creamos otro documento de estado paralelo.

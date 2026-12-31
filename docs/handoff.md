@@ -74,8 +74,7 @@ truth.
 
 **Branch and review state.** The documentation commit on `arena/a66ed774-hcesfort` is
 based on remote head `8b5804dfcde250b0dd75243a64b2c13ea46633bf`; PR #3 is the review
-vehicle. It contains only `docs/handoff.md`, `docs/intercambio/LEEME.md` and
-`docs/relevo-paso3.md`. The Arena local worktree remains at
+vehicle. The Arena local worktree remains at
 `91cdf1d599abf6f2dfc01b64480daa9c70c52031` with its pre-existing tracked modifications
 and untracked entries; those changes were not included. Do not pull over them. The
 laptop state reported by the maintainer is `revision-v0.1` at
@@ -97,11 +96,11 @@ reconsidered before release. `ROADMAP.md` remains the task-priority authority; t
 checkpoint does not reprioritize M3.5. `docs/handoff.md` §0 is the single live handoff;
 `docs/relevo-paso3.md` is step-specific history and must not override §0.
 
-**Next action.** The maintainer reviews this documentation-only commit and PR #3, then
-decides whether to authorize the hostile package review and any subsequent publication
-steps. No merge, site deployment, ENGIH data import, formal rOpenSci submission or
-release is authorized by this checkpoint. Core `R/`, `data/`, `data-raw/` and
-calculation tests remain untouched.
+**Next action.** The maintainer reviews the plain-language work plan in
+`docs/release-scope-proposal-v0.1.0.md`, section “Plan de revisión en lenguaje
+sencillo”, and PR #3. No code change, merge, site deployment or release is authorized
+by this checkpoint. Core `R/`, `data/`, `data-raw/` and calculation tests remain
+untouched.
 
 ## 0a. Checkpoint 2026-12-21 (history)
 
