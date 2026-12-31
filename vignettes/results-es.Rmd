@@ -157,12 +157,21 @@ knitr::kable(head(est[c("scenario", "expenditure_group", "estimate",
                         "ci_low", "ci_high", "n", "presentation")], 10))
 ```
 
-Las mismas estimaciones, graficadas con sus intervalos:
+Las mismas estimaciones, graficadas con sus intervalos. Solo se grafican las
+filas marcadas `present` o `review`; las filas `review` llevan † y requieren
+revisión estadística. Las filas `suppress` o sin estado permanecen en la tabla
+para su revisión:
 
 ```{r estimates-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
 library(ggplot2)
-est_plot <- est[!is.na(est$estimate) & !is.na(est$expenditure_group), ]
-ggplot(est_plot, aes(expenditure_group, estimate, colour = scenario)) +
+est_plot <- est[est$presentation %in% c("present", "review") &
+                  !is.na(est$estimate) & !is.na(est$expenditure_group), ]
+est_plot$expenditure_group_label <- as.character(est_plot$expenditure_group)
+est_review <- est_plot$presentation %in% "review"
+est_plot$expenditure_group_label[est_review] <- paste0(
+  est_plot$expenditure_group_label[est_review], " †"
+)
+ggplot(est_plot, aes(expenditure_group_label, estimate, colour = scenario)) +
   geom_pointrange(aes(ymin = ci_low, ymax = ci_high),
                   position = position_dodge(width = 0.4)) +
   labs(x = "Grupo de gasto", y = "Hogares bajo el EAR (folato)",
@@ -188,16 +197,26 @@ impresos:
 diff <- estimate_difference(design, folate, "p_inadequate",
                             reference = "baseline",
                             by = "expenditure_group")
+diff <- flag_presentation(diff)
 knitr::kable(head(diff[c("scenario", "expenditure_group", "estimate",
-                         "ci_low", "ci_high")], 10))
+                         "ci_low", "ci_high", "presentation")], 10))
 ```
 
-Las diferencias, graficadas frente a cero:
+Las diferencias, graficadas frente a cero. Solo se grafican las filas
+marcadas `present` o `review`; las filas `review` llevan † y requieren revisión
+estadística. Las filas `suppress` o sin estado permanecen en la tabla para su
+revisión:
 
 ```{r difference-figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
 library(ggplot2)
-diff_plot <- diff[!is.na(diff$estimate) & !is.na(diff$expenditure_group), ]
-ggplot(diff_plot, aes(expenditure_group, estimate, colour = scenario)) +
+diff_plot <- diff[diff$presentation %in% c("present", "review") &
+                    !is.na(diff$estimate) & !is.na(diff$expenditure_group), ]
+diff_plot$expenditure_group_label <- as.character(diff_plot$expenditure_group)
+diff_review <- diff_plot$presentation %in% "review"
+diff_plot$expenditure_group_label[diff_review] <- paste0(
+  diff_plot$expenditure_group_label[diff_review], " †"
+)
+ggplot(diff_plot, aes(expenditure_group_label, estimate, colour = scenario)) +
   geom_hline(yintercept = 0, linetype = "dotted") +
   geom_pointrange(aes(ymin = ci_low, ymax = ci_high),
                   position = position_dodge(width = 0.4)) +

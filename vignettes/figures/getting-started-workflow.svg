@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">HCESfort simplified analytical workflow</title>
+  <desc id="desc">Conceptual workflow showing expenditure and consumption accounts and unit factors feeding unit conversion, composition and adult-equivalent inputs feeding apparent intake, household data, downstream analyses, and an audit log.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .heading { font: 700 31px Arial, Helvetica, sans-serif; fill: #172b4d; }
+      .subheading { font: 400 17px Arial, Helvetica, sans-serif; fill: #52647a; }
+      .input-title { font: 700 20px Arial, Helvetica, sans-serif; fill: #20334d; }
+      .input-text { font: 400 17px Arial, Helvetica, sans-serif; fill: #42546b; }
+      .function { font: 700 23px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .function-sub { font: 400 15px Arial, Helvetica, sans-serif; fill: #eaf1f8; }
+      .output { font: 700 18px Arial, Helvetica, sans-serif; fill: #20334d; }
+      .small { font: 400 15px Arial, Helvetica, sans-serif; fill: #52647a; }
+      .arrow { stroke: #70839b; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .input { fill: #f4f7fb; stroke: #b9c7d8; stroke-width: 2; }
+      .process-blue { fill: #245b83; }
+      .process-teal { fill: #247a78; }
+      .process-violet { fill: #65569a; }
+      .process-dark { fill: #263f5b; }
+      .result { fill: #eef5f2; stroke: #8db6a5; stroke-width: 2; }
+      .pill { fill: #ffffff; fill-opacity: .15; stroke: #ffffff; stroke-opacity: .45; stroke-width: 1.2; }
+      .pill-text { font: 600 14px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .step { font: 700 13px Arial, Helvetica, sans-serif; fill: #ffffff; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#70839b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#18324d" flood-opacity=".10"/>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="1600" height="1120"/>
+  <text x="800" y="65" text-anchor="middle" class="heading">HCESfort · Simplified analytical workflow</text>
+  <text x="800" y="96" text-anchor="middle" class="subheading">From survey records and source tables to apparent nutrient intake and downstream analyses</text>
+
+  <!-- Input: accounts and unit conversion -->
+  <rect x="440" y="135" width="720" height="105" rx="16" class="input" filter="url(#shadow)"/>
+  <text x="800" y="177" text-anchor="middle" class="input-title">Expenditure / consumption accounts + unit factors</text>
+  <text x="800" y="207" text-anchor="middle" class="input-text">Household food records and conversion information</text>
+
+  <path d="M800 240 V292" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="500" y="305" width="600" height="112" rx="18" class="process-blue" filter="url(#shadow)"/>
+  <circle cx="535" cy="340" r="15" fill="#ffffff" fill-opacity=".2"/>
+  <text x="535" y="345" text-anchor="middle" class="step">1</text>
+  <text x="800" y="354" text-anchor="middle" class="function">convert_units()</text>
+  <text x="800" y="385" text-anchor="middle" class="function-sub">Standardizes quantities into grams</text>
+  <rect x="735" y="430" width="130" height="38" rx="19" class="pill"/>
+  <text x="800" y="454" text-anchor="middle" class="pill-text">grams</text>
+
+  <!-- Source tables for composition and adult equivalents -->
+  <rect x="85" y="500" width="600" height="120" rx="16" class="input" filter="url(#shadow)"/>
+  <text x="385" y="545" text-anchor="middle" class="input-title">Crosswalk + unfortified composition</text>
+  <text x="385" y="575" text-anchor="middle" class="input-text">Food matching and nutrient composition tables</text>
+  <text x="385" y="600" text-anchor="middle" class="small">+ edible-portion tables</text>
+
+  <rect x="915" y="500" width="600" height="120" rx="16" class="input" filter="url(#shadow)"/>
+  <text x="1215" y="545" text-anchor="middle" class="input-title">Household members + reference tables</text>
+  <text x="1215" y="575" text-anchor="middle" class="input-text">Demographic characteristics and reference requirements</text>
+
+  <!-- Grams feed composition linking; source tables feed their respective calculations. -->
+  <path d="M800 468 V650 H650 V680" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M385 620 V680" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M1215 620 V680" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <!-- Composition linking -->
+  <rect x="85" y="680" width="600" height="112" rx="18" class="process-teal" filter="url(#shadow)"/>
+  <circle cx="120" cy="715" r="15" fill="#ffffff" fill-opacity=".2"/>
+  <text x="120" y="720" text-anchor="middle" class="step">2</text>
+  <text x="385" y="729" text-anchor="middle" class="function">link_composition()</text>
+  <text x="385" y="760" text-anchor="middle" class="function-sub">Links foods to nutrient content</text>
+  <rect x="315" y="805" width="140" height="38" rx="19" class="pill" style="fill:#247a78;stroke:#247a78"/>
+  <text x="385" y="829" text-anchor="middle" class="pill-text">nutrient content</text>
+
+  <!-- Adult female equivalents -->
+  <rect x="915" y="680" width="600" height="112" rx="18" class="process-violet" filter="url(#shadow)"/>
+  <circle cx="950" cy="715" r="15" fill="#ffffff" fill-opacity=".2"/>
+  <text x="950" y="720" text-anchor="middle" class="step">3</text>
+  <text x="1215" y="729" text-anchor="middle" class="function">adult_equivalents()</text>
+  <text x="1215" y="760" text-anchor="middle" class="function-sub">Calculates adult female equivalents (AFE)</text>
+  <rect x="1154" y="805" width="122" height="38" rx="19" class="pill" style="fill:#65569a;stroke:#65569a"/>
+  <text x="1215" y="829" text-anchor="middle" class="pill-text">AFE</text>
+
+  <!-- Merge linked content and AFE into apparent intake. -->
+  <path d="M385 843 V875 H700 V910" class="arrow" marker-end="url(#arrowhead)"/>
+  <path d="M1215 843 V875 H900 V910" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="440" y="910" width="720" height="112" rx="18" class="process-dark" filter="url(#shadow)"/>
+  <circle cx="475" cy="945" r="15" fill="#ffffff" fill-opacity=".2"/>
+  <text x="475" y="950" text-anchor="middle" class="step">4</text>
+  <text x="800" y="958" text-anchor="middle" class="function">apparent_intake()</text>
+  <text x="800" y="989" text-anchor="middle" class="function-sub">Combines linked content, AFE and household data</text>
+
+  <!-- Audit trail and household data inputs -->
+  <rect x="85" y="910" width="300" height="112" rx="16" class="result" filter="url(#shadow)"/>
+  <text x="235" y="950" text-anchor="middle" class="output">Audit log</text>
+  <text x="235" y="980" text-anchor="middle" class="small">Inputs, exclusions and flags</text>
+  <path d="M440 966 H385" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <rect x="1210" y="910" width="330" height="112" rx="16" class="input" filter="url(#shadow)"/>
+  <text x="1375" y="950" text-anchor="middle" class="input-title">Household roster</text>
+  <text x="1375" y="980" text-anchor="middle" class="input-text">Household identifiers and metadata</text>
+  <path d="M1210 966 H1160" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <!-- Downstream analyses -->
+  <path d="M800 1022 V1050" class="arrow" marker-end="url(#arrowhead)"/>
+  <rect x="440" y="1060" width="720" height="48" rx="14" class="result"/>
+  <text x="800" y="1090" text-anchor="middle" class="output">Scenarios · inadequacy · upper-level results</text>
+</svg>
