@@ -96,11 +96,11 @@ reconsidered before release. `ROADMAP.md` remains the task-priority authority; t
 checkpoint does not reprioritize M3.5. `docs/handoff.md` §0 is the single live handoff;
 `docs/relevo-paso3.md` is step-specific history and must not override §0.
 
-**Next action.** The maintainer reviews the plain-language work plan in
-`docs/release-scope-proposal-v0.1.0.md`, section “Plan de revisión en lenguaje
-sencillo”, and PR #3. No code change, merge, site deployment or release is authorized
-by this checkpoint. Core `R/`, `data/`, `data-raw/` and calculation tests remain
-untouched.
+**Next action.** The maintainer reviews the living package review in
+`docs/release-scope-proposal-v0.1.0.md`, section “Revisión viva del paquete”,
+including the site and publication status. No code change, merge, site deployment
+or release is authorized by this checkpoint. Core `R/`, `data/`, `data-raw/` and
+calculation tests remain untouched.
 
 ## 0a. Checkpoint 2026-12-21 (history)
 

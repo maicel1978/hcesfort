@@ -165,37 +165,38 @@ Ninguno de estos puntos autoriza a presentar como terminado el informe ENGIH cor
 
 **Resultado:** las decisiones de alcance de esta propuesta fueron aprobadas por el mantenedor el 2026-12-16. La aprobación no significa que se hayan cumplido los criterios G1–G5 ni que el release candidate esté aceptado. M2–M5 y la revisión de informes siguen pendientes.
 
-## 10. Plan de revisión en lenguaje sencillo
+## 10. Revisión viva del paquete
 
-### Qué vamos a hacer
+Este documento registrará el estado actual del paquete, las preguntas y los pendientes. Las decisiones ya aprobadas se conservarán en `DECISIONS.md`.
 
-1. Revisar los documentos y decidir qué cambios son necesarios.
-2. Preparar una lista con el archivo, el texto actual, el cambio propuesto y el riesgo.
-3. Mostrar el texto exacto y la diferencia antes de editar. Tú puedes aprobar, cambiar o rechazar cada propuesta.
-4. Guardar el estado y el siguiente paso en `docs/handoff.md`.
-5. Ejecutar las pruebas de R en tu computadora y revisar los resultados.
-6. Revisar los cambios en GitHub antes de integrarlos. Pasar a `main` o publicar requiere tu decisión expresa.
+### Revisión función por función
 
-### Pendientes para revisar
+Para cada función se anotará qué hace, qué pruebas la cubren, qué comparaciones se hicieron con el análisis, qué límites quedan y qué cambio está propuesto.
 
-Esta lista es un punto de partida; todavía no autoriza ediciones.
+Las pruebas se repetirán cuando cambie el código, los datos de referencia o las dependencias. No se darán por completadas sin evidencia.
 
-- Revisar los dos informes ya generados y anotar qué se comprobó.
-- Hacer la comprobación manual de los hogares 1, 13 y 40 en tu computadora.
-- Revisar el README, los ejemplos y las guías para que coincidan con el uso real del paquete.
-- Comprobar la instalación y el ejemplo sintético en un entorno limpio.
-- Ejecutar las pruebas completas y la revisión del paquete sobre la última versión que vayamos a publicar.
-- Revisar el sitio web, el logo y la dirección pública sin borrar el sitio existente.
-- Revisar la etiqueta del quintil en el adaptador, que está en otro repositorio.
-- Decidir si la carpeta temporal de intercambio debe entrar en la versión o quedar fuera.
+### Preguntas y respuestas
 
-### Reglas de seguridad
+- **¿Qué está verificado?** Se registrará con evidencia; todavía hay comprobaciones pendientes.
+- **¿Qué falta por comprobar?** La revisión de funciones, las pruebas completas y las comparaciones pendientes.
+- **¿Qué puede pasar a versiones futuras?** Se decidirá contigo; no se incorporará automáticamente.
+- **¿Cómo se preparará rOpenSci?** Como paso separado, después de revisar el candidato; no se presenta como aprobación ya obtenida.
 
-- No borrar archivos locales ni el sitio existente para limpiar la rama.
-- No cambiar el núcleo, los métodos ni los contratos de datos sin revisión y aprobación separadas.
-- No renombrar ramas para ocultar cambios.
-- Si tú subes un cambio, indica la rama y el cambio guardado en GitHub; lo revisaremos allí.
+### Sitio y publicación
 
-### Dónde quedará guardado
+- El sitio todavía no está publicado; la dirección pkgdown consultada devuelve 404.
+- No se borrará ni se reconstruirá sobre la carpeta `site/` existente.
+- Antes de presentar o publicar el paquete se revisarán la documentación, los ejemplos, las pruebas y sus límites para que sean claros y sigan buenas prácticas.
+- La publicación requiere una decisión expresa del mantenedor; preparar el sitio no equivale a publicarlo.
+- Esta revisión documental no modifica el núcleo `R/`, `data/`, `data-raw/` ni las pruebas de cálculo.
 
-La propuesta queda incorporada en este documento y se enlaza desde `docs/handoff.md`, que guarda el estado actual y el siguiente paso. Así queda guardada en el repositorio y no creamos otro documento de estado paralelo.
+### Reglas de edición
+
+- Mostrar el texto exacto y la diferencia antes de cada cambio.
+- El mantenedor aprobará cada cambio antes de aplicarlo.
+- No se borrarán decisiones históricas ni archivos locales.
+- El documento se actualizará cuando cambie el estado real, no solo cuando cambie una conversación.
+
+### Límites
+
+No puedo confirmar qué tenía en mente Claude al diseñarlo sin el texto de referencia. Esta sección sigue las indicaciones del mantenedor: revisión clara, preguntas y respuestas, versiones futuras, rOpenSci y facilidad de actualización.
