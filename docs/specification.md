@@ -1,4 +1,6 @@
-# Specification v0.2 (draft)
+# Specification v0.2 (technical draft)
+
+> **Authority note (2026-12-30):** this is the technical specification. Later maintainer decisions in `DECISIONS.md`, especially D-026–D-028, govern conflicts. This document does not authorize code changes or first-version gates by itself.
 
 Revised after roadmap task 0. The decisions behind each change are recorded in
 `docs/improvements.md` (section "Decisions").
@@ -168,19 +170,17 @@ A value whose source cannot be opened and checked is not shipped: it stays in
 `data-raw/` marked `# SOURCE PENDING`.
 
 ## Validation
-Acceptance test, in the companion repository of the ENGIH 2018 adapter, run
-locally with the microdata. Two steps:
 
-1. **Faithful port.** With the original choices exposed as explicit options,
-   the package reproduces the control figures of the original analysis.
-   Tolerance: 1e-6 absolute on percentages, means and medians. The run
-   records the versions of R and of every attached package next to the
-   figures.
-2. **Corrections.** Each option that is an error is switched to the corrected
-   default, one at a time; old and new figures are recorded in `NEWS.md`.
+The generic core is tested on hand-built fixtures and on the synthetic dataset. Survey-specific adapter acceptance, including ENGIH 2018, is separate integration evidence and is not a first-version gate (D-026).
 
-In this repository, every function is tested on hand-built fixtures and on the
-synthetic dataset.
+### Optional adapter validation
+
+When an adapter is used for integration, its companion repository may run these checks with the original survey data:
+
+1. **Faithful port.** With the original choices exposed as explicit options, reproduce the control figures of the original analysis. Tolerance: 1e-6 absolute on percentages, means and medians.
+2. **Corrections.** Switch each erroneous option to the corrected default one at a time and record old and new figures in `NEWS.md`.
+
+Record R/package versions, inputs, tolerances and results locally. These checks are optional integration evidence, not first-version gates. No microdata may be added to this repository.
 
 ## Out of scope for v0.1 (in the roadmap)
 - Retention factors (losses from washing and cooking).
@@ -196,13 +196,10 @@ synthetic dataset.
 - Food-matching support module (proposal P42 of `docs/improvements.md`).
 
 ## Pending decisions
-- Review track: the standard rOpenSci software review is the target (the
-  `srr` workflow of the statistical review is not adopted); confirmed at the
-  end. `codemeta.json`, the pkgdown site and badges wait for v1.0. CRAN
-  afterwards.
-- WFP sponsorship: if accepted, WFP appears in `DESCRIPTION` as funder (role
-  `fnd` in `Authors@R`) and in the README. No WFP logo or branding without
-  written authorisation.
 
-Decided: the companion repository of the ENGIH 2018 adapter is
-`hcesfort.engih2018`.
+- **External review:** rOpenSci may be prepared as a separate later process after release-candidate checks; it is not approval already obtained.
+- **Metadata and badges:** `codemeta.json` and badges are later metadata work, not first-version blockers.
+- **pkgdown site:** build from the release commit in a clean environment and deploy only with explicit maintainer approval (D-027). Review the current automatic deployment workflow before use.
+- **WFP sponsorship:** if accepted, WFP appears in `DESCRIPTION` as funder (role `fnd` in `Authors@R`) and in the README. No WFP logo or branding without written authorisation.
+
+Decided: the companion repository of the ENGIH 2018 adapter is `hcesfort.engih2018`.

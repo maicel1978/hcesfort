@@ -1,23 +1,28 @@
 # Document-authority map — HCESfort
 
-**Created:** 2026-12-16  
-**Repository:** `maicel1978/hcesfort`  
-**Branch:** `desarrollo-v0.1`  
+**Created:** 2026-12-16
+
+**Updated:** 2026-12-30 by D-028; later approved decisions govern conflicts.
+
+**Repository:** `maicel1978/hcesfort`
+
+**Branch:** active branch recorded in `docs/handoff.md` §0.
+
 **Purpose:** identify which records govern current work, which describe technical intent, which preserve historical evidence, and which must not be mistaken for current instructions.
 
-This is a classification document, not a blanket approval of old designs and not a rewrite of the source documents. Where status or authority is ambiguous, the ambiguity is preserved for M1.2.
+This is a classification document, not a blanket approval of old designs and not a rewrite of the source documents. Where status or authority is ambiguous, stop and ask the maintainer; D-028 governs the current handoff protocol.
 
 ## 1. Authority hierarchy
 
 | Level | Source | Authority and use |
 |---|---|---|
 | 1 | Current package code, tests, metadata and Git history | Establish what is actually implemented and what has been executed. A document cannot override implementation evidence. |
-| 2 | `AGENTS.md` | Binding cross-provider collaboration, safety, scope, evidence and validation contract. |
-| 3 | `ROADMAP.md` | Operational scope, milestone status and the single active task. |
-| 4 | `DECISIONS.md` | Maintainer-approved decisions and constraints. An unresolved item remains unresolved even if a design recommends an option. |
-| 5 | `docs/handoff.md` | Current continuity state, verified evidence, blockers and exact next action. |
-| 6 | Current technical specifications and design records | Explain intended contracts and rationale; authority depends on explicit approval and consistency with code and decisions. |
-| 7 | Reviews, improvement registers and historical roadmaps | Preserve findings, proposals, responses and past work. Not operational task queues unless explicitly reactivated in `ROADMAP.md`. |
+| 2 | `docs/specification.md` | Technical specification and scope reference. Later approved decisions govern conflicts. |
+| 3 | `AGENTS.md` | Binding cross-provider collaboration, safety, scope, evidence and validation contract. |
+| 4 | `ROADMAP.md` | Operational status, priorities and the single active task. |
+| 5 | `DECISIONS.md` | Maintainer-approved decisions and canonical design principles. An unresolved item remains unresolved even if a design recommends an option. |
+| 6 | `docs/handoff.md` §0 | Current continuity state, verified evidence, blockers and exact next action; it does not override the specification or approved decisions. |
+| 7 | Other technical, design and historical records | Preserve findings, proposals, responses and past work. Not operational task queues unless explicitly reactivated in `ROADMAP.md`. |
 | 8 | Provider/model-specific instructions | Useful workflow advice only; subordinate to the levels above. |
 
 ## 2. Operational documents
@@ -70,7 +75,7 @@ This is a classification document, not a blanket approval of old designs and not
 - Report entry points, builders, Quarto templates under `inst/report/` and report tests together establish the implemented report pipeline. Design documents alone do not prove a report currently renders.
 - Survey-specific parsing, labels, dictionaries and upstream variable construction belong to adapters/source owners unless a demonstrated core contract requires otherwise (D-006 and D-007).
 
-## 7. Known authority conflicts to resolve in M1.2
+## 7. Historical authority conflicts (superseded by D-028)
 
 1. **Design approval headers vs decision register:** `docs/design-12e5.md` and `docs/design-adapter-engih.md` retain “waiting for approval” headers despite later approval records in `docs/improvements.md` and implementation entries in the historical roadmap. Reconcile the exact approval scope and whether headers are stale; do not edit the source designs until the evidence is clear.
 2. **Historical vs operational roadmap:** `docs/roadmap.md` contains many historical checkboxes and future-version items. Only `ROADMAP.md` determines current task status. Identify any material conflict, but do not import the old queue wholesale.
@@ -87,4 +92,4 @@ This map classifies documents; it does not:
 - authorize package-code changes during M1;
 - delete, archive or rewrite historical records.
 
-**Next:** M1.2 — create a concise discrepancy register from the five conflicts above, with source evidence, impact on v0.1.0, and a proposed treatment for maintainer review.
+**Current next action:** maintainer review of D-028 and the aligned operational documents. The conflicts above are retained as history.

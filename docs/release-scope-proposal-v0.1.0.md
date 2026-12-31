@@ -1,7 +1,7 @@
 # Política del paquete y revisión de la versión 0.1.0
 
 **Estado:** política actual del mantenedor, 2026-12-30.
-**Autoridad:** `DECISIONS.md` registra las decisiones aprobadas; `ROADMAP.md` define prioridades; `docs/handoff.md` §0 guarda el estado actual.
+**Autoridad:** `docs/specification.md` es la referencia técnica; `DECISIONS.md` registra las decisiones aprobadas; `ROADMAP.md` define prioridades; `docs/handoff.md` §0 guarda el estado actual.
 
 ## Propósito
 

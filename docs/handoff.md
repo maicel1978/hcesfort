@@ -1,8 +1,19 @@
 # Current handoff
 
-## 0. State on 2026-12-28 — read this first
+## 0. State on 2026-12-30 — read this first
 
-This section wins over every other document. Everything below it is history.
+This section records current state and next action. It does not override the technical specification or approved decisions. Older checkpoints below are history.
+
+**Current review checkpoint 2026-12-30 — live handoff.** This block records the current state and next action; it does not override the technical specification or approved decisions. Repository documents, not chat history or ignored `cache/`, are the durable source of truth.
+
+**Current policy.** Work is specification-driven: `docs/specification.md` is the technical reference, `ROADMAP.md` the active task source, `DECISIONS.md` D-026–D-028 the approved decisions, and this §0 the current handoff. The generic package does not require the ENGIH adapter or its manual household checks as first-version blockers. The current core includes `R/`, tests and the two reports generated from `inst/`; that part was reviewed according to the maintainer's indication.
+
+**Verified state and limits.** The remote review branch is `arena/a66ed774-hcesfort`; PR #3 is the review vehicle. The Arena local worktree retains its pre-existing changes and untracked entries; do not pull over them. Arena has no R, Rscript or Quarto; no tests, R CMD check, pkgdown build or figures were run there. The pkgdown URL was previously checked as 404; no site deployment is claimed.
+
+**Next action.** The maintainer reviews the aligned specification, roadmap and agent-handoff protocol in PR #3. Function-by-function review follows the first version. No code change, branch creation, merge, site deployment or release is authorized by this checkpoint.
+
+
+### Historical checkpoint 2026-12-28
 
 **Verified clean on GitHub (audited 2026-12-28).** The maintainer feared another
 session had tangled things («creo que el anterior la lió»). Remote state is exactly as
@@ -66,14 +77,6 @@ pasted text or exact commands only, never placeholder paths. NEVER run
 `pkgdown::clean_site(force = TRUE)` against the repo `docs/` — the site destination is
 `site/`. Conversion-factor feature work stays parked (documenting the bottleneck in
 vignettes/articles is welcome; implementing weights in the core is not).
-
-**Current review checkpoint 2026-12-30 — live handoff.** This block supersedes conflicting guidance above; §0a and later sections remain history. Repository documents, not chat history or ignored `cache/`, are the durable source of truth.
-
-**Current policy.** The package policy and review rules are in `docs/release-scope-proposal-v0.1.0.md`; approved decisions are in `DECISIONS.md` D-026 and D-027. The generic package does not require the ENGIH adapter or its manual household checks as first-version blockers. The current core includes `R/`, tests and the two reports generated from `inst/`; that part was reviewed according to the maintainer's indication.
-
-**Verified state and limits.** The remote review branch is `arena/a66ed774-hcesfort`; PR #3 is the review vehicle. The Arena local worktree retains its pre-existing changes and untracked entries; do not pull over them. Arena has no R, Rscript or Quarto; no tests, R CMD check, pkgdown build or figures were run there. The pkgdown URL was previously checked as 404; no site deployment is claimed.
-
-**Next action.** The maintainer reviews the cleaned policy and decision records in PR #3. Function-by-function review follows the first version. No code change, branch creation, merge, site deployment or release is authorized by this checkpoint.
 
 ## 0a. Checkpoint 2026-12-21 (history)
 

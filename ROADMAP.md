@@ -1,4 +1,20 @@
-# HCESfort — living roadmap
+# HCESfort — operating roadmap
+
+## Current state and next task (2026-12-30)
+
+- **Active task:** maintainer review of the aligned documentation; documentation only.
+- **First version:** not published. `revision-v0.1` is a future release candidate, not an existing branch.
+- **ENGIH adapter and manual household checks:** not first-version blockers (D-026).
+- **Function-by-function review:** after the first version.
+- **Site:** build from the release commit in a clean environment; deployment requires approval (D-027).
+- **Next agent:** read `START-HERE.md`, `docs/specification.md`, this roadmap, `DECISIONS.md` and `docs/handoff.md` §0; verify branch/HEAD and one active writer.
+
+---
+
+## Historical operational notes
+
+The sections below are historical. They do not define the current task queue unless explicitly reactivated by the maintainer.
+
 
 ## Guía en español — la parte que lees tú
 

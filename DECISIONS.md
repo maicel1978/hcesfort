@@ -290,3 +290,10 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Decision:** use one active development branch. `revision-v0.1` will be the release candidate immediately before `main`, created from the reviewed commit with all files required to install and test the package. `main` remains the last published version until checks pass and the maintainer approves integration; the `v0.1.0` tag identifies the published commit. Later work uses a new development branch.
 - **Site:** build the pkgdown site from the release commit in a clean environment and deploy only with maintainer approval. GitHub Pages is the existing option; Netlify is an alternative. Do not build over the local `site/` directory. Review the current automatic deployment workflow before use.
 - **Status:** maintainer-approved policy on 2026-12-30; no branch creation, merge, deployment or release was performed by this entry.
+
+## D-028 — Specification-driven development and agent handoff
+
+- **Date:** 2026-12-30.
+- **Decision:** work is guided by `docs/specification.md` as the technical reference, `AGENTS.md` for collaboration and safety, `ROADMAP.md` for the active task, `DECISIONS.md` for approved decisions, and `docs/handoff.md` §0 for the current state. Use one active task and one designated writer; show exact text and diff and obtain maintainer approval before edits; default to read-only inspection; create a checkpoint at every agent, model or session transition; never create parallel handoffs.
+- **Supersedes:** conflicting branch instructions in `START-HERE.md`, `AGENTS.md` and `ROADMAP.md`, and any specification language that makes the ENGIH adapter/manual checks or automatic site deployment a first-version gate.
+- **Status:** maintainer-approved policy on 2026-12-30; documentation only.
