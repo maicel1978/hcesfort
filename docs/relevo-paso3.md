@@ -1,5 +1,10 @@
 # Relevo: Paso 3 (pulido), rama `arena/e58cb077-hcesfort`
 
+> **Nota de relevo (2026-12-30):** este archivo es histórico y específico del Paso 3
+> en otra rama. El relevo vivo es `docs/handoff.md` §0 en
+> `arena/a66ed774-hcesfort`; las prioridades las fija `ROADMAP.md`. No ejecutar sus
+> comandos como orden operativa actual sin reactivación explícita.
+
 **Estado.** El Paso 3 sigue abierto. No se publica nada hasta que el mantenedor lo cierre. El núcleo (`R/`, `data/`, pruebas) no ha cambiado.
 
 ## 1. Actualizar la copia local y regenerar iconos
