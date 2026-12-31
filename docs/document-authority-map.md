@@ -51,6 +51,8 @@ This is a classification document, not a blanket approval of old designs and not
 
 ## 4. Reviews, proposal registers and historical records
 
+**Cleanup note (2026-12-30):** Historical files removed from the current branch remain available in Git history. References to their former paths in historical records are evidence references, not links to current files.
+
 | Document or group | Classification | Caution / treatment |
 |---|---|---|
 | `docs/improvements.md` | Historical proposal and decision register | Large, heterogeneous record of proposals, maintainer responses and implementation status. Use targeted IDs and sections; do not treat every open/low item as current work. |
