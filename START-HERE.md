@@ -5,7 +5,7 @@ This is the single entry point for resuming HCESfort work in a new ChatGPT or ot
 ## Project location
 
 - Repository: https://github.com/maicel1978/hcesfort
-- Working branch: `desarrollo-v0.1`
+- Working branch: the active branch recorded in `docs/handoff.md` §0; do not assume `desarrollo-v0.1`.
 - Do not work directly on `main`.
 - Operational roadmap: `ROADMAP.md`
 - AI/human collaboration contract: `AGENTS.md`
@@ -14,18 +14,19 @@ This is the single entry point for resuming HCESfort work in a new ChatGPT or ot
 
 ## Required reading order
 
-Read these files from the repository's `desarrollo-v0.1` branch, in this order:
+Read these files from the active branch, in this order:
 
-1. `AGENTS.md` — mandatory collaboration, evidence, safety and validation rules.
-2. `ROADMAP.md` — current scope, milestone status and the one active task.
-3. `DECISIONS.md` — approved decisions and unresolved interpretations.
-4. `docs/handoff.md` — latest state and exact next action.
-5. `docs/recovery-map.md` — how the four repositories and the two planning schemes fit together, and which documents are superseded.
-6. `docs/task-template.md` — the shape of a working record; use it before any task that has a real choice in it, and close it when the task ends.
+1. `docs/specification.md` — technical specification and scope.
+2. `AGENTS.md` — mandatory collaboration, evidence, safety and validation rules.
+3. `ROADMAP.md` — current scope, milestone status and the one active task.
+4. `DECISIONS.md` — approved decisions and unresolved interpretations.
+5. `docs/handoff.md` — latest state and exact next action.
+6. `docs/recovery-map.md` — historical repository and planning map.
+7. `docs/task-template.md` — optional record for a task with a real choice.
 
 `DECISIONS.md` is also the canonical register of approved durable design principles. Identify the principles relevant to the active task; they are governing criteria, not proof that the implementation already complies.
 
-Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason: §0 of `docs/handoff.md` lists what is closed and must not be repeated, and it supersedes any older section of any document. When a document and §0 disagree, §0 wins and the other document is out of date.
+Then inspect only the files needed to perform the first active task in the roadmap. Do not restart completed work without a specific reason: §0 of `docs/handoff.md` records the current state and next action. If a technical specification, approved decision or roadmap conflicts, stop and ask the maintainer; a handoff does not override them.
 
 ## Ready-to-use continuation prompt
 
@@ -33,9 +34,9 @@ Copy and paste this instruction into a new conversation. It is in Spanish becaus
 maintainer uses it. It carries no state on purpose: the state is in §0 of
 `docs/handoff.md`, so the prompt does not go out of date.
 
-> Eres el agente de relevo de HCESfort (`maicel1978/hcesfort`). La versión al día está en la rama `desarrollo-v0.1`, **no en `main`**. Si tu rama no sale de ella, haz `git fetch origin desarrollo-v0.1` y lee los documentos desde ahí.
+> Eres el agente de relevo de HCESfort (`maicel1978/hcesfort`). Lee la rama activa indicada en `docs/handoff.md` §0; no asumas `desarrollo-v0.1` ni uses `main` como rama de trabajo.
 >
-> Lee en este orden: `START-HERE.md`, `AGENTS.md`, `CLAUDE.md`, la guía en español que abre `ROADMAP.md` y §0 de `docs/handoff.md`. Si dos documentos se contradicen, manda §0.
+> Lee en este orden: `docs/specification.md`, `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` y §0 de `docs/handoff.md`. Si dos documentos se contradicen, detente y aclara con el mantenedor; §0 indica el estado actual, pero no reemplaza la especificación ni las decisiones.
 >
 > Antes de cambiar nada, dime en español llano en qué paso estamos, qué me toca a mí y qué te toca a ti. No repitas lo que §0 da por cerrado, y compruébalo en el repositorio antes de decirme que algo está pendiente.
 >
@@ -52,40 +53,36 @@ Reading and checking need no permission. Every change does: the maintainer sees 
 ## Branch safety note
 
 Branch protection for `main` was deliberately deferred by the maintainer on 2026-12-16. Until enabled and verified:
-- work only on `desarrollo-v0.1`;
+- work only on the active branch recorded in `docs/handoff.md` §0;
 - do not push, merge or commit to `main`;
 - do not perform force pushes, history rewrites or destructive operations;
+- `revision-v0.1` is only a release candidate when explicitly created and approved; do not create it automatically;
 - the maintainer remains responsible for approving integration and release.
 
 ## Continuity protocol across conversations
 
-The project has one continuous workstream; conversations are temporary workspaces. Do not rely on chat history as the sole record of project state.
+The project has one continuous workstream; conversations are temporary workspaces. Repository documents, not chat history, carry durable state.
 
-At the start of a session:
-- Recover the operational documents and the first active roadmap task.
-- Identify applicable approved design principles in `DECISIONS.md`.
-- Verify the remote branch and HEAD. Compare the handoff baseline with the live branch; if it is stale, inspect the intervening changes before following its instructions. Ask for local Git status only when local changes or synchronization matter.
-- State in plain Spanish what the task is, why it is next, what will change and what will not change.
-- Work in bounded steps and explain material findings before moving to the next stage.
+### At session start
 
-During work:
-- Keep one active task and one designated writing/implementation owner at a time.
-- Default to read-only inspection. Switch to writing only for the active task and within its stated scope.
-- A second section or agent may review independently, but must not edit the same files or duplicate work.
+1. Read `docs/specification.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` and `docs/handoff.md` §0.
+2. Verify the remote branch and HEAD, and identify one active task and one designated writer.
+3. State in plain Spanish what will and will not change.
+
+### During work
+
+- Default to read-only inspection.
+- Before editing, show the exact text and diff and obtain the maintainer's approval.
+- Keep one active task and one designated writer; other agents may review read-only but must not edit the same files concurrently.
 - Distinguish confirmed facts, documented-but-unverified claims, pending checks and matters that cannot be determined.
-- Do not turn a recommendation, a historical checkbox or an AI-generated proposal into an approved decision.
 
-Checkpoints:
-- Create a checkpoint after a substantial task or milestone, before changing conversation/model/agent, before moving from analysis to implementation, when context becomes unclear, or when the maintainer asks.
-- Before closing, classify new material as approved durable principle/decision, recommendation/hypothesis, confirmed finding, unresolved question or temporary session detail.
-- Record approved durable principles/decisions in `DECISIONS.md`; record findings in the relevant evidence/review document; keep only current state and the exact next action in the live handoff. Do not leave an agreed principle solely in chat.
-- A checkpoint updates the live handoff and, only when status or priority changes, the roadmap.
-- Avoid creating a separate handoff file for every conversation. Preserve durable findings in the relevant project document.
+### Checkpoint at every agent, model or session transition
 
-Useful maintainer commands:
-- `CHECKPOINT`: stop new work, summarize verified progress, blockers, decisions and the single next action, then update the handoff.
-- `CIERRE DE EMERGENCIA`: stop immediately, do not start further tasks, and record the exact state, files touched, commits, uncommitted work and recovery action.
+- Update `docs/handoff.md` §0 with the verified state, evidence, unresolved questions and one next action.
+- Update `ROADMAP.md` only when status or priority changes.
+- Record durable approved decisions in `DECISIONS.md`; record findings in the relevant evidence document.
+- Never create a parallel handoff or leave an approved decision only in chat.
 
-## Session closure
+### Session closure
 
-At the end of each substantial session, update `docs/handoff.md` with the verified current state, evidence, blockers and one next action. Update `ROADMAP.md` only when task status or priority genuinely changes. Add a `DECISIONS.md` entry only for a decision that will govern future work.
+State what was inspected or changed, the evidence, unresolved questions and the exact next action.

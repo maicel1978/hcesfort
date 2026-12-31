@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 232" width="200" height="232">
-  <polygon points="100,6 195.26,61 195.26,171 100,226 4.74,171 4.74,61" fill="#0f766e"/>
-  <g fill="#ffffff">
-    <line x1="100" y1="58" x2="100" y2="192" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="100" cy="56" rx="9" ry="18"/>
-    <ellipse cx="86" cy="90" rx="9" ry="17" transform="rotate(-30 86 90)"/>
-    <ellipse cx="114" cy="90" rx="9" ry="17" transform="rotate(30 114 90)"/>
-    <ellipse cx="86" cy="122" rx="9" ry="17" transform="rotate(-30 86 122)"/>
-    <ellipse cx="114" cy="122" rx="9" ry="17" transform="rotate(30 114 122)"/>
-    <ellipse cx="86" cy="154" rx="9" ry="17" transform="rotate(-30 86 154)"/>
-    <ellipse cx="114" cy="154" rx="9" ry="17" transform="rotate(30 114 154)"/>
+  <polygon points="100,6 188,57 188,175 100,226 12,175 12,57" fill="#0f766e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M52 72 L100 104 L148 72"/>
+    <path d="M52 116 L100 148 L148 116"/>
+    <path d="M52 160 L100 192 L148 160"/>
   </g>
 </svg>

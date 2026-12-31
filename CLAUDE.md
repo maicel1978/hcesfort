@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-`hcesfort` is an R package to estimate apparent micronutrient intake and model food fortification scenarios from Household Consumption and Expenditure Surveys (HCES). First case: ENGIH 2018 (Dominican Republic). Next: Peru.
+> **Authority note (2026-12-30):** `AGENTS.md` governs collaboration and safety; `ROADMAP.md` governs current status; `DECISIONS.md` records approved decisions; `docs/handoff.md` §0 records current state. This file contains provider-specific and historical guidance; if it conflicts with those documents, stop and ask the maintainer.
+
+`hcesfort` is an R package to estimate apparent micronutrient intake and model food fortification scenarios from Household Consumption and Expenditure Surveys (HCES). First case: ENGIH 2018 (Dominican Republic). The generic core is survey-agnostic; survey-specific adapters are separate (D-006, D-010 and D-026).
 
 ## Read before working
 - `docs/specification.md`: purpose, architecture, principles.

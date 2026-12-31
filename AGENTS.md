@@ -5,11 +5,12 @@ This file governs every AI-assisted session in this repository, regardless of mo
 ## Source of truth and precedence
 
 1. The current code, tests, package metadata and Git history establish what exists.
-2. `ROADMAP.md` is the operational source of truth for scope, status and the next task.
-3. `DECISIONS.md` records approved decisions and their rationale.
-4. `docs/handoff.md` records the current session state and exact next action.
-5. `DECISIONS.md` also contains the canonical approved design principles; these govern reasoning across tasks but do not prove current implementation.
-6. Existing documents under `docs/` remain technical specifications, evidence or historical records until their status is explicitly reconciled.
+2. `docs/specification.md` is the technical specification and scope reference.
+3. `AGENTS.md` is the binding collaboration and safety contract.
+4. `ROADMAP.md` is the operational source of truth for status and the next task.
+5. `DECISIONS.md` records approved decisions and canonical design principles; these govern reasoning across tasks but do not prove current implementation.
+6. `docs/handoff.md` §0 records the current session state and exact next action.
+7. Existing documents under `docs/` remain technical specifications, evidence or historical records until their status is explicitly reconciled.
 
 If older instructions conflict with these operational documents, stop, identify the conflict and ask the maintainer. `CLAUDE.md` and `docs/model-routing.md` contain useful project rules but include provider- or model-specific instructions; those instructions do not override this contract.
 
@@ -21,15 +22,17 @@ Do not add features or broaden scope until the v0.1.0 scope and acceptance crite
 
 ## Git safety
 
-- Work on `desarrollo-v0.1` unless the maintainer explicitly authorizes another branch.
+- Work on the active branch recorded in `docs/handoff.md` §0, unless the maintainer explicitly authorizes another branch. `revision-v0.1` is only a release candidate when explicitly created and approved.
 - Treat `main` as read-only. Never commit, push, merge or force-update `main`.
-- Branch protection for `main` is approved in principle but was deliberately deferred by the maintainer under D-009 on 2026-12-16. Its implementation is not a blocker to current development. GitHub has reported both `main` and `desarrollo-v0.1` as unprotected; never describe either as protected until verified. While protection remains deferred, enforce the manual safeguards in D-009: work only on `desarrollo-v0.1`, never push/merge/commit to `main`, avoid force pushes and destructive Git operations, and require explicit maintainer approval for integration. Revisit protection before the first release candidate or collaborative integration workflow.
+- Branch protection for `main` is approved in principle but was deliberately deferred by the maintainer under D-009 on 2026-12-16. Its implementation is not a blocker to current development. GitHub has reported both `main` and `desarrollo-v0.1` as unprotected; never describe either as protected until verified. While protection remains deferred, enforce the manual safeguards in D-009: work only on the active branch recorded in `docs/handoff.md` §0, never push/merge/commit to `main`, avoid force pushes and destructive Git operations, and require explicit maintainer approval for integration. Revisit protection before the first release candidate or collaborative integration workflow.
 - Before any edit, inspect the branch, commit and working-tree state. Do not overwrite uncommitted work.
 - No destructive operation, history rewrite, deletion, API change or statistical-method change without explicit approval.
 - Make bounded, reversible changes with clear commit messages. There is no standing authorization to change files: the maintainer sees the exact change and says yes first (`DECISIONS.md` D-021). If the task requires a material scientific, methodological, API, data-contract or architectural decision, stop and ask.
 - The maintainer controls local validation and the decision to merge or release.
 
 ## Task discipline
+
+- Before implementation, read the applicable section of `docs/specification.md` and record which requirement it satisfies. If the specification, code or approved decisions conflict, stop and ask the maintainer; do not choose silently.
 
 Every task must have, before implementation:
 

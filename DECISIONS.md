@@ -276,3 +276,24 @@ An approved principle is not proof of implementation. Verify current code, tests
 - **Finding:** the step-2 workbook and sealed envelope used the raw composition values (pasta C04, enriched: iron 3.3 mg/100g). The package chain links to the unfortified baseline (pasta iron 1.2 mg/100g), so household 416 on the baseline is 15.741480 mg/day of iron (8.423685 mg per AFE), not 16.581479 (8.873191) as recorded in D-023. Energy is unchanged (371 kcal/100g in both), so 3390.3197 kcal/day and 1814.250392 kcal per AFE stand.
 - **What changes:** D-023's iron figures are raw-composition sums; the README household-416 claim is qualified to energy. The guides cite only household 416 energy and are unaffected. No package code changes: baseline linking is by design, and scenarios add enrichment back.
 - **Status:** proposed after the step-3 critical review; written only after the maintainer approves this exact text.
+
+## D-026 — ENGIH adapter and manual checks are not first-version gates
+
+- **Date:** 2026-12-30.
+- **Decision:** the ENGIH 2018 adapter has served as an integration demonstration and is separate from the generic `hcesfort` package. It is not required for, and does not block, the first version. The maintainer's manual checks of ENGIH households 1, 13 and 40 remain later review work and do not block the first version.
+- **What changes:** conflicting pre-publication gate language in D-023/D-024 and the scope proposal is superseded for the first version. This does not mark those checks complete, authorize adapter or core changes, or delete historical evidence.
+- **Status:** maintainer instruction on 2026-12-30; documentation only.
+
+## D-027 — Branch, release and site policy
+
+- **Date:** 2026-12-30.
+- **Decision:** use one active development branch. `revision-v0.1` will be the release candidate immediately before `main`, created from the reviewed commit with all files required to install and test the package. `main` remains the last published version until checks pass and the maintainer approves integration; the `v0.1.0` tag identifies the published commit. Later work uses a new development branch.
+- **Site:** build the pkgdown site from the release commit in a clean environment and deploy only with maintainer approval. GitHub Pages is the existing option; Netlify is an alternative. Do not build over the local `site/` directory. Review the current automatic deployment workflow before use.
+- **Status:** maintainer-approved policy on 2026-12-30; no branch creation, merge, deployment or release was performed by this entry.
+
+## D-028 — Specification-driven development and agent handoff
+
+- **Date:** 2026-12-30.
+- **Decision:** work is guided by `docs/specification.md` as the technical reference, `AGENTS.md` for collaboration and safety, `ROADMAP.md` for the active task, `DECISIONS.md` for approved decisions, and `docs/handoff.md` §0 for the current state. Use one active task and one designated writer; show exact text and diff and obtain maintainer approval before edits; default to read-only inspection; create a checkpoint at every agent, model or session transition; never create parallel handoffs.
+- **Supersedes:** conflicting branch instructions in `START-HERE.md`, `AGENTS.md` and `ROADMAP.md`, and any specification language that makes the ENGIH adapter/manual checks or automatic site deployment a first-version gate.
+- **Status:** maintainer-approved policy on 2026-12-30; documentation only.

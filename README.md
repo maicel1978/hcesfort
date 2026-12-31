@@ -1,4 +1,4 @@
-# hcesfort <img src="man/figures/logo.png" align="right" height="139" />
+# hcesfort <img src="man/figures/logo.svg" align="right" height="139" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml)
@@ -14,7 +14,7 @@ fortification scenarios from Household Consumption and Expenditure Surveys
 **Status: experimental, before its first release.** The chain from the
 standard tables to design-based estimates works and is tested; the
 interfaces may still change, and the method has not yet been reviewed by
-outside experts. The plan is in [`docs/roadmap.md`](docs/roadmap.md) and
+outside experts. The plan is in [`ROADMAP.md`](ROADMAP.md) and
 the design in [`docs/specification.md`](docs/specification.md).
 
 ## Who it is for, and where it fits in the analysis

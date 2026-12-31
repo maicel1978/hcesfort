@@ -1,4 +1,4 @@
-# hcesfort <img src="man/figures/logo.png" align="right" height="139" />
+# hcesfort <img src="man/figures/logo.svg" align="right" height="139" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/maicel1978/hcesfort/actions/workflows/R-CMD-check.yaml)
@@ -14,7 +14,7 @@ consumo y gasto (HCES, por sus siglas en inglés).
 **Estado: experimental, antes de su primera versión.** La cadena, desde las
 tablas estándar hasta las estimaciones con diseño muestral, funciona y está
 probada; las interfaces aún pueden cambiar y el método no ha sido revisado
-por expertos externos. El plan está en [`docs/roadmap.md`](docs/roadmap.md)
+por expertos externos. El plan está en [`ROADMAP.md`](ROADMAP.md)
 y el diseño, en [`docs/specification.md`](docs/specification.md).
 
 ## Para quién es y dónde encaja en el análisis

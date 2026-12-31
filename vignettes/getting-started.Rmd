@@ -14,8 +14,16 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
 
 `hcesfort` estimates apparent micronutrient intake from a Household
 Consumption and Expenditure Survey (HCES) and models what fortifying a food
-would change. This vignette runs the whole chain on `hces_example`, a
+would change. This vignette runs the complete chain on `hces_example`, a
 synthetic survey: every value is invented and it describes no country.
+
+The guide has two audiences. Analysts use it to prepare and run the calculation
+chain, inspect the audit log, and understand where the inputs come from.
+Decision-makers should use the `results` vignette and report to answer
+decision-oriented questions about inadequacy, scenarios and uncertainty; they
+do not need to run the code in this vignette. This is an orientation and a
+complete example, not a substitute for the detailed `readiness` and `results`
+vignettes.
 
 ```{r library}
 library(hcesfort)
@@ -28,6 +36,15 @@ names(ex)
 Quantities are converted to grams, linked to the composition of the
 **unfortified** foods, and divided by the adult female equivalents (AFE) of
 each household.
+
+In the equation, `g_r` is edible grams per day, `c_{r,n}` is the nutrient
+content per 100 g of edible portion from the unfortified composition table,
+and `AFE_h` is the household's adult female equivalents. These inputs are not
+all contained in expenditure and consumption accounts: the calculation also
+uses unit factors, a crosswalk, composition and edible-portion tables, and
+member/reference tables for AFE.
+
+![Simplified analytical workflow from survey inputs to apparent intake, downstream results, and the audit log.](figures/getting-started-workflow.svg)
 
 ```{r intake}
 nutrients <- nutrient_registry(ex$nutrients)
@@ -98,13 +115,20 @@ head(by_group[c("scenario", "expenditure_group", "estimate", "ci_low",
 
 The functions return tidy tibbles, so any figure is a `ggplot2` call. Here
 the folate inadequacy in each expenditure group, before and after one
-scenario. Estimates that the standard suppresses are left out.
+scenario. Only rows marked `present` or `review` are plotted; `review` rows
+carry † and require statistical review. Rows marked `suppress` or without a
+status are left out.
 
 ```{r figure, eval = requireNamespace("ggplot2", quietly = TRUE)}
 library(ggplot2)
-shown <- by_group[by_group$presentation != "suppress" &
+shown <- by_group[by_group$presentation %in% c("present", "review") &
                     by_group$scenario %in% c("baseline", "wheat_flour"), ]
-ggplot(shown, aes(expenditure_group, estimate, colour = scenario)) +
+shown$expenditure_group_label <- as.character(shown$expenditure_group)
+shown_review <- shown$presentation %in% "review"
+shown$expenditure_group_label[shown_review] <- paste0(
+  shown$expenditure_group_label[shown_review], " †"
+)
+ggplot(shown, aes(expenditure_group_label, estimate, colour = scenario)) +
   geom_pointrange(aes(ymin = ci_low, ymax = ci_high),
                   position = position_dodge(width = 0.4)) +
   labs(x = "Expenditure group", y = "Households below the EAR (folate)",
@@ -156,6 +180,21 @@ both <- dplyr::bind_rows(as_shipped = folic_acid(ul),
 both[c("levels", "scenario", "estimate", "ci_low", "ci_high")]
 ```
 
-The two reports of an analysis, readiness first and results second, are
-generated with `use_report_template()`; the `readiness` and `results` vignettes
-read them step by step.
+## 6. Core functions and optional report templates
+
+The functions above can be used directly, without report templates. For a
+ready-made report workflow, `use_report_template()` copies two optional Quarto
+templates:
+
+- `readiness`: diagnoses data preparation and quality and produces a verdict
+  by section and domain.
+- `results`: presents estimates, scenarios and uncertainty for the sections
+  enabled by that verdict.
+
+The templates share inputs but have distinct purposes and outputs.
+`use_report_template()` copies files; it does not render them. Quarto renders
+separately. The readiness verdict conditions which results sections are
+enabled; it does not automatically transfer HTML or objects between reports.
+
+Analysts can use `readiness` to diagnose data and then `results` for analysis.
+Decision-makers can go directly to the `results` vignette and report.
