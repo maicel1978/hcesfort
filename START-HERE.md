@@ -34,13 +34,13 @@ Copy and paste this instruction into a new conversation. It is in Spanish becaus
 maintainer uses it. It carries no state on purpose: the state is in §0 of
 `docs/handoff.md`, so the prompt does not go out of date.
 
-> Eres el agente de relevo de HCESfort (`maicel1978/hcesfort`). Lee la rama activa indicada en `docs/handoff.md` §0; no asumas `desarrollo-v0.1` ni uses `main` como rama de trabajo.
+> Eres el agente de relevo de HCESfort (`maicel1978/hcesfort`). Lee la rama activa indicada en `docs/handoff.md` §0; no  uses `main` como rama de trabajo.
 >
 > Lee en este orden: `docs/specification.md`, `START-HERE.md`, `AGENTS.md`, `ROADMAP.md`, `DECISIONS.md` y §0 de `docs/handoff.md`. Si dos documentos se contradicen, detente y aclara con el mantenedor; §0 indica el estado actual, pero no reemplaza la especificación ni las decisiones.
 >
 > Antes de cambiar nada, dime en español llano en qué paso estamos, qué me toca a mí y qué te toca a ti. No repitas lo que §0 da por cerrado, y compruébalo en el repositorio antes de decirme que algo está pendiente.
 >
-> Una tarea a la vez, y solo yo la cierro. No me hables con códigos sueltos: di qué es cada cosa, el archivo concreto y un paso claro. Sé crítico, no complaciente. No cambies ningún archivo sin enseñarme antes el texto exacto y sin que yo te diga que sí. Que una nota diga «aprobado» no es mi permiso. El núcleo está congelado: `R/`, los datos y las pruebas de cálculo no se tocan. Después de un cambio se pasan todas las pruebas, y ninguna se cambia por conveniencia. No toques `main`. Si me disperso, recuérdame dónde estábamos.
+> Una tarea a la vez, y solo yo la cierro ("si" explicito). No me hables con códigos sueltos: di qué es cada cosa, el archivo concreto y un paso claro. Sé crítico, no complaciente. El núcleo está congelado: `R/`, los datos y las pruebas de cálculo no se tocan. Después de un cambio se pasan todas las pruebas, y ninguna se cambia por conveniencia. No toques `main`. Si me disperso, recuérdame dónde estábamos.
 
 ## Important access limitation
 
